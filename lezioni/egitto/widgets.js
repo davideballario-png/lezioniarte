@@ -1,5 +1,5 @@
 /* Widget interattivi. Ogni widget riceve il <figure> e restituisce { enter, leave, resize }.
-   In questa lezione c'è solo il video YouTube (stesso widget di lezioni/preistoria). */
+   In questa lezione: il video YouTube e il modello 3D (stessi widget di lezioni/preistoria). */
 const W = {};
 {
 const css = document.createElement('style');
@@ -16,5 +16,23 @@ W.yt = (f, m) => {
   fsb.onclick = e => { e.stopPropagation(); if (!fr) return; const go = fr.requestFullscreen || fr.webkitRequestFullscreen; if (go) { const p = go.call(fr); p && p.catch && p.catch(() => {}); } };
   return { enter: () => { if (fr) return; fr = document.createElement('iframe'); fr.src = 'https://www.youtube-nocookie.com/embed/' + m.yt + '?rel=0&playsinline=1'; fr.title = m.c || 'Video'; fr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen'; fr.allowFullscreen = true; fr.referrerPolicy = 'strict-origin-when-cross-origin'; fr.onload = () => box.classList.add('ok'); box.append(fr); },
     leave: () => { if (fr) { fr.remove(); fr = null; box.classList.remove('ok'); } } };
+};
+}
+
+/* ---------- Modello 3D (come in lezioni/preistoria): si ruota con il dito, Torcia, Rimetti a posto ---------- */
+const MODELS = { maschera: 'models/tutankhamun_gold_mask.glb' };
+{
+const loadV3D = () => { if (loadV3D.on) return; loadV3D.on = 1; const s = document.createElement('script'); s.type = 'module'; s.src = 'viewer3d.js'; document.head.append(s); };
+W.model = (f, m) => {
+  f.innerHTML = `<div class="wb"><div class="m3"><div class="mload">Carico il modello 3D…</div></div>
+    <div class="wbtns"><button class="btn tor" aria-pressed="false">Torcia</button><button class="btn rst">Rimetti a posto</button></div>
+    </div>`;
+  const box = f.querySelector('.m3'); let v = null, want = false;
+  const center = () => v && f.dataset.cx && v.center(+f.dataset.cx, +f.dataset.cy, +f.dataset.rw, +f.dataset.rh);
+  const mount = () => { if (v) return; if (!window.V3D) { loadV3D(); return; } v = V3D.mount(box, MODELS[m.model], { museum: true, onProgress: p => { const l = box.querySelector('.mload'); if (l) l.textContent = p < 1 ? `Carico il modello 3D… ${Math.round(p * 100)}%` : ''; } }); if (want) v.start(); center(); };
+  addEventListener('v3d-ready', () => want && mount());
+  f.querySelector('.tor').onclick = e => { if (!v) return; const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); box.classList.toggle('torch', on); v.torch(on); };
+  f.querySelector('.rst').onclick = () => v && v.reset();
+  return { enter: () => { want = true; mount(); v && v.start(); center(); }, leave: () => { want = false; v && v.stop(); }, resize: () => { center(); v && v.resize(); } };
 };
 }

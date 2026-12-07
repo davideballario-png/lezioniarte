@@ -38,6 +38,7 @@ const S = [
 {"ch": 0, "h": "La maschera d’oro", "p": "", "m": [{"f": "img/s032_1.webp", "c": "La maschera d’oro di Tutankhamon di lato."}], "src": 32},
 {"ch": 0, "h": "La maschera d’oro", "p": "", "m": [{"f": "img/s033_1.webp", "c": "La maschera d’oro di Tutankhamon."}], "src": 33},
 {"ch": 0, "h": "La maschera d’oro", "p": "", "m": [{"f": "img/s034_1.webp", "c": "La maschera d’oro di Tutankhamon."}], "src": 34},
+{"ch": 0, "h": "Girala intorno", "p": "Ecco la maschera d’oro in 3D. Ruotala con il dito per vederla davanti, di lato e da dietro, come i visitatori intorno alla vetrina del museo. Poi accendi la torcia: illuminata di lato, nel buio, l’oro e i lapislazzuli cambiano a ogni movimento. (Modello 3D «Tutankhamun Gold Mask» di amirfiala1 su Sketchfab, licenza CC BY 4.0.)", "m": [{"w": "model", "bg": 1, "model": "maschera", "c": "Maschera d’oro di Tutankhamon, modello 3D di amirfiala1 (Sketchfab, CC BY 4.0)."}, {"f": "img/s035_1.webp", "c": "La maschera d’oro vista da dietro, di lato e di fronte."}]},
 {"ch": 0, "h": "Valle dei Re", "p": "", "m": [{"f": "img/s035_1.webp", "c": "La maschera d’oro vista da dietro, di lato e di fronte."}, {"f": "img/s035_1.webp", "c": "La maschera d’oro vista da dietro, di lato e di fronte."}], "src": 35},
 {"ch": 0, "h": "I sarcofagi", "p": "", "m": [{"f": "img/s036_1.webp", "c": "I sarcofagi e le cappelle uno dentro l’altro."}], "src": 36},
 {"ch": 0, "h": "Il sollevamento del coperchio", "p": "", "m": [{"f": "img/s037_1.webp", "c": "Il coperchio del sarcofago sollevato con le carrucole."}], "src": 37},
