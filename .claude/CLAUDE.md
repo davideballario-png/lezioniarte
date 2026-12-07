@@ -10,7 +10,9 @@ Sito statico (HTML/CSS/JS, nessuna build) pubblicato su Netlify: https://lezioni
 
 ## Unica fonte: il repository GitHub
 
-Repository privato: https://github.com/davideballario-png/lezioniarte (branch `main`).
+Repository **pubblico**: https://github.com/davideballario-png/lezioniarte (branch `main`).
+Deve restare pubblico: col piano gratuito Netlify blocca le pubblicazioni da repository privati quando i commit
+sono firmati da "Claude" (sessioni cloud). Quindi niente dati personali o file privati nel repository.
 Il sito si gestisce da più posti (VS Code sul PC, sessioni Claude Code nel cloud/telefono): tutti lavorano
 su questo repository, e Netlify pubblica da solo ogni push su `main`.
 
