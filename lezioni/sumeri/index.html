@@ -321,6 +321,7 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <link rel="stylesheet" href="/lezioni/comune/mappe.css?v=1">
+<script src="/lezioni/comune/comandi.js?v=1"></script>
 </head>
 <body>
 <a class='homel' href='/prima/'>← Prima</a>
@@ -584,6 +585,7 @@ function show(){
   try{ history.replaceState(null,"","#"+(cur+1)); }catch(e){}
 }
 function next(){ go(cur+1); } function prev(){ go(cur-1); }
+window.LEZ={go:function(i){go(i,true)},next:next,prev:prev,cur:function(){return cur},zoom:function(k){openZoom(k)}}; /* per /lezioni/comune/comandi.js */
 var pd=null;
 stage.addEventListener("pointerdown",function(e){ pd={x:e.clientX,y:e.clientY,t:Date.now()}; });
 stage.addEventListener("pointerup",function(e){
@@ -591,7 +593,7 @@ stage.addEventListener("pointerup",function(e){
   if(ad>40){ if(Math.abs(dy)>Math.abs(dx)){ dy<0?next():prev(); } else { dx<0?next():prev(); } return; }
   if(ad>10) return;
   var k=e.target.closest("[data-k]"); if(k){ openZoom(k.dataset.k); return; }
-  if(e.clientY < window.innerHeight/2) next(); else prev();
+  if(e.clientY > window.innerHeight/2) next(); else prev();
 });
 var wheelT=0;
 var wAcc=0, wLast=0;

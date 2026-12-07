@@ -347,7 +347,7 @@ $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.targ
 $('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
   const im = (s.m || []).find(m => m.f);
   const th = im ? `<img src="${I(im.f)}" alt="" loading="lazy">` : `<i class="ti">${s.sec ? 'Capitolo' : 'Testo'}</i>`;
-  return `<button data-go="${i}">${th}<span>${esc(s.h)}<small>Slide ${i + 1}</small></span></button>`;
+  return `<button data-go="${i}">${th}<em class="ixn">${i + 1}</em><span>${esc(s.h)}</span></button>`;
 })()).join('')}</div>`).join('');
 /* ---------- tema chiaro / scuro ---------- */
 const THEMES = [['', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']];

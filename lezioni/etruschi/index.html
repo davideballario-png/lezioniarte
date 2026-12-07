@@ -285,6 +285,7 @@ button{font-family:inherit;color:inherit}
 })();
 </script>
 <link rel="stylesheet" href="/lezioni/comune/mappe.css?v=1">
+<script src="/lezioni/comune/comandi.js?v=1"></script>
 </head>
 <body>
 <a class='homel' href='/prima/'>← Prima</a>
@@ -364,7 +365,7 @@ var SIDES=["right","bottom","left","top"];
 function tpSide(i){ return SIDES[i%4]; }
 function stageBox(){
   var W=window.innerWidth, H=window.innerHeight, mob=isMobile();
-  var mx=mob?12:Math.max(18,W*0.035), mt=mob?46:Math.max(46,H*0.06), mb=mob?58:Math.max(26,H*0.045);
+  var mx=mob?12:Math.max(18,W*0.035), mt=mob?50:Math.max(54,H*0.065), mb=mob?62:Math.max(62,H*0.07);
   var b={x:mx,y:mt,w:W-2*mx,h:H-mt-mb};
   if(panOn() && !mob){
     var side=pSide(cur), pw=qAct()?Math.min(Math.max(320,W*0.34),540):Math.min(Math.max(280,W*0.3),480), ph=Math.min(Math.max(170,H*0.3),330);
@@ -559,6 +560,7 @@ function show(){
   try{ history.replaceState(null,"","#"+(cur+1)); }catch(e){}
 }
 function next(){ go(cur+1); } function prev(){ go(cur-1); }
+window.LEZ={go:function(i){go(i,true)},next:next,prev:prev,cur:function(){return cur},zoom:function(k){openZoom(k)}}; /* per /lezioni/comune/comandi.js */
 var pd=null;
 stage.addEventListener("pointerdown",function(e){ pd={x:e.clientX,y:e.clientY,t:Date.now()}; });
 stage.addEventListener("pointerup",function(e){

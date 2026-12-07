@@ -361,7 +361,7 @@ $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.targ
 /* ---------- indice ---------- */
 $('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
   const im = s.m.find(m => m.f) || {};
-  return `<button data-go="${i}">${im.f ? `<img src="${I(im.f)}" alt="" loading="lazy">` : `<div class="noimg">${esc(s.p || '').slice(0, 60)}</div>`}<span>${esc((s.h || ((TX(i) || {}).h) || '').replace(/\n/g, ' ')) || '&nbsp;'}<small>Slide ${i + 1}</small></span></button>`;
+  return `<button data-go="${i}">${im.f ? `<img src="${I(im.f)}" alt="" loading="lazy">` : `<div class="noimg">${esc(s.p || '').slice(0, 60)}</div>`}<em class="ixn">${i + 1}</em><span>${esc((s.h || ((TX(i) || {}).h) || '').replace(/\n/g, ' ')) || '&nbsp;'}</span></button>`;
 })()).join('')}</div>`).join('');
 /* ---------- tema chiaro / scuro ---------- */
 const THEMES = [['', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']];

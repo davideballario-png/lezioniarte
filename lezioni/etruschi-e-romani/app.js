@@ -325,7 +325,7 @@ $('#tl').addEventListener('click', e => { const b = e.target.closest('[data-l]')
 $('#tx').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-o]'); if (b) openZoom(cur, -1, null, S[cur].o[+b.dataset.o]); });
 window.zoomM = m => openZoom(cur, -1, null, m);
 /* tema chiaro / scuro */
-$('#thb').onclick = e => { e.stopPropagation(); const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+if ($('#thb')) $('#thb').onclick = e => { e.stopPropagation(); const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('lez-theme', r.dataset.theme); } catch (x) {} };
 
 $('#next').onclick = next; $('#prev').onclick = prev;
@@ -416,7 +416,7 @@ $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.targ
 /* ---------- indice ---------- */
 $('#idxin').innerHTML = CH.map((c, ci) => !S.some(s => s.ch === ci) ? '' : `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
   const im = s.m.find(m => m.f || m.th) || {}; const src = I(im.f || im.th);
-  return `<button data-go="${i}"><img src="${src}" alt="" loading="lazy"><span>${s.h}<small>Slide ${i + 1}</small></span></button>`;
+  return `<button data-go="${i}"><img src="${src}" alt="" loading="lazy"><em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
 })()).join('')}</div>`).join('');
 $('#idxb').onclick = e => { e.stopPropagation(); const x = $('#idx'); x.hidden = !x.hidden; $('#idxb').textContent = x.hidden ? 'Indice' : 'Chiudi'; };
 $('#idx').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { $('#idx').hidden = true; $('#idxb').textContent = 'Indice'; go(+b.dataset.go); } });
