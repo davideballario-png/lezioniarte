@@ -1,0 +1,11 @@
+/* Mappe: stessi colori in tutte le lezioni (modello: Preistoria) */
+:root{--u-sea:light-dark(#c9d6d2,#1c2829);--u-land:light-dark(#f3ebdd,#3a2f26);--u-land2:light-dark(#e6d3b3,#4a3a2c);--u-coast:light-dark(#b9ab94,#5a4c40);--u-pt:light-dark(#b23f1c,#ea7a4b);--u-ink:light-dark(#221a14,#f0e7d9)}
+/* Ottocento */
+.map .sph{fill:var(--u-sea)!important}.map .land{fill:var(--u-land)!important;stroke:var(--u-coast)!important}
+.map .pt{fill:var(--u-pt)!important}
+/* Novecento */
+.mapv .sea{fill:var(--u-sea)!important}.mapv .land path{fill:var(--u-land)!important;stroke:var(--u-coast)!important}
+.mapv .pl circle{fill:var(--u-pt)!important}
+/* Sumeri, Etruschi, Cinquecento */
+.mp .sea{fill:var(--u-sea)!important}.mp .land{fill:var(--u-land)!important;stroke:var(--u-coast)!important}
+.mp .land.it{fill:var(--u-land2)!important}.mp .pl circle{fill:var(--u-pt)!important}.mp .pl text{fill:var(--u-ink)!important}

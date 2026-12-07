@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiki e Bouba</title>
+<script>try{var t=localStorage.getItem("lez-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:,">
+<style>
+/*
+VOICE   grafica svizzera: oggettiva, essenziale, solo forme e scritte
+IDEA    un manifesto tipografico a griglia per ogni slide
+PICTURE forme generate, sempre diverse: nere nell'indovinello, rosse o tenui nella risposta
+COLOUR  bianco, nero, rosso svizzero; rosa tenue per le forme morbide
+TYPE    Helvetica neretto, allineato a sinistra, forte contrasto di corpo
+*/
+:root{--bg:#fff;--ink:#111;--mut:#8a8a8a;--red:#E3001B;--soft:#F3B5B0;--rule:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+#stage{width:1600px;height:900px;position:relative;flex:none}
+.s{position:absolute;inset:0;display:none}
+.s.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.s.on{animation:none}.rv{transition:none!important}}
+/* griglia: margini 80, colonna testo 80–620, area immagine 700–1520 */
+.lab{position:absolute;left:80px;top:72px;font-size:22px;font-weight:700;letter-spacing:.01em}
+.lab::before{content:"";display:block;width:60px;height:8px;background:var(--red);margin-bottom:18px}
+.src{position:absolute;left:80px;bottom:64px;font-size:20px;color:var(--mut);max-width:560px;line-height:1.35}
+.txt{position:absolute;left:80px;top:220px;width:560px}
+.h{font-weight:700;font-size:104px;line-height:.92;letter-spacing:-.035em}
+.h2{font-weight:700;font-size:64px;line-height:1;letter-spacing:-.025em}
+.p{font-size:30px;line-height:1.3;margin-top:28px;font-weight:400}
+.mut{color:var(--mut)}
+.red{color:var(--red)}
+.names{font-weight:700;font-size:84px;line-height:.98;letter-spacing:-.03em}
+.names small{display:block;font-size:26px;letter-spacing:0;font-weight:400;color:var(--mut);margin:6px 0 18px}
+.q{font-size:30px;margin-top:30px;font-weight:700}
+.art{position:absolute;left:700px;top:120px;width:820px;height:660px;display:flex;align-items:center;justify-content:space-around}
+.fig{display:flex;flex-direction:column;align-items:flex-start;gap:22px;width:340px}
+.fig svg{display:block}
+.cap{font-size:40px;font-weight:700;letter-spacing:-.02em;min-height:96px;line-height:1.05}
+.cap small{display:block;font-size:22px;font-weight:400;color:var(--mut);letter-spacing:0;margin-top:6px}
+.rv{opacity:0;transition:opacity .35s}
+.s.shown .rv{opacity:1}
+.hide-on-shown{transition:opacity .3s}
+.s.shown .hide-on-shown{opacity:0}
+.fill{transition:fill .35s}
+.big{position:absolute;left:80px;top:180px;font-weight:700;font-size:300px;line-height:.8;letter-spacing:-.06em}
+.right{position:absolute;left:820px;top:200px;width:700px}
+/* riepilogo */
+.recap{position:absolute;left:80px;right:80px;top:180px;bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:0 100px}
+.recap h3{font-size:56px;font-weight:700;letter-spacing:-.03em;border-top:8px solid var(--ink);padding-top:14px;margin-bottom:26px}
+.recap .g{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cell svg{margin-bottom:8px}
+.cell b{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.cell small{font-size:18px;color:var(--mut)}
+html[lang=zh] body,html[lang=zh] .bar,html[lang=zh] .idxb,html[lang=zh] .homel,html[lang=zh] .topr{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+.lng{display:flex;border:1px solid var(--mut);border-radius:999px;overflow:hidden;height:34px}.lng button{border:0;background:var(--bg);color:var(--ink);font:600 14px "Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px;cursor:pointer}.lng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.jpk{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP","Helvetica Neue",sans-serif}
+/* kandinsky e colori */
+.row{position:absolute;left:700px;top:260px;display:flex;gap:70px;align-items:flex-end}
+.pal{position:absolute;left:700px;top:180px;right:80px;bottom:120px;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.pal div{display:flex;flex-direction:column}
+.pal span{flex:3}.pal span+span{flex:2}
+ol{list-style:none;counter-reset:n}
+ol li{counter-increment:n;font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1.15;padding:18px 0;border-top:3px solid var(--ink);display:flex;gap:30px}
+ol li::before{content:counter(n);color:var(--red);min-width:40px}
+.fonti li{font-size:21px;line-height:1.45;margin:0 0 8px;color:#333}
+.fonti i{font-style:italic}
+
+/* ---------- interfaccia comune alle lezioni del sito ---------- */
+:root[data-theme=dark]{--bg:#141414;--ink:#f1f1f1;--mut:#9a9a9a;--rule:#f1f1f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141414;--ink:#f1f1f1;--mut:#9a9a9a;--rule:#f1f1f1}}
+:root[data-theme=dark] .fonti li{color:#ccc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fonti li{color:#ccc}}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--red);z-index:6;transition:width .3s}
+.bar{position:fixed;left:0;right:0;z-index:5;height:50px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mut);font:500 15px "Helvetica Neue",Helvetica,Arial,sans-serif;gap:8px;padding:0 16px;cursor:pointer}
+.bar.top{top:0}.bar.bot{bottom:0}
+.bar:hover{color:var(--red)}.bar svg{width:16px;height:16px}.bar small{opacity:.7}
+.bar:disabled{opacity:.3;cursor:default}
+.homel{position:fixed;top:12px;left:max(4vw,16px);z-index:30;font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;line-height:30px;padding:0 12px;margin-left:-12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.homel:hover{color:var(--red)}
+.right{}
+.topr{position:fixed;top:8px;right:max(3vw,16px);z-index:30;display:flex;align-items:center;gap:12px;font:500 14px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--mut)}
+.idxb{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);font:600 14px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.idxb:hover{border-color:var(--red);color:var(--red)}
+#idx{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:64px max(4vw,16px) 40px}
+#idx[hidden]{display:none}
+#idx .ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+#idx button{display:flex;flex-direction:column;gap:6px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:600 15px "Helvetica Neue",Helvetica,Arial,sans-serif}
+#idx button .th{width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--bg);position:relative}
+#idx button .th>div{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none}
+#idx button .th .s{display:block!important;animation:none!important}
+#idx button.cur .th{outline:3px solid var(--red)}
+#idx button small{color:var(--mut);font-weight:400}
+#idxx{position:fixed;top:12px;right:max(3vw,16px);z-index:41}
+</style>
+<script src="/lezioni/comune/compat.js?v=3"></script>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<a class='homel' aria-label='Torna alla classe prima' href='/prima/'>← <span id='homet'>Prima</span></a>
+<div class="prog" id="prog"></div>
+<button class="bar top" id="prev" aria-label="Indietro"><svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="prevt">Indietro</span> <small id="prevs">(tocca in alto)</small></button>
+<div class="topr"><div class="lng" role="group" aria-label="Lingua / 语言"><button data-lang="it">IT</button><button data-lang="zh" lang="zh">中文</button></div><span id="cnt"></span><button class="idxb" id="idxb">Indice</button></div>
+<button class="bar bot" id="next" aria-label="Avanti"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="nextlab">Avanti</span> <small id="nexts">(tocca in basso)</small></button>
+<div id="idx" hidden><button class="idxb" id="idxx"><span id="idxxt">Chiudi</span> ✕</button><div class="ig" id="idxin"></div></div>
+
+
+<script>
+{
+/* ---------- forme generate (sempre diverse, ma uguali a ogni apertura) ---------- */
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const fitPts = (pts, size) => {
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; pts.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);});
+  const s=size/Math.max(x1-x0,y1-y0), cx=(x0+x1)/2, cy=(y0+y1)/2;
+  return pts.map(([x,y])=>[(x-cx)*s+size/2,(y-cy)*s+size/2]);
+};
+const spiky = (seed, size) => {
+  const r = rng(seed), n = 4 + Math.floor(r()*11), inner = 0.2 + r()*0.28, rot = r()*Math.PI*2, jit = r()*0.5, pts = [];
+  for (let i = 0; i < 2*n; i++) {
+    const a = rot + i*Math.PI/n + (r()-0.5)*jit*Math.PI/n;
+    const rad = i%2 ? inner*(0.8 + r()*0.4) : 0.6 + r()*0.4;
+    pts.push([Math.cos(a)*rad, Math.sin(a)*rad]);
+  }
+  return 'M' + fitPts(pts, size).map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z';
+};
+const round = (seed, size) => {
+  const r = rng(seed), H = [1,2,3,4,5].map(m => [m, (m < 2 ? 0.12 : 0.02 + r()*0.16) * (r() < 0.75 ? 1 : 0), r()*7]);
+  const lobes = r() < 0.5 ? [3 + Math.floor(r()*3), 0.04 + r()*0.06, r()*7] : null, sx = 0.8 + r()*0.4, pts = [];
+  for (let i = 0; i < 120; i++) {
+    const t = i/120*Math.PI*2; let rad = 1;
+    H.forEach(([m,a,p]) => rad += a*Math.cos(m*t + p));
+    if (lobes) rad += lobes[1]*Math.abs(Math.cos(lobes[0]*t/2 + lobes[2]))*2 - lobes[1];
+    pts.push([Math.cos(t)*rad*sx, Math.sin(t)*rad]);
+  }
+  return 'M' + fitPts(pts, size).map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z';
+};
+const svg = (d, size, cls, fill) => `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><path class="fill ${cls||''}" d="${d}" fill="${fill||'#111'}"/></svg>`;
+
+/* ---------- lingua: italiano o cinese ---------- */
+let LANG = 'it'; try { LANG = localStorage.getItem('kb-lang') || 'it'; } catch (e) {}
+if (LANG !== 'zh') LANG = 'it';
+const L = (it, zh) => LANG === 'zh' ? zh : it;
+const stage = document.getElementById('stage');
+const build = () => {
+/* ---------- indovinelli ---------- */
+const R = [
+  {lab:L('2001 · Ramachandran e Hubbard', '2001 · 拉马钱德兰和哈伯德'), k:{w:'kiki'}, b:{w:'bouba'}, seed:11, left:'k', c:['#E8222E','#F3B5B0'], src:L('Studenti americani e persone che parlano tamil, in India: quasi tutti rispondono allo stesso modo.', '美国学生和印度说泰米尔语的人：几乎所有人的回答都一样。')},
+  {lab:L('1929 · Wolfgang Köhler', '1929 · 沃尔夫冈·苛勒'), k:{w:'takete'}, b:{w:'maluma'}, seed:23, left:'b', c:['#1636D9','#B9C3EF'], src:L('Nel 1929 la seconda parola era «baluma»; nel 1947 diventa «maluma».', '1929年，第二个词是“baluma”；1947年改成了“maluma”。')},
+  {lab:L('Giappone', '日本'), k:{w:'giza giza',jp:'ギザギザ',m:L('seghettato', '锯齿状的')}, b:{w:'fuwa fuwa',jp:'フワフワ',m:L('soffice, come una nuvola', '软绵绵的，像云一样')}, seed:41, left:'k', c:['#FF7300','#FFD1AA']},
+  {lab:L('Giappone', '日本'), k:{w:'gotsu gotsu',jp:'ゴツゴツ',m:L('ruvido, come una roccia', '凹凸不平的，像岩石一样')}, b:{w:'mofu mofu',jp:'モフモフ',m:L('morbido e peloso', '毛茸茸的')}, seed:53, left:'b', c:['#00A04B','#B4E2C5']},
+  {lab:L('Giappone', '日本'), k:{w:'zara zara',jp:'ザラザラ',m:L('ruvido, come carta vetrata', '粗糙的，像砂纸一样')}, b:{w:'tsuru tsuru',jp:'ツルツル',m:L('liscio', '光滑的')}, seed:67, left:'k', c:['#7A22C4','#D9C5EE']},
+];
+const riddle = (o, i) => {
+  const ks = spiky(o.seed, 300), bs = round(o.seed + 5, 300);
+  const capK = (o.k.jp ? `${o.k.jp}<small>${o.k.w} · ${o.k.m}</small>` : o.k.w);
+  const capB = (o.b.jp ? `${o.b.jp}<small>${o.b.w} · ${o.b.m}</small>` : o.b.w);
+  const figK = `<div class="fig"><svg width="300" height="300" viewBox="0 0 300 300"><path class="fill" d="${ks}" style="fill:var(--ink)" data-c="${o.c[0]}"/></svg><div class="cap rv ${o.k.jp ? 'jpk' : ''}">${capK}</div></div>`;
+  const figB = `<div class="fig"><svg width="300" height="300" viewBox="0 0 300 300"><path class="fill" d="${bs}" style="fill:var(--ink)" data-c="${o.c[1]}"/></svg><div class="cap rv ${o.b.jp ? 'jpk' : ''}">${capB}</div></div>`;
+  return `<section class="s" data-step="1">
+    <div class="lab">${o.lab}</div>
+    <div class="txt"><div class="names">${o.k.jp ? `<span class="jpk">${o.k.jp}</span><small>${o.k.w}</small><span class="jpk">${o.b.jp}</span><small>${o.b.w}</small>` : `${o.k.w}<br>${o.b.w}`}</div>
+    <div class="q hide-on-shown">${L('Quale forma ha quale nome?', '哪个形状叫哪个名字？')}</div>
+</div>
+    <div class="art">${o.left === 'k' ? figK + figB : figB + figK}</div>
+    ${o.src ? `<div class="src rv">${o.src}</div>` : ''}
+  </section>`;
+};
+
+/* Pokémon: piccolo o grande */
+const pk = round(91, 300);
+const poke = `<section class="s" data-step="1">
+  <div class="lab">${L('Giappone · nomi dei Pokémon', '日本 · 宝可梦的名字')}</div>
+  <div class="txt"><div class="names">Nyoromo<br>Nyorozo</div><div class="q hide-on-shown">${L('Quale è il Pokémon evoluto, più grande?', '哪一只是进化后、更大的宝可梦？')}</div>
+  <div class="p rv">${L('Più suoni <b>b, d, g, z</b> nel nome giapponese: Pokémon più grande e più forte.', '日文名字里 <b>b、d、g、z</b> 的音越多，宝可梦就越大、越强。')}</div></div>
+  <div class="art" style="align-items:flex-end">
+    <div class="fig" style="width:220px"><svg width="150" height="150" viewBox="0 0 300 300"><path class="fill" d="${pk}" style="fill:var(--ink)" data-c="#AFE1DC"/></svg><div class="cap rv">Nyoromo<small>${L('Poliwag', '蚊香蝌蚪')}</small></div></div>
+    <div class="fig"><svg width="340" height="340" viewBox="0 0 300 300"><path class="fill" d="${pk}" style="fill:var(--ink)" data-c="#009E94"/></svg><div class="cap rv">Nyoro<span style="color:#009E94">z</span>o<small>${L('Poliwhirl', '蚊香君')}</small></div></div>
+  </div>
+  <div class="src rv">${L('Shigeto Kawahara e colleghi, 2018.', '川原繁人等，2018年。')}</div>
+</section>`;
+
+/* riepilogo: tutte le forme insieme */
+const cell = (d, col, x) => `<div class="cell">${svg(d,170,'',col)}<b class="${x.jp?'jpk':''}">${x.jp || x.w}</b>${x.jp ? `<small>${x.w}</small>` : ''}</div>`;
+const recap = `<section class="s">
+  <div class="lab">${L('Tutti i casi', '所有的例子')}</div>
+  <div class="recap">
+    <div><h3>${L('Spigolose', '有棱角的')}</h3><div class="g">${R.map(o => cell(spiky(o.seed,170), o.c[0], o.k)).join('')}</div></div>
+    <div><h3>${L('Morbide', '圆润的')}</h3><div class="g">${R.map(o => cell(round(o.seed+5,170), o.c[1], o.b)).join('')}</div></div>
+  </div>
+</section>`;
+
+/* esempio di disegno: ritagli alla Matisse, stampati su carta, due colori */
+const sheet = (() => {
+  const r = rng(77), W = 450, H = 600, A = '#262487', T = '#C3C2E3', out = [];
+  const P = pts => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z';
+  const polar = (f, n=140) => { const q=[]; for (let i=0;i<n;i++){ const t=i/n*Math.PI*2, rr=f(t); q.push([Math.cos(t)*rr, Math.sin(t)*rr]); } return q; };
+  const tf = (q, x, y, sc, rot) => q.map(([a,b]) => [x + (a*Math.cos(rot) - b*Math.sin(rot))*sc, y + (a*Math.sin(rot) + b*Math.cos(rot))*sc]);
+  // forme morbide
+  const soft = {
+    wave: () => { const k=5+Math.floor(r()*3), p=r()*7, e=0.7+r()*0.5; return polar(t => (1 + 0.13*Math.sin(k*t+p) + 0.08*Math.cos(2*t)) ).map(([a,b])=>[a*e,b]); },
+    bean: () => { const p=r()*7; return polar(t => 1 + 0.25*Math.cos(2*t+p) - 0.12*Math.cos(t)); },
+    blob: () => { const h=[1,2,3].map(m=>[m,0.05+r()*0.15,r()*7]); return polar(t => 1 + h.reduce((s,[m,a,p])=>s+a*Math.cos(m*t+p),0)); },
+  };
+  // forme spigolose
+  const sharp = {
+    star: () => { const n=6+Math.floor(r()*8), q=[]; for (let i=0;i<2*n;i++){ const t=i*Math.PI/n, rr=i%2 ? 0.38+r()*0.12 : 0.85+r()*0.15; q.push([Math.cos(t)*rr, Math.sin(t)*rr]); } return q; },
+    frond: () => { const n=4+Math.floor(r()*3), q=[[0,0.95]]; for (let i=0;i<n;i++){ const a=-1.1+2.2*i/(n-1)-Math.PI/2, L=0.9+r()*0.15; q.push([Math.cos(a-0.32)*0.3, 0.6+Math.sin(a-0.32)*0.3], [Math.cos(a)*L, 0.55+Math.sin(a)*L*1.1], [Math.cos(a+0.32)*0.3, 0.6+Math.sin(a+0.32)*0.3]); } q.push([0.08,0.95]); return q; },
+    saw: () => { const n=5+Math.floor(r()*3), q=[]; for (let i=0;i<=n;i++){ const y=-1+2*i/n; q.push([0.28+(i%2?0.22:0), y]); } q.push([0,1.1]); for (let i=n;i>=0;i--){ const y=-1+2*i/n; q.push([-0.28-(i%2?0:0.22), y]); } q.push([0,-1.15]); return q; },
+    bolt: () => [[-0.2,-1],[0.45,-1],[0.12,-0.2],[0.55,-0.2],[-0.35,1.05],[-0.05,0.15],[-0.5,0.15]],
+  };
+  const pick = o => { const k=Object.keys(o); return o[k[Math.floor(r()*k.length)]](); };
+  const items = [];
+  const add = (x, y, sc, spk) => items.push([r(), `<path d="${P(tf(spk ? pick(sharp) : pick(soft), x, y, sc, (r()-0.5)*(spk?1.6:0.8)))}" fill="${spk ? A : T}"/>`]);
+  for (let gy = 0; gy < 5; gy++) for (let gx = 0; gx < 3; gx++) {   // griglia con margini, come nell'immagine
+    if (gx === 0 && gy === 4) continue;                                 // qui va l'anello
+    const spk = (gx + gy) % 2 === 0 ? r() < 0.85 : r() < 0.15;
+    add(40 + (gx+0.5)*(W-80)/3 + (r()-0.5)*16, 40 + (gy+0.5)*(H-80)/5 + (r()-0.5)*12, spk ? 66 + r()*12 : 56 + r()*10, spk);
+  }
+  for (let j = 0; j < 4; j++) add(70 + r()*(W-140), 70 + r()*(H-140), 24 + r()*14, j % 2 === 0);   // qualcuna si sovrappone
+  items.sort((a, b) => a[0] - b[0]);
+  // anelli e pile di ciottoli, come nell'immagine
+  const ring = (x, y, R) => `<path fill-rule="evenodd" fill="${T}" d="M${x-R},${y}a${R},${R} 0 1,0 ${2*R},0a${R},${R} 0 1,0 ${-2*R},0ZM${x-R*0.36},${y-R*0.1}a${R*0.36},${R*0.36} 0 1,0 ${R*0.72},0a${R*0.36},${R*0.36} 0 1,0 ${-R*0.72},0Z"/>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <defs><filter id="stampa" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="m"/>
+      <feDisplacementMap in="SourceGraphic" in2="m" scale="5" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -10.0" result="sp"/>
+      <feComposite in="d" in2="sp" operator="out"/></filter>
+      <filter id="carta"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0.08 0"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="#F1ECE1"/><rect width="${W}" height="${H}" filter="url(#carta)"/>
+    <g filter="url(#stampa)">${items.map(x => x[1]).join('')}${ring(96, 508, 50)}</g>
+  </svg>`;
+})();
+const drawing = `<section class="s"><div class="lab">${L('Il disegno', '画画')}</div>
+  <div class="txt"><div class="h2">${L('Riempi tutto il foglio di forme.', '用形状填满整张纸。')}</div>
+  <div class="p">${L('Spigolose e morbide. Possono sovrapporsi e nascondersi a vicenda.', '有棱角的形状和圆润的形状。它们可以互相重叠、互相遮挡。')}</div>
+  <div class="p">${L('<b>Due colori soltanto:</b> uno acceso per le punte, uno tenue per le curve.', '<b>只用两种颜色：</b>鲜艳的颜色画尖角，柔和的颜色画曲线。')}</div></div>
+  <div class="art" style="left:900px;top:150px;width:450px;height:600px;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.12)">${sheet}</div>
+  <div class="src" style="left:900px;bottom:110px">${L('Esempio · ispirato ai ritagli di carta', '示例 · 灵感来自剪纸')}</div></section>`;
+const drawing2 = `<section class="s"><div class="lab">${L('Il disegno', '画画')}</div>
+  <div class="txt"><div class="h2">${L('Un altro esempio.', '另一个例子。')}</div>
+  <div class="p">${L('Punte verdi su curve gialle: le forme spigolose saltano davanti, quelle morbide stanno dietro.', '绿色的尖角压在黄色的曲线上：有棱角的形状跳到前面，圆润的形状留在后面。')}</div></div>
+  <div class="art" style="left:700px;top:150px;width:820px;height:600px;justify-content:center"><img src="esempio-2.webp" alt="${L('Esempio di disegno con forme spigolose verdi e forme morbide gialle', '用绿色有棱角形状和黄色圆润形状画的示例')}" style="max-width:820px;max-height:600px;box-shadow:0 10px 30px rgba(0,0,0,.12)"></div>
+  <div class="src" style="left:700px;bottom:110px">${L('Esempio · lavoro con forme spigolose e morbide', '示例 · 用有棱角和圆润的形状完成的作品')}</div></section>`;
+
+const info = (lab, big, title, text, src) => `<section class="s"><div class="lab">${lab}</div><div class="big">${big}</div>
+  <div class="right"><div class="h2">${title}</div>${text ? `<div class="p">${text}</div>` : ''}</div><div class="src">${src}</div></section>`;
+
+const t = spiky(3, 380), c = round(8, 380);
+const slides = [
+  `<section class="s"><div class="lab">${L('Laboratorio · Classe prima', '实验课 · 一年级')}</div>
+    <div class="txt" style="top:300px"><div class="h" style="font-size:150px">${L('Kiki<br>e Bouba', 'Kiki 和<br>Bouba')}</div><div class="p mut">${L('Forme che hanno un suono', '会发出声音的形状')}</div></div>
+    <div class="art">${svg(t,380,'','var(--red)')}${svg(c,380,'','var(--soft)')}</div></section>`,
+  riddle(R[0]),
+  info(L('2006 · Canada', '2006 · 加拿大'), '2½', L('anni: anche chi non sa ancora leggere sceglie allo stesso modo.', '岁：连还不识字的孩子也会做出同样的选择。'), '', L('Daphne Maurer, Tanya Pathman, Catherine Mondloch, 2006.', 'Daphne Maurer、Tanya Pathman、Catherine Mondloch，2006年。')),
+  riddle(R[1]),
+  info(L('2022 · tutto il mondo', '2022 · 全世界'), '25', L('lingue e 10 sistemi di scrittura: quasi sempre la stessa scelta.', '种语言、10种文字：几乎总是同样的选择。'), L('Anche gli Himba della Namibia, che non usano la scrittura, scelgono come noi (2013).', '连不使用文字的纳米比亚辛巴人，也和我们选得一样（2013年）。'), L('Aleksandra Ćwiek e colleghi, 2022 · Andrew Bremner e colleghi, 2013.', 'Aleksandra Ćwiek 等，2022年 · Andrew Bremner 等，2013年。')),
+  riddle(R[2]), riddle(R[3]), riddle(R[4]),
+  poke,
+  recap,
+  `<section class="s"><div class="lab">${L('Tocca a voi', '轮到你们了')}</div><div class="txt" style="top:260px;width:1400px"><div class="h">${L('E nella<br>tua lingua?', '在你的<br>语言里呢？')}</div>
+    <div class="p" style="font-size:44px;margin-top:50px">${L('<b>spinoso</b> &nbsp;·&nbsp; <b>morbido</b>', '<b>尖尖的</b> &nbsp;·&nbsp; <b>软软的</b>')}</div></div></section>`,
+  `<section class="s"><div class="lab">${L('1923 · Vasilij Kandinskij, Bauhaus', '1923 · 康定斯基，包豪斯')}</div>
+    <div class="txt"><div class="h2">${L('Triangolo giallo.<br>Quadrato rosso.<br>Cerchio blu.', '黄色的三角形。<br>红色的正方形。<br>蓝色的圆形。')}</div><div class="p mut">${L('Tu sei d’accordo?', '你同意吗？')}</div></div>
+    <div class="row">
+      <svg width="250" height="230" viewBox="0 0 150 140"><polygon points="75,4 148,136 2,136" fill="#FFC800"/></svg>
+      <svg width="210" height="210"><rect width="210" height="210" fill="#E3001B"/></svg>
+      <svg width="230" height="230"><circle cx="115" cy="115" r="115" fill="#1636D9"/></svg>
+    </div><div class="src">${L('Questionario per gli studenti del Bauhaus di Weimar.', '给魏玛包豪斯学生的问卷。')}</div></section>`,
+  `<section class="s"><div class="lab">${L('Colori', '颜色')}</div><div class="txt"><div class="h2">${L('Acceso punge.<br><span class="mut">Tenue accarezza.</span>', '鲜艳：扎人。<br><span class="mut">柔和：抚摸。</span>')}</div></div>
+    <div class="pal">${[['#E8222E','#F3B5B0'],['#FF7300','#FFD1AA'],['#FFC800','#FFEFA6'],['#1636D9','#B9C3EF'],['#00A04B','#B4E2C5'],['#7A22C4','#D9C5EE']].map(([a,b])=>`<div><span style="background:${a}"></span><span style="background:${b}"></span></div>`).join('')}</div></section>`,
+  `<section class="s"><div class="lab">${L('Il lavoro', '作业')}</div><div class="txt" style="top:200px;width:1100px"><ol>
+    ${L('<li>Leggi la parola ad alta voce.</li><li>Disegnala solo con forme.</li><li>Punte: colore acceso. Curve: colore tenue.</li><li>Salva. Poi «Nuova parola».</li>', '<li>大声读出这个词。</li><li>只用形状把它画出来。</li><li>尖角：鲜艳的颜色。曲线：柔和的颜色。</li><li>保存。然后点“新词”。</li>')}</ol></div></section>`,
+  drawing, drawing2,
+  `<section class="s"><div class="lab">${L('Alla fine', '最后')}</div><div class="txt" style="top:300px;width:1400px"><div class="h" style="font-size:200px">${L('Perché?', '为什么？')}</div><div class="p mut">${L('Spiegalo a un compagno.', '讲给一个同学听。')}</div></div></section>`,
+  `<section class="s"><div class="lab">${L('Fonti', '参考文献')}</div><ul class="txt fonti" style="list-style:none;top:190px;width:1400px">
+    <li>W. Köhler, <i>Gestalt Psychology</i>, Liveright, New York 1929 ${L('(seconda edizione 1947)', '（第二版，1947）')}.</li>
+    <li>V. S. Ramachandran, E. M. Hubbard, <i>Synaesthesia – A window into perception, thought and language</i>, Journal of Consciousness Studies, 8 (12), 2001.</li>
+    <li>D. Maurer, T. Pathman, C. J. Mondloch, <i>The shape of boubas</i>, Developmental Science, 9 (3), 2006, pp. 316–322.</li>
+    <li>A. J. Bremner et al., <i>“Bouba” and “Kiki” in Namibia?</i>, Cognition, 126 (2), 2013, pp. 165–172.</li>
+    <li>A. Ćwiek et al., <i>The bouba/kiki effect is robust across cultures and writing systems</i>, Phil. Trans. R. Soc. B, 377 (1841), 2022.</li>
+    <li>S. Kawahara, A. Noto, G. Kumagai, <i>Sound (symbolic) patterns in Pokémon names</i>, Phonetica, 75 (3), 2018.</li>
+    <li>B. Immelmann et al., <i>Kandinsky’s Bauhaus Questionnaire</i>, Zeitschrift für Ästhetik und Allgemeine Kunstwissenschaft, 64 (2), 2019.</li>
+  </ul></section>`
+];
+stage.innerHTML = slides.join('');
+};
+build();
+
+/* ---------- navigazione: niente interfaccia ---------- */
+let S = [...stage.querySelectorAll('.s')];
+let k = 0;
+const paint = (s, on) => s.querySelectorAll('path[data-c]').forEach(p => p.style.fill = on ? p.dataset.c : 'var(--ink)');
+const fit = () => { stage.style.transform = 'scale(' + Math.min(innerWidth/1600, innerHeight/900) + ')'; };
+const go = (i, shown) => {
+  k = Math.max(0, Math.min(S.length-1, i));
+  S.forEach((s, j) => { s.classList.toggle('on', j === k); if (j !== k) { s.classList.remove('shown'); paint(s, false); } });
+  if (shown && S[k].dataset.step) { S[k].classList.add('shown'); paint(S[k], true); }
+  try { history.replaceState(null, '', '#s' + (k+1)); } catch (e) {}
+  document.getElementById('prog').style.width = (k / (S.length - 1) * 100) + '%';
+  document.getElementById('cnt').textContent = (k + 1) + ' / ' + S.length;
+  document.getElementById('prev').disabled = k === 0 && !S[k].classList.contains('shown');
+  document.getElementById('nextlab').textContent = k === S.length - 1 ? L('Fine', '结束') : k === 0 ? L('Inizia', '开始') : L('Avanti', '前进');
+};
+const next = () => { const s = S[k]; if (s.dataset.step && !s.classList.contains('shown')) { s.classList.add('shown'); paint(s, true); } else go(k+1); };
+const prev = () => { const s = S[k]; if (s.classList.contains('shown')) { s.classList.remove('shown'); paint(s, false); } else go(k-1, true); };
+addEventListener('resize', fit); fit();
+const h = parseInt((location.hash || '').replace('#s', ''), 10); go(isNaN(h) ? 0 : h-1);
+const $ = s => document.querySelector(s);
+const idx = $('#idx');
+/* indice: miniature delle slide */
+const thumbs = () => idx.querySelectorAll('.th').forEach(t => { t.firstChild.style.transform = 'scale(' + t.clientWidth / 1600 + ')'; });
+const buildIdx = () => { $('#idxin').innerHTML = S.map((s, i) => `<button data-go="${i}"><div class="th"><div>${s.outerHTML.replace(/ id="[^"]*"/g, '')}</div></div><span>${(s.querySelector('.lab') || {}).textContent || ''}<small> · Slide ${i + 1}</small></span></button>`).join('');
+idx.querySelectorAll('.th .s').forEach(s => { s.classList.add('shown'); s.querySelectorAll('path[data-c]').forEach(p => p.style.fill = p.dataset.c); }); };
+buildIdx();
+const openIdx = () => { idx.hidden = false; idx.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('cur', +b.dataset.go === k)); thumbs(); const c = idx.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' }); };
+const stop = e => e.stopPropagation();
+['#prev', '#next', '#idxb', '#idx', '.homel'].forEach(s => ['pointerdown', 'pointerup', 'click'].forEach(t => $(s).addEventListener(t, stop)));
+$('#prev').onclick = prev; $('#next').onclick = next;
+$('#idxb').onclick = openIdx; $('#idxx').onclick = () => { idx.hidden = true; };
+idx.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { idx.hidden = true; go(+b.dataset.go); } });
+addEventListener('resize', () => { if (!idx.hidden) thumbs(); });
+/* cambio lingua: rigenera slide e indice e resta sulla stessa slide */
+const ui = () => {
+  document.documentElement.lang = LANG;
+  $('#homet').textContent = L('Prima', '一年级');
+  $('#prevt').textContent = L('Indietro', '后退'); $('#prevs').textContent = L('(tocca in alto)', '（点上方）');
+  $('#nexts').textContent = L('(tocca in basso)', '（点下方）');
+  $('#idxb').textContent = L('Indice', '目录'); $('#idxxt').textContent = L('Chiudi', '关闭');
+  document.querySelectorAll('.lng [data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+  const fp = document.getElementById('fsprev'); if (fp) { const sp = fp.querySelector('span'); if (sp) sp.textContent = L('Indietro', '后退'); }
+};
+const setLang = l => {
+  if (l === LANG) return; LANG = l; try { localStorage.setItem('kb-lang', l); } catch (e) {}
+  const was = S[k] && S[k].classList.contains('shown');
+  build(); S = [...stage.querySelectorAll('.s')]; buildIdx(); go(k, was); ui();
+};
+document.querySelectorAll('.lng [data-lang]').forEach(b => { ['pointerdown', 'pointerup'].forEach(t => b.addEventListener(t, stop)); b.addEventListener('click', e => { e.stopPropagation(); setLang(b.dataset.lang); }); });
+ui(); go(k, S[k] && S[k].classList.contains('shown'));
+setTimeout(ui, 600);
+/* tocco: metà bassa avanti, metà alta indietro; scorrimento del dito in tutte le direzioni */
+let p0 = null, swiped = false;
+addEventListener('pointerdown', e => { p0 = idx.hidden ? { x: e.clientX, y: e.clientY } : null; });
+addEventListener('pointerup', e => { if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null;
+  if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.3) { swiped = true; (dy < 0 ? next : prev)(); }
+  else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; (dx < 0 ? next : prev)(); } });
+addEventListener('click', e => { if (swiped) { swiped = false; return; } if (!idx.hidden || e.target.closest('button,a,.fsk')) return; (e.clientY > innerHeight / 2 ? next : prev)(); });
+addEventListener('keydown', e => {
+  if (!idx.hidden) { if (e.key === 'Escape') idx.hidden = true; return; }
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  if (e.key === 'Home') go(0); if (e.key === 'End') go(S.length-1);
+});
+}
+</script>
+<script src="/lezioni/comune/schermo.js?v=6"></script>
+</body>
+</html>

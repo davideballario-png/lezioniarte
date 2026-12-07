@@ -1,0 +1,47 @@
+# Font e librerie: non cambiano mai
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/lezioni/cinquecento/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/lezioni/preistoria/vendor/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
+/lezioni/etruschi-e-romani/vendor/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
+
+# Immagini, modelli 3D e video: il browser controlla sempre se sono cambiati (risposta 304 se uguali)
+/lezioni/preistoria/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/preistoria/models/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/etruschi-e-romani/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/cinquecento/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/sumeri/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/egitto/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/arte-paleocristiana/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/arte-greca/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/etruschi/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/barocco/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/ottocento/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/novecento/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/cinquecento/video/*
+  Cache-Control: public, max-age=0, must-revalidate
+/laboratori/tre-video/*
+  Cache-Control: public, max-age=0, must-revalidate
+/laboratori/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/comune/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

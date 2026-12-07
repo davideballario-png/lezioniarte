@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tre video</title>
+<script>try{var t=localStorage.getItem("lez-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#f5f6f8; --fg:#1b1d22; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg:#121317; --fg:#e8e9ec; } }
+  :root[data-theme=dark] { --bg:#121317; --fg:#e8e9ec; }
+  .homel{position:fixed;top:12px;left:max(4vw,16px);z-index:30;font:700 15px system-ui,sans-serif;color:var(--fg);text-decoration:none;line-height:30px;padding:0 12px;margin-left:-12px;border-radius:999px;background:var(--bg)}
+  .homel:hover{color:#b23f1c}
+  #fsprev{display:none!important} /* qui non ci sono slide */
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,sans-serif; }
+  .row { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; padding:56px 16px 24px; }
+  video { width:345px; max-width:100%; border-radius:12px; background:#000; }
+</style>
+<script src="/lezioni/comune/compat.js?v=3"></script>
+</head>
+<body>
+<a class='homel' aria-label='Torna alla classe prima' href='/prima/'>← <span>Prima</span></a>
+  <div class="row">
+    <video src="video1.mp4" controls playsinline preload="metadata"></video>
+    <video src="video2.mp4" controls playsinline preload="metadata"></video>
+    <video src="video3.mp4" controls playsinline preload="metadata"></video>
+  </div>
+<script src="/lezioni/comune/schermo.js?v=6"></script>
+</body>
+</html>

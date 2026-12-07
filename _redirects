@@ -1,0 +1,5 @@
+# Siti dei laboratori mostrati nelle pagine delle classi (stesso indirizzo, così la finestra si adatta)
+/lab/prime/*    https://prime111.netlify.app/:splat    200
+/lab/seconde/*  https://seconde2.netlify.app/:splat    200
+/preistoria    /lezioni/preistoria/         301
+/preistoria/*  /lezioni/preistoria/:splat  301
