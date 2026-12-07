@@ -1,0 +1,4 @@
+# Sito statico: nessuna build, si pubblica la cartella principale del repository.
+[build]
+  publish = "."
+  command = ""
