@@ -58,7 +58,7 @@
     '#uidx .ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}' +
     '#uidx .ig button{position:relative;border:1px solid var(--u-line);background:var(--u-card);border-radius:10px;padding:0;overflow:hidden;text-align:left;color:var(--u-ink);cursor:pointer}' +
     '#uidx .ig button:hover{border-color:var(--u-och)}#uidx .ig button.on{border-color:var(--u-och);box-shadow:0 0 0 2px var(--u-och)}' +
-    '#uidx .ig .im{width:100%;aspect-ratio:16/10;display:block;background:light-dark(#ddd,#2a231d) center/cover no-repeat}' +
+    '#uidx .ig .im{width:100%;aspect-ratio:16/10;display:block;object-fit:cover;border:0;background:light-dark(#ddd,#2a231d)}' +
     '#uidx .ixn{position:absolute;left:8px;top:8px;min-width:42px;height:42px;padding:0 9px;border-radius:21px;background:var(--u-och);color:#fff;font:700 21px/42px var(--u-fut);font-style:normal;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}' +
     '#uidx .ig span{display:block;padding:10px 12px;font:500 15px/1.25 var(--u-fut)}' +
     '@media(max-width:600px){.u-bar small{display:none}.homel span{display:none}#lib{left:72px;top:5px;gap:4px}#lib .lt{display:none}#lib button,#lib .pp{height:34px;padding:2px 6px 2px 2px;font-size:11px}#lib img{height:28px}#lib .no{max-width:58px;font-size:10px;line-height:1.15}}' +
@@ -166,7 +166,8 @@
         S.forEach(function (s, i) {
           if (s.ch !== ci) return;
           var im = thumb(s);
-          cards += '<button data-go="' + i + '"><i class="im"' + (im ? ' style="background-image:url(\'' + esc(im) + '\')"' : '') + '></i><em class="ixn">' + (i + 1) + '</em><span>' + esc(title(s)) + '</span></button>';
+          var tm = /^img\/[^\/?#'"]+\.\w+$/.test(im) ? 'img/th/' + im.slice(4).replace(/\.\w+$/, '.webp') : '';
+          cards += '<button data-go="' + i + '">' + (im ? '<img class="im" src="' + esc(tm || im) + '"' + (tm ? ' data-o="' + esc(im) + '" onerror="this.onerror=null;this.src=this.dataset.o"' : '') + ' alt="" loading="lazy">' : '<i class="im"></i>') + '<em class="ixn">' + (i + 1) + '</em><span>' + esc(title(s)) + '</span></button>';
         });
         if (cards) h += '<h3>' + esc((ch.t && (ch.t.it || ch.t)) || '') + '</h3><div class="ig">' + cards + '</div>';
       });

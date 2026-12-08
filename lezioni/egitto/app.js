@@ -58,7 +58,7 @@ function fit(rs, Wd, Ht, g, wt, ch = 0) {
     const hs = rows.map(row => (Wd - g * (row.length - 1)) / row.reduce((t, j) => t + rs[j], 0));
     const tot = hs.reduce((t, h) => t + h, 0), s = Math.min(1, (Ht - g * (k - 1) - ch * k) / tot);
     const area = rows.reduce((t, row, ri) => t + row.reduce((u, j) => u + (hs[ri] * s) ** 2 * rs[j] * (wt ? wt[j] : 1), 0), 0) * (1 - .04 * (k - 1));
-    if (!best || area > best.area) best = { area, rows, h: hs.map(h => h * s * .9) };
+    if (!best || area > best.area) best = { area, rows, h: hs.map(h => h * s * .97) }; /* 97%: immagini più grandi, meno spazio vuoto */
   }
   return best;
 }
@@ -223,9 +223,9 @@ function go(n) {
   if (cur < 0 || rm) { show(n); return; }
   if (busy) { queued = n; return; }
   busy = true;
-  fade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+  fade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 80, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
     show(queued != null ? queued : n); queued = null;
-    fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
+    fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
       busy = false; if (queued != null) { const q = queued; queued = null; go(q); }
     };
   };
@@ -344,9 +344,11 @@ $('#zx').onclick = closeZoom;
 $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.target.id === 'zst') closeZoom(); });
 
 /* ---------- indice ---------- */
+const thImg = src => { const t = /^img\/[^?#'"]+\.\w+$/.test(src) && !/^img\/th\//.test(src) ? 'img/th/' + src.slice(4).replace(/\.\w+$/, '.webp') : '';
+  return t ? `<img src="${t}" data-o="${src}" onerror="this.onerror=null;this.src=this.dataset.o" alt="" loading="lazy">` : `<img src="${src}" alt="" loading="lazy">`; };
 $('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
   const im = (s.m || []).find(m => m.f);
-  const th = im ? `<img src="${I(im.f)}" alt="" loading="lazy">` : `<i class="ti">${s.sec ? 'Capitolo' : 'Testo'}</i>`;
+  const th = im ? thImg(I(im.f)) : `<i class="ti">${s.sec ? 'Capitolo' : 'Testo'}</i>`;
   return `<button data-go="${i}">${th}<em class="ixn">${i + 1}</em><span>${esc(s.h)}</span></button>`;
 })()).join('')}</div>`).join('');
 /* ---------- tema chiaro / scuro ---------- */

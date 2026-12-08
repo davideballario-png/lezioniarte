@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 const deck = $('#deck'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ratio = m => m.r || R[m.f] || 1.5;
-const capHTML = c => { const m = /(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
+const capHTML = c => { if (!c) return ''; const m =/(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
 
 /* ---------- costruzione delle slide ---------- */
 function fig(m, i, k) {
@@ -24,7 +24,7 @@ const warm = n => [n, n + 1, n - 1, n + 2].forEach(j => secs[j] && secs[j].query
 lazyOn(); setTimeout(lazyOff);
 deck.innerHTML = S.map((s, i) => {
   if (s.sec) return `<section class="slide cover sec" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}" loading="lazy"><div class="veil"></div>
-   <div class="ct"><p class="kick">Capitolo ${s.ch + 1}</p><h1 style="font-size:min(12.5vw,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .7)).toFixed(2)}vw,210px)">${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1><p>${s.p}</p>
+   <div class="ct"><p class="kick">${esc(s.kick || 'Capitolo ' + (s.ch + 1))}</p><h1 style="font-size:min(12.5vw,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .7)).toFixed(2)}vw,210px)">${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1><p>${s.p}</p>
    <button class="chip" data-open="0">${esc(s.m[0].c)}</button></div></section>`;
   if (s.cover) return `<section class="slide cover" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}" style="object-position:${s.op || '50% 50%'}"><div class="veil"></div>
    <div class="ct"><h1 style="font-size:min(12.5vw,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .7)).toFixed(2)}vw,210px)">${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1>
@@ -54,7 +54,7 @@ function fit(rs, Wd, Ht, g, wt, ch = 0) {
     const hs = rows.map(row => (Wd - g * (row.length - 1)) / row.reduce((t, j) => t + rs[j], 0));
     const tot = hs.reduce((t, h) => t + h, 0), s = Math.min(1, (Ht - g * (k - 1) - ch * k) / tot);
     const area = rows.reduce((t, row, ri) => t + row.reduce((u, j) => u + (hs[ri] * s) ** 2 * rs[j] * (wt ? wt[j] : 1), 0), 0) * (1 - .04 * (k - 1));
-    if (!best || area > best.area) best = { area, rows, h: hs.map(h => h * s * .9) };
+    if (!best || area > best.area) best = { area, rows, h: hs.map(h => h * s * .97) }; /* 97%: immagini più grandi, meno spazio vuoto */
   }
   return best;
 }
@@ -261,9 +261,9 @@ function go(n) {
   if (cur < 0 || rm) { show(n); return; }
   if (busy) { queued = n; return; }
   busy = true;
-  fade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+  fade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 80, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
     show(queued != null ? queued : n); queued = null;
-    fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
+    fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
       busy = false; if (queued != null) { const q = queued; queued = null; go(q); }
     };
   };
@@ -392,9 +392,11 @@ $('#zx').onclick = closeZoom;
 $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.target.id === 'zst') closeZoom(); });
 
 /* ---------- indice ---------- */
+const thImg = src => { const t = /^img\/[^?#'"]+\.\w+$/.test(src) && !/^img\/th\//.test(src) ? 'img/th/' + src.slice(4).replace(/\.\w+$/, '.webp') : '';
+  return t ? `<img src="${t}" data-o="${src}" onerror="this.onerror=null;this.src=this.dataset.o" alt="" loading="lazy">` : `<img src="${src}" alt="" loading="lazy">`; };
 $('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
   const im = s.m.find(m => m.f) || {}; const src = I(s.th || (s.cover || s.sec ? s.m[0].f : im.f) || 'image18.gif');
-  return `<button data-go="${i}"><img src="${src}" alt="" loading="lazy"><em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
+  return `<button data-go="${i}">${thImg(src)}<em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
 })()).join('')}</div>`).join('');
 /* ---------- Laboratorio: tasto Lab, scheda dell'attività e scheda dei risultati ---------- */
 const APPS_HTML = {};

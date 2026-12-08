@@ -297,9 +297,9 @@ function go(n) {
   if (cur < 0 || rm) { show(n); return; }
   if (busy) { queued = n; return; }
   busy = true;
-  fade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+  fade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 80, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
     show(queued != null ? queued : n); queued = null;
-    fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
+    fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
       busy = false; if (queued != null) { const q = queued; queued = null; go(q); }
     };
   };
@@ -414,9 +414,11 @@ $('#zx').onclick = closeZoom;
 $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.target.id === 'zst') closeZoom(); });
 
 /* ---------- indice ---------- */
+const thImg = src => { const t = /^img\/[^?#'"]+\.\w+$/.test(src) && !/^img\/th\//.test(src) ? 'img/th/' + src.slice(4).replace(/\.\w+$/, '.webp') : '';
+  return t ? `<img src="${t}" data-o="${src}" onerror="this.onerror=null;this.src=this.dataset.o" alt="" loading="lazy">` : `<img src="${src}" alt="" loading="lazy">`; };
 $('#idxin').innerHTML = CH.map((c, ci) => !S.some(s => s.ch === ci) ? '' : `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
   const im = s.m.find(m => m.f || m.th) || {}; const src = I(im.f || im.th);
-  return `<button data-go="${i}"><img src="${src}" alt="" loading="lazy"><em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
+  return `<button data-go="${i}">${thImg(src)}<em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
 })()).join('')}</div>`).join('');
 $('#idxb').onclick = e => { e.stopPropagation(); const x = $('#idx'); x.hidden = !x.hidden; $('#idxb').textContent = x.hidden ? 'Indice' : 'Chiudi'; };
 $('#idx').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { $('#idx').hidden = true; $('#idxb').textContent = 'Indice'; go(+b.dataset.go); } });
