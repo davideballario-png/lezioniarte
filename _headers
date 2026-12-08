@@ -3,6 +3,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /lezioni/cinquecento/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/lezioni/quattrocento/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 /lezioni/preistoria/vendor/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
 /lezioni/etruschi-e-romani/vendor/*
@@ -16,6 +18,8 @@
 /lezioni/etruschi-e-romani/img/*
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/cinquecento/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/quattrocento/img/*
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/sumeri/img/*
   Cache-Control: public, max-age=0, must-revalidate
@@ -34,6 +38,8 @@
 /lezioni/novecento/*
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/cinquecento/video/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/quattrocento/video/*
   Cache-Control: public, max-age=0, must-revalidate
 /laboratori/tre-video/*
   Cache-Control: public, max-age=0, must-revalidate

@@ -1,5 +1,5 @@
 /* Comandi uguali per tutte le lezioni (modello: Preistoria).
-   Per le lezioni nate con una grafica diversa (Barocco, Ottocento, Novecento):
+   Per le lezioni nate con una grafica diversa (oggi: Quattrocento):
    nasconde barre, indice e tasto T originali e mette quelli della Preistoria,
    collegati alle funzioni della lezione (go, cur, S, CH, IMGS).
    Uso: <script src="/lezioni/comune/uniforme.js" data-classe="terza"></script> prima di schermo.js */
@@ -7,7 +7,7 @@
   var d = document, el = d.documentElement;
   var me = d.currentScript, classe = (me && me.dataset.classe) || 'terza';
   var NOMI = { prima: 'Prima', seconda: 'Seconda', terza: 'Terza' };
-  try { var t0 = localStorage.getItem('lez-theme'); if (t0) el.dataset.theme = t0; } catch (e) {}
+  try { var t0 = localStorage.getItem('lez-theme'); if (t0 === 'light' || t0 === 'dark') el.dataset.theme = t0; } catch (e) {}
 
   var css =
     ['400','500','700'].map(function(w){return "@font-face{font-family:'Jost';font-style:normal;font-weight:"+w+";font-display:swap;src:url(/fonts/jost-latin-"+w+"-normal.woff2) format('woff2')}"}).join('') +
@@ -26,10 +26,11 @@
     '.u-prog{position:fixed;top:0;left:0;height:3px;background:var(--och);z-index:6;transition:width .5s}' +
     '.u-right{position:fixed;top:8px;right:max(4vw,16px);z-index:7;display:flex;align-items:center;gap:10px;font:500 14px var(--fut);color:var(--mut)}' +
     '#idxb{border:1px solid var(--line);background:var(--card);border-radius:999px;height:34px;padding:0 14px;font:500 13px var(--fut);color:var(--ink);cursor:pointer}' +
-    '.homel{position:fixed;top:12px;left:max(4vw,16px);z-index:30;display:inline-flex;align-items:center;min-height:30px;line-height:1;padding:0 12px;margin-left:-12px;border-radius:999px;' +
+    '.homel{position:fixed;top:12px;left:max(4vw,16px);z-index:30;display:inline-flex;align-items:center;min-height:30px;line-height:1;padding:0 12px;margin-left:-12px;gap:.3em;border-radius:999px;' +
     'font:700 14px var(--fut);color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--bg) 82%,transparent)}.homel:hover{color:var(--och)}' +
     '#tb{position:fixed;left:max(1.5vw,10px);bottom:8px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#000;color:#fff;font:700 15px/1 var(--fut);padding:0;box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:pointer}' +
     '#tb[aria-pressed=true]{background:var(--och);border-color:var(--och)}' +
+    '@media(max-width:600px){.u-bar small{display:none}.homel span{display:none}}' +
     /* indice */
     '#uidx{position:fixed;inset:0;z-index:15;background:var(--bg);overflow:auto;padding:70px max(4vw,16px) 70px;color:var(--ink)}#uidx[hidden]{display:none}' +
     '#uidx .themes{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}' +
@@ -106,7 +107,7 @@
   $('uidx').addEventListener('click', function (e) {
     var b = e.target.closest('#uidxin button'); if (b) { $('uidx').hidden = true; goto(+b.dataset.i); return; }
     var t = e.target.closest('#themes [data-t]');
-    if (t) { var v = t.dataset.t; if (v === 'auto') delete el.dataset.theme; else el.dataset.theme = v; marks(); }
+    if (t) { var v = t.dataset.t; if (v === 'auto') delete el.dataset.theme; else el.dataset.theme = v; try { localStorage.setItem('lez-theme', v); } catch (e2) {} marks(); }
   });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('uidx').hidden) { $('uidx').hidden = true; e.stopPropagation(); } }, true);
 

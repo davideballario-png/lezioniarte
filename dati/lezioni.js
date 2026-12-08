@@ -78,6 +78,16 @@ window.LEZIONI = [
     info: ["79 slide", "Volte in 3D", "Testi in 7 lingue"],
   },
   {
+    id: "quattrocento", classe: "seconda",
+    titolo: "Il Quattrocento",
+    sottotitolo: "Primo Rinascimento",
+    testo: "Brunelleschi e la cupola di Firenze, la prospettiva, le porte del Battistero, Donatello, Masaccio, Paolo Uccello, Piero della Francesca, Mantegna, la pittura fiamminga e Botticelli.",
+    linea: [1, 0.75],
+    cartella: "lezioni/quattrocento/",
+    copertina: "lezioni/quattrocento/img/i001.webp",
+    info: ["114 slide", "Video", "Testi in 7 lingue"],
+  },
+  {
     // Quest'anno con le terze (siamo indietro). Di solito: classe "seconda".
     id: "cinquecento", classe: "terza", anche: ["seconda"],
     titolo: "Il Cinquecento",
