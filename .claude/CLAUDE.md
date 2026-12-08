@@ -25,6 +25,16 @@ Regole, sempre:
    Per un'anteprima senza toccare il sito: `netlify deploy --dir .` (URL temporaneo) oppure lavorare
    su un branch e fare push (Netlify crea un deploy preview).
 
+## Browser da supportare
+
+Il sito deve funzionare anche su **Chrome 109** (Windows 7/8, LIM) e **Android 8.0**.
+- JavaScript: al massimo ES2022 (niente `toSorted`, `Object.groupBy`, `Promise.withResolvers`, metodi dei Set, ...).
+- CSS: niente nesting `&`, `@scope`, `@starting-style`, `popover`, `anchor`, `oklch()`/colori relativi;
+  `mask` e `background-clip:text` anche con prefisso `-webkit-`.
+- `light-dark()` e `color-mix(in srgb, ...)` si possono usare: su Chrome 109 li traduce
+  `lezioni/comune/compat.js`, che ogni pagina deve caricare (prima di `</body>`).
+  Se si modifica compat.js, aumentare `?v=` in tutte le pagine.
+
 ## Strumenti sul PC
 
 - Installati: Node.js LTS, Netlify CLI, Git, GitHub CLI (`gh`, già autenticato come `davideballario-png`).
