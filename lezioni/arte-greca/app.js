@@ -260,9 +260,9 @@ const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
   if (lang !== 'it') loadTR();
-  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && TR[lang][s.h]) || [s.h, s.p];
+  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && TR[lang][s.h]) || [s.h, s.tx || s.p];
   const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr';
-  box.innerHTML = `<div class="hd"><p class="kick">${CH[s.ch]} · ${cur + 1}</p><h2>${t[0]}</h2></div><p>${t[1]}</p>`;
+  box.innerHTML = `<div class="hd"><p class="kick">${CH[s.ch]} · ${cur + 1}</p><h2>${t[0]}</h2></div>${String(t[1]).split('\n').map(x => `<p>${x}</p>`).join('')}`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
 $('#tb').onclick = () => { const p = $('#tp'); p.hidden = !p.hidden; $('#tb').setAttribute('aria-pressed', !p.hidden); document.body.classList.toggle('tpo', !p.hidden); if (cur >= 0) lay(cur); renderT(); };

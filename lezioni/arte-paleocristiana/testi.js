@@ -45,9 +45,9 @@ window.TESTI = [
 {
 "k": "|Χριστός",
 "h": "Christós",
-"p": "",
+"p": "Χριστός (Christós) è la parola greca per «Cristo», cioè «l’unto», il consacrato. Guarda le prime due lettere: X (chi) e P (rho). Sovrapposte formano il monogramma di Cristo che abbiamo appena visto.",
 "eh": "Christós",
-"ep": ""
+"ep": "Χριστός (Christós) is the Greek word for “Christ”, meaning “the anointed one”. Look at the first two letters: X (chi) and P (rho). Placed one on top of the other, they form the Christogram we have just seen."
 },
 {
 "k": "img/s192_2.webp",

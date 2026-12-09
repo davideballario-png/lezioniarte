@@ -245,7 +245,7 @@ const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
   if (lang !== 'it') loadTR();
-  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && TR[lang][s.h]) || [s.h, s.p];
+  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && TR[lang][s.h]) || [s.h, s.tt || s.p];
   const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr';
   box.innerHTML = `<div class="hd"><p class="kick">${CH[s.ch]} · ${cur + 1}</p><h2>${esc(t[0])}</h2></div>${paras(t[1]) || `<p>${esc(s.m.filter(m => m.c).map(m => m.c).join(' '))}</p>`}`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
