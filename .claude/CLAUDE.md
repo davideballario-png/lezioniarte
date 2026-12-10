@@ -27,7 +27,15 @@ Regole, sempre:
 
 ## Browser da supportare
 
-Il sito deve funzionare anche su **Chrome 109** (Windows 7/8, LIM) e **Android 8.0**.
+Il sito deve funzionare anche su **Chrome 108** (monitor touch 4K Promethean ActivPanel Titanium,
+browser Chromium del pannello su Android 8), **Chrome 109** (Windows 7/8, LIM) e **Android 8.0**.
+- Pannello Promethean: si usa col dito, niente mouse. Ogni comando deve funzionare col tocco
+  (nessuna funzione solo al passaggio del mouse); i tasti a schermo restano di almeno 34px.
+- Il browser del pannello di solito mostra le pagine come 1920×1080. Se al pannello è collegato un PC
+  con scala di Windows al 100% (3840×2160 "veri") i comandi diventano piccoli: la soluzione è la scala
+  di Windows al 200% (Impostazioni > Schermo). Non usare `zoom` CSS sulla pagina intera senza averlo provato
+  su Chromium 108: prima di Chrome 128 lo `zoom` funzionava in modo diverso (unità `vh`, coordinate del
+  tocco su mappe e modelli 3D).
 - JavaScript: al massimo ES2022 (niente `toSorted`, `Object.groupBy`, `Promise.withResolvers`, metodi dei Set, ...).
 - CSS: niente nesting `&`, `@scope`, `@starting-style`, `popover`, `anchor`, `oklch()`/colori relativi;
   `mask` e `background-clip:text` anche con prefisso `-webkit-`.

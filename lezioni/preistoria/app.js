@@ -395,7 +395,10 @@ $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.targ
 const thImg = src => { const t = /^img\/[^?#'"]+\.\w+$/.test(src) && !/^img\/th\//.test(src) ? 'img/th/' + src.slice(4).replace(/\.\w+$/, '.webp') : '';
   return t ? `<img src="${t}" data-o="${src}" onerror="this.onerror=null;this.src=this.dataset.o" alt="" loading="lazy">` : `<img src="${src}" alt="" loading="lazy">`; };
 $('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
-  const im = s.m.find(m => m.f) || {}; const src = I(s.th || (s.cover || s.sec ? s.m[0].f : im.f) || 'image18.gif');
+  /* slide senza immagini: miniatura di riserva della Preistoria; nelle lezioni che usano questo file
+     (Barocco, Ottocento, Novecento) non esiste, quindi riquadro vuoto invece di un'immagine rotta */
+  const im = s.m.find(m => m.f) || {}, f = s.th || (s.cover || s.sec ? s.m[0].f : im.f);
+  const src = f ? I(f) : (typeof IMGS !== 'undefined' && IMGS['image18.gif']) || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
   return `<button data-go="${i}">${thImg(src)}<em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
 })()).join('')}</div>`).join('');
 /* ---------- Laboratorio: tasto Lab, scheda dell'attività e scheda dei risultati ---------- */
