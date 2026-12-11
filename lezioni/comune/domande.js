@@ -4,6 +4,8 @@
      scaricato solo la prima volta che si apre il riquadro. Formato:
        window.DOMANDE = [ ["titolo slide 1", { it: ["...", "..."], bn: [...], ... }], ... ]  (una riga per slide, in ordine)
    - La lingua è la stessa del pannello T: cambiandola qui cambia anche lì, e viceversa.
+   - Carta che si gira: se il pannello T è aperto, "?" gira la carta e le domande compaiono al posto del testo
+     (mai testo e domande insieme); "↻ Testo", "?" o T la rigirano.
    - Sostituisce il vecchio tasto "?" di Sumeri, Etruschi e Cinquecento.
    Uso: <script src="/lezioni/comune/domande.js?v=1"></script> nel <head> della lezione. */
 (function () {
@@ -15,6 +17,7 @@
   var RTL = { ar: 1, ary: 1 };
   var TITLE = { it: 'Domande', bn: 'প্রশ্ন', ary: 'أسئلة', ar: 'أسئلة', zh: '问题', es: 'Preguntas', wo: 'Laaj' };
   var NONE = { it: 'Per questa slide non ci sono domande.', bn: 'এই স্লাইডের জন্য কোনো প্রশ্ন নেই।', ary: 'ما كايناش أسئلة فهاد الشريحة.', ar: 'لا توجد أسئلة لهذه الشريحة.', zh: '这张幻灯片没有问题。', es: 'No hay preguntas para esta diapositiva.', wo: 'Amul laaj ci bii xët.' };
+  var BACK = { it: 'Testo', bn: 'লেখা', ary: 'النص', ar: 'النص', zh: '文字', es: 'Texto', wo: 'Mbind' };
   var okLang = function (l) { return LANGS.some(function (x) { return x[0] === l; }); };
   var lang = get('lez-lang') || get('prei-lang') || 'it'; if (!okLang(lang)) lang = 'it';
   var open = get('lez-qon') === '1';
@@ -39,6 +42,12 @@
     '#qp .ql button[aria-pressed=true]{background:#b23f1c;border-color:#b23f1c;color:#fff}' +
     '#qp ol{margin:0;padding:0 0 0 1.4em}#qp li{font-size:clamp(19px,1.6vw,30px);line-height:1.35;margin:0 0 .55em}#qp li::marker{color:#ea7a4b;font-weight:700}' +
     '#qp [dir=rtl] ol{padding:0 1.4em 0 0}#qp .qn{color:#c9b8a3;margin:0}' +
+    /* carta che si gira */
+    'html.qflip #tp{visibility:hidden!important}' +
+    '#qp.flip{max-height:none;border-radius:inherit}' +
+    '#qp .qt{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ea7a4b;background:transparent;color:#f4ece0;font:600 17px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
+    '@keyframes qOut{from{rotate:y 0deg}to{rotate:y 90deg}}@keyframes qIn{from{rotate:y -90deg}to{rotate:y 0deg}}' +
+    '.q-out{animation:qOut .17s ease-in forwards}.q-in{animation:qIn .17s ease-out}' +
     '@media (max-width:600px){#qp{left:8px;width:calc(100vw - 16px);bottom:74px}}';
 
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -58,7 +67,40 @@
     d.head.appendChild(s);
   };
 
-  var qb, qp, last = -1, lastLang = '';
+  var qb, qp, last = -1, lastLang = '', flip = false, busy = false;
+  var tpEl = function () { return d.getElementById('tp'); };
+  /* pannello T aperto (anche se nascosto dietro la carta delle domande) */
+  var tpOpen = function () { var t = tpEl(); if (!t || t.hidden) return false; var cs = getComputedStyle(t); return cs.display !== 'none' && t.offsetWidth > 0 && t.offsetHeight > 0; };
+  var tBtn = function () { return d.getElementById('tb') || d.getElementById('tbtn'); };
+  /* la carta delle domande si mette esattamente dove sta il pannello T */
+  function cover() {
+    var t = tpEl(); if (!t || !qp) return;
+    var r = t.getBoundingClientRect(), x = r.left, y = r.top, w = r.width, h = r.height, b = d.body;
+    if (getComputedStyle(b).transform !== 'none') { var br = b.getBoundingClientRect(), k = br.width / (b.offsetWidth || br.width) || 1; x = (x - br.left) / k; y = (y - br.top) / k; w /= k; h /= k; }
+    var st = qp.style; st.left = Math.round(x) + 'px'; st.top = Math.round(y) + 'px'; st.bottom = 'auto'; st.width = Math.round(w) + 'px'; st.height = Math.round(h) + 'px';
+  }
+  function setFlip(on) {
+    flip = on; d.documentElement.classList.toggle('qflip', on); qp.classList.toggle('flip', on);
+    if (on) cover(); else { qp.style.top = qp.style.width = qp.style.height = ''; place(); }
+  }
+  /* animazione: la faccia visibile si gira di 90°, poi compare l'altra */
+  function turn(a, mid) {
+    if (busy) return; busy = true;
+    var done = function () { busy = false; };
+    var show = function () { mid(); var v = open ? qp : (tpOpen() ? tpEl() : null); if (v) { v.classList.add('q-in'); setTimeout(function () { v.classList.remove('q-in'); done(); }, 190); } else done(); };
+    if (!a || a.hidden || !a.offsetWidth) return show();
+    a.classList.add('q-out'); setTimeout(function () { a.classList.remove('q-out'); show(); }, 170);
+  }
+  /* testo -> domande */
+  function showQ() {
+    if (tpOpen()) turn(tpEl(), function () { open = true; set('lez-qon', '1'); setFlip(true); render(); });
+    else turn(null, function () { open = true; set('lez-qon', '1'); render(); });
+  }
+  /* domande -> testo (o chiusura, se il testo non era aperto) */
+  function hideQ() {
+    var wasFlip = flip;
+    turn(qp, function () { open = false; set('lez-qon', '0'); if (wasFlip) setFlip(false); render(); });
+  }
   function render() {
     if (!qp) return;
     qb.setAttribute('aria-pressed', open);
@@ -70,7 +112,7 @@
     var q = row && row[1] ? (has ? row[1][lang] : row[1].it || []) : [];
     var dir = RTL[lang] ? ' dir="rtl"' : '', qdir = has && RTL[lang] ? ' dir="rtl"' : ' dir="ltr"', ql = has ? lang : 'it';
     qp.innerHTML = '<div class="qh"><b lang="' + lang + '"' + dir + '>' + esc(TITLE[lang]) + '</b><span>' + (i + 1) + '</span>' +
-      '<button class="qx" type="button" aria-label="Chiudi le domande">×</button></div>' +
+      (flip ? '<button class="qt" type="button" lang="' + lang + '">↻ ' + esc(BACK[lang]) + '</button></div>' : '<button class="qx" type="button" aria-label="Chiudi le domande">×</button></div>') +
       '<div class="ql" dir="ltr">' + LANGS.map(function (l) { return '<button type="button" data-ql="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + (l[0] === lang) + '">' + l[1] + '</button>'; }).join('') + '</div>' +
       '<div lang="' + ql + '"' + qdir + '>' + (q.length ? '<ol>' + q.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p class="qn">' + esc(NONE[lang]) + '</p>') + '</div>';
   }
@@ -83,8 +125,10 @@
     if (cs.display === 'none' || isNaN(L) || isNaN(B)) return;
     qb.style.left = Math.round(L + t.offsetWidth + 12) + 'px';
     qb.style.bottom = Math.round(B + (t.offsetHeight - qb.offsetHeight) / 2) + 'px';
-    qp.style.left = Math.round(L) + 'px';
-    qp.style.bottom = Math.round(B + t.offsetHeight + 12) + 'px';
+    if (flip) cover(); else {
+      qp.style.left = Math.round(L) + 'px';
+      qp.style.bottom = Math.round(B + t.offsetHeight + 12) + 'px';
+    }
     /* pannello T aperto con un'altra lingua (le lezioni a file unico non rileggono la scelta): lo allineo */
     var on = d.querySelector('#tl [data-l][aria-pressed=true],#tp .langs [data-l].on');
     if (on && on.dataset.l !== lang) {
@@ -112,23 +156,37 @@
     /* i tocchi sul tasto e sul riquadro non devono cambiare slide */
     var stop = function (e) { e.stopPropagation(); };
     [qb, qp].forEach(function (x) { ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'wheel', 'keydown'].forEach(function (t) { x.addEventListener(t, stop); }); });
-    qb.addEventListener('click', function () { open = !open; set('lez-qon', open ? '1' : '0'); render(); setTimeout(function () { qb.blur(); }, 0); });
+    qb.addEventListener('click', function () { if (open) hideQ(); else showQ(); setTimeout(function () { qb.blur(); }, 0); });
     qp.addEventListener('click', function (e) {
-      if (e.target.closest('.qx')) { open = false; set('lez-qon', '0'); render(); return; }
+      if (e.target.closest('.qx,.qt')) { hideQ(); return; }
       var b = e.target.closest('[data-ql]'); if (b) setLang(b.dataset.ql, true);
     });
+    /* tasto T: con la carta girata la rigira sul testo (senza chiudere il pannello);
+       con le domande aperte da sole, il testo prende il loro posto */
+    d.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('#tb,#tbtn'); if (!t || !open) return;
+      if (flip && tpOpen()) { e.stopPropagation(); e.preventDefault(); hideQ(); return; }
+      open = false; set('lez-qon', '0'); render();
+    }, true);
     /* lingua scelta nel pannello T: vale anche per le domande */
     d.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('#tl [data-l],#tp [data-l]');
       if (b) setLang(b.dataset.l, false);
     }, true);
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { open = false; set('lez-qon', '0'); render(); } });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) hideQ(); });
     addEventListener('hashchange', function () { if (open) render(); });
-    setInterval(function () { place(); if (open && (cur() !== last || lang !== lastLang)) render(); }, 300);
+    setInterval(function () {
+      if (!busy && open) {
+        var to = tpOpen();
+        if (flip && !to) { setFlip(false); render(); }       /* pannello T chiuso dalla lezione: le domande restano da sole */
+        else if (!flip && to) { setFlip(true); render(); }   /* testo e domande aperti insieme (es. dopo ricarica): carta girata */
+      }
+      place(); if (open && (cur() !== last || lang !== lastLang)) render();
+    }, 300);
     place(); render();
     /* lezione senza file delle domande (ancora da scrivere): niente tasto "?" nuovo e resta quello vecchio, se c'è.
        Con il file: il vecchio menu domande (Sumeri, Etruschi, Cinquecento) si spegne e si nasconde. */
-    var none = function () { qb.style.display = 'none'; open = false; render(); };
+    var none = function () { qb.style.display = 'none'; open = false; if (flip) setFlip(false); render(); };
     if (!window.fetch) return none();
     fetch('domande.js', { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
       if (!r.ok) return none();
