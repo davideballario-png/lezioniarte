@@ -44,8 +44,10 @@
     '#qp [dir=rtl] ol{padding:0 1.4em 0 0}#qp .qn{color:#c9b8a3;margin:0}' +
     /* carta che si gira */
     'html.qflip #tp{visibility:hidden!important}' +
-    '#qp.flip{max-height:none;border-radius:inherit}' +
-    '#qp .qt{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ea7a4b;background:transparent;color:#f4ece0;font:600 17px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
+    '#qp.flip{max-height:none;padding-bottom:0;border:2px solid #ea7a4b;display:flex;flex-direction:column}#qp.flip .qbody{flex:1 0 auto}' +
+    '#qp .qf{position:sticky;bottom:0;margin:14px -18px 0;padding:12px 18px 16px;background:#221a14;border-top:1px solid rgba(255,255,255,.15)}' +
+    '#qp .qt{display:block;width:100%;min-height:56px;padding:0 18px;border-radius:999px;border:0;background:#b23f1c;color:#fff;font:700 21px/1 "Futura","Futura PT","Jost",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
+    '#qb.pill{width:auto;min-width:48px;padding:0 18px;border-radius:24px;font-size:19px;white-space:nowrap}' +
     '@keyframes qOut{from{rotate:y 0deg}to{rotate:y 90deg}}@keyframes qIn{from{rotate:y -90deg}to{rotate:y 0deg}}' +
     '.q-out{animation:qOut .17s ease-in forwards}.q-in{animation:qIn .17s ease-out}' +
     '@media (max-width:600px){#qp{left:8px;width:calc(100vw - 16px);bottom:74px}}';
@@ -76,6 +78,16 @@
   function cover() {
     var t = tpEl(); if (!t || !qp) return;
     var r = t.getBoundingClientRect(), x = r.left, y = r.top, w = r.width, h = r.height, b = d.body;
+    /* niente sovrapposizioni: la carta si accorcia sopra e sotto per lasciare liberi gli altri tasti e le fasce Indietro/Avanti */
+    var top = y, bot = y + h, mid = y + h / 2;
+    var els = d.querySelectorAll('button,a,[role=button],.u-right,.u-bar,#uprev,#unext');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i]; if (e === qb || t.contains(e) || qp.contains(e)) continue;
+      var q = e.getBoundingClientRect(); if (!q.width || !q.height || q.right <= x || q.left >= x + w || q.bottom <= y || q.top >= y + h) continue;
+      var c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || c.pointerEvents === 'none') continue;
+      if (q.top + q.height / 2 < mid) top = Math.max(top, q.bottom + 8); else bot = Math.min(bot, q.top - 8);
+    }
+    if (bot - top > 200) { y = top; h = bot - top; }
     if (getComputedStyle(b).transform !== 'none') { var br = b.getBoundingClientRect(), k = br.width / (b.offsetWidth || br.width) || 1; x = (x - br.left) / k; y = (y - br.top) / k; w /= k; h /= k; }
     var st = qp.style; st.left = Math.round(x) + 'px'; st.top = Math.round(y) + 'px'; st.bottom = 'auto'; st.width = Math.round(w) + 'px'; st.height = Math.round(h) + 'px';
   }
@@ -112,12 +124,19 @@
     var q = row && row[1] ? (has ? row[1][lang] : row[1].it || []) : [];
     var dir = RTL[lang] ? ' dir="rtl"' : '', qdir = has && RTL[lang] ? ' dir="rtl"' : ' dir="ltr"', ql = has ? lang : 'it';
     qp.innerHTML = '<div class="qh"><b lang="' + lang + '"' + dir + '>' + esc(TITLE[lang]) + '</b><span>' + (i + 1) + '</span>' +
-      (flip ? '<button class="qt" type="button" lang="' + lang + '">↻ ' + esc(BACK[lang]) + '</button></div>' : '<button class="qx" type="button" aria-label="Chiudi le domande">×</button></div>') +
+      (flip ? '</div>' : '<button class="qx" type="button" aria-label="Chiudi le domande">×</button></div>') +
       '<div class="ql" dir="ltr">' + LANGS.map(function (l) { return '<button type="button" data-ql="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + (l[0] === lang) + '">' + l[1] + '</button>'; }).join('') + '</div>' +
-      '<div lang="' + ql + '"' + qdir + '>' + (q.length ? '<ol>' + q.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p class="qn">' + esc(NONE[lang]) + '</p>') + '</div>';
+      '<div class="qbody" lang="' + ql + '"' + qdir + '>' + (q.length ? '<ol>' + q.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p class="qn">' + esc(NONE[lang]) + '</p>') + '</div>' +
+      (flip ? '<div class="qf"><button class="qt" type="button" lang="' + lang + '">↻ ' + esc(BACK[lang]) + '</button></div>' : '');
   }
   /* il tasto "?" sta subito a destra del tasto T, qualunque sia la lezione */
+  /* il tasto "?" dice che cosa fa: "? Domande" sopra il testo, "↻ Testo" sopra le domande */
+  function label() {
+    var t = open && flip ? '↻ ' + BACK[lang] : (!open && tpOpen() ? '? ' + TITLE[lang] : '?');
+    if (qb.textContent !== t) { qb.textContent = t; qb.classList.toggle('pill', t !== '?'); qb.setAttribute('lang', lang); }
+  }
   function place() {
+    if (qb) label();
     var t = d.getElementById('tb') || d.getElementById('tbtn');
     if (!t) return;
     /* dagli stili e non dalle misure a schermo: in alcune lezioni la pagina è rimpicciolita (ingrandisci.js) */
