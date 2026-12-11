@@ -249,7 +249,7 @@ $('#lib').addEventListener('click', e => {
   openZoomM({ f: bookFile(p), c: `Libro di testo, pagina ${p}`, i: `Questa slide corrisponde alla pagina ${p} del libro. Tocca la pagina per ingrandire e leggere.` }, b.querySelector('img'));
 });
 /* ---------- pulsante T: il testo della slide in 7 lingue ---------- */
-const LANGS = window.HAS_TR ? [['it', 'Italiano'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']] : [['it', 'Italiano']];
+const LANGS = [['it', 'Italiano'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']];
 const RTL = { ar: 1, ary: 1 };
 let lang = 'it'; try { lang = localStorage.getItem('prei-lang') || 'it'; } catch (e) {}
 if (!LANGS.some(l => l[0] === lang)) lang = 'it';
@@ -260,7 +260,7 @@ const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
   if (lang !== 'it') loadTR();
-  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && TR[lang][s.h]) || [s.h, s.tx || s.p];
+  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && (TR[lang][cur] || TR[lang][s.h])) || [s.h, s.tx || s.p];
   const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr';
   box.innerHTML = `<div class="hd"><p class="kick">${CH[s.ch]} · ${cur + 1}</p><h2>${t[0]}</h2></div>${String(t[1]).split('\n').map(x => `<p>${x}</p>`).join('')}`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
