@@ -233,8 +233,8 @@ function go(n) {
 const tgt = () => queued != null ? queued : cur;
 const next = () => go(tgt() + 1), prev = () => go(tgt() - 1);
 window.goSlide = go;
-/* ---------- pulsante T: il testo della slide (per ora solo in italiano; altre lingue in tr.js, caricato solo se serve) ---------- */
-const LANGS = [['it', 'Italiano']];
+/* ---------- pulsante T: il testo della slide; le altre lingue sono in tr.js (scheda per scheda), caricato solo se serve ---------- */
+const LANGS = [['it', 'Italiano'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']];
 const RTL = { ar: 1, ary: 1 };
 let lang = 'it'; try { lang = localStorage.getItem('egi-lang') || 'it'; } catch (e) {}
 if (!LANGS.some(l => l[0] === lang)) lang = 'it';
@@ -245,7 +245,7 @@ const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
   if (lang !== 'it') loadTR();
-  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && TR[lang][s.h]) || [s.h, s.tt || s.p];
+  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && (TR[lang][cur] || TR[lang][s.h])) || [s.h, s.tt || s.p];
   const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr';
   box.innerHTML = `<div class="hd"><p class="kick">${CH[s.ch]} · ${cur + 1}</p><h2>${esc(t[0])}</h2></div>${paras(t[1]) || `<p>${esc(s.m.filter(m => m.c).map(m => m.c).join(' '))}</p>`}`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
