@@ -247,7 +247,7 @@ $('#lib').addEventListener('click', e => {
   openZoomM({ f: bookFile(p), c: `Libro di testo, pagina ${p}`, i: `Questa slide corrisponde alla pagina ${p} del libro. Tocca la pagina per ingrandire e leggere.` }, b.querySelector('img'));
 });
 /* ---------- pulsante T: il testo della slide in 7 lingue ---------- */
-const LANGS = [['it', 'Italiano'], ['en', 'English']];
+const LANGS = [['it', 'Italiano'], ['en', 'English'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']];
 const RTL = { ar: 1, ary: 1 };
 let lang = 'it'; try { lang = localStorage.getItem('prei-lang') || 'it'; } catch (e) {}
 if (!LANGS.some(l => l[0] === lang)) lang = 'it';
@@ -259,6 +259,8 @@ const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.
 const TX = i => { const t = window.TESTI && TESTI[i], s = S[i]; if (!t || !s) return null; const m = (s.m || [])[0] || {}; const k = m.f || m.w || (s.h || '') + '|' + (s.p || '').slice(0, 20); return t.k === k ? t : null; };
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
+  /* altre lingue (tr.js): titolo e testo già tradotti, didascalie comprese */
+  if (lang !== 'it' && lang !== 'en') { loadTR(); const s = S[cur], t = window.TR_OK && TR[lang] && TR[lang][cur]; if (t) { const ch = (TR[lang]._ch || [])[s.ch] || CH[s.ch]; const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr'; box.innerHTML = `<div class="hd"><p class="kick">${esc(ch)} · ${cur + 1}</p><h2>${esc(t[0])}</h2></div><div>${String(t[1]).split('\n').map(x => `<p>${esc(x)}</p>`).join('')}</div>`; $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang)); return; } }
   /* italiano o inglese: titolo, testo e didascalie delle immagini della slide */
   const T = x => (lang === 'en' && window.EN && x && EN[x]) || x || '';
   const s = S[cur], caps = (s.m || []).map(m => m.c).filter(Boolean).map(T), X = TX(cur) || {}, en = lang === 'en';
