@@ -2,15 +2,15 @@
 
 ## Ultima pubblicazione confermata
 
-20 dicembre 2026 · Netlify · `6b271d8ffff98da754e823cb` · [Sito pubblico](https://lezioniarte.netlify.app)
+21 dicembre 2026 · Netlify (push su GitHub, commit `2ace8af`) · deploy `6b299e9d718ca9ed78eefe0c` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-La barra fissa con il cubo in fondo è già pubblicata e verificata online su [LezioniArte](https://lezioniarte.netlify.app). Per ripetere la verifica passa dalla [slide 34 dell’Egitto](https://lezioniarte.netlify.app/lezioni/egitto/#slide-34) alla 35 e torna indietro. Per lo zoom usa il [Lamassu dei Sumeri](https://lezioniarte.netlify.app/lezioni/sumeri/#80). I numeri possono cambiare dopo revisioni delle lezioni.
+Pubblicati insieme: lezione «Il Gotico», classi riorganizzate (Mesopotamia, ripassi), intestazioni uniformi, copertina degli Etruschi, slide del Paleocristiano, modalità Studente con «Condividi con la classe». Controllato online: sezioni della seconda, finestra Condividi, QR letto, «Copia link», link studente in un browser vuoto (modalità Studente, ritorno a `/seconda/?sezione=2B&modo=studente`, nessun Condividi nello Studio), segnalibro del docente invariato, nessun errore JavaScript.
 
 ## Cronologia
 
 ### 21 dicembre 2026 · Claude Code · Modalità Docente/Studente e «Condividi con la classe»
 
-- **Stato** — Solo in locale, niente commit né pubblicazione.
+- **Stato** — Pubblicato il 21 dicembre 2026 (commit `2ace8af`, insieme alle voci precedenti di oggi) e verificato online.
 - **Sezioni** — Nuovo `dati/sezioni.js`: elenco unico `SEZIONI` (1A 1B 1C 1G 2A 2B 3A 3B 3D; per aggiungerne una basta scriverla lì) e funzioni comuni `window.ARTE` usate da home, classi, Studio, Approfondimenti, lezioni e laboratori (21 pagine). `sito.js`, `studio.js`, `ripresa.js` e `percorsi.js` non hanno più elenchi propri.
 - **Indirizzi** — `?sezione=2B&modo=studente` (oppure `?classe=seconda&modo=studente`) su classi, lezioni (`#slide-N` o `#N`), Studio (`#leggi/id/n`) e laboratori. Il docente può aprire `/seconda/?sezione=2B` per scegliere la sezione.
 - **Condividi** — Nuovo `condividi.js` (QR generato in locale, nessun servizio esterno): finestra con sezione, «Che cosa» (slide attuale, inizio, lettura guidata, ripasso, laboratorio), link, QR e «Copia link». Pulsante «Condividi con la classe» nelle schede delle classi, nell’indice di ogni lezione e nello Studio; nascosto agli studenti.
