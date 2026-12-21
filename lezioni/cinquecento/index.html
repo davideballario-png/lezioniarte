@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("lez-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Il Cinquecento. Tardo Rinascimento — Lezioni di arte</title>
+<title>Il Cinquecento · Lezioni di arte</title>
 <style>@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-400.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jost-500.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/jost-600.woff2) format('woff2')}</style>
 <style>/* Lezioni di arte — lezione interattiva */
 :root{
@@ -192,13 +192,17 @@ button{font-family:inherit;color:inherit}
 </style>
 <style>.homel{position:fixed;top:12px;left:max(4vw,16px);z-index:30;font:700 14px "Futura","Futura PT","Jost",system-ui,sans-serif;color:var(--ink,#221a14);text-decoration:none;line-height:28px}.homel:hover{color:var(--och,#b23f1c)}</style>
 <style id="homel-pill">.homel{display:inline-flex;align-items:center;min-height:30px;line-height:1;padding:0 12px;margin-left:-12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.homel{color:var(--fg)}.homel:hover{color:var(--cap-t)}</style>
-<script src="/lezioni/comune/ingrandisci.js?v=2"></script><script src="/lezioni/comune/compat.js?v=4"></script>
-<link rel="stylesheet" href="/lezioni/comune/mappe.css?v=1">
-<script src="/lezioni/comune/comandi.js?v=2"></script>
-<script src="/lezioni/comune/domande.js?v=3"></script>
+<script src="/lezioni/comune/ingrandisci.js?v=3f239fa9"></script><script src="/lezioni/comune/compat.js?v=62178d65"></script>
+<link rel="stylesheet" href="/lezioni/comune/mappe.css?v=ac66545b">
+<script src="/lezioni/comune/comandi.js?v=f9246814"></script>
+<script src="/dati/sezioni.js?v=9a7e3652"></script><script defer src="/lezioni/comune/ripresa.js?v=2cfe415b"></script>
+<script src="/lezioni/comune/domande.js?v=4e7a9ffc"></script>
+<link rel="stylesheet" href="/editoriale.css?v=fa6ad291">
+<link rel="stylesheet" href="/lezioni/comune/lim.css?v=58e6dc19">
+<script src="/lezioni/comune/lettore.js?v=9b225a67"></script>
 </head>
 <body>
-<a class='homel' href='/terza/'>← Terza</a>
+<a class='homel' href='/seconda/'>← Seconda</a>
 <div id="app">
   <div id="progress"><i></i></div>
   <div id="stage"></div>
@@ -249,31 +253,17 @@ function capLines(parts, w, fs){
 }
 
 /* ---------- layout engine (affine: h = a*W + b) ---------- */
-function measure(n, ctx){
-  if(typeof n==="number"){ var lf=ctx.leaves[n]; return {a:1/lf.ar, b:lf.c}; }
-  var ms=n.c.map(function(c){return measure(c,ctx)}), g=ctx.g, k=ms.length;
-  if(n.d==="row"){ var s1=0,s2=0; ms.forEach(function(m){s1+=1/m.a; s2+=m.b/m.a}); var a=1/s1; return {a:a, b:(s2-g*(k-1))*a}; }
-  var A=0,B=0; ms.forEach(function(m){A+=m.a; B+=m.b}); return {a:A, b:B+g*(k-1)};
-}
-function place(n, x, y, W, ctx, out){
-  if(typeof n==="number"){ var lf=ctx.leaves[n]; var h=W/lf.ar; out[n]={x:x,y:y,w:W,h:h,c:lf.c}; return; }
-  var g=ctx.g;
-  if(n.d==="row"){ var m=measure(n,ctx), H=m.a*W+m.b; n.c.forEach(function(c){ var mc=measure(c,ctx), w=(H-mc.b)/mc.a; place(c,x,y,w,ctx,out); x+=w+g; }); }
-  else { n.c.forEach(function(c){ var mc=measure(c,ctx), h=mc.a*W+mc.b; place(c,x,y,W,ctx,out); y+=h+g; }); }
-}
-function fit(tree, leaves, box, g){
-  var ctx={leaves:leaves,g:g}, m=measure(tree,ctx);
-  var W=box.w, H=m.a*W+m.b;
-  if(H>box.h){ W=(box.h-m.b)/m.a; H=box.h; }
-  if(W<10) W=10;
-  var out=[]; place(tree, box.x+(box.w-W)/2, box.y+(box.h-H)/2, W, ctx, out);
-  return {out:out, w:W, h:m.a*W+m.b};
-}
+var measure=Lettore.measure, fit=Lettore.fit;
 
 /* ---------- areas ---------- */
 var SIDES=["right","bottom","left","top"];
 function tpSide(i){ return SIDES[i%4]; }
 function stageBox(){
+  if(document.documentElement.classList.contains("lim")){
+    var w=stage.clientWidth,h=stage.clientHeight,p=Math.min(20,w*.035);
+    var edge=Math.min(42,Math.max(32,innerWidth*.038));
+    return {x:edge,y:p,w:w-2*edge,h:h-2*p};
+  }
   var W=window.innerWidth, H=window.innerHeight, mob=isMobile();
   var mx=mob?12:Math.max(18,W*0.035), mt=mob?50:Math.max(54,H*0.065), mb=mob?62:Math.max(62,H*0.07);
   var b={x:mx,y:mt,w:W-2*mx,h:H-mt-mb};
@@ -289,19 +279,24 @@ function stageBox(){
 
 /* ---------- render slide ---------- */
 function renderSlide(i){
+  Lettore.layout(S[i], stage, null, function(){ componiMedia(i); }, true);
+}
+function componiMedia(i){
   var s=S[i], box=stageBox(), mob=isMobile();
   stage.innerHTML="";
   var root=el("div","slide"); stage.appendChild(root);
   if(s.cover){ renderCover(root,s); return; }
-  var g=Math.max(10, Math.min(box.w,box.h)*0.03);
-  var capfs=Math.max(11, Math.min(17, Math.min(box.w, box.h*1.7)*0.0118));
+  var tavola=document.documentElement.classList.contains('lim');
+  var senzaTesto=tavola && !tpOn;
+  var g=tavola?Math.max(8,Math.min(18,Math.round(box.w*.013))):Math.max(10, Math.min(box.w,box.h)*0.03);
+  var capfs=Math.max(tavola&&!mob?12:11, Math.min(14, Math.min(box.w, box.h*1.7)*0.0108));
   document.documentElement.style.setProperty("--capfs",capfs+"px");
   var lh=capfs*1.25;
   var leaves=s.leaves.map(function(lf){ return {ar:lf.ar, c:0, lf:lf}; });
   var single = leaves.length===1;
   // mobile caption list
   var mlist=null, area={x:box.x,y:box.y,w:box.w,h:box.h};
-  if(mob && !single){
+  if(mob && !single && !senzaTesto){
     mlist=el("div","mcaps"); var n=0;
     s.leaves.forEach(function(lf){ n++; var parts=lf.t==="img"?clusterCaps(lf.cl):(lf.t==="video"?[[lf.cap[0],lf.cap[1]]]:null); if(!parts||!parts.length) return; lf._n=n;
       mlist.appendChild(el("div","", "<b>"+n+"</b>"+parts.map(function(p){return '<span class="t">'+esc(p[0])+'</span> '+esc(p[1])}).join(" · ")));
@@ -336,11 +331,11 @@ function renderSlide(i){
   }
   if(s.tree!=null){
     // pass 1 & 2 for caption heights
-    leaves.forEach(function(l){ l.c = (mob&&!single)?0:lh*2+4; if(l.lf.t==="quote") l.c=0; });
+    leaves.forEach(function(l){ l.c = (senzaTesto||(mob&&!single))?0:lh*2+4; if(l.lf.t==="quote") l.c=0; });
     var tree=s.tree;
-    if(mob && !single && !hasW) tree=bestTree(s.tree, leaves, treeBox, g);
+    if(!single && !hasW && (mob || (tavola && leaves.length<=6 && leaves.every(function(l){return l.lf.t==="img";})))) tree=bestTree(s.tree, leaves, treeBox, g);
     var r=fit(tree, leaves, treeBox, g);
-    if(!(mob&&!single)){
+    if(!senzaTesto && !(mob&&!single)){
       leaves.forEach(function(l,k){ var o=r.out[k]; var parts=l.lf.t==="img"?clusterCaps(l.lf.cl):(l.lf.t==="video"?[l.lf.cap]:[]);
         l.c = l.lf.t==="quote"?0: (parts.length? capLines(parts,o.w,capfs)*lh+capfs*0.45 : 0); l.parts=parts; });
       r=fit(tree, leaves, treeBox, g);
@@ -369,6 +364,9 @@ function bestTree(t, leaves, box, g){
   var cands=[t, transpose(t), {d:"col",c:ids.slice()}];
   if(n>=3){ var rows=[]; for(var j=0;j<n;j+=2) rows.push(j+1<n?{d:"row",c:[j,j+1]}:j); cands.push({d:"col",c:rows}); }
   if(n>=6){ var rows3=[]; for(var q=0;q<n;q+=3){ var c3=ids.slice(q,q+3); rows3.push(c3.length>1?{d:"row",c:c3}:c3[0]); } cands.push({d:"col",c:rows3}); }
+  if(n===3 && document.documentElement.classList.contains('lim')){
+    cands.push({d:"row",c:ids.slice()}, {d:"row",c:[0,{d:"col",c:[1,2]}]}, {d:"row",c:[{d:"col",c:[0,1]},2]});
+  }
   var best=t, bs=-1;
   cands.forEach(function(c,ci){ var r=fit(c, leaves, box, g), a=0, mn=1e9; r.out.forEach(function(o){ a+=o.w*o.h; mn=Math.min(mn,o.w*o.h); });
     var sc=a*Math.pow(mn,0.15)*(ci===0?1.08:1); if(sc>bs){ bs=sc; best=c; } });
@@ -383,7 +381,7 @@ function drawLeaf(root, l, o, numbered){
     lf.cl.m.forEach(function(m){
       var i=IMG[m.k]||{}; var me=el("div","m"+(i.f==="dec"?" dec":" click"));
       me.style.cssText="left:"+m.r[0]+"%;top:"+m.r[1]+"%;width:"+m.r[2]+"%;height:"+m.r[3]+"%";
-      var im=el("img"); im.src=src(m.k); im.alt=i.t||""; im.draggable=false; me.appendChild(im);
+      var im=el("img"); im.decoding="async"; im.fetchPriority="high"; im.src=src(m.k); im.alt=i.t||""; im.draggable=false; me.appendChild(im);
       if(i.f!=="dec"){ me.dataset.k=m.k; }
       p.appendChild(me);
     });
@@ -430,7 +428,7 @@ function renderTP(){
   tp.style.setProperty("--tpfs",fs+"px");
   if(isMobile()||pSide(cur)==="top"||pSide(cur)==="bottom"){ tp.style.width=""; } else { tp.style.height=""; }
 }
-tp.addEventListener("click",function(e){ var b=e.target.closest("button[data-l]"); if(b){ lang=b.dataset.l; ls("lez-lang",lang); renderTP(); } });
+tp.addEventListener("click",function(e){ var b=e.target.closest("button[data-l]"); if(b){ lang=b.dataset.l; ls("lez-lang",lang); renderTP(); if(window.componiSlide) renderSlide(cur); } });
 ["pointerdown","pointerup"].forEach(function(t){ tp.addEventListener(t,stopNav); tbtn.addEventListener(t,stopNav); });
 tbtn.addEventListener("click",function(){ tpOn=!tpOn; ls("lez-tp",tpOn?"1":"0"); renderTP(); renderSlide(cur); });
 var qbtn=$("#qbtn");
@@ -455,30 +453,27 @@ tp.addEventListener("click",function(e){ var b=e.target.closest(".qsend"); if(b)
 qbtn.addEventListener("click",function(){ qOn=!qOn; ls("cin-qon",qOn?"1":"0"); renderTP(); renderSlide(cur); });
 
 /* ---------- navigation ---------- */
-var busy=false;
-function go(i, instant){
-  if(i<0||i>=S.length||busy) return;
-  if(instant){ cur=i; show(); return; }
-  busy=true; fader.style.transition="opacity var(--fade-out) linear"; fader.style.opacity="1";
-  setTimeout(function(){ cur=i; show(); fader.style.transition="opacity var(--fade-in) linear"; fader.style.opacity="0"; setTimeout(function(){busy=false},200); },130);
-}
+var reader = Lettore.create({
+  surface:stage, fade:fader, count:S.length, current:function(){return cur;},
+  show:function(i){cur=i; show();},
+  resize:function(){renderTP(); renderSlide(cur);}
+});
+var go=reader.go, next=reader.next, prev=reader.prev;
 function show(){
   stage.querySelectorAll("video").forEach(function(v){try{v.pause()}catch(e){}});
   renderTP(); renderSlide(cur);
+  Lettore.vicine(S,cur,src);
   prog.style.width=((cur+1)/S.length*100)+"%";
   cnt.textContent=(cur+1)+" / "+S.length; var pg=(L.groups[S[cur].g]||{}).pag||""; pgl.textContent=pg; pgl.className="pg"+(pg.indexOf("pag")<0&&pg.indexOf("Album")<0?" no":"");
   try{ history.replaceState(null,"","#"+(cur+1)); }catch(e){}
 }
-function next(){ go(cur+1); } function prev(){ go(cur-1); }
-window.LEZ={go:function(i){go(i,true)},next:next,prev:prev,cur:function(){return cur},zoom:function(k){openZoom(k)}}; /* per /lezioni/comune/comandi.js */
-var pd=null;
-stage.addEventListener("pointerdown",function(e){ pd={x:e.clientX,y:e.clientY,t:Date.now()}; });
-stage.addEventListener("pointerup",function(e){
-  if(!pd) return; var dx=e.clientX-pd.x, dy=e.clientY-pd.y, ad=Math.max(Math.abs(dx),Math.abs(dy)); var p=pd; pd=null;
-  if(ad>40){ if(Math.abs(dy)>Math.abs(dx)){ dy<0?next():prev(); } else { dx<0?next():prev(); } return; }
-  if(ad>10) return;
-  var k=e.target.closest("[data-k]"); if(k){ openZoom(k.dataset.k); return; }
-  if(e.clientY > window.innerHeight/2) next(); else prev();
+
+window.LEZ={go:function(i){go(i)},next:next,prev:prev,cur:function(){return cur},zoom:function(k){openZoom(k)}}; /* per /lezioni/comune/comandi.js */
+stage.addEventListener("click",function(e){
+  if(e.target.closest(".wdg,button,a,input,video,canvas,iframe")) return;
+  var k=e.target.closest("[data-k]");
+  if(k){ openZoom(k.dataset.k); return; }
+  if(e.pointerType==="mouse") e.clientY > innerHeight/2 ? next() : prev();
 });
 var wheelT=0;
 window.addEventListener("wheel",function(e){ if(idx.classList.contains("on")||zoom.classList.contains("on")) return; if(e.target.closest(".wdg,#tp")) return; var n=Date.now(); if(n-wheelT<600||Math.abs(e.deltaY)<20) return; wheelT=n; e.deltaY>0?next():prev(); },{passive:true});
@@ -491,7 +486,6 @@ document.addEventListener("keydown",function(e){
   else if(e.key==="Home") go(0); else if(e.key==="End") go(S.length-1);
   else if(e.key==="t"||e.key==="T") tbtn.click();
 });
-var rt; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(function(){ renderTP(); renderSlide(cur); },80); });
 
 /* ---------- index ---------- */
 function buildIndex(){
@@ -569,7 +563,7 @@ document.addEventListener("click",function(e){ var c=e.target.closest(".ccap[dat
 /* ---------- widgets ---------- */
 var WIDGETS={};
 WIDGETS.embed=function(w,box){ var u=S[cur].url; w.classList.add("emb");
-  w.innerHTML='<iframe src="'+esc(u)+'" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade" loading="lazy"></iframe><a class="embl" href="'+esc(u)+'" target="_blank" rel="noopener">Apri in una nuova scheda ↗</a>'; };
+  w.innerHTML='<iframe allow="fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><a class="embl" href="'+esc(u)+'" target="_blank" rel="noopener">Apri in una nuova scheda ↗</a>'; Lettore.iframe($("iframe",w),u); };
 WIDGETS.opere=function(w,box){
   var K=L.opere, n=K.length, A=K.map(function(k){var i=IMG[k];return (i&&i.w&&i.h)?i.w/i.h:1;});
   var best=null; for(var c=3;c<=16;c++){ var r=Math.ceil(n/c), cw=box.w/c, chh=box.h/r, s=Math.min(cw,chh); if(!best||s>best.s) best={c:c,r:r,s:s}; }
@@ -662,6 +656,7 @@ var h=parseInt((location.hash||"").slice(1),10); if(h>0&&h<=S.length) cur=h-1;
 show();
 })();
 </script>
-<script src="/lezioni/comune/schermo.js?v=6"></script>
+<script src="/lezioni/comune/schermo.js?v=7d29d51e"></script>
+<script src="/lezioni/comune/lim.js?v=a45d6041"></script>
 </body>
 </html>

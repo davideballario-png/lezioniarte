@@ -24,7 +24,20 @@ function mount(host, url, opt = {}) {
   controls.minDistance = 1.6; controls.maxDistance = 8;
   controls.addEventListener('start', () => { controls.autoRotate = false; });
   let running = false, torch = false, raf = 0, cx = .5, cy = .5, rw = 1, rh = 1, dist = 4.2;
+  let released = false;
+  function release(root) {
+    const resources = new Set();
+    root.traverse(node => {
+      if (node.geometry) resources.add(node.geometry);
+      for (const material of [].concat(node.material || [])) {
+        resources.add(material);
+        for (const v of Object.values(material)) if (v?.isTexture) resources.add(v);
+      }
+    });
+    resources.forEach(v => v.dispose());
+  }
   const onLoad = g => {
+    if (released) { release(g.scene); return; }
     const o = g.scene, box = new THREE.Box3().setFromObject(o), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const s = 2 / Math.max(size.x, size.y, size.z);
     o.scale.setScalar(s); o.position.copy(c).multiplyScalar(-s);
@@ -36,7 +49,7 @@ function mount(host, url, opt = {}) {
     scene.add(o);
     opt.onProgress && opt.onProgress(1);
   };
-  new GLTFLoader().load(url, onLoad, x => { if (x.total && opt.onProgress) opt.onProgress(Math.min(.99, x.loaded / x.total)); }, () => { const l = host.querySelector('.mload'); if (l) l.textContent = 'Non riesco a caricare il modello 3D.'; });
+  new GLTFLoader().load(url, onLoad, x => { if (!released && x.total && opt.onProgress) opt.onProgress(Math.min(.99, x.loaded / x.total)); }, () => { if (released) return; const l = host.querySelector('.mload'); if (l) l.textContent = 'Non riesco a caricare il modello 3D.'; });
   function resize() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -53,9 +66,21 @@ function mount(host, url, opt = {}) {
   }
   renderer.domElement.addEventListener('pointerdown', e => { if (torch) setLight(e); });
   renderer.domElement.addEventListener('pointermove', e => { if (torch && (e.buttons || e.pointerType === 'mouse')) setLight(e); });
-  new ResizeObserver(resize).observe(host);
+  const observer = window.ResizeObserver && new ResizeObserver(resize);
+  observer?.observe(host);
   return {
-    start() { if (running) return; running = true; resize(); frame(); },
+    dispose() {
+      if (released) return;
+      released = true;
+      this.stop();
+      observer?.disconnect();
+      controls.dispose();
+      release(scene);
+      renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
+    },
+    start() { if (released || running) return; running = true; resize(); frame(); },
     stop() { running = false; cancelAnimationFrame(raf); },
     resize,
     center(x, y, w, h) { cx = x; cy = y; rw = w || 1; rh = h || 1; resize(); },

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlante del tempo · Lezioni di arte</title>
+<link rel="icon" href="/icone/icona.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lez-theme')||''}catch{}</script>
+<link rel="stylesheet" href="/sito.css?v=26f7760c"><link rel="stylesheet" href="atlante.css?v=3ba58139">
+<script src="/dati/lezioni.js?v=a275c8d5"></script><script type="module" src="atlante.js?v=d6c69df8"></script>
+<link rel="stylesheet" href="/editoriale.css?v=fa6ad291">
+<script src="/lezioni/comune/compat.js?v=62178d65"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class='logo' aria-label='Lezioni di arte, pagina iniziale' href='/'><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 24c-1-4-2-7-1-10s0-6 2-8c1-1 3 0 3 2v5c1-4 1-8 3-9s3 1 3 3v6c1-3 2-5 4-5s2 2 1 4l-2 7c-1 3-3 5-6 5z" fill="#b23f1c"/></svg><b>Lezioni di arte</b><i class="firma" aria-hidden="true"></i></a><nav class="tabs" aria-label="Classi"><a data-c='prima' href='/prima/'><i>1ª</i><span>Prima</span></a><a data-c='seconda' href='/seconda/'><i>2ª</i><span>Seconda</span></a><a data-c='terza' href='/terza/'><i>3ª</i><span>Terza</span></a></nav><button class="thb" id="thb" type="button" aria-label="Tema chiaro o scuro" title="Tema chiaro / scuro"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></div></header>
+<div class="wrap sez"><nav class="strumenti" aria-label="Strumenti per la lezione"><a href="/atlante/" aria-current="page">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/studio/#cerca">Cerca nelle slide</a><a href="/studio/#percorsi">Ripassi e laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a></nav></div>
+<main class="wrap">
+<div class="line"><h1>Atlante del tempo</h1>
+<input type="search" id="cerca" aria-label="Cerca per opera, artista, civiltà, luogo o anno" placeholder="Opera, artista, luogo o anno…">
+<button id="filtri" aria-expanded="false" aria-controls="scelte">Filtri</button>
+<button id="mappa" aria-expanded="false" aria-controls="terra">Mappa</button>
+<button id="full">Schermo intero</button></div>
+<section id="scelte" hidden><fieldset id="tipi"><legend>Contenuti</legend></fieldset><fieldset id="aree"><legend>Aree</legend></fieldset><button id="tutti">Ripristina filtri</button></section>
+<div id="risultati" hidden></div>
+<div class="line controls">
+<select id="epoca" aria-label="Scegli un intervallo"><option value="">Vai a un periodo</option>
+<option value="-40000">Tutto l’atlante</option><option value="-39000">Preistoria</option><option value="-3500">Civiltà antiche</option><option value="-600">Età classica</option><option value="400">Medioevo</option><option value="1400">1400–1800</option><option value="1800">Ottocento e oltre</option><option value="1900">Novecento e oggi</option></select>
+<button id="prev" aria-label="Verso il passato">←</button><button id="next" aria-label="Verso il presente">→</button>
+<button id="meno" aria-label="Riduci lo zoom">−</button><button id="piu" aria-label="Aumenta lo zoom">+</button>
+<select id="scala" aria-label="Anni per tacca"><option value="0">Scala</option><option value="5000">5 millenni</option><option value="1000">Millennio</option><option value="100">Secolo</option><option value="10">Decennio</option><option value="1">Anno</option></select>
+<span id="misura"></span></div>
+<div class="line time"><label>Anno <input id="anno" inputmode="numeric" maxlength="5" size="5" value="1436"></label>
+<select id="era" aria-label="Era"><option>a.C.</option><option selected>d.C.</option></select>
+<button id="vai">Vai</button>
+<input id="cursore" type="range" aria-label="Cursore temporale" step="1">
+<output id="quando"></output></div>
+<p id="avviso" role="status">Caricamento delle testimonianze…</p>
+<div id="tavola" tabindex="0" role="region" aria-label="Cronologia. Frecce per il tempo, più e meno per lo zoom."><div id="traccia"></div></div>
+<aside id="terra" hidden><div class="line"><h2>Luoghi</h2><label><input id="sync" type="checkbox" checked> Segui il cursore</label></div>
+<input type="range" id="maptime" aria-label="Anno della mappa"><p id="geonota"></p><div id="geo"></div><div id="luoghi"></div></aside>
+<div class="line generazioni"><h2>Quante generazioni ci separano?</h2><label>Anni per generazione <input type="number" id="media" value="25" min="1" max="120" step="1"></label><output id="distanza"></output></div>
+<section id="scheda"></section>
+<section><h2 id="insieme">Nello stesso periodo</h2><div id="coeve"></div></section>
+<details><summary>Come leggere l’atlante</summary>
+<p>Trascina per spostarti. Usa la rotella, due dita o i tasti + e − per lo zoom. Tocca uno spazio libero per spostare la linea verticale. I gruppi numerati raccolgono riferimenti vicini. Le barre rappresentano gli intervalli, i punti indicano una data. La larghezza delle etichette non rappresenta una durata.</p>
+<p>Tutte le fasce usano gli stessi anni per pixel. Dopo l’1 a.C. viene l’1 d.C. Le date precedute da ≈ sono stime o periodizzazioni convenzionali. Le età preistoriche espresse in anni fa sono arrotondate rispetto al 2000. Le generazioni sono una stima aritmetica rispetto all’anno corrente.</p>
+<p>Le fasce sono raggruppamenti geografici di orientamento. Ogni scheda evidenzia un contesto e può riguardare altri luoghi. Le zone vuote indicano lacune del catalogo. Condividere un’epoca non implica influenze reciproche.</p>
+<p>Per una data usa ad esempio “455 a.C.” oppure “1937”. Per cercare un anno senza schede usa Vai. La ricerca riguarda il catalogo dell’atlante. <a href="/studio/#cerca">Cerca in tutte le slide</a>.</p>
+<a href="gestione.html">Verifica dei dati editoriali</a></details>
+<footer>Un giorno anche noi saremo il passato di qualcuno.</footer>
+</main><script src="/tema.js?v=cee62b40"></script>
+</body></html>

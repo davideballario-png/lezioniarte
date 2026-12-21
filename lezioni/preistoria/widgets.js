@@ -225,7 +225,7 @@ W.simdiff = f => {
 W.frame = (f, m) => {
   f.innerHTML = `<div class="frw"><div class="frl">Carico il laboratorio…<br><a href="${m.src}" target="_blank" rel="noopener">Se non si apre, aprilo in una nuova pagina ↗</a></div><a class="frx" href="${m.src}" target="_blank" rel="noopener">Apri a schermo intero ↗</a></div>`;
   const box = f.querySelector('.frw'); let fr = null;
-  return { enter: () => { if (fr) return; fr = document.createElement('iframe'); fr.src = m.src; fr.title = m.c || 'Laboratorio'; fr.allow = 'fullscreen'; fr.onload = () => box.classList.add('ok'); box.append(fr); } };
+  return { enter: () => { if (fr) return; fr = document.createElement('iframe'); fr.src = m.src; fr.title = m.c || 'Laboratorio'; fr.allow = 'fullscreen'; fr.onload = () => box.classList.add('ok'); box.append(fr); }, leave() { fr?.remove(); fr = null; box.classList.remove('ok'); } };
 };
 /* ---------- video YouTube dentro la slide ---------- */
 W.yt = (f, m) => {
@@ -481,7 +481,7 @@ W.rosa = f => {
   let k = 0, tm = 0;
   const set = i => { k = i; f.querySelectorAll('.rosa figure').forEach((x, j) => x.classList.toggle('on', j === i)); f.querySelector('.msg').textContent = ST[i][2]; };
   const auto = () => { clearTimeout(tm); set(0); tm = setTimeout(() => { set(1); tm = setTimeout(() => set(2), 2600); }, 2600); };
-  f.querySelector('.rosa').addEventListener('click', e => { const x = e.target.closest('figure'); if (x) { clearTimeout(tm); set(+x.dataset.i); } });
+  f.querySelector('.rosa').addEventListener('click', e => { const x = e.target.closest('figure[data-i]'); if (x && ST[+x.dataset.i]) { clearTimeout(tm); set(+x.dataset.i); } });
   f.querySelector('.pl').onclick = auto;
   set(0);
   return { enter: auto, leave: () => clearTimeout(tm) };
@@ -697,20 +697,43 @@ let _mapLoad = null;
 const mapSrc = () => _mapSrc;
 W.mappa = (f, m) => {
   f.classList.add('mpw'); f.innerHTML = '<div class="mpl">Carico la mappa…</div>';
-  let fr = null;
+  let fr = null, active = false;
   const theme = () => { try { const d = fr.contentDocument.documentElement, t = document.documentElement.dataset.theme; if (t) d.dataset.theme = t; else delete d.dataset.theme; } catch (e) {} };
-  const enter = () => { if (fr) { theme(); return; }
-    if (_mapSrc == null) { (_mapLoad = _mapLoad || fetch('mappa.html').then(r => r.text()).then(t => { _mapSrc = t; })).then(enter); return; }
+  const enter = () => { if (!active) return; if (fr) { theme(); return; }
+    if (_mapSrc == null) {
+      _mapLoad ||= fetch('mappa.html').then(r => {
+        if (!r.ok) throw Error(String(r.status));
+        return r.text();
+      }).then(html => { _mapSrc = html; });
+      _mapLoad.then(enter).catch(() => {
+        _mapLoad = null;
+        if (active) f.querySelector('.mpl').textContent = 'Mappa non disponibile. Controlla la connessione e riapri la slide.';
+      });
+      return;
+    }
     fr = document.createElement('iframe'); fr.title = m.c || 'Mappa'; fr.onload = theme;
     fr.srcdoc = mapSrc().replace('<head>', '<head><script>window.__TAB=' + JSON.stringify(m.tab) + ';document.documentElement.classList.add("emb")<\/script><style>.emb .tabs{display:none}.emb .wrap{padding-top:12px}.emb .sub{display:none}.emb h1{font-size:30px}.emb header{margin-bottom:10px}.emb .hint{display:none}</style>').replace('</body>', '<script>{const fit=()=>{const m=document.getElementById(\'map\');if(m)m.style.height=Math.max(300,innerHeight-m.getBoundingClientRect().top-scrollY-14)+\'px\'};fit();addEventListener(\'resize\',fit);addEventListener(\'load\',fit)}<\/script></body>');
     f.append(fr);
     const bt = document.createElement('button'); bt.className = 'wmx'; bt.textContent = '⤢'; bt.title = 'Schermo intero'; bt.setAttribute('aria-label', 'Mappa a schermo intero');
-    bt.onclick = () => { const el = fr.requestFullscreen ? fr : f; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }; f.append(bt); };
-  return { enter };
+    bt.onclick = () => window.apriMedia(fr);
+    f.append(bt);
+  };
+  return {
+    enter() { active = true; enter(); },
+    leave() {
+      active = false;
+      fr?.remove();
+      fr = null;
+      f.querySelector('.wmx')?.remove();
+    }
+  };
 };
 /* ---------- modelli 3D (il visore è in viewer3d.js) ---------- */
 /* il visore 3D (three.js, ~600 KB) si scarica solo quando serve */
-const loadV3D = () => { if (loadV3D.on) return; loadV3D.on = 1; const s = document.createElement('script'); s.type = 'module'; s.src = 'viewer3d.js'; document.head.append(s); };
+const loadV3D = () => { if (loadV3D.on) return; loadV3D.on = 1; const s = document.createElement('script'); s.type = 'module'; s.src = 'viewer3d.js'; s.onerror = () => {
+    loadV3D.on = 0;
+    document.querySelectorAll('.slide.on .mload').forEach(l => l.textContent = 'Visore 3D non disponibile.');
+  }; document.head.append(s); };
 W.model = (f, m) => {
   if (m.pending) { f.innerHTML = `<div class="mpend">${m.pl || 'Qui andrà il modello 3D'}</div>`; const el = f.firstChild;
     const pos = () => { if (!f.dataset.cx) return; const W = f.clientWidth || 1, H = f.clientHeight || 1, rh = +f.dataset.rh * .9, cy = +f.dataset.cy;
@@ -720,12 +743,25 @@ W.model = (f, m) => {
     <div class="wbtns"><button class="btn tor" aria-pressed="false">Torcia</button><button class="btn rst">Rimetti a posto</button></div>
     </div>`;
   const box = f.querySelector('.m3'); let v = null, want = false;
-  const center = () => v && f.dataset.cx && v.center(+f.dataset.cx, +f.dataset.cy, +f.dataset.rw, +f.dataset.rh);
+  const center = () => {
+    if (!v) return;
+    if (f.matches('.fs-host,.fs-alternativa')) v.center(.5, .5, 1, 1);
+    else if (f.dataset.cx) v.center(+f.dataset.cx, +f.dataset.cy, +f.dataset.rw, +f.dataset.rh);
+  };
   const mount = () => { if (v) return; if (!window.V3D) { loadV3D(); return; } v = V3D.mount(box, MODELS[m.model], { pebble: mak, museum: ['willendorf', 'lionman', 'hohlefels'].includes(m.model), onProgress: p => { const l = box.querySelector('.mload'); if (l) l.textContent = p < 1 ? `Carico il modello 3D… ${Math.round(p * 100)}%` : ''; } }); if (want) v.start(); center(); };
   addEventListener('v3d-ready', () => want && mount());
   f.querySelector('.tor').onclick = e => { if (!v) return; const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); box.classList.toggle('torch', on); v.torch(on); };
   f.querySelector('.rst').onclick = () => v && v.reset();
-  return { enter: () => { want = true; mount(); v && v.start(); center(); }, leave: () => { want = false; v && v.stop(); }, resize: () => { center(); v && v.resize(); } };
+  let releaseTimer;
+  return { enter: () => { clearTimeout(releaseTimer); want = true; mount(); v && v.start(); center(); },
+    leave: () => {
+      want = false;
+      v?.stop();
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(() => {
+        if (!want && v?.dispose) { v.dispose(); v = null; }
+      }, 8000);
+    }, resize: () => { center(); v && v.resize(); } };
 };
 }
 

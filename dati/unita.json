@@ -1,0 +1,302 @@
+{
+  "preistoria": {
+    "titolo": "Chauvet. Seguire uno sguardo",
+    "opera": "chauvet-leoni",
+    "pagina": 15,
+    "consegna": "Fai muovere il branco spostando soltanto le teste.",
+    "materiali": "In coppia · Una striscia di carta avana, cinque profili uguali, carboncino e colla.",
+    "tecnica": "Prova più disposizioni prima di incollare. Ciascuno indichi un profilo spostato e mostri dov’era prima.",
+    "tempi": [
+      [
+        "Preparare",
+        15,
+        "Ritagliare cinque teste dalla stessa matrice per ogni coppia. Provare due posizioni con un profilo. Tenere il pannello dei leoni fuori campo."
+      ],
+      [
+        "Fare",
+        30,
+        "Lasciare libere distanza, direzione e sovrapposizioni. Allineare le strisce alla stessa altezza."
+      ],
+      [
+        "Leggere",
+        30,
+        "Guardare in silenzio. Seguire i percorsi degli occhi sulle strisce e poi nel pannello. Aprire il confronto con Ninive."
+      ],
+      [
+        "Ritornare",
+        15,
+        "Rivelare la domanda e raccogliere due verbi diversi per il momento successivo. Chiedere a ciascuno quale dettaglio sostiene il proprio verbo."
+      ]
+    ],
+    "docente": "Osserva se i cambi di posizione producono ritmi diversi. Accogli letture opposte, se motivate. Se i risultati sono uniformi, rivedi il formato. Non chiedere una morale.",
+    "domanda": "Può un’immagine ferma farci aspettare qualcosa che deve ancora accadere?",
+    "invito": "Se il pannello avesse un fotogramma successivo, quale sarebbe? Indica il punto da cui parte la tua previsione.",
+    "alt": "Profili di felini sovrapposti su una parete di roccia.",
+    "guarda": "Indica con il dito dove guarda ogni animale. Quale profilo segui per primo?",
+    "prova": "Il particolare mostra più musi orientati nella stessa direzione. Alcuni profili si sovrappongono. Segui prima la linea del naso e poi quella della schiena.",
+    "fonte": "Nel pannello completo, nella sala di fondo di Chauvet, gli archeologi mettono in relazione gli sguardi dei felini e la fuga dei bisonti verso sinistra. Il particolare qui sopra non comprende l’intera scena.",
+    "lettura": "Spostando lo sguardo da una testa all’altra possiamo percepire un inseguimento. Quale linea ti sembra accelerarlo o rallentarlo?",
+    "limite": "Possiamo descrivere come sono disposte le figure. Da questa disposizione, da sola, non possiamo stabilire a chi fosse destinata la scena o se avesse una funzione rituale.",
+    "idea": "Un’immagine molto antica deve essere semplice.",
+    "fine": "Quale spostamento di una sola testa cambierebbe la tua lettura del branco?",
+    "prima": [
+      "La misura di una mano",
+      "Segui i punti rossi sulla parete. Scegline due e confrontane il bordo con il palmo della tua mano.",
+      "Nel pannello dei punti di Chauvet, il palmo intinto nel pigmento ha lasciato una traccia. Possiamo riconoscere un gesto. Il nome della persona e il motivo del gesto ci sfuggono."
+    ],
+    "dettaglio": [
+      "preistoria",
+      62,
+      0,
+      "Pannello dei punti rossi, Chauvet"
+    ],
+    "connessioni": [
+      [
+        "Italiano",
+        "Scrivi un verbo per ciò che potrebbe accadere subito dopo. Scambialo con un compagno e cerca nell’immagine una prova per il suo verbo."
+      ],
+      [
+        "Matematica",
+        "Immagina una semiretta che parte dall’occhio di ciascun animale e prosegue in direzione del muso. Dove si avvicinano le direzioni? Che cosa cambia se ne inverti una?"
+      ]
+    ],
+    "mondo": [
+      "Giura Svevo · Germania meridionale",
+      "Tra circa 43.000 e 33.000 anni fa",
+      "Nelle grotte del Giura Svevo sono stati trovati animali scolpiti, strumenti musicali e ornamenti. Questo intervallo ampio si sovrappone alle prime fasi documentate a Chauvet.",
+      "Confronta la superficie di una parete con una figura che puoi girare fra le mani. Come cambia il tuo modo di seguire il profilo? La cronologia non dimostra uno scambio fra i gruppi.",
+      "https://whc.unesco.org/en/list/1527/",
+      "Giura Svevo · UNESCO",
+      "uomo-leone"
+    ],
+    "futuro": "Una persona del futuro trova una fila di impronte di scarpe sul pavimento di una scuola. Da che cosa potrebbe dedurre la direzione del cammino? Potrebbe sapere se qualcuno aveva fretta? Disegna una traccia e proponi due storie compatibili.",
+    "confronto": [
+      "sumeri",
+      83,
+      0,
+      "Ninive · rilievo della caccia reale, VII secolo a.C.",
+      "Nel rilievo assiro, un leone si alza sulle zampe posteriori di fronte al sovrano. Chi insegue chi nelle due immagini? Che cosa cambia quando nella scena compare un re?",
+      "Un rilievo di palazzo e una parete di grotta hanno contesti diversi. La funzione della prima scena non spiega la seconda."
+    ],
+    "fonti": [
+      [
+        "Composizione del pannello · Ministère de la Culture",
+        "https://archeologie.culture.gouv.fr/chauvet/fr/les-panneaux-composes"
+      ],
+      [
+        "Datazioni della grotta · Ministère de la Culture",
+        "https://archeologie.culture.gouv.fr/chauvet/fr/les-datations"
+      ],
+      [
+        "Caccia reale a Ninive · British Museum, p. 16",
+        "https://www.britishmuseum.org/sites/default/files/2024-05/Middle_East_Newsletter_Issue_8.pdf#page=16"
+      ]
+    ],
+    "raccolta": "Allineate le strisce. Dove si arresta il branco? Ognuno indichi la testa che ha spostato e mostri dov’era prima.",
+    "immagini": {
+      "sumeri/83/0": "img/s6100_d6a216.webp",
+      "preistoria/62/0": "img/p/p117.webp"
+    }
+  },
+  "egitto": {
+    "titolo": "Nebamun. La vita in una tomba",
+    "opera": "nebamun-palude",
+    "pagina": 16,
+    "consegna": "Prepara il corredo funerario di un oggetto che ha smesso di funzionare.",
+    "materiali": "Individuale · Un vassoio basso di cartone, un’immagine di un oggetto fuori uso, carta colorata, forbici e colla.",
+    "tecnica": "Metti al centro l’immagine scelta. «Corredo» significa l’insieme delle cose che l’accompagnano. Puoi usare un oggetto inventato.",
+    "tempi": [
+      [
+        "Fare",
+        60,
+        "Offrire oggetti comuni disegnati su carta. Lasciare libere le scelte di oggetti vicini, dimensioni e distanze. Spiegare la parola corredo senza mostrare una soluzione. Evitare richieste di ricordi familiari o di perdite."
+      ],
+      [
+        "Leggere",
+        30,
+        "Allineare i vassoi. Sceglierne due con lo stesso oggetto e compagnie diverse. Osservare poi la barca di Nebamun e contare le azioni. Rivelare il luogo di provenienza solo dopo questo inventario."
+      ],
+      [
+        "Ritornare",
+        30,
+        "Affiancare il banchetto di Paestum. Separare le azioni visibili dalle informazioni sul contesto. Mostrare la domanda e passare dai nomi degli oggetti ai verbi."
+      ]
+    ],
+    "docente": "Il possibile nucleo è la continuità del vivere. Valuta il rapporto leggibile tra oggetto e corredo. Conservare un’abitudine e immaginare un’altra vita sono decisioni diverse, entrambe ammissibili. Non sollecitare confessioni personali.",
+    "domanda": "Perché mettere così tanta vita nel luogo destinato a un morto?",
+    "invito": "Scegli un’azione nella pittura. Quale particolare ti fa pensare a un ricordo? Quale a qualcosa che si desiderava continuasse?",
+    "alt": "Barca fra papiri, figure umane, uccelli e pesci.",
+    "guarda": "Conta le azioni. Trova un pesce, un gatto e un uccello. Che cosa fa ognuno?",
+    "prova": "Sotto la barca ci sono pesci, fra le piante volano uccelli e un gatto ne afferra alcuni. La figura più grande è in piedi. Che cosa tiene nelle mani?",
+    "fonte": "Il British Museum identifica l’uomo come Nebamun. Il frammento dipinto, da Tebe, proviene dalla sua cappella funeraria e risale al 1350 a.C. circa. L’inventario è EA37977.",
+    "lettura": "La scena potrebbe evocare un’attività che si desiderava ricordare o far continuare. Che cosa cambia nella tua ipotesi dopo aver scoperto il luogo in cui era dipinta?",
+    "limite": "Un’immagine scelta per la cappella di una persona non descrive la quotidianità di tutti gli Egizi. Non possiamo conoscere le emozioni di ciascuna figura dal gesto dipinto.",
+    "idea": "Dentro una tomba si parla solo della morte.",
+    "fine": "Che cosa suggerisce la scena senza la didascalia? Quale parte della tua risposta dipende dalla fonte?",
+    "prima": [
+      "Una figura sotto il braccio",
+      "Cerca la figura più piccola sulla barca. Segui la direzione del braccio. Che cosa riesci a distinguere fra le sue mani?",
+      "Le note del museo la identificano come la figlia di Nebamun. Prima dell’identificazione possiamo descriverne la posizione. Possiamo davvero sapere come si sentiva?"
+    ],
+    "connessioni": [
+      [
+        "Italiano",
+        "Trasforma in verbi i nomi delle cose che hai collocato sul vassoio. Prova due verbi per uno stesso oggetto. Quale relazione visiva sostiene ciascuno?"
+      ],
+      [
+        "Scienze",
+        "Separa gli esseri viventi dipinti in base all’ambiente in cui compaiono. Quali elementi ti fanno riconoscere una zona umida? Che cosa dovresti verificare prima di usare la pittura come inventario delle specie?"
+      ]
+    ],
+    "mondo": [
+      "Micene e Tirinto · Mediterraneo orientale",
+      "XV–XII secolo a.C.",
+      "Intorno al 1350 a.C., durante la fase di sviluppo dei centri micenei, in Egitto si dipingeva la cappella di Nebamun. A Micene si conservano anche tombe monumentali.",
+      "Che cosa ti dice una struttura di pietra che un frammento dipinto non può dirti? E viceversa? Non dedurre credenze comuni dalla presenza di una sepoltura.",
+      "https://whc.unesco.org/en/list/941/",
+      "Micene e Tirinto · UNESCO"
+    ],
+    "futuro": "Immagina che nel 3026 restino un caricatore e una custodia vuota. Che cosa potrebbero capire della giornata di chi li usava? Scegli un oggetto da affiancare ai due e spiega quale equivoco potrebbe evitare.",
+    "confronto": [
+      "arte-greca",
+      2,
+      0,
+      "Paestum · banchetto dalla Tomba del Tuffatore, V secolo a.C.",
+      "Individua chi beve, chi suona e chi si volta. Come si dispongono i corpi rispetto a quelli sulla barca?",
+      "Entrambe le scene provengono da contesti funerari. Sono separate da molti secoli e appartengono a culture diverse. Una somiglianza visiva non dimostra la stessa idea dell’aldilà."
+    ],
+    "fonti": [
+      [
+        "Nebamun · British Museum, scheda 2, p. 3",
+        "https://www.britishmuseum.org/sites/default/files/2025-08/Nebamun_tomb_paintings_teacher_notes.pdf#page=3"
+      ],
+      [
+        "Tomba del Tuffatore · Parchi archeologici di Paestum e Velia",
+        "https://parchipaestumvelia.cultura.gov.it/scopri-i-parchi/museo-e-depositi-di-paestum/"
+      ],
+      [
+        "Riproduzione in pubblico dominio · Wikimedia Commons",
+        "https://commons.wikimedia.org/wiki/File:Tomb_of_Nebamun.jpg"
+      ]
+    ],
+    "raccolta": "Accostate due vassoi in cui lo stesso oggetto ha ricevuto compagnie diverse. A che cosa serviranno quelle cose?",
+    "immagini": {
+      "arte-greca/2/0": "img/s185_1.webp"
+    }
+  },
+  "arte-greca": {
+    "titolo": "Grecia. Di che colore è il tempo?",
+    "opera": "kore-peplo",
+    "pagina": 17,
+    "consegna": "Completa il colore della figura lasciando intatte le tracce che trovi.",
+    "materiali": "Individuale · Sagoma con tre segni, carta da lucido, matite colorate o pennarelli, nastro adesivo.",
+    "tecnica": "Fissa il lucido sopra il foglio e lavora sul lucido. La sagoma è una simulazione inventata per il laboratorio. Puoi lasciare zone irrisolte.",
+    "tempi": [
+      [
+        "Preparare",
+        15,
+        "Mostrare una figura oggi chiara e raccogliere due ipotesi. Distribuire a tutti la stessa sagoma simulata. Tenere da parte le ricostruzioni e le schede museali."
+      ],
+      [
+        "Fare",
+        30,
+        "Fissare il lucido. Lasciare che ciascuno decida quali zone completare. Sollevare il foglio per distinguere i segni iniziali dalle aggiunte."
+      ],
+      [
+        "Leggere",
+        30,
+        "Riunire tre esiti diversi compatibili con le stesse tracce. Chiedere quale prova permetterebbe di scegliere. Consultare la Kore del peplo, poi Chroma e i pigmenti delle figure Qin."
+      ],
+      [
+        "Discutere",
+        15,
+        "Mostrare la domanda. Preparare un campione di carta in parte coperto da osservare nelle prossime settimane."
+      ]
+    ],
+    "docente": "Valuta se ogni alunno sa separare il segno trovato da quello aggiunto. Se le soluzioni coincidono, rendi le tracce più ambigue. La somiglianza con una ricostruzione incontrata dopo non determina il voto.",
+    "domanda": "Quando diciamo che una statua è più bella bianca, quanto conta il fatto di averla sempre vista così?",
+    "invito": "Distingui una tua preferenza da un’affermazione sull’aspetto antico. Che cosa occorrerebbe per controllare la seconda?",
+    "apertura": [
+      "arte-greca",
+      48,
+      0,
+      "Una kore nella lezione di arte greca · particolare"
+    ],
+    "alt": "Volto di una scultura con i capelli raccolti in ciocche.",
+    "guarda": "Osserva capelli e occhi. Formula due ipotesi su come la figura poteva apparire appena finita.",
+    "prova": "Guarda le zone rossastre fra le ciocche nella seconda fotografia. Il colore visibile oggi è un indizio. Dalla sola foto non sappiamo quale strato stiamo osservando.",
+    "fonte": "Un caso documentato è la Kore del peplo, Acr. 679, ad Atene, circa 530 a.C. Il Museo dell’Acropoli spiega che il rosso oggi visibile sui capelli era una preparazione per uno strato bruno. Le analisi indicano anche blu e verde sulla cintura.",
+    "lettura": "Su una sagoma identica, tre tracce possono suggerire soluzioni diverse. Confronta la ricostruzione moderna con le evidenze descritte dalla fonte. Quali parti richiedono un’ipotesi?",
+    "limite": "Le foto didattiche mostrano esempi distinti. Non sono una sequenza prima e dopo dello stesso reperto. Le tracce su una statua non autorizzano a estendere la stessa tavolozza a tutte.",
+    "idea": "Gli scultori greci volevano che il marmo restasse interamente bianco.",
+    "fine": "Quale affermazione sul colore puoi difendere con una prova? Quale preferisci lasciare aperta?",
+    "prima": [
+      "Due piccoli fori sulle spalle",
+      "Segui il bordo della veste sulla scheda della Kore del peplo. Come si poteva tenere in posizione il tessuto?",
+      "Il Museo dell’Acropoli descrive i fori per i perni di bronzo delle fibule. Un gesto quotidiano come fermare una veste lascia indizi nella pietra. La dedica di una statua ha però un contesto diverso dal vestirsi ogni mattina."
+    ],
+    "dettaglio": [
+      "arte-greca",
+      50,
+      1,
+      "Esempio didattico · dettaglio di una kore. Identificazione da verificare."
+    ],
+    "ricostruzione": [
+      "arte-greca",
+      51,
+      1,
+      "Ricostruzione moderna a colori · esempio distinto, attribuzione da verificare."
+    ],
+    "connessioni": [
+      [
+        "Scienze",
+        "Copri metà di una carta colorata e lasciala vicino a una finestra. Annota la data. Dopo alcune settimane confronta le metà nella stessa luce. Un eventuale cambiamento riguarda questa carta. Per conoscere la statua bisogna analizzare la statua."
+      ],
+      [
+        "Tecnologia",
+        "Solleva il lucido e descrivi ciò che rimane. Che cosa perderesti se disegnassi direttamente sulla sagoma? Spiega perché conservare separati documento e integrazione rende controllabile una proposta."
+      ]
+    ],
+    "mondo": [
+      "Pasargade · attuale Iran",
+      "VI secolo a.C.",
+      "Nel secolo della Kore del peplo, Ciro II fondò Pasargade, prima capitale dinastica achemenide. Il sito comprende palazzi, giardini e il monumento funerario attribuito a Ciro.",
+      "Confronta il gesto di collocare una figura in un santuario con quello di organizzare un complesso reale. Chi poteva vedere ciascuna testimonianza? La vicinanza nel tempo non dimostra influenze.",
+      "https://whc.unesco.org/en/list/1106/",
+      "Pasargade · UNESCO"
+    ],
+    "futuro": "Nel 3026 qualcuno trova la maglia sbiadita di una squadra. Dove cercheresti tracce del colore iniziale? Indica una prova che potrebbe farti cambiare ricostruzione.",
+    "confronto": [
+      "arte-greca",
+      51,
+      1,
+      "Ricostruzione moderna di una kore · proposta cromatica",
+      "Nella documentazione di Xi’an cerca le tracce di colore sulle figure in terracotta. Sembrano distribuite nello stesso modo su abiti e volti?",
+      "I guerrieri Qin, intorno al 210 a.C., appartengono a un altro periodo. Marmo e terracotta hanno storie conservative diverse. Usa la fotografia di scavo indicata nella fonte per il confronto."
+    ],
+    "fonti": [
+      [
+        "Kore del peplo, Acr. 679 · Museo dell’Acropoli",
+        "https://www.theacropolismuseum.gr/en/statue-kore-peplos-kore"
+      ],
+      [
+        "Chroma · guida del Metropolitan Museum of Art",
+        "https://www.metmuseum.org/it/exhibitions/chroma/visiting-guide"
+      ],
+      [
+        "Guerrieri Qin · fotografie di scavo, Smarthistory",
+        "https://smarthistory.org/the-terracotta-warriors/"
+      ],
+      [
+        "Pigmenti delle terracotte Qin · TU München, p. 84",
+        "https://www.arc.ed.tum.de/fileadmin/w00cgv/rkk/media_rkk/downloads/JB_2001_02.pdf#page=84"
+      ]
+    ],
+    "raccolta": "Riunite tre soluzioni diverse compatibili con le stesse tracce. Quale informazione aiuterebbe a scegliere fra le tre?",
+    "immagini": {
+      "arte-greca/48/0": "img/s233_1.webp",
+      "arte-greca/51/1": "img/s236_2.webp",
+      "arte-greca/50/1": "img/s235_2.webp"
+    }
+  }
+}

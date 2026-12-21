@@ -5,7 +5,7 @@ const I = f => f || '';
 const deck = $('#deck'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ratio = m => m.r || R[m.f] || 1.5;
-const capHTML = c => { const m = /(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
+const capHTML = c => { if (!c || !c.trim()) return ''; const m = /(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
 
 /* ---------- costruzione delle slide ---------- */
 function fig(m, i, k) {
@@ -15,15 +15,7 @@ function fig(m, i, k) {
   return `<figure class="m zo${m.pa ? ' paper' : ''}${m.fw ? ' hasdk' : ''}" data-s="${i}" data-k="${k}" style="--d:${k}"><img src="${I(m.f)}" alt="${esc(m.c)}" ${i > 2 ? 'loading="lazy"' : ''} decoding="async">${alt}${xm}</figure>`;
 }
 /* ---------- immagini: si scaricano solo quelle della slide corrente e delle vicine ---------- */
-const _ih = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
-const lazyOn = () => Object.defineProperty(Element.prototype, 'innerHTML', { configurable: true, enumerable: _ih.enumerable, get: _ih.get,
-  set(v) { _ih.set.call(this, String(v).replace(/(<img\b[^>]*?)\ssrc=/g, '$1 data-src=')); } });
-const warmImg = im => { im.loading = 'eager'; im.src = im.dataset.src; im.removeAttribute('data-src'); };
-const lazyOff = () => { Object.defineProperty(Element.prototype, 'innerHTML', _ih);
-  document.querySelectorAll('img[data-src]').forEach(im => { if (!im.closest('.slide')) warmImg(im); }); };
-const warm = n => [n, n + 1, n - 1, n + 2].forEach(j => secs[j] && secs[j].querySelectorAll('img[data-src]').forEach(warmImg));
-lazyOn(); setTimeout(lazyOff);
-deck.innerHTML = S.map((s, i) => {
+deck.innerHTML = Lettore.differisci(S.map((s, i) => {
   if (s.sec) return `<section class="slide cover sec" id="s${i}">${s.m[0] ? `<img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}" loading="lazy">` : ''}<div class="veil"></div>
    <div class="ct"><p class="kick">Capitolo ${s.ch + 1}</p><h1 style="font-size:min(12.5vw,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .7)).toFixed(2)}vw,210px)">${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1><p>${s.p}</p>
    ${s.m[0] && s.m[0].c ? `<button class="chip" data-open="0">${esc(s.m[0].c)}</button>` : ''}</div></section>`;
@@ -32,74 +24,33 @@ deck.innerHTML = S.map((s, i) => {
    ${s.chip ? `<button class="chip" data-open="0">${esc(s.chip)}</button>` : ''}</div></section>`;
   if (!s.m.length) return `<section class="slide tonly" id="s${i}"><div class="txt">${s.h ? `<h2>${esc(s.h)}</h2>` : ''}<p>${s.p || ''}</p></div></section>`;
   return `<section class="slide" id="s${i}"><div class="media">${s.m.map((m, k) => fig(m, i, k)).join('')}</div><ul class="caps"></ul></section>`;
-}).join('');
+}).join(''));
 const secs = [...deck.children];
 const cellOf = f => { if (f.parentNode.classList.contains('cell')) return f.parentNode;
   const c = document.createElement('div'); c.className = 'cell'; f.replaceWith(c); c.append(f);
   const p = document.createElement('p'); p.className = 'fc'; c.append(p); return c; };
 
 /* widget */
-const apis = {};
-secs.forEach((sec, i) => sec.querySelectorAll('.m.w').forEach(f => {
-  const m = S[i].m[+f.dataset.k];
-  apis[i + '-' + f.dataset.k] = W[m.w] ? W[m.w](f, m) : {};
-}));
-const wcall = (i, fn) => S[i].m.forEach((m, k) => { const a = apis[i + '-' + k]; a && a[fn] && a[fn](); });
-lazyOff();
+const warm = Lettore.immagini(secs);
+const wcall = Lettore.widgets(secs, S, (f, m) => W[m.w]?.(f, m));
+let ingresso;
+
 
 /* ---------- impaginazione: tutte le immagini alla stessa altezza per riga ---------- */
-function fit(rs, Wd, Ht, g, wt, ch = 0) {
-  const n = rs.length; let best = null;
-  for (let k = 1; k <= n; k++) {
-    const rows = []; let a = 0;
-    for (let r = 0; r < k; r++) { const c = Math.ceil((n - a) / (k - r)); rows.push(rs.slice(a, a + c).map((x, j) => a + j)); a += c; }
-    const hs = rows.map(row => (Wd - g * (row.length - 1)) / row.reduce((t, j) => t + rs[j], 0));
-    const tot = hs.reduce((t, h) => t + h, 0), s = Math.min(1, (Ht - g * (k - 1) - ch * k) / tot);
-    const area = rows.reduce((t, row, ri) => t + row.reduce((u, j) => u + (hs[ri] * s) ** 2 * rs[j] * (wt ? wt[j] : 1), 0), 0) * (1 - .04 * (k - 1));
-    if (!best || area > best.area) best = { area, rows, h: hs.map(h => h * s * .97) }; /* 97%: immagini più grandi, meno spazio vuoto */
-  }
-  return best;
-}
-/* testo (tasto T): si inserisce nell'impaginazione, a lato o in una fascia, scegliendo lo spazio migliore */
-function placeText(i, bg) {
-  const sec = secs[i], tp = $('#tp');
-  ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'].forEach(k => sec.style[k] = '');
-  ['top', 'right', 'bottom', 'left', 'width', 'height'].forEach(k => tp.style[k] = '');
-  tp.className = '';
-  if (!document.body.classList.contains('tpo') || innerWidth < 700) return null;
-  const W = innerWidth, H = innerHeight, px = Math.max(W * .035, 22), pt = 54, pb = 50, gp = 26;
-  const ws = Math.max(300, Math.min(420, W * .26)), hb = Math.max(190, Math.min(330, H * .3));
-  const s = S[i], ms = s.m.filter(m => !m.bg), rs = ms.map(ratio), fill = ms.some(m => m.fill);
-  const W0 = W - 2 * px, H0 = H - pt - pb - 34, g = 18, wt = ms.map(m => m.w ? 2.5 : 1);
-  const opts = bg ? ['l'] : ['r', 'b', 'l', 't'], pref = ['r', 'b', 'l', 't'][i % 4];
-  /* opzioni che lasciano alle immagini almeno il 60% dello spazio migliore; tra queste si gira a rotazione */
-  const sc = opts.map(o => { const side = o === 'r' || o === 'l', w = side ? W0 - ws - gp : W0, h = side ? H0 : H0 - hb - gp;
-    return !ms.length ? 1 : fill ? Math.min(w, h * 1.7) * Math.min(h, w / 1.7) : fit(rs, w, h, g, wt, 30).area; });
-  const mx = Math.max(...sc), rot = ['r', 'b', 'l', 't'], st = i % 4;
-  const best = { o: bg ? 'l' : rot.map((_, k) => rot[(st + k) % 4]).find(o => sc[opts.indexOf(o)] >= mx * .6) };
-  const o = (s.cover || s.sec) ? 'r' : best.o, edge = o === 'r' ? 'right' : o === 'l' ? 'left' : o === 'b' ? 'bottom' : 'top';
-  tp.className = (o === 'r' || o === 'l' ? 'side ' : 'band ') + 'e-' + o + ((s.cover || s.sec) ? ' over' : '');
-  if (o === 'r' || o === 'l') {
-    sec.style['padding' + (o === 'r' ? 'Right' : 'Left')] = (px + ws + gp) + 'px';
-    tp.style[edge] = px + 'px'; tp.style.top = pt + 'px'; tp.style.bottom = (pb + 6) + 'px'; tp.style.width = ws + 'px';
-  } else {
-    sec.style['padding' + (o === 'b' ? 'Bottom' : 'Top')] = ((o === 'b' ? pb : pt) + hb + gp) + 'px';
-    tp.style[edge] = (o === 'b' ? pb + 4 : pt) + 'px'; tp.style.left = tp.style.right = px + 'px'; tp.style.height = hb + 'px';
-  }
-  const fr = o === 'r' ? (px + ws + gp) / W : px / W, fl = o === 'l' ? (px + ws + gp) / W : px / W;
-  return { o, fl, fr };
-}
+const fit = Lettore.fitRows;
 function lay(i) {
-  const sec = secs[i], s = S[i]; if (s.cover || s.sec || !s.m.length) { placeText(i, false); return; }
+  Lettore.layout(S[i], secs[i], ratio, () => disponiMedia(i), i === cur);
+}
+function disponiMedia(i) {
+  const sec = secs[i], s = S[i]; if (s.cover || s.sec || !s.m.length) return;
   const media = sec.querySelector('.media'), fk = k => sec.querySelector(`.m[data-k="${k}"]`);
   const g = Math.max(14, Math.min(28, innerWidth * .016)), narrow = innerWidth < 600;
   /* modello 3D come sfondo della slide */
   const bgk = s.m.findIndex(m => m.bg), others = s.m.length > 1;
   sec.classList.toggle('bgs', bgk >= 0); sec.classList.toggle('hasbg', bgk >= 0 && others); sec.classList.toggle('midbg', !!s.mid && !narrow);
-  const mode = placeText(i, bgk >= 0);
   if (bgk >= 0) {
     const bf = fk(bgk); if (bf.parentNode !== sec) sec.prepend(bf); bf.classList.add('bgw');
-    const fl = mode ? mode.fl : 0, fr = mode ? mode.fr : 0;
+    const fl = 0, fr = 0;
     const x0 = others && !narrow ? fl + .44 * (1 - fl - fr) : fl, x1 = 1 - fr;
     bf.dataset.cx = (x0 + x1) / 2; bf.dataset.rw = x1 - x0;
     bf.dataset.cy = others && narrow ? .76 : .47; bf.dataset.rh = others && narrow ? .48 : .86;
@@ -112,6 +63,8 @@ function lay(i) {
   const list = narrow && idx.length > 1;
   sec.classList.toggle('listcaps', list);
   figs.forEach((f, j) => { let t = f.querySelector('.num'); if (list) { if (!t) { t = document.createElement('span'); t.className = 'num'; f.append(t); } t.textContent = j + 1; } else if (t) t.remove(); });
+  if (!list && sec.querySelector('.caps')?.childElementCount && bgk < 0) caps(i, [], false);
+  if (window.impaginaTavola?.(media, cells, figs, rs, s)) return;
   let rows = [], hs = [], ch = list ? 0 : 34, colW = 0;
   const col = s.col && !narrow && !fill && wi.length === 1 && figs.length > 1;
   if (list) caps(i, [], bgk >= 0);
@@ -200,38 +153,32 @@ st.textContent = '.num{position:absolute;left:6px;top:6px;min-width:24px;height:
 document.head.append(st);
 
 /* ---------- navigazione: dissolvenza rapida al bianco ---------- */
-let cur = -1, busy = false, queued = null;
+let cur = -1;
 const fade = $('#fade');
 function show(n) {
+  clearTimeout(ingresso);
   warm(n);
   const a = secs[cur], b = secs[n];
   if (cur >= 0) wcall(cur, 'leave');
   if (a) a.classList.remove('on', 'in');
-  b.classList.add('on'); b.classList.remove('in'); lay(n); void b.offsetWidth; b.classList.add('in');
   cur = n;
+  b.classList.add('on', 'in');
+  wcall(n, 'init');
+  renderT();
+  lay(n);
   document.body.classList.toggle('dk', !!(S[n].cover || S[n].sec));
   $('#prog').style.width = (n / (S.length - 1) * 100) + '%';
   $('#cnt').textContent = (n + 1) + ' / ' + S.length;
   $('#prev').disabled = n === 0;
   $('#nextlab').textContent = n === S.length - 1 ? 'Fine' : n === 0 ? 'Inizia' : 'Avanti';
   try { history.replaceState(null, '', '#slide-' + (n + 1)); } catch (e) {}
-  renderT(); renderLib(n);
-  setTimeout(() => cur === n && wcall(n, 'enter'), rm ? 0 : 300);
+  renderLib(n);
+  ingresso = setTimeout(() => cur === n && wcall(n, 'enter'), 180);
 }
-function go(n) {
-  n = Math.max(0, Math.min(S.length - 1, n)); if (n === cur) return;
-  if (cur < 0 || rm) { show(n); return; }
-  if (busy) { queued = n; return; }
-  busy = true;
-  fade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 80, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
-    show(queued != null ? queued : n); queued = null;
-    fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
-      busy = false; if (queued != null) { const q = queued; queued = null; go(q); }
-    };
-  };
-}
-const tgt = () => queued != null ? queued : cur;
-const next = () => go(tgt() + 1), prev = () => go(tgt() - 1);
+const {go, next, prev} = Lettore.create({
+  surface: deck, fade, count: S.length, current: () => cur, show,
+  resize() { lay(cur); if (!$('#zoom').hidden) sizeZoom(); }
+});
 window.goSlide = go;
 /* ---------- pagina del libro di testo ---------- */
 const imgSrc = n => I(n);
@@ -256,7 +203,7 @@ if (!LANGS.some(l => l[0] === lang)) lang = 'it';
 $('#tl').hidden = LANGS.length < 2;
 $('#tl').innerHTML = LANGS.map(([k, n]) => `<button data-l="${k}" lang="${k}">${n}</button>`).join('');
 /* le traduzioni (tr.js) si scaricano solo quando si apre il pannello T */
-const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.createElement('script'); s.src = 'tr.js'; s.onload = () => { window.TR_OK = 1; renderT(); }; document.head.append(s); };
+const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.createElement('script'); s.src = 'tr.js'; s.onerror = () => { loadTR.on = 0; Lettore.avviso($('#tp'), 'Traduzione non disponibile. Riprova cambiando lingua.'); }; s.onload = () => { window.TR_OK = 1; renderT(); if (cur >= 0) lay(cur); }; document.head.append(s); };
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
   if (lang !== 'it') loadTR();
@@ -265,36 +212,28 @@ function renderT() {
   box.innerHTML = `<div class="hd"><p class="kick">${CH[s.ch]} · ${cur + 1}</p><h2>${t[0]}</h2></div>${String(t[1]).split('\n').map(x => `<p>${x}</p>`).join('')}`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
-$('#tb').onclick = () => { const p = $('#tp'); p.hidden = !p.hidden; $('#tb').setAttribute('aria-pressed', !p.hidden); document.body.classList.toggle('tpo', !p.hidden); if (cur >= 0) lay(cur); renderT(); };
-$('#tl').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('prei-lang', lang); } catch (x) {} renderT(); });
+$('#tb').onclick = () => { const p = $('#tp'); p.hidden = !p.hidden; $('#tb').setAttribute('aria-pressed', !p.hidden); document.body.classList.toggle('tpo', !p.hidden); renderT(); if (cur >= 0) lay(cur); };
+$('#tl').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('prei-lang', lang); } catch (x) {} renderT(); if (cur >= 0) lay(cur); });
 $('#tx').addEventListener('click', e => e.stopPropagation());
 
 $('#next').onclick = next; $('#prev').onclick = prev;
 
-let swiped = false, p0 = null;
-deck.addEventListener('pointerdown', e => { p0 = e.target.closest('.w,button,input') ? null : { x: e.clientX, y: e.clientY }; });
-deck.addEventListener('pointerup', e => {
-  if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null;
-  if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.3) { swiped = true; dy < 0 ? next() : prev(); }
-  else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; dx < 0 ? next() : prev(); }
-});
 deck.addEventListener('click', e => {
-  if (swiped) { swiped = false; return; }
+  if (e.target.closest(".w,iframe,video,canvas") && !e.target.closest("[data-open]")) return;
   const o = e.target.closest('[data-open]'); if (o) { openZoom(cur, +o.dataset.open); return; }
   const f = e.target.closest('.m.zo'); if (f) { openZoom(+f.dataset.s, +f.dataset.k); return; }
   if (e.target.closest('.w,button,a,input')) return;
-  e.clientY > innerHeight / 2 ? next() : prev();
+  if (e.pointerType === 'mouse') e.clientY > innerHeight / 2 ? next() : prev();
 });
 addEventListener('keydown', e => {
   if (!$('#zoom').hidden) { if (e.key === 'Escape') closeZoom(); return; }
-  if (!$('#idx').hidden) { if (e.key === 'Escape') $('#idx').hidden = true; return; }
+  if (!$('#idx').hidden) { if (e.key === 'Escape') $('#idxb').click(); return; }
   if (e.key === 'Escape' && !$('#tp').hidden) { $('#tb').click(); return; }
   if ((e.key === 't' || e.key === 'T') && !(e.target.closest && e.target.closest('input'))) { $('#tb').click(); return; }
   if (e.target.closest && e.target.closest('input')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
   if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
 });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { lay(cur); if (!$('#zoom').hidden) sizeZoom(); }, 80); });
 addEventListener('hashchange', () => { const m = /^#slide-(\d+)$/.exec(location.hash); if (m) go(+m[1] - 1); });
 
 /* ---------- zoom con punti da toccare ---------- */
@@ -359,10 +298,13 @@ $('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.targ
 /* ---------- indice ---------- */
 const thImg = src => { const t = /^img\/[^?#'"]+\.\w+$/.test(src) && !/^img\/th\//.test(src) ? 'img/th/' + src.slice(4).replace(/\.\w+$/, '.webp') : '';
   return t ? `<img src="${t}" data-o="${src}" onerror="this.onerror=null;this.src=this.dataset.o" alt="" loading="lazy">` : `<img src="${src}" alt="" loading="lazy">`; };
-$('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
+function preparaIndice() {
+  if ($('#idxin').childElementCount) return;
+  $('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
   const im = s.m.find(m => m.f) || {};
   return `<button data-go="${i}">${im.f ? thImg(I(im.f)) : `<div class="noimg">${esc(s.p || '').slice(0, 60)}</div>`}<em class="ixn">${i + 1}</em><span>${esc(s.h) || '&nbsp;'}</span></button>`;
 })()).join('')}</div>`).join('');
+}
 /* ---------- tema chiaro / scuro ---------- */
 const THEMES = [['', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']];
 let theme = ''; try { theme = localStorage.getItem('prei-theme') || ''; } catch (e) {}
@@ -375,7 +317,7 @@ function setTheme(t) {
 $('#idx').insertAdjacentHTML('afterbegin', `<div class="themes"><span>Tema</span><div id="themes">${THEMES.map(([k, n]) => `<button data-t="${k}">${n}</button>`).join('')}</div></div>`);
 $('#themes').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { e.stopPropagation(); setTheme(b.dataset.t); } });
 if (theme) setTheme(theme); else document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === ''));
-$('#idxb').onclick = e => { e.stopPropagation(); const x = $('#idx'); x.hidden = !x.hidden; $('#idxb').textContent = x.hidden ? 'Indice' : 'Chiudi'; };
+$('#idxb').onclick = e => { e.stopPropagation(); const x = $('#idx'); if (x.hidden) preparaIndice(); x.hidden = !x.hidden; $('#idxb').textContent = x.hidden ? 'Indice' : 'Chiudi'; };
 $('#idx').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { $('#idx').hidden = true; $('#idxb').textContent = 'Indice'; go(+b.dataset.go); } });
 
 const m0 = /^#slide-(\d+)$/.exec(location.hash);

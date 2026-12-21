@@ -142,7 +142,7 @@
     };
     var cnt = $('cnt');
     if (cnt) new MutationObserver(sync).observe(cnt, { childList: true, characterData: true, subtree: true });
-    sync(); setInterval(sync, 500);
+    sync();
 
     /* indice nello stile della Preistoria */
     var thumb = function (s) {

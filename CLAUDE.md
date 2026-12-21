@@ -1,0 +1,60 @@
+# LezioniArte
+
+LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di primo grado. Il docente spiega in piedi a destra della LIM. La classe deve poter osservare le opere anche da lontano. Comunica con il docente in italiano.
+
+## Continuità tra Claude Code e Codex
+
+- All'inizio di ogni sessione leggi `REGISTRO.md` nella radice del progetto. Consulta l'ultima pubblicazione confermata e le voci recenti pertinenti. Confrontale con i file locali e la richiesta attuale del docente.
+- Prima di concludere ogni intervento significativo, anche se parziale o bloccato, rileggi il registro e aggiungi una voce in cima alla cronologia. Conserva le voci degli altri collaboratori. Le semplici risposte informative non richiedono una voce.
+- Indica data, autore, obiettivo, file o lezioni coinvolte, risultato, prove effettivamente svolte, problemi aperti e prossimo passo utile. Distingui sempre le modifiche locali da quelle pubblicate.
+- Solo dopo conferma di Netlify aggiorna anche la sezione «Ultima pubblicazione confermata» con data, ID, URL e risultato dei controlli online. Una richiesta di modifica non autorizza la pubblicazione.
+- Mantieni le regole stabili nei file di istruzioni e lo stato del lavoro nel registro. Scrivi in italiano, in modo sintetico. Evita credenziali, dati personali e trascrizioni delle chat. Se non puoi aggiornare il registro, avvisa il docente.
+
+## Riprendere il lavoro
+
+- Parti dalla radice del progetto. Leggi la richiesta corrente e controlla `git status --short` e `git diff` prima di intervenire. Esamina anche i file nuovi pertinenti, che possono essere esclusi dal diff.
+- Conserva il lavoro locale, incluse le modifiche di Codex e di altre sessioni. Se un file cambia mentre lavori, rileggilo prima di salvarlo.
+- Per una singola lezione limita le modifiche a quella lezione. Per richieste comuni alle presentazioni parti dal lettore condiviso. Mantieni i componenti già funzionanti.
+- Consulta `ROADMAP.md` per il contesto. Segui la richiesta attuale del docente per decidere quali interventi eseguire.
+
+## Dove intervenire
+
+- `index.html`, `sito.css`, `sito.js` ed `editoriale.css` gestiscono la home e lo stile del sito. Le sezioni delle classi sono in `prima/`, `seconda/` e `terza/`.
+- `dati/` contiene i dati delle lezioni, del catalogo, dell’indice e dei percorsi.
+- In `lezioni/comune/` controlla `lim.css` e `lim.js` per layout e barra laterale, `lettore.js` per navigazione e contenuti interattivi, `ingrandisci.js` per lo schermo intero, `comandi.js` e `domande.js` per i relativi comandi.
+- In `lezioni/<lezione>/` verifica come la singola presentazione carica dati e widget. Alcune lezioni, come i Sumeri, includono codice e dati direttamente in `index.html`. Evita di riformattare interi file con risorse incorporate.
+
+## Criteri grafici e didattici
+
+- Conserva i temi chiaro e scuro, la tipografia e lo stile essenziale di un catalogo d’arte. Sulla LIM la home deve permettere di scegliere le sezioni senza scorrere verso il basso.
+- Mantieni le copertine a tutta finestra e il pulsante Home in alto a sinistra. Mostra sempre i dipinti per intero. Puoi ritagliare foto e mappe quando i dettagli utili alla lezione restano visibili.
+- Offri due viste per slide. Il tasto T passa dalle sole immagini alle immagini con testo e viceversa. Il testo è un elemento della composizione, senza bordo né sfondo. Allinea immagini, mappe, testo e didascalie entro un rettangolo ideale centrato. Le didascalie sono più piccole della spiegazione.
+- Conserva la breve dissolvenza tra slide e il movimento morbido delle immagini quando cambia la disposizione. Rispetta le preferenze di movimento ridotto. Evita scorrimenti e spostamenti inutili.
+- Mantieni traduzioni, scritture da destra a sinistra, domande, mappe apribili e richiudibili, rimandi al libro e strumenti interattivi.
+
+## Comandi e modelli 3D
+
+- Sul lato destro mantieni, in ordine, indietro, avanti, testo, domande se disponibili, cambio tema e schermo intero. Usa frecce orizzontali e un solo tasto sole/luna. Mantieni icone piccole, a tratto e semitrasparenti, con aree di tocco comode e focus visibile.
+- Il cubo compare soltanto nelle slide 3D, sotto il tasto schermo intero. Rimane fuori dal calcolo dell’altezza della barra centrata. Gli altri tasti devono mantenere le stesse coordinate quando il cubo appare o scompare.
+- Lo zoom 3D raggiunge i bordi della finestra anche nella slide normale. Mantieni foto e comandi utilizzabili in sovrimpressione. Nella vista 3D a schermo intero il testo si può nascondere e ripristinare.
+- Un elemento con posizione CSS fissa può essere visibile anche se `offsetParent` è nullo. Tienine conto nel caricamento dei modelli.
+
+## Verifiche dalla radice
+
+Dopo modifiche a CSS o JavaScript esegui `node verifiche/versioni.mjs --aggiorna` e controlla i riferimenti aggiornati. Prima della pubblicazione esegui i controlli pertinenti.
+
+```powershell
+node verifiche/versioni.mjs
+node verifiche/lettore.mjs
+node verifiche/catalogo.mjs
+node verifiche/lezioni.mjs
+node verifiche/unita.mjs
+git diff --check
+python verifiche/lim.py
+```
+
+Il test Python richiede Playwright e Chromium. Verifica anche il risultato a 1366 × 768, nei due temi e con i comandi touch. Per i cambiamenti condivisi prova sia una presentazione recente sia una con lettore precedente.
+
+## Pubblicazione
+
+Pubblica su Netlify solo su richiesta esplicita del docente. Il progetto è `lezioniarte`. Il sito è statico e `netlify.toml` indica la radice come cartella pubblica. Prima di pubblicare controlla il progetto collegato con `netlify.cmd status` e verifica quali file saranno inclusi. Dopo la pubblicazione prova sul dominio pubblico la funzione modificata. Riferisci i controlli eseguiti e gli eventuali limiti.

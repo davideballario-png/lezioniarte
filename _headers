@@ -33,6 +33,8 @@
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/barocco/img/*
   Cache-Control: public, max-age=0, must-revalidate
+/lezioni/gotico/img/*
+  Cache-Control: public, max-age=0, must-revalidate
 /lezioni/ottocento/img/*
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/novecento/*
@@ -51,3 +53,15 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Documenti e codice caricati dinamicamente devono poter essere rivalidati.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/:unita/
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/:unita/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/:unita/tr.js
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/:unita/viewer3d.js
+  Cache-Control: public, max-age=0, must-revalidate

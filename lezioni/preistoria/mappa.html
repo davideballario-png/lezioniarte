@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mappa della Preistoria</title>
+<title>Mappa della Preistoria · Lezioni di arte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -407,7 +407,7 @@ function setTab(t,first){
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
   const T = t==="tutto" ? TUTTO : LAY[t];
   $("title").textContent=T.title; $("sub").textContent=T.sub; $("ltitle").textContent=T.list;
-  document.title = t==="tutto" ? "Mappa della Preistoria" : LAY[t].label+" · Mappa della Preistoria";
+  document.title = (t==="tutto" ? "" : LAY[t].label+" · ")+"Mappa della Preistoria · Lezioni di arte";
   renderChips(); renderList(); closePop();
   setViewBtn(T.view);
   if(first) v=fitView(VIEWS[T.view].b); else animateTo(fitView(VIEWS[T.view].b));
@@ -524,6 +524,6 @@ const ro=new ResizeObserver(()=>{ if(!started){started=true;const h=window.__TAB
 ro.observe(map);
 }
 </script>
-<script src="/lezioni/comune/compat.js?v=4"></script>
+<script src="/lezioni/comune/compat.js?v=62178d65"></script>
 </body>
 </html>

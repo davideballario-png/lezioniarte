@@ -11,21 +11,152 @@ const num = c => esc(c.n.replace('ª', '')) + '<sup>a</sup>';
 const ICON_LEZ = '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v6l5-3z" fill="currentColor"/><path d="M9 24h10" stroke="currentColor" stroke-width="2"/></svg>';
 const ICON_LAB = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 23c3 0 5-1.5 5-4 0-1.6-1.2-2.8-2.7-2.8S5 17.5 5 19c0 2-1 3-2 3.6.6.3 1.2.4 2 .4z" fill="currentColor"/><path d="M11 16.5 23.5 4a1.6 1.6 0 0 1 2.3 2.3L13.3 18.8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
-/* "anche": elenco di altre classi in cui la lezione o il laboratorio compare */
-const inClass = (x, id) => x.classe === id || (x.anche || []).includes(id);
+/* "classe" è la classe principale; "anche" le altre in cui la lezione o il laboratorio compare (vedi dati/lezioni.js) */
+const altre = x => window.ALTRE_CLASSI ? window.ALTRE_CLASSI(x) : (x.anche || []);
+const inClass = (x, id) => x.classe === id || altre(x).includes(id);
+const ruolo = (l, id) => window.RUOLO ? window.RUOLO(l, id) : '';
+const nomeClasse = id => (CL.find(x => x.id === id) || {nome: ''}).nome.toLowerCase();
+/* conteggio: lezioni della classe e, a parte, quelle di altre classi usate come ripasso o approfondimento */
+const conta = (lz, id) => {
+  const proprie = lz.filter(l => l.classe === id).length, altri = lz.length - proprie;
+  return N(proprie, 'lezione', 'lezioni') + (altri ? ' · ' + altri + (lz.filter(l => ruolo(l, id) === 'ripasso').length === altri ? ' di ripasso' : ' condivise') : '');
+};
 const labsOf = id => LB.filter(x => inClass(x, id));
-const lezOf = id => LZ.filter(x => inClass(x, id));
+const lezOf = id => LZ.filter(x => inClass(x, id)).sort((a,b) => a.linea[0]-b.linea[0] || a.linea[1]-b.linea[1]);
+
+const classe = CL.find(x => x.id === B.dataset.classe);
+const anno = c => c.n.charAt(0);
+const leggi = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+/* sezioni e modalità: dati/sezioni.js (window.ARTE). Docente/Studente cambia solo ciò che si vede. */
+const A = window.ARTE;
+const isStudente = () => A ? A.studente() : leggi('arte-modo') === 'studente';
+const valido = g => A ? A.gruppo(g) : (/^[123][A-Z]?$/.test(g) ? g : '');
+const visitaG = () => A ? A.gruppoVisita() : '';
+function gruppoDi(c) {
+  const v = visitaG();                       // studente arrivato da un collegamento condiviso
+  if (v && v[0] === anno(c)) return v;
+  const g = valido(leggi('arte-gruppo-' + c.id));
+  return g && g[0] === anno(c) ? g : anno(c);
+}
+/* docente: /seconda/?sezione=2B sceglie la sezione (come il menu) */
+if (classe && A && !A.inVisita()) {
+  const u = A.daIndirizzo().gruppo;
+  if (u && u[0] === anno(classe)) try { localStorage.setItem('arte-gruppo-' + classe.id, u); } catch {}
+}
+const indirizzo = (l,g) => ROOT + l.cartella + 'index.html?gruppo=' + g;
+const strumenti = document.createElement('nav');
+strumenti.className = 'strumenti';
+strumenti.setAttribute('aria-label','Strumenti per la lezione');
+strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/studio/#cerca">Cerca nelle slide</a><a href="/studio/#percorsi">Ripassi e laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a>
+<label>Modalità <select id="modo"><option value="docente">Docente</option><option value="studente">Studente</option></select></label>`;
+document.querySelector('.intro, .head').after(strumenti);
+const modo = strumenti.querySelector('select');
+modo.value = isStudente() ? 'studente' : 'docente';
+modo.onchange = () => {
+  if (A) A.impostaModo(modo.value); else try { localStorage.setItem('arte-modo',modo.value); } catch {}
+  aggiorna();
+};
+const barra = document.createElement('div');
+barra.className = 'ripresa';
+document.querySelector('.intro, .head').after(barra);
+if (classe) {
+  barra.innerHTML = '<label>Sezione <select id="gruppo"></select></label>';
+  const scelta = barra.querySelector('select');
+  scelta.add(new Option('Senza sezione',anno(classe)));
+  // sezioni di dati/sezioni.js; una sezione salvata ma tolta dall'elenco resta selezionabile, per non perdere il segnalibro
+  const elenco = A ? A.sezioniDi(classe.id) : [];
+  const salvata = valido(leggi('arte-gruppo-' + classe.id));
+  if (salvata.length === 2 && salvata[0] === anno(classe) && !elenco.includes(salvata)) elenco.push(salvata);
+  for (const g of elenco) scelta.add(new Option(g,g));
+  scelta.value = gruppoDi(classe);
+  scelta.onchange = () => {
+    try { localStorage.setItem('arte-gruppo-' + classe.id, scelta.value); } catch {}
+    aggiorna();
+  };
+}
+const stato = document.createElement('div');
+stato.setAttribute('aria-live','polite');
+barra.append(stato);
+function aggiorna() {
+  const studente = modo.value==='studente';
+  if(classe) barra.querySelector('label').hidden=studente;
+  document.querySelectorAll('.condividi').forEach(b => { b.hidden = studente; });
+  const g = classe ? barra.querySelector('select').value : leggi('arte-ultima');
+  const c = CL.find(x => anno(x) === g[0]);
+  document.querySelectorAll('[data-lezione]').forEach(a => {
+    const l = LZ.find(x => x.id === a.dataset.lezione);
+    const base = CL[l.linea[0]];
+    a.href = studente ? '/studio/#leggi/'+l.id+'/1' : indirizzo(l, classe ? g : gruppoDi(inClass(l,base.id) ? base : CL.find(x=>x.id===l.classe)));
+  });
+  if(studente){
+    // avanzamento dello studente, separato per sezione; mai i segnalibri del docente
+    const k = x => A ? A.chiave(x) : x, vg = visitaG();
+    const l=LZ.find(x=>x.id===leggi(k('studio-ultimo')));
+    const n=l && Number(leggi(k('studio-'+l.id)));
+    let pres = '';
+    if (vg) try {
+      const p = JSON.parse(leggi('arte-studente-' + vg)), lp = LZ.find(x => x.id === p?.id);
+      if (lp && /^#(?:slide-)?\d+$/.test(p.hash) && (!classe || inClass(lp,classe.id))) pres = `<a href="${A.linkStudente('/'+lp.cartella, vg, p.hash)}">Riprendi la presentazione · ${esc(lp.titolo)} · slide ${p.hash.replace(/\D/g,'')}</a>`;
+    } catch {}
+    stato.innerHTML=(vg ? `<strong>${vg.length === 2 ? 'Sezione ' + esc(vg) : esc(A.etichetta(vg))}</strong>` : '') + pres + (l && n && (!classe || inClass(l,classe.id)) ?
+      `<a href="/studio/#leggi/${l.id}">Riprendi la lettura · ${esc(l.titolo)} · slide ${n}</a>` :
+      (pres ? '' : 'Apri una lettura con immagini, domande e glossario.'));
+    return;
+  }
+  stato.textContent = classe ? 'Scegli la sezione prima di aprire la lezione. Il punto resta in questo browser.' : '';
+  if (!c || !/^[123][A-Z]?$/.test(g)) return;
+  let pos;
+  try { pos = JSON.parse(leggi('arte-pos-' + g)); } catch { return; }
+  const rin = pos && !pos.r && (window.RINUMERATE || {})[pos.id], vecchio = rin && /(\d+)$/.exec(pos.hash || '');
+  if (rin) {
+    if (vecchio && rin[vecchio[1]]) pos.hash = pos.hash.replace(/\d+$/, rin[vecchio[1]]);
+    pos.r = 1;
+    try { localStorage.setItem('arte-pos-' + g, JSON.stringify(pos)); } catch {}
+  }
+  const l = lezOf(c.id).find(x => x.id === pos?.id);
+  const m = /^#(?:slide-)?([1-9]\d*)$/.exec(pos?.hash);
+  if (!l || !m) return;
+  const totale = parseInt(l.info[0],10);
+  stato.innerHTML = `<a href="${indirizzo(l,g)+pos.hash}"><strong>Riprendi · ${g.length===1 ? c.nome : g}</strong> ${esc(l.titolo)} <span>Slide ${m[1]} di ${totale}</span><progress aria-label="Punto raggiunto" max="${totale}" value="${m[1]}"></progress> →</a>`;
+}
+addEventListener('pageshow', () => {modo.value=isStudente()?'studente':'docente'; aggiorna();});
+/* «Condividi con la classe»: collegamento in modalità Studente, QR e «Copia link» (condividi.js, caricato al primo uso) */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.condividi');
+  if (!b) return;
+  const g = classe ? barra.querySelector('select').value : '';
+  let o;
+  if (b.dataset.lezione) {
+    const l = LZ.find(x => x.id === b.dataset.lezione), p = '/' + l.cartella, scelte = [];
+    try {
+      const pos = JSON.parse(leggi('arte-pos-' + g));
+      if (pos && pos.id === l.id && /^#(?:slide-)?\d+$/.test(pos.hash)) scelte.push({etichetta: 'Presentazione dalla slide ' + pos.hash.replace(/\D/g,'') + ' (punto della sezione)', percorso: p, hash: pos.hash});
+    } catch {}
+    scelte.push({etichetta: 'Presentazione dall’inizio', percorso: p, hash: ''},
+      {etichetta: 'Lettura guidata', percorso: '/studio/', hash: '#leggi/' + l.id + '/1'},
+      {etichetta: 'Ripasso', percorso: '/studio/', hash: '#ripasso/' + l.id},
+      {etichetta: 'Laboratorio', percorso: '/studio/', hash: '#laboratorio/' + l.id});
+    o = {titolo: l.titolo, gruppo: g, scelte};
+  } else {
+    const x = LB[+b.dataset.lab];
+    o = {titolo: x.titolo, gruppo: g, scelte: [{etichetta: 'Laboratorio · ' + x.titolo, percorso: '/' + x.pagina, hash: ''}]};
+  }
+  const apri = () => window.Condividi.apri(o);
+  if (window.Condividi) return apri();
+  const s = document.createElement('script'); s.src = '/condividi.js'; s.onload = apri; document.head.append(s);
+});
+addEventListener('storage', aggiorna);
 
 /* ---------- HOME ---------- */
 if (B.dataset.page === 'home') {
   document.getElementById('classi').innerHTML = CL.map(c => {
     const lz = lezOf(c.id), lb = labsOf(c.id);
     const cover = c.copertina || (lz[0] && lz[0].copertina) || (lb[0] && 'laboratori/img/' + lb[0].foto[0]);
-    return `<a class="cl" href="${c.id}/index.html" aria-label="Classe ${esc(c.nome.toLowerCase())}: ${esc(c.periodo)}">
+    return `<a class="cl" data-classe="${c.id}" href="${c.id}/index.html" aria-label="Classe ${esc(c.nome.toLowerCase())}: ${esc(c.periodo)}">
       <div class="ph">${cover ? `<img src="${esc(cover)}" alt="" fetchpriority="high" decoding="async">` : ''}</div>
       <div class="num" aria-hidden="true">${num(c)}</div>
       <div class="tx"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>
-        <div class="what"><span>${N(lz.length, 'lezione', 'lezioni')}</span><span>${lb.length ? N(lb.length, 'laboratorio', 'laboratori') : 'Laboratori'}</span></div></div>
+        <div class="what"><span>${conta(lz, c.id)}</span><span>${c.sitoLab ? 'Laboratori' : N(lb.length, 'laboratorio', 'laboratori')}</span></div></div>
       <span class="go">${arrow}</span></a>`;
   }).join('');
 }
@@ -33,22 +164,12 @@ if (B.dataset.page === 'home') {
 /* linea del tempo della home: ogni puntino porta alla sua lezione */
 const rail = document.getElementById('rail');
 if (rail) {
-  const ENDS = [['Preistoria', 'Arte paleocristiana'], ['Medioevo', 'Cinquecento'], ['Barocco', '2027']];
-  rail.innerHTML = ENDS.map((e, t) => {
-    const ls = LZ.filter(l => l.linea && l.linea[0] === t).sort((a, b) => a.linea[1] - b.linea[1]);
-    const taken = ls.map(l => l.linea[1]);
-    const ends = [0, 1].map(k => taken.some(v => Math.abs(v - k) < 0.02) ? '' : `<span class="re re${k}">${esc(e[k])}</span>`).join('');
-    const dots = ls.map((l, n) => `<a class="rd ${n % 2 ? 'up' : 'dn'}" style="left:${(l.linea[1] * 100).toFixed(1)}%" href="${ROOT + esc(l.cartella)}index.html" title="${esc(l.titolo)}"><i></i><span>${esc(l.titolo)}</span></a>`).join('');
-    return `<div class="seg">${ends}${dots}</div>`;
+  rail.innerHTML = CL.map((c,t) => {
+    const ls = LZ.filter(l => l.linea && l.linea[0] === t).sort((a,b) => a.linea[1]-b.linea[1]);
+    return `<div class="seg" data-classe="${c.id}">${ls.map(l => `<a data-lezione="${l.id}" href="${esc(l.cartella)}index.html">${esc(l.titolo)}</a>`).join('')}</div>`;
   }).join('');
 }
-/* tasto tema chiaro / scuro */
-const thb = document.getElementById('thb');
-if (thb) thb.addEventListener('click', () => {
-  const el = document.documentElement, cur = el.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const t = cur === 'dark' ? 'light' : 'dark'; el.dataset.theme = t;
-  try { localStorage.setItem('lez-theme', t); } catch (e) {}
-});
+/* tasto tema chiaro / scuro: /tema.js, comune a tutte le pagine con l'intestazione */
 
 /* ---------- CLASSE ---------- */
 if (B.dataset.page === 'classe') {
@@ -58,19 +179,20 @@ if (B.dataset.page === 'classe') {
   document.getElementById('head').innerHTML = `<div class="num" aria-hidden="true">${num(c)}</div><div><h1>Classe ${esc(c.nome.toLowerCase())}</h1><p>${esc(c.periodo)}</p></div>`;
 
   const lz = lezOf(c.id), lb = labsOf(c.id);
-  document.getElementById('les').innerHTML = `<div class="ch">${ICON_LEZ}<h2>Lezioni</h2><small>${lz.length ? N(lz.length, 'lezione', 'lezioni') : ''}</small></div>
-    <div class="cards">${lz.map(l => `<a class="lez" href="${ROOT + esc(l.cartella)}index.html">
-      <div class="pic"><img src="${ROOT + esc(l.copertina)}" alt="" loading="lazy"></div>
-      <div class="bd"><b>${esc(l.titolo)}${l.sottotitolo ? `<em>${esc(l.sottotitolo)}</em>` : ''}</b><p>${esc(l.testo)}</p>
-      <div class="facts">${(l.info || []).map(f => `<span>${esc(f)}</span>`).join('')}</div></div></a>`).join('')}
+  document.getElementById('les').innerHTML = `<div class="ch">${ICON_LEZ}<h2>Lezioni</h2><small>${lz.length ? conta(lz, c.id) : ''}</small></div>
+    <div class="cards">${lz.map(l => `<article class="scheda"><a class="lez" data-lezione="${l.id}" href="${ROOT + esc(l.cartella)}index.html">
+      <div class="pic"><img decoding="async" src="${ROOT + esc(l.copertina)}" alt="" loading="lazy">${ruolo(l, c.id) ? `<span class="ruolo">${esc(ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento')} · dalla ${esc(nomeClasse(l.classe))}</span>` : ''}</div>
+      <div class="bd"><b>${esc(l.titolo)}${l.sottotitolo ? `<em>${esc(l.sottotitolo)}</em>` : ''}</b><strong>${esc(l.domanda)}</strong><p>${esc(l.testo)}</p>
+      <div class="facts">${[...l.info, "Domande in 7 lingue"].map(f => `<span>${esc(f)}</span>`).join('')}</div><span class="open">Apri dall’inizio →</span></div></a>
+      <div class="extra">${l.unita?`<a href="/approfondimenti/#${l.id}">Approfondimento</a>`:''}<a href="/studio/#ripasso/${l.id}">Ripasso</a><a href="/studio/#laboratorio/${l.id}">Laboratorio</a><a href="/studio/#confronto/${l.id}">Confronta</a><button type="button" class="condividi" data-lezione="${l.id}">Condividi con la classe</button></div></article>`).join('')}
       ${lz.length ? '' : `<div class="soon">${ICON_LEZ}<b>Lezioni in arrivo</b></div>`}</div>`;
 
-  document.getElementById('lab').innerHTML = `<div class="ch">${ICON_LAB}<h2>Laboratori</h2><small>${lb.length ? N(lb.length, 'laboratorio', 'laboratori') : ''}</small></div>
-    ${c.sitoLab ? `<div class="labsite"><iframe src="${esc(c.sitoLabFinestra || c.sitoLab)}" class="${c.sitoLabAltezza === 'tutto' ? 'auto' : 'scr'}" title="${esc(c.sitoLabNome || 'Sito dei laboratori')}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe></div>` : ''}
-    <div class="cards">${lb.map(x => `<${x.pagina ? `a href="${ROOT + esc(x.pagina)}"` : 'button'} class="labc" data-i="${LB.indexOf(x)}">
+  document.getElementById('lab').innerHTML = `<div class="ch">${ICON_LAB}<h2>Laboratori</h2><small>${lb.length ? N(lb.length, 'attività sul sito', 'attività sul sito') : ''}</small></div>
+    ${c.sitoLab ? `<div class="labsite"><a class="labsite-a" href="${esc(c.sitoLab)}" target="_blank" rel="noopener">${esc(c.sitoLabNome)} <span>Apri in una nuova scheda ↗</span></a><iframe src="${esc(c.sitoLabFinestra || c.sitoLab)}" class="${c.sitoLabAltezza === 'tutto' ? 'auto' : 'scr'}" title="${esc(c.sitoLabNome || 'Sito dei laboratori')}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe></div>` : ''}
+    <div class="cards">${lb.map(x => `${x.pagina ? '<article class="scheda">' : ''}<${x.pagina ? `a href="${ROOT + esc(x.pagina)}"` : 'button'} class="labc" data-i="${LB.indexOf(x)}">
       <div class="pic"><img src="${ROOT}laboratori/img/${esc(x.foto[0])}" alt="" loading="lazy">${x.foto.length > 1 ? `<span>${x.foto.length} foto</span>` : ''}</div>
-      ${x.tecnica ? `<span class="tec">${esc(x.tecnica)}</span>` : ''}<b>${esc(x.titolo)}</b>${x.descrizione ? `<p>${esc(x.descrizione)}</p>` : ''}${x.pagina ? '<span class="open">Apri →</span>' : ''}</${x.pagina ? 'a' : 'button'}>`).join('')}
-      ${lb.length ? '' : `<div class="soon">${ICON_LAB}<b>I laboratori della ${esc(c.nome.toLowerCase())} arriveranno qui</b><small>Foto in <code>laboratori/img</code> e una riga in <code>laboratori/laboratori.js</code>.</small></div>`}</div>`;
+      ${x.tecnica ? `<span class="tec">${esc(x.tecnica)}</span>` : ''}<b>${esc(x.titolo)}</b>${x.descrizione ? `<p>${esc(x.descrizione)}</p>` : ''}${x.pagina ? '<span class="open">Apri →</span>' : ''}</${x.pagina ? 'a' : 'button'}>${x.pagina ? `<div class="extra"><button type="button" class="condividi" data-lab="${LB.indexOf(x)}">Condividi con la classe</button></div></article>` : ''}`).join('')}
+      ${lb.length || c.sitoLab ? '' : '<p>Laboratori in preparazione</p>'}</div>`;
 
   /* finestra del sito dei laboratori: si allunga fino a mostrare tutte le app;
      quando dentro si apre un'app, torna alta come lo schermo */
@@ -109,7 +231,9 @@ if (B.dataset.page === 'classe') {
       if (Math.abs(want - H) > 2) lf.style.height = want + 'px';
     };
     lf.addEventListener('load', fit);
-    setInterval(fit, 600);
+    setInterval(() => {
+      if (!document.hidden && lf.getBoundingClientRect().top < innerHeight + 300) fit();
+    }, 900);
   }
 
   /* galleria */
@@ -134,4 +258,5 @@ if (B.dataset.page === 'classe') {
   box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
 }
+aggiorna();
 }

@@ -141,6 +141,13 @@ window.TESTI = [
 "ep": "The dove with an olive branch recalls Noah and means peace; it also represents the soul of the dead person. The palm is the sign of victory: the victory of the martyr and of whoever has overcome death."
 },
 {
+"k": "img/s265_1.webp",
+"h": "Pani e pesci",
+"p": "Nella chiesa di Tabgha, sul lago di Tiberiade, un mosaico del V secolo mostra un cesto di pani tra due pesci. Ricorda il miracolo in cui Gesù sfamò una grande folla con cinque pani e due pesci.",
+"eh": "Loaves and fish",
+"ep": "In the church of Tabgha, on the Sea of Galilee, a 5th-century mosaic shows a basket of bread between two fish. It recalls the miracle in which Jesus fed a great crowd with five loaves and two fish."
+},
+{
 "k": "luoghi",
 "h": "I monumenti della lezione",
 "p": "Ecco gli edifici che visiteremo. Molti sono a Ravenna, che nel 402 diventò capitale dell’Impero romano d’Occidente: per questo la città è piena di mosaici paleocristiani e bizantini.",
@@ -321,13 +328,6 @@ window.TESTI = [
 "p": "Il cielo stellato sul soffitto ha una lunga storia: si trova già nelle tombe dell’antico Egitto e torna nelle decorazioni di tante epoche. Nel mausoleo c’è anche la lunetta di San Lorenzo, che corre verso la graticola su cui fu martirizzato.",
 "eh": "Starry skies through history",
 "ep": "The starry sky on a ceiling has a long history: it is already found in the tombs of ancient Egypt and returns in decorations of many periods. The mausoleum also has the lunette of Saint Lawrence, running towards the gridiron on which he was martyred."
-},
-{
-"k": "img/s265_1.webp",
-"h": "Pani e pesci",
-"p": "Nella chiesa di Tabgha, sul lago di Tiberiade, un mosaico del V secolo mostra un cesto di pani tra due pesci. Ricorda il miracolo in cui Gesù sfamò una grande folla con cinque pani e due pesci.",
-"eh": "Loaves and fish",
-"ep": "In the church of Tabgha, on the Sea of Galilee, a 5th-century mosaic shows a basket of bread between two fish. It recalls the miracle in which Jesus fed a great crowd with five loaves and two fish."
 },
 {
 "k": "img/s206_1.webp",

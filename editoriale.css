@@ -1,0 +1,90 @@
+/* Identità comune. Entrambi i caratteri sono serviti dal sito. */
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-036F,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html:root{
+ --serif:"Source Serif 4",Georgia,serif;
+ --fut:Jost,system-ui,sans-serif;
+ --blu:light-dark(#194281,#aed0ff);
+ --cobalto:#254e87;
+}
+/* Indice e classi. Manteniamo il percorso di navigazione e i pigmenti originali. */
+body[data-page]:has(header.top){font-family:var(--fut)}
+body .cl h2,body .head h1,body .intro h1,body .lez b,body:has(header.top) main h1{
+ font-family:var(--serif);font-weight:470;letter-spacing:-.025em;line-height:1.09
+}
+body .cl h2{font-size:clamp(28px,2.4vw,38px)}
+body .lez b{font-size:clamp(23px,1.9vw,30px)}
+body .lez b em{letter-spacing:.02em}
+body[data-page=home] main.wrap{padding-top:10px}
+body[data-page=home] .intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+body .cl .num sup,body .cl .per{color:var(--chiaro)}
+body .cl .tx{background:linear-gradient(transparent,#100d0be8)}
+body .cl .go{color:white}
+@media(max-width:520px){body .cl .tx{padding-right:58px}}
+
+/* Home: le classi usano lo spazio rimasto fra strumenti e indice. */
+.home body{height:100vh;height:100dvh;display:flex;flex-direction:column;margin:0}
+.home body>main.wrap{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;padding-block:6px 0}
+.home .classi{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+.home .cl{min-height:0;height:100%}
+.home .cl .tx{gap:4px;padding-block:clamp(12px,2.4vh,24px)}
+.home .cl .go{bottom:clamp(12px,2.4vh,24px);width:40px;height:40px}
+.home .ripresa{margin-bottom:6px;font-size:15px}
+.home .ripresa a,.home select{padding:5px 12px}
+.home .strumenti{font-size:15px;margin-bottom:10px;padding-block:4px}
+.home .strumenti a{padding:6px 0}
+.home .tempo{font-size:clamp(17px,2.8vh,22px);margin:clamp(8px,1.8vh,18px) 0 6px}
+.home .rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.home .seg{display:grid;grid-template-columns:1fr;gap:0 6px;padding-top:4px;border-width:2px}
+.home .seg:first-child{grid-template-columns:1fr 1.4fr}
+.home .seg:first-child a:last-child{grid-column:span 2}
+.home .seg a{min-height:clamp(29px,4.7vh,42px);font-size:clamp(14px,1.14vw,17px);padding:2px 0;line-height:1.13}
+.home .seg a:before{flex:none}
+.home footer{margin-top:5px}
+.home footer .wrap{padding-block:5px;font-size:12px}
+@media(max-height:650px),(max-width:1000px){
+ .home .cl .tx{padding:12px 14px}
+ .home .cl .what,.home footer{display:none}
+ .home .cl .num{font-size:clamp(36px,8vh,62px);top:12px;left:14px}
+ .home .cl .per{font-size:14px}
+ .home .cl h2{font-size:24px}
+ .home .cl .go{width:30px;height:30px;right:12px;top:12px}
+ .home .top .wrap{min-height:44px}
+ .home .firma{display:none}
+ .home .rail{padding-bottom:6px}
+}
+@media(max-width:850px),(max-height:530px){
+ .home .rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;border-top:1px solid var(--line);padding-block:5px}
+ .home .seg,.home .seg:first-child{display:contents}
+ .home .seg:first-child a:last-child{grid-column:auto}
+ .home .strumenti{font-size:14px;gap:2px 12px}
+ .home .strumenti label{margin-left:auto}
+ .home .ripresa a{gap:5px 10px;font-size:14px}
+ .home progress{display:none}
+}
+@media(max-width:680px){
+ .home .cl .per,.home .cl .go{display:none}
+ .home .classi{gap:6px}
+ .home .cl h2{font-size:clamp(17px,4.7vw,23px)}
+ .home .cl .tx{padding:10px 6px}
+ .home .cl .num{font-size:38px;top:10px;left:8px}
+ .home .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home .seg a{font-size:clamp(12px,3.55vw,15px);min-height:clamp(28px,4.9vh,40px)}
+ .home .seg a:before{width:5px;height:5px;margin-right:5px}
+ .home .strumenti{display:grid;grid-template-columns:auto auto;justify-content:space-between;font-size:14px}
+ .home .strumenti label{grid-column:1/-1;margin:0}
+ .home .strumenti a{padding:4px 0}
+ .home .strumenti select{padding:3px 6px}
+ .home .ripresa a{padding:4px 6px}
+ .home .ripresa a span{display:none}
+}
+@media(max-height:450px){
+ .home .rail{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .home .seg a{font-size:12px;min-height:24px}
+ .home .tempo,.home .cl .num,.home .cl .go,.home .cl .per{display:none}
+ .home .strumenti{display:flex;font-size:13px;margin:0;padding:0;gap:0 10px}
+ .home .classi{margin-block:5px}
+ .home .cl h2{font-size:18px}
+ .home .cl .tx{padding:6px}
+ .home .ripresa a{padding:2px 6px}
+}

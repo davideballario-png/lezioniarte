@@ -97,6 +97,7 @@
   }
   /* animazione: la faccia visibile si gira di 90°, poi compare l'altra */
   function turn(a, mid) {
+    if (d.documentElement.classList.contains("lim")) { mid(); return; }
     if (busy) return; busy = true;
     var done = function () { busy = false; };
     var show = function () { mid(); var v = open ? qp : (tpOpen() ? tpEl() : null); if (v) { v.classList.add('q-in'); setTimeout(function () { v.classList.remove('q-in'); done(); }, 190); } else done(); };
@@ -139,7 +140,6 @@
     if (qb) label();
     var t = d.getElementById('tb') || d.getElementById('tbtn');
     if (!t) return;
-    /* dagli stili e non dalle misure a schermo: in alcune lezioni la pagina è rimpicciolita (ingrandisci.js) */
     var cs = getComputedStyle(t), L = parseFloat(cs.left), B = parseFloat(cs.bottom);
     if (cs.display === 'none' || isNaN(L) || isNaN(B)) return;
     qb.style.left = Math.round(L + t.offsetWidth + 12) + 'px';
@@ -194,14 +194,21 @@
     }, true);
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) hideQ(); });
     addEventListener('hashchange', function () { if (open) render(); });
-    setInterval(function () {
+    function syncPanel() {
       if (!busy && open) {
         var to = tpOpen();
         if (flip && !to) { setFlip(false); render(); }       /* pannello T chiuso dalla lezione: le domande restano da sole */
         else if (!flip && to) { setFlip(true); render(); }   /* testo e domande aperti insieme (es. dopo ricarica): carta girata */
       }
       place(); if (open && (cur() !== last || lang !== lastLang)) render();
-    }, 300);
+    }
+    var watch = new MutationObserver(syncPanel);
+    var counter = d.getElementById('cnt');
+    if (counter) watch.observe(counter, {childList:true});
+    [tpEl(), d.getElementById('tbtn'), d.body].forEach(function (el) {
+      if (el) watch.observe(el, {attributes:true, attributeFilter:['hidden','class']});
+    });
+    addEventListener('resize', syncPanel);
     place(); render();
     /* lezione senza file delle domande (ancora da scrivere): niente tasto "?" nuovo e resta quello vecchio, se c'è.
        Con il file: il vecchio menu domande (Sumeri, Etruschi, Cinquecento) si spegne e si nasconde. */
