@@ -8,6 +8,16 @@ Pubblicati insieme: lezione «Il Gotico», classi riorganizzate (Mesopotamia, ri
 
 ## Cronologia
 
+### 21 dicembre 2026 · Claude Code · Paleocristiano: San Pietro, nuovo ordine e due modelli 3D
+
+- **Stato** — Solo locale, nessun commit.
+- **Ordine** — 108 slide (erano 105): 1-21 invariate; 22 «L’antica basilica di San Pietro» (nuovo capitolo); **23 «San Pietro in 3D»**; 24-49 carta dei monumenti, Santa Costanza (3D alla 29), Galla Placidia (erano 22-47); 50-55 Bisanzio e Giustiniano (erano 61-66); 56-82 Santa Sofia con **60 «Santa Sofia in 3D»** (erano 67-92); 83-95 Monaci (erano 48-60); 96-108 (erano 93-105).
+- **Modelli 3D** — I due file del docente sono stati rinominati `san-pietro-3d.html` e `santa-sofia-3d.html` (contenuto invariato, nessuna risorsa esterna). Nuovi widget `spietro3d` e `sofia3d` in `widgets.js`: si caricano solo all’apertura della slide, a tutta finestra come gli altri 3D (regola di `lim.css`), con tasto cubo; all’interno si spostano a destra il titolo e i riquadri del modello per non coprire «Prima», «Indice», la colonna dei comandi e il pannello T.
+- **File** — `lezioni/arte-paleocristiana/` (`data.js`, `testi.js`, `tr.js`, `domande.js`, `en.js`, `ratios.js`, `widgets.js`, immagini `spietro_1/2` con miniature, i due modelli); `dati/indice.json`, `percorsi.json` ([5,11,25,47,55]), `catalogo.json`, `lezioni.js` (108 slide; `RINUMERATE` elenco di due tabelle, la seconda porta dalla numerazione pubblicata a 105 a quella nuova a 108); `sito.js` (`rinumera` con campo `r`); `lezioni/comune/ripresa.js` (`r: VERSIONE_SLIDE`); `?v=` aggiornati.
+- **Verifiche** — `versioni --aggiorna`, `versioni`, `lettore`, `catalogo`, `unita`, `lezioni`, `git diff --check`; Playwright: titoli, capitoli, T, spagnolo, domande, segnalibri rinumerati; slide 23 e 60: modello caricato, canvas attivo, cubo visibile, nessun errore, iframe rimosso uscendo dalla slide, schermate a 1366 con e senza testo. `lim.py` ultimo giro: 0 errori (nei giri precedenti un controllo di tempi instabile a turno in Etruschi, Egitto, Ottocento).
+- **Problemi aperti** — Il progresso dello Studio non viene rinumerato; i link `#slide-N` oltre la 21 già condivisi puntano ad altre slide; traduzioni nuove (wolof, darija) da far controllare; modelli 3D (~2 MB l’uno) da provare sulla LIM Promethean (Chrome 108).
+- **Prossimo passo** — Controllo del docente; su richiesta commit e push.
+
 ### 21 dicembre 2026 · Claude Code · Modalità Docente/Studente e «Condividi con la classe»
 
 - **Stato** — Pubblicato il 21 dicembre 2026 (commit `2ace8af`, insieme alle voci precedenti di oggi) e verificato online.

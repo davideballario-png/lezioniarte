@@ -96,6 +96,7 @@ function aggiorna() {
     let pres = '';
     if (vg) try {
       const p = JSON.parse(leggi('arte-studente-' + vg)), lp = LZ.find(x => x.id === p?.id);
+      if (rinumera(p)) try { localStorage.setItem('arte-studente-' + vg, JSON.stringify(p)); } catch {}
       if (lp && /^#(?:slide-)?\d+$/.test(p.hash) && (!classe || inClass(lp,classe.id))) pres = `<a href="${A.linkStudente('/'+lp.cartella, vg, p.hash)}">Riprendi la presentazione · ${esc(lp.titolo)} · slide ${p.hash.replace(/\D/g,'')}</a>`;
     } catch {}
     stato.innerHTML=(vg ? `<strong>${vg.length === 2 ? 'Sezione ' + esc(vg) : esc(A.etichetta(vg))}</strong>` : '') + pres + (l && n && (!classe || inClass(l,classe.id)) ?
@@ -107,17 +108,26 @@ function aggiorna() {
   if (!c || !/^[123][A-Z]?$/.test(g)) return;
   let pos;
   try { pos = JSON.parse(leggi('arte-pos-' + g)); } catch { return; }
-  const rin = pos && !pos.r && (window.RINUMERATE || {})[pos.id], vecchio = rin && /(\d+)$/.exec(pos.hash || '');
-  if (rin) {
-    if (vecchio && rin[vecchio[1]]) pos.hash = pos.hash.replace(/\d+$/, rin[vecchio[1]]);
-    pos.r = 1;
-    try { localStorage.setItem('arte-pos-' + g, JSON.stringify(pos)); } catch {}
-  }
+  if (rinumera(pos)) try { localStorage.setItem('arte-pos-' + g, JSON.stringify(pos)); } catch {}
   const l = lezOf(c.id).find(x => x.id === pos?.id);
   const m = /^#(?:slide-)?([1-9]\d*)$/.exec(pos?.hash);
   if (!l || !m) return;
   const totale = parseInt(l.info[0],10);
   stato.innerHTML = `<a href="${indirizzo(l,g)+pos.hash}"><strong>Riprendi · ${g.length===1 ? c.nome : g}</strong> ${esc(l.titolo)} <span>Slide ${m[1]} di ${totale}</span><progress aria-label="Punto raggiunto" max="${totale}" value="${m[1]}"></progress> →</a>`;
+}
+/* Slide rinumerate (dati/lezioni.js): applica a un segnalibro le tabelle che non ha ancora applicato. */
+function rinumera(pos) {
+  let t = pos && (window.RINUMERATE || {})[pos.id];
+  if (!t) return false;
+  if (!Array.isArray(t)) t = [t];
+  const da = +pos.r || 0;
+  if (da >= t.length) return false;
+  for (const tab of t.slice(da)) {
+    const n = /(\d+)$/.exec(pos.hash || '');
+    if (n && tab[n[1]]) pos.hash = pos.hash.replace(/\d+$/, tab[n[1]]);
+  }
+  pos.r = t.length;
+  return true;
 }
 addEventListener('pageshow', () => {modo.value=isStudente()?'studente':'docente'; aggiorna();});
 /* «Condividi con la classe»: collegamento in modalità Studente, QR e «Copia link» (condividi.js, caricato al primo uso) */

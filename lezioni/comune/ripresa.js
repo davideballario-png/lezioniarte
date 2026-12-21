@@ -66,7 +66,7 @@
     const hash = location.hash;
     if (hash === ultimo || !/^#(?:slide-)?[1-9]\d*$/.test(hash)) return;
     try {
-      localStorage.setItem(chiave, JSON.stringify({id: match[1], hash, r: 1}));
+      localStorage.setItem(chiave, JSON.stringify({id: match[1], hash, r: window.VERSIONE_SLIDE || 1}));
       if (!studente) localStorage.setItem('arte-ultima', gruppo);
       ultimo = hash;
     } catch {}

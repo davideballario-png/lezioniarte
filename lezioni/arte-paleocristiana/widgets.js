@@ -358,4 +358,28 @@ W.m3d = (f, m) => {
 };
 W.galla3d = (f, m) => W.m3d(f, { ...m, model: 'galla' });
 }
+/* ---------- modelli 3D completi in una pagina propria (San Pietro, Santa Sofia): si caricano solo quando si apre la slide ---------- */
+/* Dentro la lezione il modello occupa tutta la finestra (come gli altri 3D): i suoi riquadri si spostano
+   a destra, sotto «Indice» e lontano dalla colonna dei comandi e dal pannello T a sinistra. */
+const pagina3D = (file, titolo, css) => f => {
+  f.dataset.modello = file.replace('.html', '');
+  f.style.cssText += ';background:none;border:0;box-shadow:none';
+  let fr = null;
+  return {
+    enter() {
+      if (fr) return;
+      fr = document.createElement('iframe');
+      fr.title = titolo; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
+      fr.style.cssText = 'display:block;width:100%;height:100%;border:0;border-radius:8px';
+      fr.onload = () => { try { const d = fr.contentDocument, st = d.createElement('style'); st.textContent = css; d.head.append(st); } catch (e) {} };
+      fr.src = file; f.append(fr);
+    },
+    leave() { fr?.remove(); fr = null; }
+  };
+};
+W.spietro3d = pagina3D('san-pietro-3d.html', 'Antica basilica di San Pietro · modello 3D interattivo',
+  'header{left:auto!important;right:56px!important;top:64px!important}#cutbox{top:auto!important;right:56px!important;bottom:72px!important}');
+W.sofia3d = pagina3D('santa-sofia-3d.html', 'Santa Sofia · modello 3D interattivo',
+  'h1{left:auto!important;right:56px!important;top:112px!important;text-align:right}#vers{right:56px!important;top:64px!important}' +
+  '#load{left:auto!important;right:56px!important;top:210px!important}#note{right:56px!important;top:64px!important}');
 }

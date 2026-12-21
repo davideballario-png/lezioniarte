@@ -169,7 +169,7 @@ window.LEZIONI = [
     linea: [0, 1],
     cartella: "lezioni/arte-paleocristiana/",
     copertina: "lezioni/arte-paleocristiana/img/pastore.webp",
-    info: ["105 slide"],
+    info: ["108 slide"],
   },
 ];
 
@@ -177,7 +177,13 @@ window.LEZIONI = [
 window.ALTRE_CLASSI = l => Array.isArray(l.anche) ? l.anche : Object.keys(l.anche || {});
 window.RUOLO = (l, classe) => l.classe === classe ? "" : (Array.isArray(l.anche) ? (l.anche.includes(classe) ? "ripasso" : "") : (l.anche || {})[classe] || "");
 window.INDIRIZZO_SLIDE = (l, n) => "/" + l.cartella + (l.indirizzo || "#slide-") + n;
-/* Slide spostate (vecchio numero: nuovo numero). I segnalibri «Riprendi» salvati prima del cambio
-   si aggiornano una volta sola (sito.js); i nuovi salvataggi hanno r:1 (lezioni/comune/ripresa.js).
-   21/12/2026 Arte paleocristiana: «Pani e pesci» dalla 47 alla 21, fra i simboli delle catacombe. */
-window.RINUMERATE = { "arte-paleocristiana": { 21: 22, 22: 23, 23: 24, 24: 25, 25: 26, 26: 27, 27: 28, 28: 29, 29: 30, 30: 31, 31: 32, 32: 33, 33: 34, 34: 35, 35: 36, 36: 37, 37: 38, 38: 39, 39: 40, 40: 41, 41: 42, 42: 43, 43: 44, 44: 45, 45: 46, 46: 47, 47: 21 } };
+/* Slide rinumerate: una tabella per ogni rinumerazione, in ordine (vecchio numero: nuovo numero).
+   I segnalibri «Riprendi» ricordano con «r» quante tabelle hanno già applicato (nessuna r = 0) e si
+   aggiornano una volta sola (sito.js). La lezione dichiara in window.VERSIONE_SLIDE il numero di tabelle,
+   che ripresa.js scrive in «r» nei nuovi salvataggi.
+   Arte paleocristiana, 21/12/2026: 1) «Pani e pesci» dalla 47 alla 21;
+   2) nuova slide 22 «L’antica basilica di San Pietro»; Bisanzio e Santa Sofia (61-92) dopo Galla Placidia (49-80). */
+window.RINUMERATE = { "arte-paleocristiana": [
+  { 21: 22, 22: 23, 23: 24, 24: 25, 25: 26, 26: 27, 27: 28, 28: 29, 29: 30, 30: 31, 31: 32, 32: 33, 33: 34, 34: 35, 35: 36, 36: 37, 37: 38, 38: 39, 39: 40, 40: 41, 41: 42, 42: 43, 43: 44, 44: 45, 45: 46, 46: 47, 47: 21 },
+  { 22: 24, 23: 25, 24: 26, 25: 27, 26: 28, 27: 29, 28: 30, 29: 31, 30: 32, 31: 33, 32: 34, 33: 35, 34: 36, 35: 37, 36: 38, 37: 39, 38: 40, 39: 41, 40: 42, 41: 43, 42: 44, 43: 45, 44: 46, 45: 47, 46: 48, 47: 49, 48: 83, 49: 84, 50: 85, 51: 86, 52: 87, 53: 88, 54: 89, 55: 90, 56: 91, 57: 92, 58: 93, 59: 94, 60: 95, 61: 50, 62: 51, 63: 52, 64: 53, 65: 54, 66: 55, 67: 56, 68: 57, 69: 58, 70: 59, 71: 61, 72: 62, 73: 63, 74: 64, 75: 65, 76: 66, 77: 67, 78: 68, 79: 69, 80: 70, 81: 71, 82: 72, 83: 73, 84: 74, 85: 75, 86: 76, 87: 77, 88: 78, 89: 79, 90: 80, 91: 81, 92: 82, 93: 96, 94: 97, 95: 98, 96: 99, 97: 100, 98: 101, 99: 102, 100: 103, 101: 104, 102: 105, 103: 106, 104: 107, 105: 108 }
+] };

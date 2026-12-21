@@ -148,6 +148,20 @@ window.TESTI = [
 "ep": "In the church of Tabgha, on the Sea of Galilee, a 5th-century mosaic shows a basket of bread between two fish. It recalls the miracle in which Jesus fed a great crowd with five loaves and two fish."
 },
 {
+"k": "img/spietro_1.webp",
+"h": "L’antica basilica di San Pietro",
+"p": "Dopo il 313 l’imperatore Costantino fece costruire a Roma, sul colle Vaticano, una grande basilica sopra la tomba dell’apostolo Pietro. Davanti c’era un cortile circondato da portici, il quadriportico; dentro, una navata centrale alta e due navate laterali per parte, con il tetto di legno e, in fondo, l’abside con l’altare. Per più di mille anni fu una delle chiese più importanti dei cristiani. Nel Cinquecento fu demolita per costruire la basilica di San Pietro di oggi.",
+"eh": "Old St Peter’s Basilica",
+"ep": "After 313 Emperor Constantine had a great basilica built in Rome, on the Vatican Hill, over the tomb of the apostle Peter. In front there was a courtyard surrounded by porticoes, the quadriporticus; inside, a tall central nave and two side aisles on each side, with a wooden roof and, at the end, the apse with the altar. For more than a thousand years it was one of the most important Christian churches. In the 16th century it was demolished to build today’s St Peter’s Basilica."
+},
+{
+"k": "spietro3d",
+"h": "San Pietro in 3D",
+"p": "Gira il modello dell’antica basilica. Con i tasti puoi guardare la facciata, entrare nella navata, arrivare all’altare, vedere la pianta, togliere i tetti o tagliare l’edificio a metà: così si capisce com’era fatta una basilica paleocristiana.",
+"eh": "St Peter’s in 3D",
+"ep": "Turn the model of the old basilica. With the buttons you can look at the façade, go into the nave, reach the altar, see the plan, remove the roofs or cut the building in half: this shows how an early Christian basilica was built."
+},
+{
 "k": "luoghi",
 "h": "I monumenti della lezione",
 "p": "Ecco gli edifici che visiteremo. Molti sono a Ravenna, che nel 402 diventò capitale dell’Impero romano d’Occidente: per questo la città è piena di mosaici paleocristiani e bizantini.",
@@ -330,97 +344,6 @@ window.TESTI = [
 "ep": "The starry sky on a ceiling has a long history: it is already found in the tombs of ancient Egypt and returns in decorations of many periods. The mausoleum also has the lunette of Saint Lawrence, running towards the gridiron on which he was martyred."
 },
 {
-"k": "img/s206_1.webp",
-"h": "Sant’Antonio nel deserto",
-"p": "Antonio (III-IV secolo) lasciò tutto per vivere da solo nel deserto d’Egitto, pregando. È considerato il padre dei monaci. Il dipinto mostra le sue tentazioni: i demoni che lo tormentano.",
-"eh": "Saint Anthony in the desert",
-"ep": "Anthony (3rd–4th century) left everything to live alone in the Egyptian desert, praying. He is considered the father of monks. The painting shows his temptations: the demons tormenting him."
-},
-{
-"k": "img/s207_1.webp",
-"h": "Gli eremiti",
-"p": "Gli eremiti vivevano isolati, in grotte o nel deserto. A sinistra sant’Antonio in cammino; a destra uno stilita, un monaco che viveva in cima a una colonna.",
-"eh": "The hermits",
-"ep": "Hermits lived alone, in caves or in the desert. On the left, Saint Anthony on his way; on the right, a stylite, a monk who lived on top of a column."
-},
-{
-"k": "img/s208_1.webp",
-"h": "Simeone sulla colonna",
-"p": "Simeone lo Stilita visse per decenni in cima a una colonna, in Siria, pregando e parlando alle folle che venivano a vederlo. Dopo la sua morte, intorno alla colonna fu costruita una grande chiesa: Qal’at Sim’an.",
-"eh": "Simeon on the column",
-"ep": "Simeon the Stylite lived for decades on top of a column in Syria, praying and speaking to the crowds who came to see him. After his death a great church was built around the column: Qal’at Sim’an."
-},
-{
-"k": "img/s209_1.webp",
-"h": "Icone degli stiliti",
-"p": "Nelle icone gli stiliti sono dipinti in cima alla loro colonna, sopra la gente e le case, vicini al cielo.",
-"eh": "Icons of the stylites",
-"ep": "In icons the stylites are painted on top of their columns, above people and houses, close to heaven."
-},
-{
-"k": "img/s210_1.webp",
-"h": "San Benedetto",
-"p": "Benedetto da Norcia (circa 480-547) scrisse una regola per i monaci che vivono insieme in un monastero. Il suo motto è «Ora et labora»: prega e lavora.",
-"eh": "Saint Benedict",
-"ep": "Benedict of Nursia (about 480–547) wrote a rule for monks living together in a monastery. His motto is “Ora et labora”: pray and work."
-},
-{
-"k": "img/s211_1.webp",
-"h": "Montecassino",
-"p": "Benedetto fondò l’abbazia di Montecassino intorno al 529, in cima a un monte nel Lazio. Fu distrutta più volte, l’ultima nel 1944 durante la Seconda guerra mondiale, e sempre ricostruita.",
-"eh": "Montecassino",
-"ep": "Benedict founded the abbey of Montecassino around 529, on top of a mountain in Lazio. It was destroyed several times, the last in 1944 during the Second World War, and always rebuilt."
-},
-{
-"k": "img/s212_1.webp",
-"h": "La Sacra di San Michele",
-"p": "Un’abbazia arroccata in cima al monte Pirchiriano, all’ingresso della Val di Susa, in Piemonte, costruita intorno all’anno 1000. Oggi è il simbolo del Piemonte.",
-"eh": "The Sacra di San Michele",
-"ep": "An abbey perched on top of Mount Pirchiriano, at the entrance to the Susa Valley in Piedmont, built around the year 1000. Today it is the symbol of Piedmont."
-},
-{
-"k": "img/s213_1.webp",
-"h": "Un’abbazia sulla roccia",
-"p": "Le mura dell’abbazia nascono direttamente dalla roccia del monte. I monaci sceglievano spesso luoghi alti e isolati, lontani dal mondo e vicini al cielo.",
-"eh": "An abbey on the rock",
-"ep": "The abbey walls rise straight out of the mountain rock. Monks often chose high, isolated places, far from the world and close to heaven."
-},
-{
-"k": "img/s214_1.webp",
-"h": "I codici miniati",
-"p": "Prima della stampa i libri si copiavano a mano. Nei monasteri i monaci copiavano e decoravano i testi nello scriptorium. Qui la grande lettera B di «Beatus vir», l’inizio del primo Salmo.",
-"eh": "Illuminated manuscripts",
-"ep": "Before printing, books were copied by hand. In monasteries the monks copied and decorated texts in the scriptorium. Here, the large letter B of “Beatus vir”, the beginning of the first Psalm."
-},
-{
-"k": "img/s215_1.webp",
-"h": "Lettere dipinte",
-"p": "Le iniziali miniate contengono piccole scene: qui il re Davide che prega. Le pagine dei libri per il canto hanno anche le note musicali.",
-"eh": "Painted letters",
-"ep": "Illuminated initials contain small scenes: here King David praying. The pages of books for singing also have musical notes."
-},
-{
-"k": "img/s216_1.webp",
-"h": "Le lettere gotiche",
-"p": "La scrittura dei manoscritti del Medioevo diventò sempre più fitta e spigolosa: è la scrittura gotica. Queste lettere si usano ancora oggi.",
-"eh": "Gothic letters",
-"ep": "The handwriting of medieval manuscripts became denser and more angular: this is Gothic script. These letters are still used today."
-},
-{
-"k": "img/s217_1.webp",
-"h": "Dalla penna al carattere",
-"p": "Quando nacque la stampa, i primi caratteri tipografici imitavano la scrittura gotica dei manoscritti. Ancora oggi esistono font gotici per il computer.",
-"eh": "From pen to typeface",
-"ep": "When printing was invented, the first typefaces imitated the Gothic handwriting of manuscripts. Gothic fonts for computers still exist today."
-},
-{
-"k": "img/s218_1.webp",
-"h": "Capilettera decorati",
-"p": "Un alfabeto di capilettera decorati con intrecci, animali e colori. Prova anche tu a disegnare l’iniziale del tuo nome come un miniaturista.",
-"eh": "Decorated initials",
-"ep": "An alphabet of initials decorated with interlacing, animals and colours. Try drawing the initial of your name like an illuminator."
-},
-{
 "k": "img/s219_1.webp",
 "h": "Bisanzio",
 "p": "Una moneta dell’antica Bisanzio, città greca sul Bosforo, lo stretto che separa l’Europa dall’Asia.",
@@ -489,6 +412,13 @@ window.TESTI = [
 "p": "La pianta unisce una basilica allungata e uno spazio centrale sotto la cupola. La cupola poggia su quattro grandi archi e su quattro triangoli curvi, i pennacchi. Santa Sofia è stata chiesa, poi moschea (1453), museo (1934) e di nuovo moschea (2020).",
 "eh": "How Hagia Sophia is built",
 "ep": "The plan combines a long basilica with a central space under the dome. The dome rests on four great arches and four curved triangles, the pendentives. Hagia Sophia has been a church, then a mosque (1453), a museum (1934) and a mosque again (2020)."
+},
+{
+"k": "sofia3d",
+"h": "Santa Sofia in 3D",
+"p": "Gira il modello di Santa Sofia. Puoi vederla com’era da chiesa bizantina o da moschea con i minareti, tagliarla con lo spaccato, camminare all’interno e leggere la pianta del piano terra e delle gallerie.",
+"eh": "Hagia Sophia in 3D",
+"ep": "Turn the model of Hagia Sophia. You can see it as it was as a Byzantine church or as a mosque with minarets, cut it open, walk inside and read the plan of the ground floor and the galleries."
 },
 {
 "k": "img/s233_1.webp",
@@ -643,6 +573,97 @@ window.TESTI = [
 "p": "Il grande architetto ottomano Sinan costruì la Süleymaniye a Istanbul (1550-1557) e la Selimiye a Edirne (1568-1575), cercando di superare la cupola di Santa Sofia.",
 "eh": "Sinan’s mosques",
 "ep": "The great Ottoman architect Sinan built the Süleymaniye in Istanbul (1550–1557) and the Selimiye in Edirne (1568–1575), trying to surpass the dome of Hagia Sophia."
+},
+{
+"k": "img/s206_1.webp",
+"h": "Sant’Antonio nel deserto",
+"p": "Antonio (III-IV secolo) lasciò tutto per vivere da solo nel deserto d’Egitto, pregando. È considerato il padre dei monaci. Il dipinto mostra le sue tentazioni: i demoni che lo tormentano.",
+"eh": "Saint Anthony in the desert",
+"ep": "Anthony (3rd–4th century) left everything to live alone in the Egyptian desert, praying. He is considered the father of monks. The painting shows his temptations: the demons tormenting him."
+},
+{
+"k": "img/s207_1.webp",
+"h": "Gli eremiti",
+"p": "Gli eremiti vivevano isolati, in grotte o nel deserto. A sinistra sant’Antonio in cammino; a destra uno stilita, un monaco che viveva in cima a una colonna.",
+"eh": "The hermits",
+"ep": "Hermits lived alone, in caves or in the desert. On the left, Saint Anthony on his way; on the right, a stylite, a monk who lived on top of a column."
+},
+{
+"k": "img/s208_1.webp",
+"h": "Simeone sulla colonna",
+"p": "Simeone lo Stilita visse per decenni in cima a una colonna, in Siria, pregando e parlando alle folle che venivano a vederlo. Dopo la sua morte, intorno alla colonna fu costruita una grande chiesa: Qal’at Sim’an.",
+"eh": "Simeon on the column",
+"ep": "Simeon the Stylite lived for decades on top of a column in Syria, praying and speaking to the crowds who came to see him. After his death a great church was built around the column: Qal’at Sim’an."
+},
+{
+"k": "img/s209_1.webp",
+"h": "Icone degli stiliti",
+"p": "Nelle icone gli stiliti sono dipinti in cima alla loro colonna, sopra la gente e le case, vicini al cielo.",
+"eh": "Icons of the stylites",
+"ep": "In icons the stylites are painted on top of their columns, above people and houses, close to heaven."
+},
+{
+"k": "img/s210_1.webp",
+"h": "San Benedetto",
+"p": "Benedetto da Norcia (circa 480-547) scrisse una regola per i monaci che vivono insieme in un monastero. Il suo motto è «Ora et labora»: prega e lavora.",
+"eh": "Saint Benedict",
+"ep": "Benedict of Nursia (about 480–547) wrote a rule for monks living together in a monastery. His motto is “Ora et labora”: pray and work."
+},
+{
+"k": "img/s211_1.webp",
+"h": "Montecassino",
+"p": "Benedetto fondò l’abbazia di Montecassino intorno al 529, in cima a un monte nel Lazio. Fu distrutta più volte, l’ultima nel 1944 durante la Seconda guerra mondiale, e sempre ricostruita.",
+"eh": "Montecassino",
+"ep": "Benedict founded the abbey of Montecassino around 529, on top of a mountain in Lazio. It was destroyed several times, the last in 1944 during the Second World War, and always rebuilt."
+},
+{
+"k": "img/s212_1.webp",
+"h": "La Sacra di San Michele",
+"p": "Un’abbazia arroccata in cima al monte Pirchiriano, all’ingresso della Val di Susa, in Piemonte, costruita intorno all’anno 1000. Oggi è il simbolo del Piemonte.",
+"eh": "The Sacra di San Michele",
+"ep": "An abbey perched on top of Mount Pirchiriano, at the entrance to the Susa Valley in Piedmont, built around the year 1000. Today it is the symbol of Piedmont."
+},
+{
+"k": "img/s213_1.webp",
+"h": "Un’abbazia sulla roccia",
+"p": "Le mura dell’abbazia nascono direttamente dalla roccia del monte. I monaci sceglievano spesso luoghi alti e isolati, lontani dal mondo e vicini al cielo.",
+"eh": "An abbey on the rock",
+"ep": "The abbey walls rise straight out of the mountain rock. Monks often chose high, isolated places, far from the world and close to heaven."
+},
+{
+"k": "img/s214_1.webp",
+"h": "I codici miniati",
+"p": "Prima della stampa i libri si copiavano a mano. Nei monasteri i monaci copiavano e decoravano i testi nello scriptorium. Qui la grande lettera B di «Beatus vir», l’inizio del primo Salmo.",
+"eh": "Illuminated manuscripts",
+"ep": "Before printing, books were copied by hand. In monasteries the monks copied and decorated texts in the scriptorium. Here, the large letter B of “Beatus vir”, the beginning of the first Psalm."
+},
+{
+"k": "img/s215_1.webp",
+"h": "Lettere dipinte",
+"p": "Le iniziali miniate contengono piccole scene: qui il re Davide che prega. Le pagine dei libri per il canto hanno anche le note musicali.",
+"eh": "Painted letters",
+"ep": "Illuminated initials contain small scenes: here King David praying. The pages of books for singing also have musical notes."
+},
+{
+"k": "img/s216_1.webp",
+"h": "Le lettere gotiche",
+"p": "La scrittura dei manoscritti del Medioevo diventò sempre più fitta e spigolosa: è la scrittura gotica. Queste lettere si usano ancora oggi.",
+"eh": "Gothic letters",
+"ep": "The handwriting of medieval manuscripts became denser and more angular: this is Gothic script. These letters are still used today."
+},
+{
+"k": "img/s217_1.webp",
+"h": "Dalla penna al carattere",
+"p": "Quando nacque la stampa, i primi caratteri tipografici imitavano la scrittura gotica dei manoscritti. Ancora oggi esistono font gotici per il computer.",
+"eh": "From pen to typeface",
+"ep": "When printing was invented, the first typefaces imitated the Gothic handwriting of manuscripts. Gothic fonts for computers still exist today."
+},
+{
+"k": "img/s218_1.webp",
+"h": "Capilettera decorati",
+"p": "Un alfabeto di capilettera decorati con intrecci, animali e colori. Prova anche tu a disegnare l’iniziale del tuo nome come un miniaturista.",
+"eh": "Decorated initials",
+"ep": "An alphabet of initials decorated with interlacing, animals and colours. Try drawing the initial of your name like an illuminator."
 },
 {
 "k": "img/s255_1.webp",

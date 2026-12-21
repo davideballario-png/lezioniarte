@@ -1,5 +1,8 @@
 /* testi della lezione in inglese (pannello T) */
 window.EN = {
+"Antica basilica di San Pietro: pianta, ricostruzione e l’interno in un affresco del Seicento": "Old St Peter’s Basilica: plan, reconstruction and the interior in a 17th-century fresco",
+"Henry William Brewer, l’antica basilica di San Pietro verso il 1450, disegno del 1891": "Henry William Brewer, Old St Peter’s Basilica around 1450, drawing from 1891",
+"La basilica di San Pietro": "St Peter’s Basilica",
 "Arte\npaleocristiana": "Early Christian\nart",
 "La Terra Santa al tempo di Gesù (I secolo d.C.)": "The Holy Land in the time of Jesus (1st century AD)",
 "Dopo la Pentecoste gli apostoli partono da Gerusalemme per annunciare il Vangelo. Le mete e i luoghi della morte vengono dalla tradizione, non sempre dalle fonti storiche.": "After Pentecost the apostles leave Jerusalem to spread the Gospel. Where they went and where they died comes from tradition, not always from historical sources.",
