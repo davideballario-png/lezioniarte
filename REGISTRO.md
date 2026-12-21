@@ -2,21 +2,21 @@
 
 ## Ultima pubblicazione confermata
 
-21 dicembre 2026 · Netlify (push su GitHub, commit `2ace8af`) · deploy `6b299e9d718ca9ed78eefe0c` · [Sito pubblico](https://lezioniarte.netlify.app)
+21 dicembre 2026 · Netlify (push su GitHub, commit `7d12244`) · deploy `6b29acf692fdd9886a59ee93` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati insieme: lezione «Il Gotico», classi riorganizzate (Mesopotamia, ripassi), intestazioni uniformi, copertina degli Etruschi, slide del Paleocristiano, modalità Studente con «Condividi con la classe». Controllato online: sezioni della seconda, finestra Condividi, QR letto, «Copia link», link studente in un browser vuoto (modalità Studente, ritorno a `/seconda/?sezione=2B&modo=studente`, nessun Condividi nello Studio), segnalibro del docente invariato, nessun errore JavaScript.
+Pubblicato: Paleocristiano a 108 slide con «L’antica basilica di San Pietro» (22), «San Pietro in 3D» (23), Santa Costanza e Galla Placidia prima di Bisanzio e Santa Sofia, «Santa Sofia in 3D» (60); segnalibri rinumerati. Controllato online (Playwright, 1366 × 768): slide 23 e 60 con modello caricato, canvas attivo, tasto cubo, nessun errore JavaScript; `dati/lezioni.js` con 108 slide.
 
 ## Cronologia
 
 ### 21 dicembre 2026 · Claude Code · Paleocristiano: San Pietro, nuovo ordine e due modelli 3D
 
-- **Stato** — Solo locale, nessun commit.
+- **Stato** — Pubblicato il 21 dicembre 2026 (commit `7d12244`, deploy `6b29acf692fdd9886a59ee93`) e verificato online.
 - **Ordine** — 108 slide (erano 105): 1-21 invariate; 22 «L’antica basilica di San Pietro» (nuovo capitolo); **23 «San Pietro in 3D»**; 24-49 carta dei monumenti, Santa Costanza (3D alla 29), Galla Placidia (erano 22-47); 50-55 Bisanzio e Giustiniano (erano 61-66); 56-82 Santa Sofia con **60 «Santa Sofia in 3D»** (erano 67-92); 83-95 Monaci (erano 48-60); 96-108 (erano 93-105).
 - **Modelli 3D** — I due file del docente sono stati rinominati `san-pietro-3d.html` e `santa-sofia-3d.html` (contenuto invariato, nessuna risorsa esterna). Nuovi widget `spietro3d` e `sofia3d` in `widgets.js`: si caricano solo all’apertura della slide, a tutta finestra come gli altri 3D (regola di `lim.css`), con tasto cubo; all’interno si spostano a destra il titolo e i riquadri del modello per non coprire «Prima», «Indice», la colonna dei comandi e il pannello T.
 - **File** — `lezioni/arte-paleocristiana/` (`data.js`, `testi.js`, `tr.js`, `domande.js`, `en.js`, `ratios.js`, `widgets.js`, immagini `spietro_1/2` con miniature, i due modelli); `dati/indice.json`, `percorsi.json` ([5,11,25,47,55]), `catalogo.json`, `lezioni.js` (108 slide; `RINUMERATE` elenco di due tabelle, la seconda porta dalla numerazione pubblicata a 105 a quella nuova a 108); `sito.js` (`rinumera` con campo `r`); `lezioni/comune/ripresa.js` (`r: VERSIONE_SLIDE`); `?v=` aggiornati.
 - **Verifiche** — `versioni --aggiorna`, `versioni`, `lettore`, `catalogo`, `unita`, `lezioni`, `git diff --check`; Playwright: titoli, capitoli, T, spagnolo, domande, segnalibri rinumerati; slide 23 e 60: modello caricato, canvas attivo, cubo visibile, nessun errore, iframe rimosso uscendo dalla slide, schermate a 1366 con e senza testo. `lim.py` ultimo giro: 0 errori (nei giri precedenti un controllo di tempi instabile a turno in Etruschi, Egitto, Ottocento).
 - **Problemi aperti** — Il progresso dello Studio non viene rinumerato; i link `#slide-N` oltre la 21 già condivisi puntano ad altre slide; traduzioni nuove (wolof, darija) da far controllare; modelli 3D (~2 MB l’uno) da provare sulla LIM Promethean (Chrome 108).
-- **Prossimo passo** — Controllo del docente; su richiesta commit e push.
+- **Prossimo passo** — Prova dei due modelli 3D sulla LIM Promethean.
 
 ### 21 dicembre 2026 · Claude Code · Modalità Docente/Studente e «Condividi con la classe»
 
