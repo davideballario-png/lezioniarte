@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-22 dicembre 2026 · Netlify (push su GitHub, commit `8f410bb`) · deploy `6b2acc2add6d0951f7772f15` · [Sito pubblico](https://lezioniarte.netlify.app)
+22 dicembre 2026 · Netlify (push su GitHub, commit `1fd98ed`) · deploy `6b2adbdccd92624f9028853a` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicato tutto il lavoro locale accumulato: Atlante delle operazioni, Le grandi domande, Trova un laboratorio, Prepara lezione, Confronta opere, `museo.js` e `percorso.js`, miniature dell'indice, modello del vaso François (12 MB), ripiego dei modelli 3D, elenchi `dati/offline/` (rigenerati; nessuna pagina li usa ancora). Controllato online (Playwright, 1366 × 768, modelli bloccati): Preistoria 83 e Egitto 35 mostrano la foto di ripiego con «Riprova»; /atlante/operazioni.html, /domande/, /laboratori/trova.html, /prepara/ e la home rispondono 200 senza errori JavaScript; `vaso-francois.glb` servito (200, 12,5 MB).
+Pubblicati: Lezioni senza connessione (`/offline/`, `sw.js`), Etruschi e Romani più leggera, correzioni di accessibilità. Controllato online (Playwright, 1366 × 768): `sw.js` servito con `no-cache`; /offline/ elenca 13 lezioni e il service worker la controlla; Etruschi salvata (8,8 MB, 12 s) e aperta con la rete disattivata; Egitto non salvata → pagina con avviso; Etruschi e Romani si apre con la mappa della slide 16 disegnata; 0 errori JavaScript.
 
 ## Cronologia
 
@@ -15,6 +15,7 @@ Pubblicato tutto il lavoro locale accumulato: Atlante delle operazioni, Le grand
 - **Prove tappa 3** (server locale che simula rete assente o lenta): salvataggio Etruschi 8,8 MB in 1,1 s, Etruschi e Romani 36 MB in 4,8 s; senza rete entrambe si aprono (mappe e spagnolo compresi), 0 errori; lezione non salvata e home → pagina con avviso; rete lenta (10 s per file): da 42 s a 1,2 s.
 - **Tappa 4** (axe-core 4.14, WCAG 2.1 AA, 18 pagine × 2 temi, più 12 Tab per pagina): corretti contrasto dei pulsanti arancioni nel tema scuro (testo `var(--paper)`: Trova, Prepara, Senza connessione, Paleocristiano), didascalia di Solo opera (`lim.css`), Indice di Etruschi e Romani, link nei Sumeri, colore #247080 → #1f6170 in Mappa delle opere; etichette coerenti col testo visibile (schede classe in `sito.js`, gruppi dell'Atlante, pagine del libro in `comandi.js` e `app.js` di Preistoria, Arte greca, Paleocristiano); tasti ≥ 34 px (Mappa delle opere, video dei Sumeri, libro di Etruschi e Romani, punti della mappa del Paleocristiano). Dopo: 0 violazioni axe; focus visibile ovunque (unica eccezione un iframe di mappa); testi sotto 13 px solo indicazioni del docente.
 - **Verifiche:** tutte le `.mjs` OK (anche `offline.mjs`, ora nell'elenco di CLAUDE.md); 13 lezioni aperte e scorse senza errori JS. Non eseguiti: `lim.py`, prova sul pannello reale.
+- **Stato:** pubblicato col commit `1fd98ed`.
 - **Prossimo passo:** provare sul pannello «Salva» di una lezione e l'apertura con il Wi-Fi spento.
 
 ### 22 dicembre 2026 · Claude Code · Pubblicazione
