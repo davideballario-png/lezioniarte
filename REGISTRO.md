@@ -8,6 +8,16 @@ Pubblicati: Crediti e fonti (`/fonti/`, `dati/fonti.json`, registro `/fonti/regi
 
 ## Cronologia
 
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Revisione del lavoro del 22, lingue comuni, inglese e francese (prima tappa)
+
+- **Obiettivo:** rivedere quanto fatto il 22, correggere i difetti, aggiornare le fonti, tradurre testi e didascalie in tutte le lingue e aggiungere inglese e francese a tutte le presentazioni.
+- **Errori miei corretti in `dati/fonti.json`:** il Lamassu AO 19859 era dato per certo dal «palazzo di Sargon II», ma la scheda del Louvre indica la porta n. 3 della città (ora «incerto», voce `lamassu-luogo`); la larghezza della Porta di Ishtar non è per forza un errore della lezione (forse misura una parte sola); il legno dello Stendardo è giustificato; intervalli di slide sbagliati (Torre di Babele, Humbaba, tavolette).
+- **Fonti nuove lette:** Staatliche Museen zu Berlin (scavi 1899–1917, mattoni moderni, Nabucodonosor II), British Museum su Google Arts & Culture (tavoletta del Diluvio, rilievi della caccia, maschera di Huwawa), Metropolitan Museum e ISAC di Chicago (oranti), UNESCO (Ur). 10 opere, 8 verificate. Nessuna immagine ancora «documentata».
+- **Difetti corretti:** tasto «Fonti» che ridisegnava senza sosta; frecce e telecomando bloccati dopo la chiusura del foglio; Esc; indirizzi `/fonti/#opera`; salvataggio senza connessione interrotto (resta «Riprendi»/«Elimina», niente miscuglio di file vecchi e nuovi, messaggio se lo spazio finisce); Sumeri 46 e 75, il modello 3D copriva il testo (era già online).
+- **Lingue:** nuovo `lezioni/comune/lingue.js`, collegato a tutte le 13 lezioni e alle domande. Una sola scelta vale ovunque; didascalie, dettagli, glossari e mappe si traducono nella pagina. Sumeri ed Etruschi completi in inglese e francese (testi, didascalie, domande, dettagli, capitoli). Traduzioni fatte da Claude, non riviste da madrelingua.
+- **Prove:** tutte le `.mjs` OK, compresa la nuova `traduzioni.mjs`; Playwright 1366 × 768: 85 + 38 slide in inglese e francese, campione delle altre 11 lezioni nelle lingue esistenti, 0 errori JS. Non eseguiti: `lim.py`, prova sul pannello reale.
+- **Ancora da fare:** inglese e francese nelle altre 11 lezioni (paleocristiana ha già l'inglese); didascalie e dettagli nelle 6 lingue originali; Gotico in tutte le lingue; provenienza delle foto (Wikimedia Commons sovraccarico il 23/12).
+
 ### 22 dicembre 2026 · Claude Code · Crediti e fonti: struttura generale e caso pilota Mesopotamia
 
 - **Obiettivo:** sistema centrale per fonti e provenienza di immagini e informazioni; pagina «Crediti e fonti»; pannello nelle schede; rubrica «Le cose stanno proprio così?»; registro interno dei contenuti da verificare. Solo la lezione Mesopotamia (`sumeri`), senza analizzare le altre slide.

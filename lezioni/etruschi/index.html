@@ -287,7 +287,8 @@ button{font-family:inherit;color:inherit}
 <link rel="stylesheet" href="/lezioni/comune/mappe.css?v=ac66545b">
 <script src="/lezioni/comune/comandi.js?v=029ee863"></script>
 <script src="/dati/sezioni.js?v=9a7e3652"></script><script defer src="/lezioni/comune/ripresa.js?v=7695dab8"></script>
-<script src="/lezioni/comune/domande.js?v=4e7a9ffc"></script>
+<script src="/lezioni/comune/lingue.js?v=6d6e8f7c" data-lingue="en,fr"></script>
+<script src="/lezioni/comune/domande.js?v=dcbe6ed3"></script>
 <link rel="stylesheet" href="/editoriale.css?v=fa6ad291">
 <link rel="stylesheet" href="/lezioni/comune/lim.css?v=b28b136d">
 <script src="/lezioni/comune/lettore.js?v=3fe274d5"></script>
@@ -311,10 +312,10 @@ button{font-family:inherit;color:inherit}
 (function(){
 "use strict";
 var L = window.LESSON, IMG = L.img, S = L.slides;
-var LANGS = [["it","Italiano"],["bn","বাংলা"],["ary","الدارجة"],["ar","العربية"],["zh","中文"],["es","Español"],["wo","Wolof"]];
+var LANGS = Lingue.elenco;
 var RTL = {ar:1, ary:1};
 function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
-var lang = ls("lez-lang") || "it";
+var lang = Lingue.lingua;
 var tpOn = ls("lez-tp")==="1"; var qOn = ls("cin-qon")==="1"; var QS=L.qs||{};
 function hasQ(i){ return !!QS[i]; } function qAct(){ return qOn && hasQ(cur); } function panOn(){ return tpOn || qAct(); } function pSide(i){ if(qOn&&hasQ(i)){ return SIDES[i%4]==="left"?"left":"right"; } return tpSide(i); }
 var cur = 0;
@@ -508,17 +509,19 @@ function renderCover(root,s){
 function renderTP(){
   qbtn.classList.toggle("vis",hasQ(cur)); qbtn.classList.toggle("on",qAct()); tbtn.classList.toggle("on",tpOn);
   if(!panOn()){ tp.className=""; return; }
-  var s=S[cur], g=L.groups[s.g]||{}, tx=g[lang]||g.it||["",""];
-  var chT=(L.chapters[s.ch].t[lang]||L.chapters[s.ch].t.it);
+  var s=S[cur], g=L.groups[s.g]||{}, tr=lang==="it"||!!g[lang]||Lingue.ha((g.it||[])[0]), tx=g[lang]||(g.it||["",""]).map(function(x){return Lingue.t(x)});
+  var chT=(L.chapters[s.ch].t[lang]||Lingue.t(L.chapters[s.ch].t.it));
   tp.className="on "+(isMobile()?"bottom":pSide(cur));
-  var dir=RTL[lang]?' dir="rtl" lang="'+lang+'"':' lang="'+lang+'"';
+  var dir=tr?(RTL[lang]?' dir="rtl"':'')+' lang="'+lang+'"':' dir="ltr" lang="it"';
   var langs='<div class="langs">'+LANGS.map(function(l){return '<button data-l="'+l[0]+'" class="'+(l[0]===lang?"on":"")+'">'+l[1]+'</button>'}).join("")+'</div>';
   if(!tpOn){ tp.innerHTML='<div class="in">'+qHTML()+'</div>'; tp.className+=" qonly"; tp.style.setProperty("--tpfs",(isMobile()?15:Math.max(15,Math.min(22,window.innerHeight*0.022)))+"px"); return; }
-  tp.innerHTML='<div class="in"'+(RTL[lang]?' dir="rtl"':'')+'>'+langs.replace('<div class="langs">','<div class="langs" dir="ltr">')+'<div class="pgt'+(/pag|Album/.test(g.pag||'')?'':' no')+'">'+esc(g.pag||'')+'</div><div'+dir+'><div class="ch">'+esc(chT)+'</div><h2>'+esc(tx[0])+'</h2><p>'+esc(tx[1])+'</p></div>'+qHTML()+'</div>';
+  tp.innerHTML='<div class="in"'+(RTL[lang]?' dir="rtl"':'')+'>'+langs.replace('<div class="langs">','<div class="langs" dir="ltr">')+'<div class="pgt'+(/pag|Album/.test(g.pag||'')?'':' no')+'">'+esc(Lingue.t(g.pag||''))+'</div><div'+dir+'><div class="ch">'+esc(chT)+'</div><h2>'+esc(tx[0])+'</h2><p>'+esc(tx[1])+'</p></div>'+qHTML()+'</div>';
   var fs = isMobile()?15:Math.max(15,Math.min(22,window.innerHeight*0.022));
   tp.style.setProperty("--tpfs",fs+"px");
   if(isMobile()||pSide(cur)==="top"||pSide(cur)==="bottom"){ tp.style.width=""; } else { tp.style.height=""; }
 }
+document.addEventListener("lingue",function(){ if(panelOnL()){ renderTP(); if(window.componiSlide) renderSlide(cur); } });
+function panelOnL(){ return cur>=0&&(panOn()); }
 tp.addEventListener("click",function(e){ var b=e.target.closest("button[data-l]"); if(b){ lang=b.dataset.l; ls("lez-lang",lang); renderTP(); if(window.componiSlide) renderSlide(cur); } });
 ["pointerdown","pointerup"].forEach(function(t){ tp.addEventListener(t,stopNav); tbtn.addEventListener(t,stopNav); });
 tbtn.addEventListener("click",function(){ tpOn=!tpOn; ls("lez-tp",tpOn?"1":"0"); renderTP(); renderSlide(cur); });

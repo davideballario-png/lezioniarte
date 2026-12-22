@@ -13,13 +13,13 @@
   var get = function (k) { try { return LS.getItem(k); } catch (e) { return null; } };
   var set = function (k, v) { try { LS.setItem(k, v); } catch (e) {} };
 
-  var LANGS = [['it', 'Italiano'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']];
+  var G = window.Lingue, LANGS = G.elenco;
   var RTL = { ar: 1, ary: 1 };
-  var TITLE = { it: 'Domande', bn: 'প্রশ্ন', ary: 'أسئلة', ar: 'أسئلة', zh: '问题', es: 'Preguntas', wo: 'Laaj' };
-  var NONE = { it: 'Per questa slide non ci sono domande.', bn: 'এই স্লাইডের জন্য কোনো প্রশ্ন নেই।', ary: 'ما كايناش أسئلة فهاد الشريحة.', ar: 'لا توجد أسئلة لهذه الشريحة.', zh: '这张幻灯片没有问题。', es: 'No hay preguntas para esta diapositiva.', wo: 'Amul laaj ci bii xët.' };
-  var BACK = { it: 'Testo', bn: 'লেখা', ary: 'النص', ar: 'النص', zh: '文字', es: 'Texto', wo: 'Mbind' };
+  var TITLE = { it: 'Domande', en: 'Questions', fr: 'Questions', bn: 'প্রশ্ন', ary: 'أسئلة', ar: 'أسئلة', zh: '问题', es: 'Preguntas', wo: 'Laaj' };
+  var NONE = { it: 'Per questa slide non ci sono domande.', en: 'There are no questions for this slide.', fr: 'Il n’y a pas de questions pour cette diapositive.', bn: 'এই স্লাইডের জন্য কোনো প্রশ্ন নেই।', ary: 'ما كايناش أسئلة فهاد الشريحة.', ar: 'لا توجد أسئلة لهذه الشريحة.', zh: '这张幻灯片没有问题。', es: 'No hay preguntas para esta diapositiva.', wo: 'Amul laaj ci bii xët.' };
+  var BACK = { it: 'Testo', en: 'Text', fr: 'Texte', bn: 'লেখা', ary: 'النص', ar: 'النص', zh: '文字', es: 'Texto', wo: 'Mbind' };
   var okLang = function (l) { return LANGS.some(function (x) { return x[0] === l; }); };
-  var lang = get('lez-lang') || get('prei-lang') || 'it'; if (!okLang(lang)) lang = 'it';
+  var lang = G.lingua;
   var open = get('lez-qon') === '1';
 
   var css =
@@ -123,6 +123,7 @@
     var i = cur(); last = i; lastLang = lang;
     var row = data[i], has = !!(row && row[1] && row[1][lang] && row[1][lang].length);
     var q = row && row[1] ? (has ? row[1][lang] : row[1].it || []) : [];
+    if (!has && q.length && q.every(function (x) { return G.ha(x); })) { q = q.map(function (x) { return G.t(x); }); has = true; }
     var dir = RTL[lang] ? ' dir="rtl"' : '', qdir = has && RTL[lang] ? ' dir="rtl"' : ' dir="ltr"', ql = has ? lang : 'it';
     qp.innerHTML = '<div class="qh"><b lang="' + lang + '"' + dir + '>' + esc(TITLE[lang]) + '</b><span>' + (i + 1) + '</span>' +
       (flip ? '</div>' : '<button class="qx" type="button" aria-label="Chiudi le domande">×</button></div>') +
@@ -194,6 +195,7 @@
     }, true);
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) hideQ(); });
     addEventListener('hashchange', function () { if (open) render(); });
+    d.addEventListener('lingue', function () { if (open) render(); });
     function syncPanel() {
       if (!busy && open) {
         var to = tpOpen();

@@ -194,9 +194,9 @@ $('#lib').addEventListener('click', e => {
   openZoomM({ f: bookFile(p), c: `Libro di testo, pagina ${p}`, i: `Questa slide corrisponde alla pagina ${p} del libro. Tocca la pagina per ingrandire e leggere.` }, b.querySelector('img'));
 });
 /* ---------- pulsante T: il testo della slide in 7 lingue ---------- */
-const LANGS = [['it', 'Italiano'], ['en', 'English'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']];
+const LANGS = Lingue.elenco;
 const RTL = { ar: 1, ary: 1 };
-let lang = 'it'; try { lang = localStorage.getItem('prei-lang') || 'it'; } catch (e) {}
+let lang = Lingue.lingua;
 if (!LANGS.some(l => l[0] === lang)) lang = 'it';
 $('#tl').hidden = LANGS.length < 2;
 $('#tl').innerHTML = LANGS.map(([k, n]) => `<button data-l="${k}" lang="${k}">${n}</button>`).join('');
@@ -207,17 +207,18 @@ const TX = i => { const t = window.TESTI && TESTI[i], s = S[i]; if (!t || !s) re
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
   /* altre lingue (tr.js): titolo e testo già tradotti, didascalie comprese */
-  if (lang !== 'it' && lang !== 'en') { loadTR(); const s = S[cur], t = window.TR_OK && TR[lang] && TR[lang][cur]; if (t) { const ch = (TR[lang]._ch || [])[s.ch] || CH[s.ch]; const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr'; box.innerHTML = `<div class="hd"><p class="kick">${esc(ch)} · ${cur + 1}</p><h2>${esc(t[0])}</h2></div><div>${String(t[1]).split('\n').map(x => `<p>${esc(x)}</p>`).join('')}</div>`; $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang)); return; } }
+  if (lang !== 'it' && lang !== 'en' && lang !== 'fr') { loadTR(); const s = S[cur], t = window.TR_OK && TR[lang] && TR[lang][cur]; if (t) { const ch = (TR[lang]._ch || [])[s.ch] || CH[s.ch]; const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr'; box.innerHTML = `<div class="hd"><p class="kick">${esc(ch)} · ${cur + 1}</p><h2>${esc(t[0])}</h2></div><div>${String(t[1]).split('\n').map(x => `<p>${esc(x)}</p>`).join('')}</div>`; $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang)); return; } }
   /* italiano o inglese: titolo, testo e didascalie delle immagini della slide */
-  const T = x => (lang === 'en' && window.EN && x && EN[x]) || x || '';
+  const T = x => (lang === 'en' && window.EN && x && EN[x]) || Lingue.t(x) || '';
   const s = S[cur], caps = (s.m || []).map(m => m.c).filter(Boolean).map(T), X = TX(cur) || {}, en = lang === 'en';
   const box = $('#tx'); box.lang = lang; box.dir = 'ltr';
-  const h = ((en ? X.eh : X.h) || T(s.h)).replace(/\n/g, ' '), mine = (en ? X.ep : X.p) || '', p = [mine, T(s.p)].filter(Boolean).join('\n\n');
+  const h = ((en ? X.eh : Lingue.t(X.h)) || T(s.h)).replace(/\n/g, ' '), mine = (en ? X.ep : Lingue.t(X.p)) || '', p = [mine, T(s.p)].filter(Boolean).join('\n\n');
   box.innerHTML = `<div class="hd"><p class="kick">${esc(T(CH[s.ch]))} · ${cur + 1}</p>${h ? `<h2>${esc(h)}</h2>` : ''}</div><div>${p ? p.split('\n\n').map(x => `<p>${esc(x)}</p>`).join('') : ''}${caps.length ? `<ul class="txc">${caps.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${!p && !caps.length ? `<p class="txe">${lang === 'en' ? 'This slide has no text.' : 'Questa slide non ha testo.'}</p>` : ''}</div>`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
 $('#tb').onclick = () => { const p = $('#tp'); p.hidden = !p.hidden; $('#tb').setAttribute('aria-pressed', !p.hidden); document.body.classList.toggle('tpo', !p.hidden); renderT(); if (cur >= 0) lay(cur); };
 $('#tl').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('prei-lang', lang); } catch (x) {} renderT(); if (cur >= 0) lay(cur); });
+document.addEventListener('lingue', () => { renderT(); if (cur >= 0) lay(cur); });
 $('#tx').addEventListener('click', e => e.stopPropagation());
 
 $('#next').onclick = next; $('#prev').onclick = prev;

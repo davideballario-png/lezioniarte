@@ -21,14 +21,20 @@
       $('opere').innerHTML = db.opere.filter(o => !scelta || o.lezione === scelta).map(o => {
         const u = slideUrl(o.lezione, o.slide[0]);
         return `<article class="fn-opera" id="${esc(o.id)}"><h3 class="fn-nome">${esc(o.dati?.titolo?.valore || o.id)}</h3>
-          <p class="fn-dove">${esc(nomeLezione(o.lezione))} · slide ${o.slide[0]}${o.slide[1] !== o.slide[0] ? '–' + o.slide[1] : ''}${u ? ` · <a href="${esc(u)}">apri la slide</a>` : ''}${o.catalogo ? ` · <a href="/atlante/#${esc(o.catalogo)}">scheda dell’Atlante</a>` : ''}</p>
+          <p class="fn-dove">${esc(nomeLezione(o.lezione))} · slide ${o.slide[0]}${o.slide[1] !== o.slide[0] ? '–' + o.slide[1] : ''}${(o.anche || []).map(n => ', ' + n).join('')}${u ? ` · <a href="${esc(u)}">apri la slide</a>` : ''}${o.catalogo ? ` · <a href="/atlante/#${esc(o.catalogo)}">scheda dell’Atlante</a>` : ''}</p>
           <details${location.hash === '#' + o.id ? ' open' : ''}><summary>${o.verificata ? 'Dati, immagini e fonti' : 'Dati dalla lezione, da verificare'}</summary>${F.scheda(db, o, {collegamento: false})}</details></article>`;
       }).join('');
     };
     $('lezione').onchange = disegna; disegna();
     $('fonti').innerHTML = Object.entries(db.fonti).map(([id, f]) =>
       `<li>${esc(f.ente)} · <a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.titolo)}</a> <small>${f.consultata ? 'consultata il ' + F.data(f.consultata) : 'non ancora consultata'}</small></li>`).join('');
-    const h = location.hash.slice(1);
-    if (h && $(h)) requestAnimationFrame(() => $(h).scrollIntoView({block: 'start'}));
+    // indirizzo con il nome di un'opera (/fonti/#ur): la apre e la mostra, anche cambiando indirizzo a pagina già aperta
+    const vai = () => {
+      const h = location.hash.slice(1); if (!db.opere.some(o => o.id === h)) return;
+      if (!$(h)) { $('lezione').value = ''; disegna(); }
+      const a = $(h); if (!a) return;
+      a.querySelector('details').open = true; requestAnimationFrame(() => a.scrollIntoView({block: 'start'}));
+    };
+    addEventListener('hashchange', vai); vai();
   }).catch(() => { $('riepilogo').textContent = 'Le fonti non sono disponibili in questo momento.'; });
 })();

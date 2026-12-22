@@ -181,9 +181,9 @@ const {go, next, prev} = Lettore.create({
 });
 window.goSlide = go;
 /* ---------- pulsante T: il testo della slide; le altre lingue sono in tr.js (scheda per scheda), caricato solo se serve ---------- */
-const LANGS = [['it', 'Italiano'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']];
+const LANGS = Lingue.elenco;
 const RTL = { ar: 1, ary: 1 };
-let lang = 'it'; try { lang = localStorage.getItem('egi-lang') || 'it'; } catch (e) {}
+let lang = Lingue.lingua;
 if (!LANGS.some(l => l[0] === lang)) lang = 'it';
 $('#tl').hidden = LANGS.length < 2;
 $('#tl').innerHTML = LANGS.map(([k, n]) => `<button data-l="${k}" lang="${k}">${n}</button>`).join('');
@@ -191,14 +191,15 @@ $('#tl').innerHTML = LANGS.map(([k, n]) => `<button data-l="${k}" lang="${k}">${
 const loadTR = () => { if (loadTR.on) return; loadTR.on = 1; const s = document.createElement('script'); s.src = 'tr.js'; s.onerror = () => { loadTR.on = 0; Lettore.avviso($('#tp'), 'Traduzione non disponibile. Riprova cambiando lingua.'); }; s.onload = () => { window.TR_OK = 1; renderT(); if (cur >= 0) lay(cur); }; document.head.append(s); };
 function renderT() {
   if ($('#tp').hidden || cur < 0) return;
-  if (lang !== 'it') loadTR();
-  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && (TR[lang][cur] || TR[lang][s.h])) || [s.h, s.tt || s.p];
-  const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr';
-  box.innerHTML = `<div class="hd"><p class="kick">${CH[s.ch]} · ${cur + 1}</p><h2>${esc(t[0])}</h2></div>${paras(t[1]) || `<p>${esc(s.m.filter(m => m.c).map(m => m.c).join(' '))}</p>`}`;
+  if (lang !== 'it' && lang !== 'en' && lang !== 'fr') loadTR();
+  const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && (TR[lang][cur] || TR[lang][s.h])) || [Lingue.t(s.h), Lingue.t(s.tt || s.p)], tr = t[0] !== s.h || Lingue.ha(s.h);
+  const box = $('#tx'); box.lang = tr ? lang : 'it'; box.dir = tr && RTL[lang] ? 'rtl' : 'ltr'; // testo non tradotto: resta italiano, da sinistra
+  box.innerHTML = `<div class="hd"><p class="kick">${Lingue.t(CH[s.ch])} · ${cur + 1}</p><h2>${esc(t[0])}</h2></div>${paras(t[1]) || `<p>${esc(s.m.filter(m => m.c).map(m => Lingue.t(m.c)).join(' '))}</p>`}`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
 $('#tb').onclick = () => { const p = $('#tp'); p.hidden = !p.hidden; $('#tb').setAttribute('aria-pressed', !p.hidden); document.body.classList.toggle('tpo', !p.hidden); renderT(); if (cur >= 0) lay(cur); };
 $('#tl').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('egi-lang', lang); } catch (x) {} renderT(); if (cur >= 0) lay(cur); });
+document.addEventListener('lingue', () => { renderT(); if (cur >= 0) lay(cur); });
 $('#tx').addEventListener('click', e => e.stopPropagation());
 
 $('#next').onclick = next; $('#prev').onclick = prev;

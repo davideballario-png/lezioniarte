@@ -29,7 +29,7 @@
     const on = navigator.onLine !== false && !ripiego;
     stato.textContent = on ? 'Connessione presente' : 'La connessione non risponde: si aprono solo le lezioni salvate';
     stato.classList.toggle('off', !on);
-    lista.querySelectorAll('[data-azione="salva"],[data-azione="aggiorna"]').forEach(b => { b.disabled = !on || lavori.has(b.closest('[data-id]').dataset.id); });
+    lista.querySelectorAll('[data-azione="salva"],[data-azione="aggiorna"],[data-azione="riprendi"]').forEach(b => { b.disabled = !on || lavori.has(b.closest('[data-id]').dataset.id); });
   };
   addEventListener('online', linea); addEventListener('offline', linea);
 
@@ -67,7 +67,11 @@
   async function salva(l, riprendi) {
     const id = l.lezione, voce = lista.querySelector(`[data-id="${id}"]`);
     const tutti = [...l.file, ...l.comuni], totale = tutti.reduce((s, f) => s + f.b, 0);
-    const lavoro = {annullato: false}; lavori.set(id, lavoro);
+    const lavoro = {annullato: false, pieno: false}; lavori.set(id, lavoro);
+    const prima = await letta(id);
+    // si saltano i file già presenti solo se appartengono a un primo salvataggio interrotto di questa stessa versione:
+    // dopo un aggiornamento interrotto la copia mescola file vecchi e nuovi, quindi si riscaricano tutti
+    const salta = riprendi && prima?.parziale === l.versione;
     if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
     const c = await caches.open(CACHE(id));
     let fatti = 0, errori = 0, i = 0;
@@ -77,14 +81,16 @@
     const avanza = () => { barra.value = fatti; testo.textContent = `Salvataggio… ${Math.floor(fatti / totale * 100)}% (${mb(fatti)} di ${mb(totale)})`; };
     avanza();
     async function uno(f) {
-      if (riprendi && await c.match(f.u)) { fatti += f.b; avanza(); return; }
+      if (salta && await c.match(f.u)) { fatti += f.b; avanza(); return; }
       for (let tentativo = 0; tentativo < 3 && !lavoro.annullato; tentativo++) {
         try {
           const r = await fetch(f.u, {cache: 'no-cache'});
           if (!r.ok) throw new Error(r.status);
           await c.put(f.u, await pulita(r));
           fatti += f.b; avanza(); return;
-        } catch (e) { await new Promise(ok => setTimeout(ok, 800 * (tentativo + 1))); }
+        } catch (e) {
+          if (e.name === 'QuotaExceededError') { lavoro.annullato = lavoro.pieno = true; return; }
+          await new Promise(ok => setTimeout(ok, 800 * (tentativo + 1))); }
       }
       if (!lavoro.annullato) errori++;
     }
@@ -94,13 +100,14 @@
       const validi = new Set(tutti.map(f => new URL(f.u, location.href).href).concat(new URL(META(id), location.href).href));
       for (const k of await c.keys()) if (!validi.has(k.url)) await c.delete(k);
       await c.put(META(id), new Response(JSON.stringify({versione: l.versione, data: Date.now(), byte: totale, completa: true}), {headers: {'Content-Type': 'application/json'}}));
-    } else if (!lavoro.annullato) {
-      const prima = await letta(id);
-      await c.put(META(id), new Response(JSON.stringify({...(prima || {}), versione: prima?.versione || '', incompleta: true}), {headers: {'Content-Type': 'application/json'}}));
+    } else {
+      // errori, interruzione o spazio finito: resta traccia, così si può riprendere o eliminare
+      const pulito = !prima || salta;
+      await c.put(META(id), new Response(JSON.stringify({...(prima || {}), versione: prima?.versione || '', incompleta: true, parziale: pulito ? l.versione : ''}), {headers: {'Content-Type': 'application/json'}}));
     }
     lavori.delete(id);
     barra.hidden = true;
-    testo.textContent = lavoro.annullato ? 'Salvataggio interrotto.' : errori ? `${errori} file non scaricati: controlla la connessione e premi «Riprendi».` : 'Salvata: si apre anche senza connessione.';
+    testo.textContent = lavoro.pieno ? 'Spazio insufficiente su questo dispositivo: elimina un’altra lezione e premi «Riprendi».' : lavoro.annullato ? 'Salvataggio interrotto.' : errori ? `${errori} file non scaricati: controlla la connessione e premi «Riprendi».` : 'Salvata: si apre anche senza connessione.';
     await disegna(voce, l, true);
     mostraSpazio();
   }

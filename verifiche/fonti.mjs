@@ -9,7 +9,7 @@ const db = read('dati/fonti.json'), catalogo = read('dati/catalogo.json'), indic
 const ctx = {window: {}}; vm.runInNewContext(readFileSync('dati/lezioni.js', 'utf8'), ctx);
 const lezioni = ctx.window.LEZIONI;
 const errori = [], err = m => errori.push(m);
-const oggi = new Date().toISOString().slice(0, 10);
+const ora = new Date(), oggi = new Date(ora - ora.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); // data locale, non UTC
 const giorno = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s)) && s <= oggi;
 const CAMPI = ['titolo', 'autore', 'datazione', 'tecnica', 'materiali', 'dimensioni', 'collocazione', 'provenienza'];
 const STATI = ['verificato', 'incerto', 'discordante', 'dalla-lezione', 'da-verificare'];
@@ -45,6 +45,7 @@ for (const o of db.opere) {
   const l = lezioneOk(o.lezione, null, d);
   if (!Array.isArray(o.slide) || o.slide.length !== 2 || o.slide[0] > o.slide[1]) err(`${d}: slide deve essere [prima, ultima]`);
   else for (const n of o.slide) lezioneOk(o.lezione, n, d);
+  for (const n of o.anche || []) { lezioneOk(o.lezione, n, d); if (n >= o.slide[0] && n <= o.slide[1]) err(`${d}: «anche» ripete la slide ${n}`); }
   if (o.catalogo != null) {
     const x = catalogo.find(c => c.id === o.catalogo);
     if (!x) err(`${d}: scheda di catalogo «${o.catalogo}» inesistente`);

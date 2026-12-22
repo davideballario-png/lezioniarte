@@ -19,7 +19,7 @@ Sistema centrale per documentare da dove vengono le informazioni e le immagini d
 - `opere`: una voce per opera, con questi campi:
   - `id`.
   - `catalogo`: id in `dati/catalogo.json`, oppure `null`.
-  - `lezione` e `slide`: `[prima, ultima]`.
+  - `lezione` e `slide`: `[prima, ultima]`. `anche` (facoltativo): altre slide isolate, per esempio `[31]`.
   - `verificata`: data dell'ultima verifica.
   - `dati`: per `titolo`, `autore`, `datazione`, `tecnica`, `materiali`, `dimensioni`, `collocazione` e `provenienza` indica `valore`, `fonti` (elenco di id), `stato` e `nota`.
   - `immagini`: per ciascuna `file`, `slide`, `descrizione`, `provenienza`, `autore`, `url`, `licenza`, `condizioni`, `verificata` e `stato`.

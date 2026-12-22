@@ -31,7 +31,7 @@
   }
   const opera = (db, id) => db.opere.find(o => o.id === id) || null;
   const perCatalogo = (db, id) => db.opere.find(o => o.catalogo === id) || null;
-  const perSlide = (db, lezione, n) => db.opere.filter(o => o.lezione === lezione && n >= o.slide[0] && n <= o.slide[1]);
+  const perSlide = (db, lezione, n) => db.opere.filter(o => o.lezione === lezione && ((n >= o.slide[0] && n <= o.slide[1]) || (o.anche || []).includes(n)));
 
   // numerazione delle fonti citate in una scheda, nell'ordine in cui compaiono
   function citazioni(db, o) {
@@ -136,7 +136,9 @@
       tasto.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Fonti</span>';
       const foglio = d.createElement('aside');
       foglio.id = 'fontiFoglio'; foglio.hidden = true; foglio.setAttribute('aria-label', 'Fonti e crediti');
-      const ferma = el => { for (const t of ['click','pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','wheel','keydown']) el.addEventListener(t, e => e.stopPropagation()); };
+      const ferma = el => { for (const t of ['click','pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','wheel']) el.addEventListener(t, e => e.stopPropagation());
+        // Invio, Spazio, Esc e scorrimento restano qui; frecce laterali e telecomando continuano a cambiare slide
+        el.addEventListener('keydown', e => { if (!['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)) e.stopPropagation(); }); };
       ferma(tasto); ferma(foglio);
       d.body.append(tasto, foglio);
       let attuali = [];
@@ -150,7 +152,8 @@
         }
       };
       tasto.onclick = () => apri(foglio.hidden);
-      foglio.addEventListener('keydown', e => { if (e.key === 'Escape') { apri(false); tasto.focus(); } });
+      // Esc chiude il pannello ovunque sia il fuoco (in cattura, prima degli altri comandi)
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !foglio.hidden) { e.stopPropagation(); apri(false); tasto.focus(); } }, true);
       foglio.addEventListener('click', e => {
         const a = e.target.closest('.fn-rif'); if (!a) return;
         e.preventDefault(); foglio.querySelector('#' + CSS.escape(a.getAttribute('href').slice(1)))?.scrollIntoView({block: 'nearest'});
@@ -158,7 +161,8 @@
       let ultima = -1, attesa = 0;
       // nascosto anche con l'immagine ingrandita o l'indice aperto
       const coperto = () => { try { return !!(M.zoomAperto?.() || M.indiceAperto?.()); } catch (e) { return false; } };
-      const mostra = () => { attesa = 0; tasto.hidden = !attuali.length || (coperto() && foglio.hidden); };
+      // si scrive solo se cambia: riscrivere «hidden» risveglierebbe l'osservatore a ogni fotogramma
+      const mostra = () => { attesa = 0; const n = !attuali.length || (coperto() && foglio.hidden); if (tasto.hidden !== n) tasto.hidden = n; };
       new MutationObserver(() => { attesa ||= requestAnimationFrame(mostra); })
         .observe(d.body, {attributes: true, subtree: true, attributeFilter: ['class', 'hidden']});
       const aggiorna = () => {

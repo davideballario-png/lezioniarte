@@ -75,7 +75,7 @@ const deck = $('#deck'), rm = matchMedia('(prefers-reduced-motion: reduce)').mat
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ratio = m => m.r || R[m.f] || 1.5;
 const H1 = t => t.toUpperCase().split(' ').map((w, k) => `<span class="wd">${[...w].map((c, j) => `<span style="--i:${k * 4 + j}">${c}</span>`).join('')}</span>`).join(' ');
-const TT = x => { let L = 'it'; try { L = lang; } catch (e) {} if (x == null || L === 'it') return x; const d = TDICT[L]; if (!d) return x; const k = String(x).trim(); return d[k] != null ? d[k] : x; }; window.TT = x => TT(x);
+const TT = x => { let L = 'it'; try { L = lang; } catch (e) {} if (x == null || L === 'it') return x; const d = TDICT[L]; if (!d) return Lingue.t(x); const k = String(x).trim(); return d[k] != null ? d[k] : x; }; window.TT = x => TT(x);
 const capHTML = c => { if (!c) return ''; c = TT(c); const m = /(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
 
 /* ---------- costruzione delle slide ---------- */
@@ -236,9 +236,9 @@ const {go, next, prev} = Lettore.create({
 });
 window.goSlide = go;
 /* ---------- pulsante T: il testo della slide in 7 lingue ---------- */
-const LANGS = [['it', 'Italiano'], ['bn', 'বাংলা'], ['ary', 'الدارجة'], ['ar', 'العربية'], ['zh', '中文'], ['es', 'Español'], ['wo', 'Wolof']];
+const LANGS = Lingue.elenco;
 const RTL = { ar: 1, ary: 1 };
-let lang = 'it'; try { lang = localStorage.getItem('lez-lang') || 'it'; } catch (e) {}
+let lang = Lingue.lingua;
 $('#tl').innerHTML = LANGS.map(([k, n]) => `<button data-l="${k}" lang="${k}">${n}</button>`).join('');
 function fillT(i) {
   const s = S[i], t = lang !== 'it' ? [TT(s.h), TT(s.p)] : [s.h, s.p];
@@ -250,6 +250,7 @@ function fillT(i) {
 function renderT() { if ($('#tp').hidden || cur < 0) return; fillT(cur); }
 $('#tb').onclick = () => { const p = $('#tp'); p.hidden = !p.hidden; $('#tb').setAttribute('aria-pressed', !p.hidden); document.body.classList.toggle('tpo', !p.hidden); renderT(); if (cur >= 0) lay(cur); };
 $('#tl').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('lez-lang', lang); } catch (x) {} renderT(); if (cur >= 0) lay(cur); });
+document.addEventListener('lingue', () => { renderT(); if (cur >= 0) lay(cur); });
 $('#tx').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-o]'); if (b) openZoom(cur, -1, null, S[cur].o[+b.dataset.o]); });
 window.zoomM = m => openZoom(cur, -1, null, m);
 /* tema chiaro / scuro */
@@ -401,7 +402,7 @@ function relangCovers() {
 }
 function applyLang() {
   /* il dizionario delle lingue (tdict.js, 1 MB) si scarica solo quando si sceglie una lingua diversa dall'italiano */
-  if (lang !== 'it' && !TDICT[lang]) { caricaDopo('lingua').then(() => { if (lang !== 'it' && TDICT[lang]) { renderT(); applyLang(); } }, () => {}); return; }
+  if (lang !== 'it' && lang !== 'en' && lang !== 'fr' && !TDICT[lang]) { caricaDopo('lingua').then(() => { if (lang !== 'it' && TDICT[lang]) { renderT(); applyLang(); } }, () => {}); return; }
   trBusy = true;
   try { untranslate(); if (lang !== 'it') trNode(document.body); relangCovers();
     document.documentElement.lang = lang === 'ary' ? 'ar' : lang;

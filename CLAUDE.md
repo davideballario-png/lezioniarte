@@ -28,6 +28,7 @@ LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di
 - `prepara/` è «Prepara lezione», solo in modalità Docente: lezioni personalizzate salvate in localStorage `arte-mie-lezioni`, con esportazione e importazione. Le presentazioni le seguono tramite `?percorso=` e `lezioni/comune/percorso.js`, caricato da `museo.js`. Le slide originali non cambiano.
 - `offline/` è «Lezioni senza connessione»: salva una lezione sul dispositivo (cache `la-lez-<id>`) dagli elenchi `dati/offline/<id>.json`. `sw.js` usa la copia solo se la rete manca, sbaglia o tarda più di 6 s; altrimenti va sempre alla rete. Dopo modifiche a lezioni o file comuni esegui `node verifiche/offline.mjs --aggiorna`. File pesanti caricati solo quando servono: `<script type="text/plain" data-dopo="gruppo">` con `caricaDopo()` (Etruschi e Romani).
 - `fonti/` è «Crediti e fonti»: dati in `dati/fonti.json` (opere, fonti consultate, immagini, rubrica «Le cose stanno proprio così?», registro `daVerificare`), componente `fonti/fonti.js` (pannello nell’Atlante, tasto «Fonti» nelle presentazioni tramite `museo.js`), registro interno `fonti/registro.html`. Regole in `fonti/LEGGIMI.md`: non inventare fonti, licenze, date o misure; un dato senza fonte letta resta «dalla lezione». Dopo le modifiche esegui `node verifiche/fonti.mjs`.
+- `lezioni/comune/lingue.js` gestisce le lingue di tutte le presentazioni (it, en, fr, es, bn, ary, ar, zh, wo). Le traduzioni nuove stanno in `lezioni/<lezione>/lingue/<lingua>.json`, con il testo italiano esatto come chiave: se cambi una frase italiana, aggiorna anche la chiave. Inglese e francese compaiono solo nelle lezioni che hanno il file. Dopo le modifiche esegui `node verifiche/traduzioni.mjs`; `--elenco` e `--scrivi` servono a completarle.
 - In `lezioni/comune/` controlla `lim.css` e `lim.js` per layout e barra laterale, `lettore.js` per navigazione e contenuti interattivi, `ingrandisci.js` per lo schermo intero, `comandi.js` e `domande.js` per i relativi comandi, `museo.js` per Solo opera, comandi che si ritirano, zoom fluido, tastiera, capitoli e ritorno all’ultima slide.
 - In `lezioni/<lezione>/` verifica come la singola presentazione carica dati e widget. Alcune lezioni, come i Sumeri, includono codice e dati direttamente in `index.html`. Evita di riformattare interi file con risorse incorporate.
 
@@ -62,6 +63,7 @@ node verifiche/operazioni.mjs
 node verifiche/domande.mjs
 node verifiche/offline.mjs
 node verifiche/fonti.mjs
+node verifiche/traduzioni.mjs
 git diff --check
 python verifiche/lim.py
 ```
