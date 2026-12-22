@@ -10,6 +10,7 @@ const LINGUE = ['en', 'fr', 'es', 'bn', 'ary', 'ar', 'zh', 'wo'];
 const base = l => `lezioni/${l}/`;
 const leggi = p => readFileSync(p, 'utf8');
 const lezioni = readdirSync('lezioni').filter(l => existsSync(base(l) + 'index.html')).sort();
+const FILE_IGNORA = 'verifiche/traduzioni-ignora.json', IGNORA = new Set(existsSync(FILE_IGNORA) ? JSON.parse(leggi(FILE_IGNORA)) : []);
 const SIGLE = new Set(['sea', 'riv', 'reg', 'des']); // tipi di etichetta delle mappe, non testi
 const umano = x => typeof x === 'string' && !SIGLE.has(x) && /\p{L}{2,}/u.test(x) && !/^(https?:|\/)|\.(webp|jpg|png|mp4|glb|html|svg)(\?.*)?$/i.test(x.trim());
 
@@ -23,6 +24,18 @@ function LESSON(l) {
   let i = a + 14, d = 0, s = false; const da = i;
   for (; i < h.length; i++) { const c = h[i]; if (s) { if (c === '\\') i++; else if (c === '"') s = false; } else if (c === '"') s = true; else if (c === '{' || c === '[') d++; else if ((c === '}' || c === ']') && --d === 0) break; }
   return JSON.parse(h.slice(da, i + 1));
+}
+
+/* frasi scritte dentro il codice delle attività (glossari, carte, linee del tempo): stringhe intere e pezzi di testo tra un tag e l'altro.
+   Le parole che non sono testi per la classe si segnano con «numero|-» in --scrivi e finiscono in traduzioni-ignora.json */
+function frasi(js) {
+  const out = new Set(), re = /\/\*[\s\S]*?\*\/|"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g; let m;
+  while ((m = re.exec(js))) {
+    let x = m[1] ?? m[2] ?? m[3]; if (x == null || x.length > 3000) continue; const modello = m[3] != null;
+    x = x.replace(/\\n/g, '\n').replace(/\\(["'`])/g, '$1').replace(/&nbsp;/g, '\u00a0'); if (modello) x = x.replace(/\$\{[^{}]*\}/g, '\n');
+    for (const y of x.split(/<[^>]*>|\n/)) { const k = y.trim(); if (/\p{L}{3,}/u.test(k) && !/[{}<>=$|#\\_]|;(?! \p{L})|\$|^[.\d-]|^[a-z-]+$|^[a-z][A-Za-z]+$|^M-?\d|\w\(|--|px|pointer-events|^\p{L}+(?: [a-z]+)?\d$|^card q$/u.test(k) && !(/^[a-z .:-]+$/.test(k) && /[-.:]/.test(k))) out.add(k); }
+  }
+  return out;
 }
 
 /* tutti i testi italiani di una lezione, divisi per tipo; `gia` dice quali lingue li hanno già nei vecchi file */
@@ -64,8 +77,10 @@ export function testi(l) {
       };
       [...(s.m || []), ...(s.o || [])].forEach(media); (s.strip || []).forEach(x => add('didascalie', x.n, d(x.n)));
     });
+    for (const k in c) if (!['S', 'CH', 'TR', 'TD', 'TE', 'ENX', 'EN', 'TDICT', 'TESTI', 'console', 'window', 'DOMANDE'].includes(k) && typeof c[k] === 'object') dett(c[k], q => ['id', 'col', 'cls', 'img', 'f', 'src'].includes(q)); // punti delle mappe, viaggi
   }
   if (existsSync(base(l) + 'domande.js')) { const c = contesto([[base(l) + 'domande.js']]); for (const r of c.DOMANDE || []) (r?.[1]?.it || []).forEach(q => add('domande', q, LINGUE.filter(g => r[1][g]?.length))); }
+  for (const f of ['widgets-lezione.js', 'widgets.js']) if (existsSync(base(l) + f)) for (const x of frasi(leggi(base(l) + f))) add('attività', x);
   return [...voci].map(([it, v], n) => ({n: n + 1, it, ...v}));
 }
 const file = (l, g) => `${base(l)}lingue/${g}.json`;
@@ -73,19 +88,21 @@ const diz = (l, g) => existsSync(file(l, g)) ? JSON.parse(leggi(file(l, g))) : {
 
 const [cmd, lez, lin, src] = process.argv.slice(2);
 if (cmd === '--elenco') {
-  const D = diz(lez, lin); for (const v of testi(lez)) if (!v.gia.has(lin) && !(v.it in D)) console.log(`${v.n}|${v.it.replace(/\n/g, '\\n')}`);
+  const D = diz(lez, lin); for (const v of testi(lez)) if (!IGNORA.has(v.it) && !v.gia.has(lin) && !(v.it in D)) console.log(`${v.n}|${v.it.replace(/\n/g, '\\n')}`);
 } else if (cmd === '--scrivi') {
   const D = diz(lez, lin), T = testi(lez), nuove = new Map(); let righe = 0;
   for (const r of leggi(src).split(/\r?\n/)) { if (!r.trim()) continue; const m = /^(\d+)\|(.+)$/.exec(r); if (!m || !T[m[1] - 1]) { console.error('Riga non valida: ' + r.slice(0, 80)); process.exit(1); } if (nuove.has(+m[1])) { console.error('Numero ripetuto: ' + m[1]); process.exit(1); } nuove.set(+m[1], m[2].replace(/\\n/g, '\n').trim()); righe++; }
-  const fine = {}; for (const v of T) { const x = nuove.get(v.n) ?? D[v.it]; if (x != null) fine[v.it] = x; }
+  for (const v of T) if (nuove.get(v.n) === '-') { IGNORA.add(v.it); nuove.delete(v.n); }
+  writeFileSync(FILE_IGNORA, JSON.stringify([...IGNORA].sort(), null, 0).replace(/","/g, '",\n"') + '\n');
+  const fine = {}; for (const v of T) { if (IGNORA.has(v.it)) continue; const x = nuove.get(v.n) ?? D[v.it]; if (x != null) fine[v.it] = x; }
   mkdirSync(base(lez) + 'lingue', {recursive: true}); writeFileSync(file(lez, lin), JSON.stringify(fine, null, 0).replace(/","/g, '",\n"') + '\n');
   const p = base(lez) + 'index.html', h = leggi(p), usate = LINGUE.filter(g => existsSync(file(lez, g))).join(',');
   writeFileSync(p, h.replace(/(lingue\.js[^>]*data-lingue=")[^"]*"/, `$1${usate}"`));
   console.log(`${righe} traduzioni aggiunte, ${Object.keys(fine).length} in ${file(lez, lin)}`);
 } else {
-  const errori = [], TIPI = ['testi', 'didascalie', 'domande', 'dettagli', 'capitoli'];
+  const errori = [], TIPI = ['testi', 'didascalie', 'domande', 'dettagli', 'capitoli', 'attività'];
   for (const l of lezioni) {
-    const T = testi(l), chiavi = new Set(T.map(v => v.it)), righe = [];
+    const T = testi(l).filter(v => !IGNORA.has(v.it)), chiavi = new Set(T.map(v => v.it)), righe = [];
     const usate = (/lingue\.js[^>]*data-lingue="([^"]*)"/.exec(leggi(base(l) + 'index.html')) || [, null])[1];
     const ci = LINGUE.filter(g => existsSync(file(l, g))).join(',');
     if (usate !== ci) errori.push(`${l}: data-lingue="${usate}" ma i file presenti sono «${ci}»`);
