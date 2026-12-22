@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-22 dicembre 2026 · Netlify (push su GitHub, commit `1fd98ed`) · deploy `6b2adbdccd92624f9028853a` · [Sito pubblico](https://lezioniarte.netlify.app)
+22 dicembre 2026 · Netlify (push su GitHub, commit `1c1c069`) · deploy `6b2afda3de1e90bb3cc49341` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: Lezioni senza connessione (`/offline/`, `sw.js`), Etruschi e Romani più leggera, correzioni di accessibilità. Controllato online (Playwright, 1366 × 768): `sw.js` servito con `no-cache`; /offline/ elenca 13 lezioni e il service worker la controlla; Etruschi salvata (8,8 MB, 12 s) e aperta con la rete disattivata; Egitto non salvata → pagina con avviso; Etruschi e Romani si apre con la mappa della slide 16 disegnata; 0 errori JavaScript.
+Pubblicati: Crediti e fonti (`/fonti/`, `dati/fonti.json`, registro `/fonti/registro.html`), pannello nell'Atlante, tasto «Fonti» nella Mesopotamia. Controllato online (Playwright, 1366 × 768, tocco): `/dati/fonti.json` servito con `max-age=0, must-revalidate`; tasto e foglio sulle slide 45 e 75 dei Sumeri, assente sulla slide 2 e in Egitto; pannello nell'Atlante (Stendardo di Ur, Nebamun); pagina Crediti e fonti e registro (73 voci, 16 scritte); 0 errori JavaScript.
 
 ## Cronologia
 
@@ -16,7 +16,7 @@ Pubblicati: Lezioni senza connessione (`/offline/`, `sw.js`), Etruschi e Romani 
 - **Fonti lette davvero il 22/12/2026:** British Museum su Google Arts & Culture (Stendardo di Ur; la pagina del British Museum dà accesso negato ai programmi: da aprire a mano), Staatliche Museen zu Berlin (Porta di Ishtar su Google Arts & Culture, capolavori, notizia sulla riapertura del Pergamonmuseum il 4/6/2027), Louvre (Lamassu AO 19859 e sala di Sargon II), Kunsthistorisches Museum (Torre di Babele, GG 1026). 4 opere verificate con rubrica; 5 opere con dati «dalla lezione» (Ziqqurat di Ur, oranti, caccia ai leoni, tavolette di Gilgamesh, maschera di Humbaba). Nessuna immagine ha provenienza documentata (0 su 11).
 - **Registro (16 voci scritte, 2 priorità alta):** slide 45 presenta come certo l'uso dello Stendardo su un'asta, ma per il museo la funzione è sconosciuta; didascalia della Porta di Ishtar con larghezza 15,70 m contro 26,41 m del museo. Altre: materiali dello Stendardo, mattoni «originali» della Porta, Nabucodonosor e scavi non confermati, alabastro del Lamassu, sette ingressi, credito del modello 3D senza collegamento, «olio» e Colosseo nella Torre di Babele, quattro livelli e nome della ziqqurat, date della caccia ai leoni, infografica della slide 58, file di licenza di Jost mancante. Le slide non sono state modificate.
 - **Prove:** tutte le `.mjs` OK (nuova `fonti.mjs` compresa); Playwright 1366 × 768 col tocco: tasto e foglio sulle slide 45, 58, 75, assente sulla 2 e nelle altre 12 lezioni (0 errori JS); pannello nell'Atlante (Stendardo e Nebamun); pagina e registro; temi chiaro e scuro; axe-core 0 violazioni su Crediti e fonti, registro, Atlante e Sumeri; home ancora senza scorrimento. Non eseguiti: `lim.py`, prova sul pannello reale.
-- **Stato:** solo locale, nessun commit.
+- **Stato:** pubblicato col commit `1c1c069` (deploy `6b2afda3de1e90bb3cc49341`). Elenco dei punti irrisolti per il docente in un documento Claude Docs «LezioniArte: cose ancora da risolvere» (fuori dal repository).
 - **Prossimo passo:** il docente decide sulle voci ad alta priorità (correggere le slide 45 e 57) e indica, se le conosce, l'origine delle foto; poi documentare la lezione successiva.
 
 ### 22 dicembre 2026 · Claude Code · Revisione tecnica: Etruschi e Romani, tappa 3 (senza connessione), tappa 4 (accessibilità)
