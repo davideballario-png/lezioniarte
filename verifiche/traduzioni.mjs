@@ -33,7 +33,7 @@ function frasi(js) {
   while ((m = re.exec(js))) {
     let x = m[1] ?? m[2] ?? m[3]; if (x == null || x.length > 3000) continue; const modello = m[3] != null;
     x = x.replace(/\\n/g, '\n').replace(/\\(["'`])/g, '$1').replace(/&nbsp;/g, '\u00a0'); if (modello) x = x.replace(/\$\{[^{}]*\}/g, '\n');
-    for (const y of x.split(/<[^>]*>|\n/)) { const k = y.trim(); if (/\p{L}{3,}/u.test(k) && !/[{}<>=$|#\\_]|;(?! \p{L})|\$|^[.\d-]|^[a-z-]+$|^[a-z][A-Za-z]+$|^M-?\d|\w\(|--|px|pointer-events|^\p{L}+(?: [a-z]+)?\d$|^card q$/u.test(k) && !(/^[a-z .:-]+$/.test(k) && /[-.:]/.test(k))) out.add(k); }
+    for (const y of x.split(/<[^>]*>|\n/)) { const k = y.trim(); if (/\p{L}{3,}/u.test(k) && !/[{}<>=$|#\\_]|;(?! \p{L})|\$|^[.-]|^\d(?!° \p{L})|^[a-z-]+$|^[a-z][A-Za-z]+$|^M-?\d|\w\(|--|px|pointer-events|^\p{L}+(?: [a-z]+)?\d$|^card q$/u.test(k) && !(/^[a-z .:-]+$/.test(k) && /[-.:]/.test(k))) out.add(k); }
   }
   return out;
 }

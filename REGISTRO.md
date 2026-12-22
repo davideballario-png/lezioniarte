@@ -8,6 +8,16 @@ Pubblicati: Crediti e fonti (`/fonti/`, `dati/fonti.json`, registro `/fonti/regi
 
 ## Cronologia
 
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Inglese e francese, seconda tappa
+
+- **Obiettivo:** continuare inglese e francese in tutte le presentazioni.
+- **Risultato:** completi Arte greca, Gotico, Arte paleocristiana e Barocco (testi, didascalie, domande, dettagli, capitoli, carte, glossari, linee del tempo, schede delle mappe). Con Sumeri ed Etruschi sono 6 lezioni su 13. Traduzioni di Claude, non riviste da madrelingua.
+- **`lingue.js`:** traduce anche le didascalie divise «Autore, resto», i grandi titoli delle copertine, «Capitolo N», «Domanda N». `traduzioni.mjs` conta ora anche i testi scritti nel codice delle attività e nelle mappe; ciò che non è testo si segna con «numero|-» (`verifiche/traduzioni-ignora.json`).
+- **Corretti:** l'inglese dell'Arte paleocristiana era sparito dal menu con la pubblicazione `6343590`; foto di Sant'Ambrogio coricata (Gotico 14); residui di copia-incolla nel testo sulla Deesis.
+- **Prove:** 12 verifiche `.mjs` OK; Playwright 1366 × 768: Gotico e Barocco in inglese, Arte greca in francese, Arte paleocristiana e Barocco in inglese e francese, tutte le slide, 0 errori JS. Non eseguiti: `lim.py`, prova sul pannello reale.
+- **Fonti delle immagini:** nessuna nuova immagine documentata. La ricerca di Wikimedia Commons rifiuta quasi tutte le richieste (circa 25 su 2188 riuscite); due candidati da confermare a vista per lo Stendardo di Ur.
+- **Ancora da fare:** inglese e francese in Egitto, Etruschi e Romani, Preistoria, Quattrocento, Cinquecento, Ottocento, Novecento; didascalie e attività nelle 6 lingue originali; Gotico nelle 6 lingue; fonti delle foto di tutte le lezioni.
+
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Revisione del lavoro del 22, lingue comuni, inglese e francese (prima tappa)
 
 - **Obiettivo:** rivedere quanto fatto il 22, correggere i difetti, aggiornare le fonti, tradurre testi e didascalie in tutte le lingue e aggiungere inglese e francese a tutte le presentazioni.

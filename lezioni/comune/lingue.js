@@ -22,7 +22,7 @@
   /* parole dell'interfaccia uguali in tutte le lezioni e formule ricorrenti (pagine del libro, date), per inglese e francese */
   var COMUNI = {
     en: {Libro: 'Book', Storia: 'History', Opere: 'Works', Popoli: 'Peoples', 'Sul libro non c’è': 'Not in the book', 'Apri in una nuova scheda ↗': 'Open in a new tab ↗', 'Prova tu': 'Try it yourself', Risposta: 'Answer', Domanda: 'Question', Capitolo: 'Chapter', 'opera o evento': 'work or event', '→ viaggi \u00a0 ✝ dove morì (secondo la tradizione)': '→ journeys \u00a0 ✝ where he died (according to tradition)', 'Vai alla slide →': 'Go to the slide →'},
-    fr: {Libro: 'Livre', Storia: 'Histoire', Opere: 'Œuvres', Popoli: 'Peuples', 'Sul libro non c’è': 'Pas dans le livre', 'Apri in una nuova scheda ↗': 'Ouvrir dans un nouvel onglet ↗', 'Prova tu': 'À toi d’essayer', Risposta: 'Réponse', Domanda: 'Question', Capitolo: 'Chapitre', 'opera o evento': 'œuvre ou événement', '→ viaggi \u00a0 ✝ dove morì (secondo la tradizione)': '→ voyages \u00a0 ✝ où il mourut (selon la tradition)', 'Vai alla slide →': 'Aller à la diapositive →'}
+    fr: {Libro: 'Livre', Storia: 'Histoire', Opere: 'Œuvres', Popoli: 'Peuples', 'Sul libro non c’è': 'Pas dans le livre', 'Apri in una nuova scheda ↗': 'Ouvrir dans un nouvel onglet ↗', 'Prova tu': 'À toi d’essayer', 'Caravaggio (1571-1610)': 'Le Caravage (1571-1610)', 'Bernini (1598-1680)': 'Le Bernin (1598-1680)', Risposta: 'Réponse', Domanda: 'Question', Capitolo: 'Chapitre', 'opera o evento': 'œuvre ou événement', '→ viaggi \u00a0 ✝ dove morì (secondo la tradizione)': '→ voyages \u00a0 ✝ où il mourut (selon la tradition)', 'Vai alla slide →': 'Aller à la diapositive →'}
   };
   var ac = {en: ' BC', fr: ' av. J.-C.'}, libro = {en: 'Book, p. ', fr: 'Livre, p. '};
   function regola(k, l) {
@@ -50,7 +50,7 @@
   function divisa(b) {
     var r = b.nextSibling, n = b.firstChild; if (!n || n.nodeType !== 3 || b.childNodes.length !== 1 || !r || r.nodeType !== 3 || nodi.has(n) || nodi.has(r)) return false;
     var k = (n.data + r.data).trim(); if (!r.data.trim() || !ha(k)) return false;
-    var x = t(k), m = /[,:.](?= )|[،，、：。]/.exec(x), i = m ? m.index + 1 : x.length;
+    var x = t(k), m = /[,:.](?=[ \n])|[،，、：。]/.exec(x), i = m ? m.index + 1 : x.length;
     nodi.set(n, n.data); nodi.set(r, r.data); n.data = x.slice(0, i); r.data = x.slice(i); segna(b.parentElement); return true;
   }
   /* i grandi titoli delle copertine sono scritti lettera per lettera: si ricompongono, si traducono e si ridividono.
@@ -108,7 +108,10 @@
     if (dati[l]) return Promise.resolve();
     if (FILE.indexOf(l) < 0) { dati[l] = {}; return Promise.resolve(); }
     return attesa[l] = attesa[l] || fetch('lingue/' + l + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { dati[l] = j; }, function () { delete attesa[l]; });
+      .then(function (j) {
+        if (l === 'fr') for (var k in j) j[k] = j[k].replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); /* la punteggiatura francese non va a capo da sola */
+        dati[l] = j;
+      }, function () { delete attesa[l]; });
   }
   function applica() {
     var l = lang; pagina();
