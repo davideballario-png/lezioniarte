@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-22 dicembre 2026 · Netlify (push su GitHub, commit `1c1c069`) · deploy `6b2afda3de1e90bb3cc49341` · [Sito pubblico](https://lezioniarte.netlify.app)
+23 dicembre 2026 · Netlify (push su GitHub, commit `cfe7f3c`) · deploy `6b2b0c89fabbf58269150d29` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: Crediti e fonti (`/fonti/`, `dati/fonti.json`, registro `/fonti/registro.html`), pannello nell'Atlante, tasto «Fonti» nella Mesopotamia. Controllato online (Playwright, 1366 × 768, tocco): `/dati/fonti.json` servito con `max-age=0, must-revalidate`; tasto e foglio sulle slide 45 e 75 dei Sumeri, assente sulla slide 2 e in Egitto; pannello nell'Atlante (Stendardo di Ur, Nebamun); pagina Crediti e fonti e registro (73 voci, 16 scritte); 0 errori JavaScript.
+Pubblicati: lingue comuni, inglese e francese in Sumeri, Etruschi, Arte greca, Gotico, Arte paleocristiana e Barocco; correzioni a fonti, tasto «Fonti» e salvataggio senza connessione. Controllato online: file `lingue/fr.json` serviti nelle ultime quattro lezioni; una slide ciascuna di Barocco (francese), Gotico e Arte paleocristiana (inglese), 0 errori JavaScript.
 
 ## Cronologia
 
