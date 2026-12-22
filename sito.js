@@ -49,7 +49,7 @@ const indirizzo = (l,g) => ROOT + l.cartella + 'index.html?gruppo=' + g;
 const strumenti = document.createElement('nav');
 strumenti.className = 'strumenti';
 strumenti.setAttribute('aria-label','Strumenti per la lezione');
-strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/atlante/operazioni.html">Operazioni</a><a href="/domande/">Grandi domande</a><a href="/studio/#cerca">Cerca</a><a href="/studio/#percorsi">Ripassi</a><a href="/laboratori/">Laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a><a href="/offline/">Senza connessione</a><a href="/prepara/" class="solo-docente">Prepara lezione</a>
+strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/atlante/operazioni.html">Operazioni</a><a href="/domande/">Grandi domande</a><a href="/studio/#cerca">Cerca</a><a href="/studio/#percorsi">Ripassi</a><a href="/laboratori/">Laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a><a href="/offline/">Senza connessione</a><a href="/fonti/">Crediti e fonti</a><a href="/prepara/" class="solo-docente">Prepara lezione</a>
 <label>Modalità <select id="modo"><option value="docente">Docente</option><option value="studente">Studente</option></select></label>`;
 document.querySelector('.intro, .head').after(strumenti);
 const modo = strumenti.querySelector('select');

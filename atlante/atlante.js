@@ -173,6 +173,11 @@ function choose(id,scroll=true){
  ${x.slideFonte?anchor(link.slide.replace(/\d+$/,x.slideFonte),'Fonte · slide '+x.slideFonte):''}
  <button id="torna">Torna alla cronologia ↑</button></div></div>`;
  $('torna').onclick=()=>{board.focus();board.scrollIntoView({block:'center'})};
+ // Fonti e crediti (/fonti/fonti.js, dati in /dati/fonti.json): pannello discreto sotto i collegamenti.
+ window.Fonti?.carica().then(db=>{
+  if(selected!==x.id)return;
+  $('scheda').querySelector(':scope>div')?.append(window.Fonti.pannelloCatalogo(db,x,periodo(x)));
+ }).catch(()=>{});
  history.replaceState(null,'','#'+x.id);
  const mid=Math.round((x.a+x.b)/2);
  const fit=Math.max(15,(x.b-x.a)*1.45,mid< -4000?3000:mid<1300?280:mid<1800?100:30);

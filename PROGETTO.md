@@ -3,7 +3,7 @@
 Mappa sintetica da leggere prima di intervenire, per non rianalizzare tutto. Aggiornala quando cambiano struttura, convenzioni o problemi noti.
 Lo stato del lavoro e le pubblicazioni sono in `REGISTRO.md`. Le regole stabili sono in `CLAUDE.md`, `AGENTS.md` e `.claude/CLAUDE.md`. Il piano è in `ROADMAP.md`.
 
-Ultimo aggiornamento: 22 dicembre 2026 (uso senza connessione, revisione accessibilità).
+Ultimo aggiornamento: 22 dicembre 2026 (uso senza connessione, revisione accessibilità, crediti e fonti).
 
 ## 1. Che cos'è
 
@@ -44,6 +44,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 | `atlante/` | Atlante del tempo (`index.html`), Mappa delle opere (`opere.html`), verifica del catalogo (`gestione.html`) |
 | `studio/` | Ricerca nelle slide, lettura, ripassi e stampa (legge `indice.json` e `percorsi.json`) |
 | `approfondimenti/` | Percorsi tematici sul catalogo |
+| `fonti/` + `dati/fonti.json` | «Crediti e fonti»: fonti consultate, provenienza e licenza delle immagini, data di verifica, rubrica «Le cose stanno proprio così?», registro interno dei contenuti da verificare (`registro.html`). Pannello nell'Atlante e tasto «Fonti» nelle presentazioni (via `museo.js`). Regole in `fonti/LEGGIMI.md`; caso pilota la Mesopotamia |
 | `laboratori/` | `laboratori.js` (elenco) e due attività locali: `kiki-bouba`, `tre-video` (28 MB di video) |
 | `img/home`, `icone`, `fonts`, `favicon.ico`, `firma.png`, `404.html` | Risorse del sito |
 | `verifiche/` | Controlli automatici (§ 9) |

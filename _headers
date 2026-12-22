@@ -71,3 +71,7 @@
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/:unita/viewer3d.js
   Cache-Control: public, max-age=0, must-revalidate
+/fonti/*
+  Cache-Control: public, max-age=0, must-revalidate
+/dati/fonti.json
+  Cache-Control: public, max-age=0, must-revalidate
