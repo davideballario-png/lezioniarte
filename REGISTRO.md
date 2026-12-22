@@ -2,11 +2,18 @@
 
 ## Ultima pubblicazione confermata
 
-22 dicembre 2026 · Netlify (push su GitHub, commit `34ea25e`) · deploy `6b2a269fd0f0f0bce8f328b0` · [Sito pubblico](https://lezioniarte.netlify.app)
+22 dicembre 2026 · Netlify (push su GitHub, commit `8f410bb`) · deploy `6b2acc2add6d0951f7772f15` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: catalogo unico dei laboratori con «Prova tu» nelle lezioni e pagina /laboratori/; ricerca del sito unificata con indice dati/ricerca.json e suggerimenti nell’Atlante. Controllato online (Playwright, 1366 × 768): Egitto 147 → «Prova tu» → app «Il cielo di Nefertari» caricata nella finestra → ritorno alla slide 147; catalogo con 72 laboratori; ricerche Giotto, Romanico, David, Michelangelo, «prospetiva», Botticelli; Atlante «Botticelli» con suggerimenti; Studio laboratorio Preistoria; nessun errore JavaScript.
+Pubblicato tutto il lavoro locale accumulato: Atlante delle operazioni, Le grandi domande, Trova un laboratorio, Prepara lezione, Confronta opere, `museo.js` e `percorso.js`, miniature dell'indice, modello del vaso François (12 MB), ripiego dei modelli 3D, elenchi `dati/offline/` (rigenerati; nessuna pagina li usa ancora). Controllato online (Playwright, 1366 × 768, modelli bloccati): Preistoria 83 e Egitto 35 mostrano la foto di ripiego con «Riprova»; /atlante/operazioni.html, /domande/, /laboratori/trova.html, /prepara/ e la home rispondono 200 senza errori JavaScript; `vaso-francois.glb` servito (200, 12,5 MB).
 
 ## Cronologia
+
+### 22 dicembre 2026 · Claude Code · Pubblicazione
+
+- **Obiettivo:** pubblicare su richiesta del docente.
+- **Prima:** `git pull` (nulla di nuovo), verifiche `.mjs` tutte OK; `offline.mjs` segnalava 4 elenchi superati, rigenerati con `--aggiorna`; `git diff --check` solo fine riga CRLF di `lettore.js`. Nessun dato personale nei file nuovi.
+- **Risultato:** commit `8f410bb` su `main`, deploy Netlify `6b2acc2add6d0951f7772f15` pronto; controlli online nella sezione sopra.
+- **Prossimo passo:** Etruschi e Romani più leggera all'apertura, poi tappa 3 (offline e rete).
 
 ### 22 dicembre 2026 · Claude Code · Revisione tecnica, tappa 2: immagini e 3D
 
@@ -15,7 +22,7 @@ Pubblicati: catalogo unico dei laboratori con «Prova tu» nelle lezioni e pagin
 - **Modifiche di questa sessione:** la foto di ripiego ora sta nello spazio che la lezione riserva al modello (prima copriva tutta la slide e finiva sotto le altre immagini, es. Preistoria 83); messaggio e tasti del visore nascosti sotto la foto; `preistoria/app.js` annota anche `data-gw` (spazio libero reale, senza l'allargamento `mrw`); in `preistoria/data.js` campo `poster` per Makapansgat (`mk_sasso`), Brassempouy (`br8`) e Uomo leone (`lm5`), perché la prima foto della slide era la valle, una ricostruzione o la grotta. Versioni aggiornate.
 - **Non modificato:** `approfondimenti/nebamun.jpg` resta JPG: `verifiche/unita.mjs` ne blocca l'impronta (foto verificata per la scala). Miniature: nessuna pagina le scarica all'apertura; Mappa delle opere, Laboratori, Domande e Operazioni ne scaricano 12–38 visibili, al massimo 1,4 MB.
 - **Prove:** `modelli3d.cjs` su Preistoria (5 slide), Egitto (35) e Paleocristiano (29) nei modi senza rete, senza modello, senza WebGL e modello bloccato: foto corretta, 0 contesti WebGL dopo l'uscita, 0 errori JS; schermate a 1366 × 768 controllate (Preistoria 72, 77, 83; Egitto 35). Dispositivo lento simulato (CPU 4x, ~4 Mbit/s, 150 ms) su 10 lezioni: copertina in 1,6–7,6 s (la più lenta Etruschi e Romani, 4,6 MB all'apertura), slide successive pronte in 0,1–1,3 s. Verifiche `.mjs` tutte OK. Non eseguiti: `lim.py` (Playwright Python non installato), tema scuro del ripiego, prova sul pannello reale.
-- **Stato:** solo locale, nessun commit.
+- **Stato:** pubblicato col commit `8f410bb`.
 - **Prossimo passo:** alleggerire l'apertura di Etruschi e Romani, che carica subito `tdict.js` (1 MB, traduzioni), `comune/geo.js` (1 MB), `tr.js` (384 KB) e `geo-hi.js` (335 KB); poi tappa 3 (offline e rete).
 
 ### 22 dicembre 2026 · Claude Code · Revisione tecnica, tappa 1: misure di riferimento
