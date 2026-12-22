@@ -92,7 +92,7 @@ function draw(){
    height=Math.max(height,displayed.length*49+2);
    displayed.forEach(({x,start,end},i)=>{
     const text=compact?g.items.length+' voci · '+x.titolo:(x.circa?'≈ ':'')+x.titolo;
-    const desc=compact?'Apri '+g.items.length+' schede di '+name:x.titolo+' · '+periodo(x);
+    const desc=compact?text+' · apri le schede di '+name:x.titolo+' · '+periodo(x);
     const target=compact?'data-set="'+g.items.map(v=>v.x.id).join(',')+'"':'data-id="'+x.id+'"';
     out+=`<button class="mark ${x.tipo} ${selected===x.id?'active':''}" ${target} style="left:${compact?g.pos:clamp(start,2,width-label-2)}px;top:${i*49+3}px;width:${label}px" title="${esc(desc)}" aria-label="${esc(desc)}">${x.link.foto?'<img loading="lazy" decoding="async" alt="" src="'+esc(x.thumb||x.link.foto)+'">':''}<span>${esc(text)}</span></button>`;
    });

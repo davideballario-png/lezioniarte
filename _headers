@@ -55,6 +55,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 # Documenti e codice caricati dinamicamente devono poter essere rivalidati.
+/sw.js
+  Cache-Control: no-cache
+/offline/*
+  Cache-Control: public, max-age=0, must-revalidate
+/dati/offline/*
+  Cache-Control: public, max-age=0, must-revalidate
 /
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/:unita/

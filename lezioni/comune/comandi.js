@@ -120,7 +120,7 @@
     var renderLib = function (g) {
       var pag = String(g.pag || ''), m = /(\d+)/.exec(pag), h;
       if (!pag) h = '<span class="no">Sul libro non c’è</span>';
-      else if (m && IMG['libro/p' + m[1]]) h = '<span class="lt">Libro</span><button data-k="libro/p' + m[1] + '" aria-label="Apri la pagina ' + m[1] + ' del libro"><img src="' + esc(IMG['libro/p' + m[1]].s) + '" alt=""><b>p. ' + m[1] + '</b></button>';
+      else if (m && IMG['libro/p' + m[1]]) h = '<span class="lt">Libro</span><button data-k="libro/p' + m[1] + '" aria-label="p. ' + m[1] + ' · apri la pagina del libro"><img src="' + esc(IMG['libro/p' + m[1]].s) + '" alt=""><b>p. ' + m[1] + '</b></button>';
       else if (m) h = '<span class="lt">Libro</span><span class="pp">' + esc(pag.replace(/^pagg?\.\s*/i, 'p. ')) + '</span>';
       else h = '<span class="pp">' + esc(pag) + '</span>';
       $('lib').innerHTML = h;

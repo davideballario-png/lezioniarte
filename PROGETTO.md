@@ -3,7 +3,7 @@
 Mappa sintetica da leggere prima di intervenire, per non rianalizzare tutto. Aggiornala quando cambiano struttura, convenzioni o problemi noti.
 Lo stato del lavoro e le pubblicazioni sono in `REGISTRO.md`. Le regole stabili sono in `CLAUDE.md`, `AGENTS.md` e `.claude/CLAUDE.md`. Il piano è in `ROADMAP.md`.
 
-Ultimo aggiornamento: 22 dicembre 2026 (ripiego dei modelli 3D).
+Ultimo aggiornamento: 22 dicembre 2026 (uso senza connessione, revisione accessibilità).
 
 ## 1. Che cos'è
 
@@ -23,7 +23,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
   - `netlify.toml` pubblica `.` senza comando;
   - `_headers` gestisce la cache: le immagini delle lezioni si riconvalidano sempre, i font e il vendor restano in cache a lungo;
   - `_redirects` gestisce il proxy dei laboratori e i vecchi indirizzi `/preistoria`;
-  - `manifest.webmanifest` e `icone/` permettono l'installazione come app. Non c'è un service worker.
+  - `manifest.webmanifest` e `icone/` permettono l'installazione come app. `sw.js` (registrato dalla pagina `/offline/`) usa le lezioni salvate solo quando la rete manca o è lenta.
 - Verifiche: Node (`verifiche/*.mjs`) e Python con Playwright e Chromium (`verifiche/lim.py`).
 - Browser da supportare: Chrome 108 sul pannello Promethean (Android 8), Chrome 109 (Windows 7/8), tablet, smartphone.
   - `light-dark()` e `color-mix()` sono permessi perché li traduce `comune/compat.js`, che ogni pagina deve caricare.

@@ -400,6 +400,8 @@ function relangCovers() {
     ct.innerHTML = `${kick}<h1>${H1(TT(s.h))}</h1><p>${TT(s.p)}</p><button class="chip" data-open="0">${esc(TT(s.chip || s.m[0].c))}</button>`; });
 }
 function applyLang() {
+  /* il dizionario delle lingue (tdict.js, 1 MB) si scarica solo quando si sceglie una lingua diversa dall'italiano */
+  if (lang !== 'it' && !TDICT[lang]) { caricaDopo('lingua').then(() => { if (lang !== 'it' && TDICT[lang]) { renderT(); applyLang(); } }, () => {}); return; }
   trBusy = true;
   try { untranslate(); if (lang !== 'it') trNode(document.body); relangCovers();
     document.documentElement.lang = lang === 'ary' ? 'ar' : lang;

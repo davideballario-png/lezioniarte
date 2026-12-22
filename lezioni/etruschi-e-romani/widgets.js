@@ -1,5 +1,21 @@
 /* Widget interattivi. Ogni widget riceve il <figure> e restituisce { enter, leave, resize }. */
 const W = {};
+/* File pesanti scaricati solo quando servono: nella pagina sono <script type="text/plain" data-dopo="gruppo">
+   (il browser non li esegue, ma restano lì con la loro versione ?v=). caricaDopo('geo') li carica in ordine, una volta. */
+window.caricaDopo = gruppo => (caricaDopo[gruppo] ||= [...document.querySelectorAll(`script[type="text/plain"][data-dopo="${gruppo}"]`)].reduce((p, t) => p.then(() => new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = t.getAttribute('src'); s.onload = ok; s.onerror = no; document.head.append(s);
+})), Promise.resolve()).catch(e => { delete caricaDopo[gruppo]; throw e; }));
+window.TDICT ||= {};   // riempito da tdict.js quando serve
+if (typeof TR === 'undefined') window.TR = {};   // tr.js (vecchie traduzioni per slide) non si carica più: app.js le riallineava soltanto, senza leggerle
+/* le mappe aspettano i contorni geografici (geo.js + geo-hi.js, 1,3 MB) */
+const conGeo = build => (f, m) => {
+  if (window.GEO && GEO.hi) return build(f, m);
+  f.innerHTML = '<div class="geo-attesa" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:500 15px var(--fut)">Carico la mappa…</div>';
+  let api = null, dentro = false;
+  caricaDopo('geo').then(() => { if (!f.querySelector('.geo-attesa')) return; const extra = [...f.children].filter(c => !c.classList.contains('geo-attesa')); api = build(f, m); f.append(...extra); if (dentro) api?.enter?.(); api?.resize?.(); },
+    () => { const d = f.querySelector('.geo-attesa'); if (d) d.textContent = 'Mappa non disponibile senza connessione.'; });
+  return { enter: () => { dentro = true; api?.enter?.(); }, leave: () => { dentro = false; api?.leave?.(); }, resize: () => api?.resize?.(), dispose: () => api?.dispose?.() };
+};
 {
 const css = document.createElement('style');
 css.textContent = `
@@ -111,12 +127,12 @@ const svgo = (vb, cls = '') => `<svg class="wsvg ${cls}" viewBox="${vb}" preserv
 const yr = y => y < 0 ? (-y) + ' a.C.' : y + ' d.C.';
 
 /* ---------- mappa ---------- */
-W.worldmap = f => {
+W.worldmap = conGeo(f => {
   f.innerHTML = '<div style="position:absolute;inset:0"></div>';
   const host = f.firstChild; let map = null, tm = 0;
   const mk = () => { if (!map) map = WorldMap(host, { points: MAP.points, views: MAP.views, start: 'w', clusterLabel: MAP.clusterLabel, zoomK: MAP.zoomK, onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) goSlide(i); } }); };
   return { enter: () => { mk(); map.view('w', 0); clearTimeout(tm); tm = setTimeout(() => map.view('i', 2600), 1800); }, leave: () => clearTimeout(tm), resize: () => map && map.place() };
-};
+});
 
 /* ---------- linea del tempo con lente ---------- */
 W.lt = (f, m) => {
@@ -581,10 +597,10 @@ W.volte = (f, m) => {
 /* Carte storiche disegnate: aree colorate (ritagliate sulla costa), fiumi, città, frecce, etichette,
    più "viste" e una linea del tempo che cambia la colorazione. Dati in maps.js (HM). */
 {
-const G = GEO, DEG = Math.PI / 180;
+let G = null; const DEG = Math.PI / 180;   // G = GEO, letto alla prima carta (geo.js si carica dopo)
 const raw = (l, p) => { const p2 = p * p, p4 = p2 * p2;
   return [l * (.8707 - .131979 * p2 + p4 * (-.013791 + p4 * (.003971 * p2 - .001529 * p4))), p * (1.007226 + p2 * (.015085 + p4 * (-.044475 + .028874 * p2 - .005916 * p4)))]; };
-const proj = (lon, lat) => { const [x, y] = raw(lon * DEG, lat * DEG); return [G.t[0] + G.k * x, G.t[1] - G.k * y]; };
+const proj = (lon, lat) => { G ||= GEO; const [x, y] = raw(lon * DEG, lat * DEG); return [G.t[0] + G.k * x, G.t[1] - G.k * y]; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pathOf = (pts, close) => pts.map((p, i) => { const [x, y] = proj(p[0], p[1]); return (i ? 'L' : 'M') + x.toFixed(2) + ',' + y.toFixed(2); }).join('') + (close ? 'Z' : '');
 /* linea morbida (Catmull-Rom) per fiumi e frecce */
@@ -597,10 +613,11 @@ const inT = (t, y) => !t || y == null || (y >= t[0] && y < t[1]);
 const yr = y => y < 0 ? (-y) + ' a.C.' : y + ' d.C.';
 
 /* terre una sola volta nel documento: le carte la riusano */
+const terre = () => { if (document.getElementById('hm-land')) return; G ||= GEO;
 const defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.style.position = 'absolute';
 defs.innerHTML = `<defs><path id="hm-land" fill-rule="evenodd" clip-rule="evenodd" d="${G.hi || G.land}"/><clipPath id="hm-clip"><use href="#hm-land"/></clipPath></defs>`;
-document.body.prepend(defs);
+document.body.prepend(defs); };
 
 const css = document.createElement('style');
 css.textContent = `
@@ -651,6 +668,7 @@ css.textContent = `
 document.head.append(css);
 
 window.HMap = function (host, cfg) {
+  terre();
   if (typeof cfg === 'string') cfg = HM[cfg];
   host.innerHTML = `<div class="hm${cfg.tl || cfg.views.some(v => v.tl) ? ' tl' : ''}"><svg><rect class="sea" x="-500" y="-500" width="3000" height="2040" fill="var(--hsea)"/>
     <use href="#hm-land" class="land"/><g class="ars" clip-path="url(#hm-clip)"></g><g class="rvs"></g><g class="ov"></g></svg>
@@ -1060,7 +1078,7 @@ HM.invasioni = { views: [{ label: 'III secolo', b: [-10, 27.5, 48, 57],
   legend: [{ c: '#efc04a', t: 'Mondo romano' }, { c: '#7fcf6a', t: 'Territori perduti' }, { k: 'line', c: '#1f7d32', t: 'Principali invasioni (anno)' }, { k: 'dot', c: '#d62b1f', t: 'Battaglie e saccheggi (anno)' }],
   tl: { min: 245, max: 290, start: 245, dur: 16000, auto: 1, ev: [[245, 'Metà del III secolo: l’impero è in crisi, gli imperatori cambiano in fretta'], [250, '250-251: i Goti attraversano il Danubio; ad Abrittus muore l’imperatore Decio'], [253, '253: i Persiani sasanidi conquistano Antiochia'], [255, '255-256: i Goti attaccano dal mare le coste del Mar Nero'], [256, '256: i Franchi entrano in Gallia e arrivano in Spagna'], [259, '259-260: gli Alamanni arrivano fino a Milano'], [260, '260: l’imperatore Valeriano è fatto prigioniero a Edessa; si perdono gli Agri Decumates'], [267, '267: gli Eruli saccheggiano Atene'], [268, '268: vittoria romana a Naissus'], [271, '271: Aureliano sconfigge gli Iutungi a Fano, inizia le mura di Roma e lascia la Dacia'], [286, '286: pirati franchi e sassoni sulle coste della Gallia e della Britannia']] } }] };
 }
-W.hmap = (f, m) => { f.innerHTML = '<div style="position:absolute;inset:0"></div>'; const api = HMap(f.firstChild, m.id);
+W.hmap = conGeo((f, m) => { f.innerHTML = '<div style="position:absolute;inset:0"></div>'; const api = HMap(f.firstChild, m.id);
   if (m.flag) { const d = document.createElement('figure'); d.className = 'hm-flag'; d.innerHTML = `<img src="${I(m.flag.f)}" alt="">${m.flag.c.replace(/\.$/, '')}`;
     d.onclick = e => { e.stopPropagation(); window.zoomM && zoomM(m.flag); }; d.onpointerdown = e => e.stopPropagation(); f.firstChild.firstChild.append(d); }
-  return api; };
+  return api; });

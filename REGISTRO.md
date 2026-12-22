@@ -8,6 +8,15 @@ Pubblicato tutto il lavoro locale accumulato: Atlante delle operazioni, Le grand
 
 ## Cronologia
 
+### 22 dicembre 2026 · Claude Code · Revisione tecnica: Etruschi e Romani, tappa 3 (senza connessione), tappa 4 (accessibilità)
+
+- **Etruschi e Romani:** `tdict.js` (1 MB, lingue) si scarica solo scegliendo una lingua diversa dall'italiano; `comune/geo.js` e `geo-hi.js` (1,3 MB) alla prima mappa («Carico la mappa…», senza rete «Mappa non disponibile senza connessione»); `tr.js` non si carica più (app.js lo riallineava soltanto, senza leggerlo; il file resta). Tag `<script type="text/plain" data-dopo>` + `caricaDopo()` in `widgets.js`. Apertura da 4,6 a 1,96 MB. 8 mappe identiche alla versione online (confronto dei tracciati), ingrandimento, spagnolo, arabo salvato all'avvio: OK.
+- **Tappa 3:** nuovi `sw.js`, `offline/index.html`, `offline.js`, `offline.css`; link «Senza connessione» nelle barre strumenti; `_headers` (sw.js `no-cache`). Salva/Aggiorna/Riprendi/Elimina per lezione, avanzamento, spazio occupato, versione nuova segnalata. Service worker prudente: rete prima; copia solo se la rete manca, dà 5xx o tarda oltre 6 s (poi per 30 s copia subito); pagina non salvata senza rete → /offline/ con avviso. Elenchi `dati/offline/` rigenerati (mancavano `museo.js` e `percorso.js`).
+- **Prove tappa 3** (server locale che simula rete assente o lenta): salvataggio Etruschi 8,8 MB in 1,1 s, Etruschi e Romani 36 MB in 4,8 s; senza rete entrambe si aprono (mappe e spagnolo compresi), 0 errori; lezione non salvata e home → pagina con avviso; rete lenta (10 s per file): da 42 s a 1,2 s.
+- **Tappa 4** (axe-core 4.14, WCAG 2.1 AA, 18 pagine × 2 temi, più 12 Tab per pagina): corretti contrasto dei pulsanti arancioni nel tema scuro (testo `var(--paper)`: Trova, Prepara, Senza connessione, Paleocristiano), didascalia di Solo opera (`lim.css`), Indice di Etruschi e Romani, link nei Sumeri, colore #247080 → #1f6170 in Mappa delle opere; etichette coerenti col testo visibile (schede classe in `sito.js`, gruppi dell'Atlante, pagine del libro in `comandi.js` e `app.js` di Preistoria, Arte greca, Paleocristiano); tasti ≥ 34 px (Mappa delle opere, video dei Sumeri, libro di Etruschi e Romani, punti della mappa del Paleocristiano). Dopo: 0 violazioni axe; focus visibile ovunque (unica eccezione un iframe di mappa); testi sotto 13 px solo indicazioni del docente.
+- **Verifiche:** tutte le `.mjs` OK (anche `offline.mjs`, ora nell'elenco di CLAUDE.md); 13 lezioni aperte e scorse senza errori JS. Non eseguiti: `lim.py`, prova sul pannello reale.
+- **Prossimo passo:** provare sul pannello «Salva» di una lezione e l'apertura con il Wi-Fi spento.
+
 ### 22 dicembre 2026 · Claude Code · Pubblicazione
 
 - **Obiettivo:** pubblicare su richiesta del docente.

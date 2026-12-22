@@ -109,7 +109,7 @@ body.dk .right{color:#f2e9dc}
 body.dk .bar,body.dk .brand{color:#f2e9dc}
 body.dk .bar:hover .lab{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}body.dk .home{font:500 13px var(--fut);color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:999px;height:34px;display:inline-flex;align-items:center;padding:0 12px;background:var(--card)}body.dk .home{background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.35)}
 #zlink:empty{display:none}#zlink .chip{color:#fff;text-decoration:none}
-.idxb{background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.35)}
+body.dk .idxb{background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.35)}
 @media(max-width:600px){.brand{display:none}.bar .lab small{display:none}.bar.top .lab{position:absolute;left:12px}body.dk .bar.top .lab{display:none}}
 /* zoom */
 #zoom{position:fixed;inset:0;z-index:20;background:rgba(16,12,9,.94);color:#f3ebdf;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:24px;padding:24px 24px 24px 24px}
@@ -235,7 +235,7 @@ body.dk #bp{color:#f0a37c;border-color:#f0a37c}body.dk #bp.no{color:#e6dccd;bord
 /* pagine del libro */
 #book{position:fixed;top:0;left:calc(max(4vw,16px) + 80px);height:50px;z-index:7;display:flex;align-items:center;gap:8px}
 #bth{display:flex;gap:6px}
-#bth button{padding:0;border:1px solid var(--line);background:#fff;border-radius:3px;height:40px;cursor:zoom-in;box-shadow:0 1px 5px rgba(0,0,0,.25);transition:transform .2s;transform-origin:50% 0}
+#bth button{padding:0;border:1px solid var(--line);background:#fff;border-radius:3px;height:40px;min-width:34px;display:flex;justify-content:center;cursor:zoom-in;box-shadow:0 1px 5px rgba(0,0,0,.25);transition:transform .2s;transform-origin:50% 0}
 #bth button:hover,#bth button:focus-visible{transform:scale(1.15)}
 #bth img{height:100%;display:block;border-radius:2px}
 @media(max-width:600px){#book{left:12px}#bth button{height:34px}}
@@ -291,7 +291,7 @@ body.dk #bp{color:#f0a37c;border-color:#f0a37c}body.dk #bp.no{color:#e6dccd;bord
 <script src="/dati/sezioni.js?v=9a7e3652"></script><script defer src="/lezioni/comune/ripresa.js?v=7695dab8"></script>
 <script src="/lezioni/comune/domande.js?v=4e7a9ffc"></script>
 <link rel="stylesheet" href="/editoriale.css?v=fa6ad291">
-<link rel="stylesheet" href="/lezioni/comune/lim.css?v=dc3de408">
+<link rel="stylesheet" href="/lezioni/comune/lim.css?v=b28b136d">
 <script src="/lezioni/comune/lettore.js?v=3fe274d5"></script>
 </head>
 <body>
@@ -312,15 +312,14 @@ body.dk #bp{color:#f0a37c;border-color:#f0a37c}body.dk #bp.no{color:#e6dccd;bord
 </div>
 <div id="idx" hidden><div id="idxin"></div></div>
 <script src="immagini.js?v=a1a2a475"></script>
-<script src="tdict.js?v=847e0aff"></script>
+<script type="text/plain" data-dopo="lingua" src="tdict.js?v=847e0aff"></script>
 <script src="immagini2.js?v=6d82f873"></script>
-<script src="../comune/geo.js?v=8887b359"></script>
-<script src="geo-hi.js?v=292401f5"></script>
+<script type="text/plain" data-dopo="geo" src="../comune/geo.js?v=8887b359"></script>
+<script type="text/plain" data-dopo="geo" src="geo-hi.js?v=292401f5"></script>
 <script src="worldmap.js?v=f44962d7"></script>
 <script src="data.js?v=0b2aae73"></script>
-<script src="tr.js?v=686453f3"></script>
-<script src="widgets.js?v=258e54c6"></script>
-<script src="app.js?v=c80e5b5e"></script>
+<script src="widgets.js?v=7b2c2f5f"></script>
+<script src="app.js?v=22ec521d"></script>
 <script src="/lezioni/comune/schermo.js?v=7d29d51e"></script>
 <script src="/lezioni/comune/lim.js?v=a45d6041"></script>
 <script src="/lezioni/comune/museo.js?v=e24e15c1"></script>

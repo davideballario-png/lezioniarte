@@ -185,7 +185,7 @@ function renderLib(n) {
   const L = S[n].lib, el = $('#lib');
   if (!S.some(x => x.lib)) { el.hidden = true; return; }
   el.classList.toggle('none', !L);
-  el.innerHTML = L ? `<span class="lt">Libro</span>` + L.map(p => `<button data-bp="${p}" aria-label="Apri la pagina ${p} del libro"><img src="${imgSrc(bookFile(p))}" alt=""><b>p. ${p}</b></button>`).join('')
+  el.innerHTML = L ? `<span class="lt">Libro</span>` + L.map(p => `<button data-bp="${p}" aria-label="p. ${p} · apri la pagina del libro"><img src="${imgSrc(bookFile(p))}" alt=""><b>p. ${p}</b></button>`).join('')
     : `<span class="no">Sul libro non c’è</span>`;
 }
 $('#lib').addEventListener('click', e => {

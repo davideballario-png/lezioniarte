@@ -131,7 +131,7 @@ cssL.textContent = `
 .ltools{position:absolute;top:10px;left:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;max-width:calc(100% - 20px)}
 .ltools button{font:500 14px/1 var(--fut);color:var(--ink);min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(4px);cursor:pointer}
 .ltools button.sq{width:36px;padding:0;font-size:19px}
-.ltools button[aria-pressed=true]{background:var(--och);border-color:var(--och);color:#fff}
+.ltools button[aria-pressed=true]{background:var(--och);border-color:var(--och);color:var(--paper)}
 .lload{position:absolute;inset:0;display:grid;place-items:center;font:500 14px var(--fut);color:var(--mut)}
 .lpop{position:absolute;right:10px;bottom:10px;width:min(360px,calc(100% - 20px));max-height:calc(100% - 64px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:auto;text-align:left}
 .lpop[hidden]{display:none}
@@ -257,7 +257,7 @@ W.luoghi = (f, m) => {
     ptsG.innerHTML = regLab + order.slice().reverse().map(o => {
       const k = kind(o.p), on = group.includes(o.p), r = k === 'foc' ? 9 : k === 'anc' ? (o.p.id === 'gerus' ? 7 : 4.5) : 5.5, col = k === 'anc' ? 'light-dark(#3b2e24,#efe3d0)' : k === 'foc' ? (o.p.t === 'cit' ? 'var(--c-cit)' : 'var(--c-mon)') : o.p.t === 'cit' ? 'var(--c-cit)' : 'var(--c-alt)', n = num(o.p);
       return `<g class="lpt ${k}${o.p.t === 'cit' ? ' cit' : ''}${on ? ' on' : ''}" data-id="${o.p.id}" role="button" tabindex="0" aria-label="${esc(o.p.n)}">
-        <circle class="hit" cx="${o.sx}" cy="${o.sy}" r="13"/><circle class="d" cx="${o.sx}" cy="${o.sy}" r="${n >= 0 ? 10 : r}" style="fill:${col};opacity:${k === 'foc' ? 1 : .85}"/>
+        <circle class="hit" cx="${o.sx}" cy="${o.sy}" r="17"/><circle class="d" cx="${o.sx}" cy="${o.sy}" r="${n >= 0 ? 10 : r}" style="fill:${col};opacity:${k === 'foc' ? 1 : .85}"/>
         ${n >= 0 ? `<text x="${o.sx}" y="${o.sy + .5}" text-anchor="middle" dominant-baseline="central" style="fill:#fff;stroke:none;font-size:11px">${n + 1}</text>` : ''}
         ${o.lab ? `<text x="${o.lab.x}" y="${o.lab.y}" text-anchor="${o.lab.an}" dominant-baseline="central">${esc(nm(o.p))}</text>` : ''}</g>`;
     }).join('');

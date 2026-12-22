@@ -49,7 +49,7 @@ const indirizzo = (l,g) => ROOT + l.cartella + 'index.html?gruppo=' + g;
 const strumenti = document.createElement('nav');
 strumenti.className = 'strumenti';
 strumenti.setAttribute('aria-label','Strumenti per la lezione');
-strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/atlante/operazioni.html">Operazioni</a><a href="/domande/">Grandi domande</a><a href="/studio/#cerca">Cerca</a><a href="/studio/#percorsi">Ripassi</a><a href="/laboratori/">Laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a><a href="/prepara/" class="solo-docente">Prepara lezione</a>
+strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/atlante/operazioni.html">Operazioni</a><a href="/domande/">Grandi domande</a><a href="/studio/#cerca">Cerca</a><a href="/studio/#percorsi">Ripassi</a><a href="/laboratori/">Laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a><a href="/offline/">Senza connessione</a><a href="/prepara/" class="solo-docente">Prepara lezione</a>
 <label>Modalità <select id="modo"><option value="docente">Docente</option><option value="studente">Studente</option></select></label>`;
 document.querySelector('.intro, .head').after(strumenti);
 const modo = strumenti.querySelector('select');
@@ -165,7 +165,7 @@ if (B.dataset.page === 'home') {
   document.getElementById('classi').innerHTML = CL.map(c => {
     const lz = lezOf(c.id), lb = labsOf(c.id);
     const cover = c.copertina || (lz[0] && lz[0].copertina) || (lb[0] && 'laboratori/img/' + lb[0].foto[0]);
-    return `<a class="cl" data-classe="${c.id}" href="${c.id}/index.html" aria-label="Classe ${esc(c.nome.toLowerCase())}: ${esc(c.periodo)}">
+    return `<a class="cl" data-classe="${c.id}" href="${c.id}/index.html">
       <div class="ph">${cover ? `<img src="${esc(cover)}" alt="" fetchpriority="high" decoding="async">` : ''}</div>
       <div class="num" aria-hidden="true">${num(c)}</div>
       <div class="tx"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>

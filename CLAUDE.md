@@ -26,6 +26,7 @@ LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di
 - `domande/` è «Le grandi domande»: percorsi visivi che attraversano epoche e culture. I dati sono in `dati/domande.js`: ogni tappa cita una frase già presente nella slide, gli spunti restano aperti e non chiedono confessioni personali, le opere religiose si presentano come testimonianze culturali. I percorsi in preparazione hanno `stato: "in-preparazione"`. Dopo le modifiche esegui `node verifiche/domande.mjs`.
 - `laboratori/trova.html` e `trova.js` sono «Trova un laboratorio», solo per il docente. Usano solo `laboratori/laboratori.js`. Ogni condizione dà sì, forse con un motivo dichiarato, non indicato o no. Non inventare dati: si confermano con `tempo`, `materiali`, `lavoro` o `condizioni`.
 - `prepara/` è «Prepara lezione», solo in modalità Docente: lezioni personalizzate salvate in localStorage `arte-mie-lezioni`, con esportazione e importazione. Le presentazioni le seguono tramite `?percorso=` e `lezioni/comune/percorso.js`, caricato da `museo.js`. Le slide originali non cambiano.
+- `offline/` è «Lezioni senza connessione»: salva una lezione sul dispositivo (cache `la-lez-<id>`) dagli elenchi `dati/offline/<id>.json`. `sw.js` usa la copia solo se la rete manca, sbaglia o tarda più di 6 s; altrimenti va sempre alla rete. Dopo modifiche a lezioni o file comuni esegui `node verifiche/offline.mjs --aggiorna`. File pesanti caricati solo quando servono: `<script type="text/plain" data-dopo="gruppo">` con `caricaDopo()` (Etruschi e Romani).
 - In `lezioni/comune/` controlla `lim.css` e `lim.js` per layout e barra laterale, `lettore.js` per navigazione e contenuti interattivi, `ingrandisci.js` per lo schermo intero, `comandi.js` e `domande.js` per i relativi comandi, `museo.js` per Solo opera, comandi che si ritirano, zoom fluido, tastiera, capitoli e ritorno all’ultima slide.
 - In `lezioni/<lezione>/` verifica come la singola presentazione carica dati e widget. Alcune lezioni, come i Sumeri, includono codice e dati direttamente in `index.html`. Evita di riformattare interi file con risorse incorporate.
 
@@ -58,6 +59,7 @@ node verifiche/laboratori.mjs
 node verifiche/ricerca.mjs
 node verifiche/operazioni.mjs
 node verifiche/domande.mjs
+node verifiche/offline.mjs
 git diff --check
 python verifiche/lim.py
 ```

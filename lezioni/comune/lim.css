@@ -345,7 +345,7 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 }
 /* Visita da museo (museo.js): capitolo accanto al contatore, tacche dei capitoli,
    avviso discreto, Solo opera, comandi che si ritirano, ripristino dell'ingrandimento. */
-#museoCap{max-width:min(30vw,340px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.78;font-weight:500}
+#museoCap{max-width:min(30vw,340px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
 #museoCap:empty{display:none}
 #museoCap::after{content:"·";margin-left:8px;opacity:.7}
 @media (max-width:740px){#museoCap{display:none}}

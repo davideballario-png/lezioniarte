@@ -48,7 +48,7 @@
 [data-theme="dark"] .tr-esiti li.dub span{color:#f0b45a}
 .tr-az{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font:600 15px var(--fut)}
 .tr-az a{display:inline-flex;align-items:center;min-height:40px}
-.tr-az .tr-apri{padding:0 14px;border-radius:20px;background:var(--och);color:#fff!important;text-decoration:none}
+.tr-az .tr-apri{padding:0 14px;border-radius:20px;background:var(--och);color:var(--paper)!important;text-decoration:none}
 .tr-altri{margin:26px 0 0}
 .tr-altri summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font:600 17px var(--fut);color:var(--och)}
 .tr-altri[open] summary{margin-bottom:10px}

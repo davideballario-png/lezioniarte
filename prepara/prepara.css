@@ -7,7 +7,7 @@
 .pp button,.pp .pp-barra a,.pp .pp-cmd a,.pp select,.pp input:not([type=checkbox]):not([type=radio]){font:500 16px var(--fut);min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);text-decoration:none;box-sizing:border-box;max-width:100%}
 .pp button{cursor:pointer}
 .pp button:disabled{opacity:.45;cursor:default}
-.pp .primo,.pp a.primo,.pp button.primo{background:var(--och);border-color:var(--och);color:#fff;font-weight:700}
+.pp .primo,.pp a.primo,.pp button.primo{background:var(--och);border-color:var(--och);color:var(--paper);font-weight:700}
 .pp a.primo.spento{opacity:.45}
 .pp :is(button,a,select,input,textarea,summary):focus-visible{outline:3px solid var(--och);outline-offset:2px}
 .pp label{font:500 15px var(--fut);color:var(--mut)}

@@ -8,7 +8,7 @@ const groups=[
  ['Spazi e riti','Dove si dirige lo sguardo di chi entra in questo spazio?', 'leopardi partenone colosseo pantheon san-vitale cupola'],
  ['La natura','Come cambia il tuo modo di guardare la natura attraverso luce e colore?', 'nebamun-palude hokusai stonehenge-constable impressione weather riverbed'],
  ['Voci e società','Quale emozione o messaggio arriva a chi guarda? Da quali indizi?', 'galette urlo guernica marilyn tuttomondo daddy']
-].map(([name,question,list],i)=>({name,question,ids:list.split(' '),color:['#ad4624','#28599b','#257360','#8b4e79','#247080','#995b18'][i]}));
+].map(([name,question,list],i)=>({name,question,ids:list.split(' '),color:['#ad4624','#28599b','#257360','#8b4e79','#1f6170','#995b18'][i]}));
 let all=[],visible=[],filter=null,cloud=false,time=false,index=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const fmt=x=>(x.circa?'≈ ':'')+Math.abs(x.inizio)+(x.inizio<0?' a.C.':'');
