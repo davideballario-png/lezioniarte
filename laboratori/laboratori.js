@@ -25,6 +25,36 @@
     sito         nome del sito dei laboratori che ospita l'app
     nota         indicazione per aprire l'app (quando non ha un indirizzo proprio)
     anteprima    immagine di anteprima (percorso dalla radice del sito)
+    condizioni   per «Trova un laboratorio» (/laboratori/trova.html), facoltativo: conferma (true) o esclude (false)
+                 una condizione che il catalogo non dice, es. {agitata: true, silenziosa: false, aperto: true}.
+                 Chiavi: senzaMateriali, cartaMatita, tablet, senzaInternet, agitata, italiano, supplenza,
+                 aperto, silenziosa, coppie, collettiva, mostra. La durata si indica con «tempo».
+  Campi del modello di pagina (laboratori/pagina.js), tutti facoltativi. Testo, oppure elenco ["…", "…"].
+  Una voce senza contenuto non compare. Tra parentesi i dati reali usati se il campo manca.
+    PRIMA DELLA LEZIONE (solo docente, chiusa all'apertura)
+    obiettivi      obiettivi dell'attività
+                   Durata = tempo · Materiali = materiali
+    preparazione   cosa preparare prima (nota)
+    difficolta     difficoltà prevedibili
+    senzaTablet    alternativa senza tablet (consegna analogica della stessa lezione)
+    IN CLASSE
+    frase          la consegna in una frase (la consegna, se è di una sola frase; altrimenti i passaggi)
+                   Applicazione interattiva = app
+    stampabili     materiali da stampare: ["laboratori/stampa/file.pdf"] o [{titolo, file}]
+    dimostrazione  eventuale dimostrazione tecnica
+                   Timer: sempre disponibile, parte solo se lo si avvia (durata = tempo)
+    DOPO LA LEZIONE
+    confronto      come confrontare gli elaborati
+                   Opera di riferimento = immagine della slide, opera e scheda
+    domande        domande di discussione (domande della slide e domanda guida della lezione)
+    valutazione    valutazione delle decisioni (solo docente, chiusa)
+    autovalutazione domande di autovalutazione (verifica)
+    estensioni     possibili estensioni (altri laboratori della stessa lezione o operazione)
+    COME LO INSEGNO? (pannello del docente, chiuso, mai nella proiezione né agli studenti)
+    insegno: {introdurre, nonAnticipare, bloccati, simili, italiano}
+                   italiano = come aiutare chi conosce poco l'italiano (parole chiave del Ripasso)
+  Vista da proiettare: /laboratori/#proietta/<id> (titolo, consegna, opera, app, timer; nessuna nota del docente).
+
   Campi delle vecchie schede con foto (mostrate nelle pagine delle classi):
     foto         foto nella cartella laboratori/img/, la prima fa da copertina
     descrizione, tecnica, didascalie, pagina

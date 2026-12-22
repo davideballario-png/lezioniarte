@@ -114,7 +114,7 @@ function disponiMedia(i) {
     }
     const bf = fk(bgk), sp = media.querySelector('.mspace'), R0 = sec.getBoundingClientRect();
     const L = media.querySelector('.mmid').firstChild.getBoundingClientRect(), Rr = media.querySelector('.mmid').lastChild.getBoundingClientRect();
-    bf.dataset.cx = ((L.right + Rr.left) / 2 - R0.left) / R0.width; bf.dataset.rw = (Rr.left - L.right) / R0.width * (s.mrw || 1);
+    bf.dataset.cx = ((L.right + Rr.left) / 2 - R0.left) / R0.width; bf.dataset.rw = (Rr.left - L.right) / R0.width * (s.mrw || 1); bf.dataset.gw = (Rr.left - L.right) / R0.width; /* gw: spazio libero vero, per la foto di ripiego */
     bf.dataset.cy = .42; bf.dataset.rh = .78; fitBg(sec, bf);
     wcall(i, 'resize'); return;
   }

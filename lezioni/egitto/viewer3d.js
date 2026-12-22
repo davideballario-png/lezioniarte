@@ -5,7 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 function mount(host, url, opt = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // sui dispositivi con poca memoria (pannelli Android) si disegna a 1,5x: nitido anche in 4K, molto più leggero
+  renderer.setPixelRatio(Math.min(devicePixelRatio, navigator.deviceMemory && navigator.deviceMemory <= 4 ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.prepend(renderer.domElement);
   const scene = new THREE.Scene();
@@ -20,7 +21,8 @@ function mount(host, url, opt = {}) {
   key.position.set(...L.kp); camera.add(key); camera.add(key.target); key.target.position.set(0, 0, -4);
   if (opt.museum) { const rim = new THREE.DirectionalLight(0xffb36b, 0.45); rim.position.set(3.2, 1.6, -7.5); camera.add(rim); camera.add(rim.target); rim.target.position.set(0, 0, -4); }
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.enablePan = false; controls.autoRotate = true; controls.autoRotateSpeed = 1.4;
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches; // niente rotazione automatica
+  controls.enableDamping = true; controls.enablePan = false; controls.autoRotate = !fermo; controls.autoRotateSpeed = 1.4;
   controls.minDistance = 1.6; controls.maxDistance = 8;
   controls.addEventListener('start', () => { controls.autoRotate = false; });
   let running = false, torch = false, raf = 0, cx = .5, cy = .5, rw = 1, rh = 1, dist = 4.2;
@@ -92,7 +94,7 @@ function mount(host, url, opt = {}) {
       hemi.intensity = on ? 0.04 : L.h; key.intensity = on ? 4.2 : L.k;
       if (on) key.position.set(-3, 1.5, 0.9); else key.position.set(...L.kp);
     },
-    reset() { controls.reset(); camera.position.set(0, 0.2, 4.2).setLength(dist); controls.autoRotate = !torch; }
+    reset() { controls.reset(); camera.position.set(0, 0.2, 4.2).setLength(dist); controls.autoRotate = !torch && !fermo; }
   };
 }
 window.V3D = { mount };

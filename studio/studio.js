@@ -103,36 +103,19 @@ function lab(id){
  const x=db[id][(L.slide||notes[id].steps[2])-1],altri=(window.LABORATORI||[]).filter(l=>l.lezione===id&&l.id!==L.id).length;
  main.innerHTML=`${picker(id,'laboratorio')}<h1>${esc(L.titolo)}</h1><div class="reader"><figure>${image(id,x.pics[0],x.h)}<figcaption>${link(jump(id,x.n),title(id)+' · '+esc(x.h))}</figcaption></figure>
  <section><b>Una lezione di circa ${L.tempo||50} minuti</b><p>Materiali · ${esc((L.materiali||[]).join(', '))}</p><h2>Prova tu</h2><ol>${String(L.consegna||'').split('. ').map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><h2>Verifica il risultato</h2><p>${esc(L.verifica)}</p>
- ${id==='novecento'?link('/laboratori/kiki-bouba/','Prova anche Kiki e Bouba'):''} ${altri?link('/laboratori/?lezione='+id,'Altri laboratori di questa lezione ('+altri+')'):''}</section></div>
+ ${id==='novecento'?link('/laboratori/kiki-bouba/','Prova anche Kiki e Bouba'):''} ${link('/laboratori/#'+L.id,'Scheda completa del laboratorio')} ${altri?link('/laboratori/?lezione='+id,'Altri laboratori di questa lezione ('+altri+')'):''}</section></div>
  ${tabs(id)}<div class="actions"><button id="print">Stampa la consegna</button>${share('Laboratorio · '+byId[id].titolo,[{etichetta:'Laboratorio: '+L.titolo,percorso:'/studio/',hash:'#laboratorio/'+id}])}</div>`;
  $('#print').onclick=()=>window.print();
 }
 function compare(id,n,i){
- main.innerHTML=`<div class="actions"><h1>Confronta due opere</h1><button id="hide">Nascondi didascalie</button><button id="lim">Schermo intero</button></div>
- <div class="pair"><section></section><section></section></div>
- <p>Segui le linee del corpo o dell’architettura. Dove cade la luce? Quale particolare suggerisce movimento?</p>`;
- const pair=$('.pair');
- function panel(el,k,num,index){
-  const list=db[k].flatMap(x=>x.pics.map((p,j)=>({x,p,j})));
-  const selected=list.find(y=>y.x.n===num&&y.j===index)||list[0];
-  el.innerHTML=`<div class="selectors"><select aria-label="Lezione">${opts(k)}</select><select aria-label="Immagine">${list.map((y,j)=>`<option value="${j}" ${y===selected?'selected':''}>${y.x.n}.${y.j+1} · ${esc(y.p[1]||y.x.h)}</option>`).join('')}</select></div>
-  <div class="zoom"><img alt=""></div><label>Zoom <input type="range" min="1" max="4" step=".1" value="1"></label><div class="caption"></div>`;
-  const [lesson,pic]=el.querySelectorAll('select'),img=el.querySelector('img'),slider=el.querySelector('input');
-  lesson.onchange=()=>panel(el,lesson.value);
-  slider.oninput=()=>{img.style.width=img.style.height=(slider.value*100)+'%'};
-  pic.onchange=()=>{
-   const {x,p}=list[pic.value];
-   img.src='/lezioni/'+k+'/'+p[0];img.alt=p[1]||x.h;
-   slider.value=1;slider.oninput();
-   el.querySelector('.caption').innerHTML=link(jump(k,x.n),esc(x.h))+' '+esc(p[1]);
-  };pic.onchange();
- }
- panel(pair.firstChild,id,n||notes[id].steps[0],i||0);
- const other=notes[id].other;
- panel(pair.lastChild,other,id==='arte-greca'?72:notes[other].steps[1],0);
- $('#hide').onclick=e=>e.target.textContent=pair.classList.toggle('blind')?'Mostra didascalie':'Nascondi didascalie';
- $('#lim').onclick=()=>document.fullscreenElement?document.exitFullscreen():main.requestFullscreen();
- $('#lim').hidden=!main.requestFullscreen;
+ // Strumento di analisi visiva: /studio/confronto.js. Indirizzo #confronto/<lezA>/<slideA>/<immA>/<lezB>/<slideB>/<immB>?vista=…
+ const [path,qs]=location.hash.slice(1).split('?'),parts=path.split('/'),par=new URLSearchParams(qs||'');
+ const ok=k=>Object.prototype.hasOwnProperty.call(byId,k)&&db[k];
+ const other=notes[id]?.other||lessons.find(l=>l.id!==id&&db[l.id]).id;
+ const a={k:id,n:n||notes[id]?.steps[0]||1,j:i||0};
+ const b=ok(parts[4])?{k:parts[4],n:+parts[5]||1,j:+parts[6]||0}:{k:other,n:id==='arte-greca'?72:notes[other]?.steps[1]||1,j:0};
+ window.Confronto.apri({main,db,lessons,jump,a,b,studente:mode.value==='studente',vista:par.get('vista'),sinc:par.get('sinc')==='1',scala:par.get('scala')==='1',
+  condividi:(titolo,scelte)=>{const o={titolo,scelte,gruppo:read('arte-ultima')||''},apri=()=>window.Condividi.apri(o);if(window.Condividi)return apri();const s=document.createElement('script');s.src='/condividi.js';s.onload=apri;document.head.append(s)}});
 }
 function render(){
  const [page,raw,num,idx]=location.hash.slice(1).split('?')[0].split('/');
@@ -140,7 +123,7 @@ function render(){
  // la ricerca usa il proprio indice compatto: i testi completi delle lezioni si scaricano solo per le altre pagine
  if(page==='cerca'){search(id);main.focus({preventScroll:true});scrollTo(0,0);if(!$('#query').value)$('#query').focus();return}
  if(!db||!notes){datiStudio();return}
- if(id&&!notes[id]&&(page==='ripasso'||page==='confronto'))main.innerHTML=`${picker(id,page)}<h1>${title(id)}</h1><p>Per questa lezione ${page==='ripasso'?'il ripasso':'il confronto'} non è ancora pronto.</p>${tabs(id)}`;
+ if(id&&!notes[id]&&page==='ripasso')main.innerHTML=`${picker(id,page)}<h1>${title(id)}</h1><p>Per questa lezione il ripasso non è ancora pronto.</p>${tabs(id)}`;
  else if(page==='confronto')compare(id||'arte-greca',id?+num:85,+idx);
  else if(id&&page==='leggi')lesson(id,+num||Number(read(K('studio-'+id)))||1);
  else if(id&&page==='ripasso')review(id);

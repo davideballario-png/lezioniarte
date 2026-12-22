@@ -23,6 +23,14 @@
     "tecnica": "Scultura",
     "materiali": "Avorio di mammut",
     "dimensioni": "Altezza 6 cm",
+    "scala": {
+      "lezione": "preistoria",
+      "file": "img/n/hf1c.webp",
+      "alto": [
+        0.016,
+        0.994
+      ]
+    },
     "conservazione": null,
     "provenienza": null,
     "fonteMuseale": null,
@@ -875,6 +883,14 @@
     "tecnica": "Scultura",
     "materiali": "Marmo",
     "dimensioni": "Altezza 517 cm",
+    "scala": {
+      "lezione": "quattrocento",
+      "file": "img/i011.webp",
+      "alto": [
+        0.03,
+        1
+      ]
+    },
     "conservazione": "Galleria dell’Accademia, Firenze",
     "provenienza": null,
     "fonteMuseale": "https://www.galleriaaccademiafirenze.it/opere/david/",

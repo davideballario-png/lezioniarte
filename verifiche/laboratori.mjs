@@ -29,6 +29,16 @@ for (const l of LAB) {
   } else if (l.slide != null) no(l, 'slide senza lezione');
   if (l.scheda && !catalogo.some(c => c.id === l.scheda)) no(l, 'scheda dell’Atlante inesistente ' + l.scheda);
   if (l.anteprima && !existsSync(join(root, l.anteprima))) no(l, 'anteprima mancante ' + l.anteprima);
+  else if (/\.svg$/.test(l.anteprima || '')) {
+    // un attributo ripetuto rende l'SVG non valido: il browser non lo mostra
+    for (const tag of readFileSync(join(root, l.anteprima), 'utf8').match(/<[a-zA-Z][^>]*>/g) || []) {
+      const nomi = (tag.match(/\s([\w:-]+)=/g) || []).map(x => x.trim());
+      const doppio = nomi.find((x, i) => nomi.indexOf(x) !== i);
+      if (doppio) { no(l, 'anteprima SVG non valida: attributo ripetuto ' + doppio.slice(0, -1)); break; }
+    }
+  }
+  const cond = ['senzaMateriali', 'cartaMatita', 'tablet', 'senzaInternet', 'agitata', 'italiano', 'supplenza', 'aperto', 'silenziosa', 'coppie', 'collettiva', 'mostra'];
+  for (const [k, v] of Object.entries(l.condizioni || {})) if (!cond.includes(k) || typeof v !== 'boolean') no(l, 'condizione non valida: ' + k + ' (usa true o false con: ' + cond.join(', ') + ')');
   for (const f of l.foto || []) if (!existsSync(join(root, 'laboratori/img', f))) no(l, 'foto mancante ' + f);
   if (l.modalita && !['analogica', 'digitale', 'mista'].includes(l.modalita)) no(l, 'modalità non valida');
   if (l.lavoro && !['individuale', 'coppia', 'gruppo'].includes(l.lavoro)) no(l, 'lavoro non valido');

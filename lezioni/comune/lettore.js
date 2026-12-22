@@ -1,4 +1,6 @@
 /* Lettore comune. I due formati di dati conservano i propri componenti multimediali. */
+// Indirizzo con cui si è aperta la lezione: i lettori lo riscrivono subito (museo.js propone allora di riprendere).
+window.HASH_INIZIALE = location.hash;
 window.Lettore = (() => {
   'use strict';
   // La vista LIM (lim.css) vale fin dal primo disegno: senza questa classe l'area delle slide
@@ -281,37 +283,194 @@ window.Lettore = (() => {
     box.append(button);
   }
 
+  /* Modelli 3D e pagine 3D.
+     - Se il dispositivo non ha WebGL, o il modello non si carica (anche senza rete), al suo posto compare
+       una fotografia della stessa slide o di una slide vicina dello stesso capitolo, con «Riprova».
+     - Lasciata la slide, dopo RILASCIO ms il modello viene smontato: contesto WebGL perso, iframe chiusi,
+       memoria restituita. Tornando sulla slide si ricostruisce. Così una lezione con molti modelli
+       non accumula contesti grafici (sui pannelli Android il limite è basso).
+     - Uscendo dalla pagina (anche verso la cache del browser) si rilascia tutto. */
+  const MODELLI = ['model','m3d','galla3d','volte','solstice','francois','spietro3d','sofia3d'];
+  const RILASCIO = 10000;
+  const ATTESA = 20000;   // un modello fermo su «Carico…» senza progressi per 20 s lascia il posto alla foto
+  const GUASTO = /non riesco a caricare|non (è )?disponibile|non riesce a mostrare/i;
+  let webglOk;
+  function webgl() {
+    if (webglOk === undefined) {
+      try {
+        const g = document.createElement('canvas');
+        const c = g.getContext('webgl2') || g.getContext('webgl');
+        webglOk = !!c;
+        c?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch (e) { webglOk = false; }
+    }
+    return webglOk;
+  }
+  function spegni(f) {
+    f.querySelectorAll('canvas').forEach(c => {
+      for (const tipo of ['webgl2','webgl']) {
+        try { const g = c.getContext(tipo); if (g) { g.getExtension('WEBGL_lose_context')?.loseContext(); break; } } catch (e) {}
+      }
+    });
+    f.querySelectorAll('iframe').forEach(fr => { try { fr.src = 'about:blank'; } catch (e) {} fr.remove(); });
+  }
+
   function widgets(secs, slides, build) {
     const mounted = new Map();
+    let attiva = -1;
+    const foto = (i, item, f) => {
+      if (item.poster || item.f) return {src: item.poster || item.f, alt: item.c || slides[i].h || ''};
+      const ch = slides[i].ch;
+      for (const j of [i, i - 1, i + 1, i - 2, i + 2]) {
+        if (!secs[j] || (j !== i && slides[j]?.ch !== ch)) continue;
+        for (const im of secs[j].querySelectorAll('img')) {
+          if (f.contains(im) || im.closest('.m.w,.wdg')) continue;
+          const src = im.getAttribute('src') || im.dataset.src;
+          if (src && !src.startsWith('data:')) return {src, alt: im.alt || slides[j].h || ''};
+        }
+      }
+      return null;
+    };
+    function ripiego(e, motivo) {
+      const f = e.f;
+      if (f.querySelector(':scope > .lt-ripiego')) return;
+      const p = foto(e.i, e.item, f);
+      const box = document.createElement('div');
+      box.className = 'lt-ripiego';
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', 'Fotografia al posto del modello 3D');
+      if (p) {
+        const im = document.createElement('img');
+        im.src = p.src; im.alt = p.alt; im.decoding = 'async';
+        box.append(im);
+      }
+      const t = document.createElement('p');
+      t.setAttribute('role', 'status');
+      t.textContent = motivo + (p ? ' Ecco una fotografia.' : '');
+      if (webgl()) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = 'Riprova';
+        b.onclick = ev => { ev.stopPropagation(); box.remove(); smonta(e); if (attiva === e.i) entra(e); };
+        t.append(' ', b);
+      }
+      box.append(t);
+      f.append(box);
+      /* modello come sfondo della slide: la foto sta nello spazio che la lezione riserva al modello
+         (data-cx, cy, rw, rh), non sotto le altre immagini; a schermo intero occupa tutto */
+      e.posa = () => {
+        const d = f.dataset;
+        if (!box.isConnected) return;
+        const rw = Math.min(+d.rw, +d.gw || 1);   // gw (se c'è): lo spazio libero fra le immagini, senza l'allargamento pensato per il modello trasparente
+        if (d.cx && d.rw && !f.matches('.fs-host,.fs-alternativa')) Object.assign(box.style, {left: (d.cx - rw / 2) * 100 + '%', top: ((d.cy || .5) - (d.rh || 1) / 2) * 100 + '%', width: rw * 100 + '%', height: (d.rh || 1) * 100 + '%', right: 'auto', bottom: 'auto'});
+        else box.removeAttribute('style');
+      };
+      e.posa();
+    }
+    function costruisci(e) {
+      e.api = build(e.f, e.item);
+      e.vuoto = false;
+      if (e.modello) {
+        e.osserva?.disconnect();
+        e.osserva = new MutationObserver(() => {
+          e.mosso = Date.now();
+          if (!e.vuoto && GUASTO.test(e.f.textContent.replace(/Immagine non disponibile/g, '')) && !e.f.querySelector(':scope > .lt-ripiego')) ripiego(e, 'Il modello 3D non si è caricato.');
+        });
+        e.osserva.observe(e.f, {childList:true, subtree:true, characterData:true});
+      }
+    }
+    function smonta(e) {
+      clearTimeout(e.timer);
+      clearInterval(e.sveglia);
+      if (e.vuoto) return;
+      try { e.api?.leave?.(); } catch (x) {}
+      try { e.api?.dispose?.(); } catch (x) {}
+      e.osserva?.disconnect();
+      spegni(e.f);
+      e.f.replaceChildren();
+      e.api = null; e.vuoto = true;
+    }
+    function controllaRete(e) {
+      if (navigator.onLine !== false) return;
+      setTimeout(() => {
+        for (const fr of e.f.querySelectorAll('iframe')) {
+          const url = fr.getAttribute('src'); if (!url || url === 'about:blank') continue;
+          const manca = () => { if (attiva === e.i) { spegni(e.f); ripiego(e, 'Senza connessione il modello 3D non si può aprire.'); } };
+          if (esterno(url) || !window.caches) { manca(); continue; }
+          caches.match(new URL(url, location.href).href, {ignoreSearch:true}).then(r => { if (!r) manca(); }, manca);
+        }
+      }, 400);
+    }
+    /* rete lenta o interrotta a metà: il visore resta su «Carico…» per sempre. Se il testo non cambia
+       (niente percentuale) per ATTESA ms, compare la foto con «Riprova». Le pagine in iframe hanno il loro avviso. */
+    function sorveglia(e) {
+      clearInterval(e.sveglia);
+      e.mosso = Date.now();
+      e.sveglia = setInterval(() => {
+        const fermo = attiva !== e.i || e.vuoto || e.f.querySelector(':scope > .lt-ripiego, iframe') || !/carico|caricamento/i.test(e.f.innerText || '');
+        if (fermo) clearInterval(e.sveglia);
+        else if (Date.now() - e.mosso > ATTESA) { clearInterval(e.sveglia); ripiego(e, 'Il modello 3D non si carica.'); }
+      }, 2000);
+    }
+    function entra(e) {
+      clearTimeout(e.timer);
+      if (e.modello && !webgl()) { ripiego(e, 'Questo dispositivo non mostra i modelli 3D.'); return; }
+      if (e.vuoto) costruisci(e);
+      e.api?.enter?.();
+      if (e.modello) { controllaRete(e); sorveglia(e); }
+    }
+    // una pagina 3D in un iframe segnala che il modello non si è caricato
+    addEventListener('message', ev => {
+      if (ev.origin !== location.origin || ev.data?.lezioniArte !== 'modello-errore') return;
+      for (const lista of mounted.values()) for (const e of lista) {
+        if ([...e.f.querySelectorAll('iframe')].some(fr => fr.contentWindow === ev.source)) ripiego(e, 'Il modello 3D non si è caricato.');
+      }
+    });
+    addEventListener('pagehide', () => { for (const lista of mounted.values()) for (const e of lista) if (e.modello) smonta(e); });
+    addEventListener('pageshow', ev => {
+      if (!ev.persisted || attiva < 0) return;
+      for (const e of mounted.get(attiva) || []) if (e.modello) entra(e);
+    });
+
     return (i, action) => {
       if (action === 'init' && !mounted.has(i)) {
         const entries = [];
         for (const f of secs[i].querySelectorAll('.m.w')) {
+          const item = slides[i].m[+f.dataset.k];
+          const e = {i, f, item, api: null, vuoto: true, modello: false};
           try {
-            const item = slides[i].m[+f.dataset.k];
-            const api = build(f, item);
-            entries.push([f, api]);
-            if (!item.pending && (['model','m3d','galla3d','volte','solstice'].includes(item.w) ||
-                /sketchfab\.com|matterport\.com/.test(item.src || item.url || ''))) {
-              f.dataset.modello = item.w;
-              f.ridimensiona3D = () => api?.resize?.();
+            e.modello = !item.pending && (MODELLI.includes(item.w) || /sketchfab\.com|matterport\.com/.test(item.src || item.url || ''));
+            costruisci(e);
+            if (e.modello || f.dataset.modello) {
+              e.modello = true;
+              f.dataset.modello = f.dataset.modello || item.w;
+              f.ridimensiona3D = () => { e.api?.resize?.(); e.posa?.(); };
             }
             if (['mappa','hmap','worldmap','luoghi'].includes(item.w) && !f.classList.contains('mpw')) espandi(f);
           } catch (error) {
             console.error('Widget', i + 1, error);
-            avviso(f, 'Contenuto interattivo non disponibile.');
+            if (e.modello) ripiego(e, 'Il modello 3D non si è caricato.');
+            else avviso(f, 'Contenuto interattivo non disponibile.');
           }
+          entries.push(e);
         }
         mounted.set(i, entries);
       }
       if (action === 'init') return;
-      for (const [f, api] of mounted.get(i) || []) {
+      if (action === 'enter') attiva = i;
+      else if (action === 'leave' && attiva === i) attiva = -1;
+      for (const e of mounted.get(i) || []) {
         try {
-          api?.[action]?.();
-          if (action === 'leave') f.querySelectorAll('video,audio').forEach(v => v.pause());
+          if (action === 'enter') entra(e);
+          else if (!e.vuoto) e.api?.[action]?.();
+          if (action === 'resize') e.posa?.();
+          if (action === 'leave') {
+            e.f.querySelectorAll('video,audio').forEach(v => v.pause());
+            if (e.modello) { clearTimeout(e.timer); e.timer = setTimeout(() => { if (attiva !== e.i) smonta(e); }, RILASCIO); }
+          }
         } catch (error) {
           console.error('Widget', i + 1, error);
-          avviso(f, 'Contenuto interattivo non disponibile.');
+          if (e.modello) ripiego(e, 'Il modello 3D non si è caricato.');
+          else avviso(e.f, 'Contenuto interattivo non disponibile.');
         }
       }
     };

@@ -60,6 +60,7 @@ function elenco() {
   main.innerHTML = `${da ? `<p class="torna"><a href="${esc(slideUrl(da.l, da.n))}">← Torna a ${esc(da.l.titolo)}, slide ${da.n}</a></p>` : ''}
     <h1>Laboratori</h1>
     <p class="intro">Attività pratiche collegate alle lezioni: consegne da fare in classe e app dei laboratori. Cerca per classe, durata, materiali o operazione artistica.</p>
+    ${studente() ? '' : '<p class="trova-link"><a href="/laboratori/trova.html">Trova un laboratorio adatto alla tua classe →</a> <span>tempo, materiali, internet, supplenza…</span></p>'}
     <form class="filtri" role="search" onsubmit="return false">
       <label class="cerca"><span>Cerca</span><input type="search" data-f="testo" value="${esc(F.testo)}" placeholder="Titolo, opera, materiale…" autocomplete="off"></label>
       ${sel('classe', 'Classe', [['', 'Tutte le classi'], ...CLASSI.map(c => [c, NOMI[c]])])}
@@ -89,39 +90,88 @@ function elenco() {
   disegna();
 }
 
-/* ---------- scheda ---------- */
-function riga(t, v) { return v ? `<dt>${t}</dt><dd>${v}</dd>` : ''; }
+/* ---------- scheda: modello a tre sezioni (pagina.js) ---------- */
+// Dati reali usati dal modello quando un campo manca: slide di riferimento (indice.json) e Ripasso (percorsi.json).
+let dati = null;
+const caricaDati = () => dati || (dati = Promise.all(['indice', 'percorsi'].map(n => fetch('/dati/' + n + '.json?v=1').then(r => r.ok ? r.json() : null).catch(() => null)))
+  .then(([indice, percorsi]) => ({indice, percorsi})));
+let D = {indice:null, percorsi:null};
+const slideDi = l => l.lezione && l.slide && D.indice && (D.indice[l.lezione] || []).find(x => x.n === l.slide) || null;
+const picUrl = (l, p) => '/lezioni/' + l.lezione + '/' + p;
+function contesto(l) {
+  const L = lez(l.lezione), url = appUrl(l);
+  const c = {
+    studente: studente(), minuti, materiali,
+    etichetta: x => [NOMI[x.classe] ? 'Classe ' + NOMI[x.classe].toLowerCase() : '', L ? L.titolo : ''].filter(Boolean).join(' · '),
+    alternativa: x => {
+      if (x.modalita === 'analogica' || !x.lezione) return '';
+      const a = LAB.find(y => y.id !== x.id && y.lezione === x.lezione && y.modalita === 'analogica');
+      return a ? {html: `<p><a href="#${esc(a.id)}">${esc(a.titolo)}</a>: ${esc(a.consegna || '')}${(a.materiali || []).length ? ' <small>(' + esc(materiali(a).join(', ')) + ')</small>' : ''}</p>`} : '';
+    },
+    app: x => {
+      if (!url || url.startsWith('/studio/')) return '';
+      if (x.app === 'lezione') return {html: `<p><a class="primo" href="${esc(url)}">Apri l’attività nella slide ${x.slide} →</a></p>`};
+      return {html: `<p><a class="primo" href="#app/${esc(x.id)}">Prova tu →</a> <a href="${esc(url)}" target="_blank" rel="noopener">Apri in una nuova scheda ↗</a></p>${x.sito ? `<p class="nota">${esc(x.sito)}</p>` : ''}`};
+    },
+    stampabili: x => (x.stampabili || []).length ? {html: '<ul>' + x.stampabili.map(m => typeof m === 'string' ? `<li><a href="${esc(src(m))}" target="_blank" rel="noopener">${esc(m.split('/').pop())}</a></li>` : `<li><a href="${esc(src(m.file))}" target="_blank" rel="noopener">${esc(m.titolo || m.file)}</a></li>`).join('') + '</ul>'} : '',
+    timer: x => {
+      const m = x.tempo || 10, scelte = [...new Set([5, 10, 15, x.tempo].filter(Boolean))].sort((a, b) => a - b);
+      return {html: `<div class="timer" data-min="${m}" role="group" aria-label="Timer"><output aria-live="off">${m}:00</output>
+        <div class="t-cmd">${scelte.map(v => `<button type="button" data-m="${v}" aria-pressed="${v === m}">${v} min</button>`).join('')}
+        <button type="button" class="t-via" aria-pressed="false">Avvia</button><button type="button" class="t-zero">Azzera</button></div></div>`};
+    },
+    opera: x => {
+      const sl = slideDi(x), p = sl && sl.pics && sl.pics[0];
+      const atl = x.scheda ? ` · <a href="/atlante/#${esc(x.scheda)}">Scheda dell’Atlante</a>` : '';
+      if (p) return {html: `<figure class="rif"><img src="${esc(picUrl(x, p[0]))}" alt="${esc(p[1] || sl.h)}" loading="lazy"><figcaption><b>${esc(x.opera || sl.h)}</b> ${esc(p[1] && p[1] !== x.opera ? p[1] : '')}<br><a href="${esc(slideUrl(L, x.slide))}">${esc(L.titolo)}, slide ${x.slide}</a>${atl}</figcaption></figure>`};
+      if (x.opera) return {html: `<p><b>${esc(x.opera)}</b>${L && x.slide ? ` · <a href="${esc(slideUrl(L, x.slide))}">${esc(L.titolo)}, slide ${x.slide}</a>` : ''}${atl}</p>`};
+      return '';
+    },
+    domande: x => {
+      const sl = slideDi(x), q = [...(sl && sl.q || [])];
+      if (L && L.domanda && !q.includes(L.domanda)) q.push(L.domanda);
+      const fonte = sl && sl.q && sl.q.length ? 'Dalla slide ' + x.slide + (L && L.domanda ? ' e dalla domanda guida della lezione.' : '.') : 'Dalla domanda guida della lezione.';
+      return q.length ? {html: '<ul>' + q.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul><p class="fonte">' + fonte + '</p>'} : '';
+    },
+    collegati: x => {
+      const r = [...LAB.filter(y => y.id !== x.id && x.lezione && y.lezione === x.lezione), ...LAB.filter(y => y.id !== x.id && x.operazione && y.operazione === x.operazione && y.lezione !== x.lezione)].slice(0, 4);
+      return r.length ? {html: '<p class="fonte">Altri laboratori collegati:</p><div class="griglia mini">' + r.map(card).join('') + '</div>'} : '';
+    },
+    parole: x => {
+      const t = D.percorsi && x.lezione && D.percorsi[x.lezione] && D.percorsi[x.lezione].terms || [];
+      return t.length ? {html: '<p class="fonte">Parole chiave della lezione (dal Ripasso), da mostrare scritte e con le immagini:</p><dl class="parole">' + t.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') + '</dl>'} : '';
+    },
+    immagine: x => {
+      const sl = slideDi(x), p = sl && sl.pics && sl.pics[0], im = p ? picUrl(x, p[0]) : src(x.anteprima);
+      return im ? `<img src="${esc(im)}" alt="">` : '';
+    }
+  };
+  return c;
+}
+let timers = [];
+function avviaTimer(root) { timers = [...root.querySelectorAll('.timer')].map(t => window.PaginaLab.timer(t)); }
+const timerAttivo = () => timers.some(t => t.attivo());
 function scheda(l) {
   document.title = l.titolo + ' · Laboratori · Lezioni di arte';
-  box.hidden = true; main.hidden = false;
-  const L = lez(l.lezione), im = src(l.anteprima), url = appUrl(l);
-  const mancano = studente() ? [] : [['operazione', 'operazione artistica'], ['consegna', 'consegna'], ['tempo', 'tempo'], ['materiali', 'materiali'], ['lavoro', 'lavoro individuale o di gruppo']]
-    .filter(([k]) => !l[k] || (Array.isArray(l[k]) && !l[k].length)).map(x => x[1]);
-  const apri = !url ? '' : l.app === 'lezione' ? `<a class="primo" href="${esc(url)}">Apri l’attività nella slide ${l.slide} →</a>`
-    : url.startsWith('/studio/') ? `<a class="primo" href="${esc(url)}">Apri la consegna nello Studio →</a>`
-    : `<a class="primo" href="#app/${esc(l.id)}">Prova tu →</a><a href="${esc(url)}" target="_blank" rel="noopener">Apri in una nuova scheda ↗</a>`;
+  box.hidden = true; main.hidden = false; document.body.classList.remove('proiezione');
+  const L = lez(l.lezione), im = src(l.anteprima), c = contesto(l), doc = !studente();
+  const tag = [l.operazione, MOD[l.modalita], minuti(l.tempo), cap(l.lavoro)].filter(Boolean);
   main.innerHTML = `<p class="torna">${da ? `<a href="${esc(slideUrl(da.l, da.n))}">← Torna a ${esc(da.l.titolo)}, slide ${da.n}</a> · ` : ''}<a href="${esc(location.pathname + location.search)}">Tutti i laboratori</a></p>
     <article class="scheda-lab">
       <figure>${im ? `<img src="${esc(im)}" alt="">` : ''}</figure>
       <div>
-        <small>${esc(NOMI[l.classe] ? 'Classe ' + NOMI[l.classe].toLowerCase() : '')}${l.sito ? ' · ' + esc(l.sito) : ''}</small>
+        <small>${esc(c.etichetta(l))}${L && l.slide ? `, <a href="${esc(slideUrl(L, l.slide))}">slide ${l.slide}</a>` : ''}${l.sito ? ' · ' + esc(l.sito) : ''}</small>
         <h1>${esc(l.titolo)}</h1>
-        ${l.consegna ? `<p class="consegna">${esc(l.consegna)}</p>` : l.descrizione ? `<p class="consegna">${esc(l.descrizione)}</p>` : ''}
-        ${l.verifica ? `<p><b>Verifica il risultato.</b> ${esc(l.verifica)}</p>` : ''}
-        ${l.nota ? `<p class="nota">${esc(l.nota)}</p>` : ''}
-        <div class="actions">${apri}${!studente() && A ? '<button type="button" class="condividi">Condividi con la classe</button>' : ''}</div>
-        <dl>
-          ${riga('Lezione', L ? `<a href="${esc(slideUrl(L, l.slide || 1))}">${esc(L.titolo)}${l.slide ? ', slide ' + l.slide : ''}</a>` : '')}
-          ${riga('Opera o tema', l.opera ? (l.scheda ? `<a href="/atlante/#${esc(l.scheda)}">${esc(l.opera)}</a>` : esc(l.opera)) : '')}
-          ${riga('Operazione', esc(l.operazione))}
-          ${riga('Tempo', esc(minuti(l.tempo)))}
-          ${riga('Materiali', esc(materiali(l).join(', ')))}
-          ${riga('Modalità', esc(MOD[l.modalita] || ''))}
-          ${riga('Lavoro', esc(cap(l.lavoro)))}
-        </dl>
-        ${mancano.length ? `<p class="manca">Da completare in <code>laboratori/laboratori.js</code>: ${esc(mancano.join(', '))}. <small>(Lo vede solo il docente.)</small></p>` : ''}
+        ${tag.length ? `<p class="tags">${tag.map(x => `<i>${esc(x)}</i>`).join('')}</p>` : ''}
+        ${l.descrizione && l.consegna ? `<p>${esc(l.descrizione)}</p>` : ''}
+        <div class="actions">${doc ? `<a class="primo" href="#proietta/${esc(l.id)}">Proietta per la classe</a>` : ''}${doc && A ? '<button type="button" class="condividi">Condividi con la classe</button>' : ''}${doc ? '<button type="button" class="stampa">Stampa la scheda</button>' : ''}</div>
       </div>
-    </article>`;
+    </article>
+    <div class="modello-lab"></div>`;
+  const corpo = main.querySelector('.modello-lab');
+  const disegna = () => { corpo.innerHTML = window.PaginaLab.pagina(l, c); avviaTimer(corpo); };
+  disegna();
+  if (!D.indice) caricaDati().then(x => { D = x; if (main.contains(corpo) && !timerAttivo()) disegna(); });
   const b = main.querySelector('.condividi');
   if (b) b.onclick = () => {
     const o = {titolo: l.titolo, gruppo: (localStorage.getItem('arte-ultima') || ''), scelte: [{etichetta: 'Laboratorio · ' + l.titolo, percorso: '/laboratori/', hash: '#' + l.id}]};
@@ -129,6 +179,21 @@ function scheda(l) {
     if (window.Condividi) return go();
     const s = document.createElement('script'); s.src = '/condividi.js'; s.onload = go; document.head.append(s);
   };
+  const st = main.querySelector('.stampa');
+  if (st) st.onclick = () => { main.querySelectorAll('details.docente').forEach(d => { d.open = true; }); window.print(); };
+  scrollTo(0, 0);
+}
+/* ---------- vista da proiettare: niente note per il docente ---------- */
+function proietta(l) {
+  document.title = l.titolo + ' · Laboratori · Lezioni di arte';
+  box.hidden = true; main.hidden = false; document.body.classList.add('proiezione');
+  const c = contesto(l);
+  const disegna = () => {
+    main.innerHTML = `<div class="proietta"><a class="esci" href="#${esc(l.id)}" aria-label="Chiudi la proiezione">← Scheda</a>${window.PaginaLab.proiezione(l, c)}</div>`;
+    avviaTimer(main);
+  };
+  disegna();
+  if (!D.indice) caricaDati().then(x => { D = x; if (document.body.classList.contains('proiezione') && !timerAttivo()) disegna(); });
   scrollTo(0, 0);
 }
 
@@ -148,12 +213,15 @@ function app(l) {
 }
 
 function mostra() {
-  const h = decodeURIComponent(location.hash.slice(1)), m = /^app\/(.+)$/.exec(h);
-  const l = LAB.find(x => x.id === (m ? m[1] : h));
+  const h = decodeURIComponent(location.hash.slice(1)), m = /^(app|proietta)\/(.+)$/.exec(h);
+  const l = LAB.find(x => x.id === (m ? m[2] : h));
+  document.body.classList.remove('proiezione');
   if (!l) { box.querySelector('iframe').removeAttribute('src'); return elenco(); }
-  if (!m) box.querySelector('iframe').removeAttribute('src');
-  (m ? app : scheda)(l);
+  if (!m || m[1] !== 'app') box.querySelector('iframe').removeAttribute('src');
+  // La proiezione è uno strumento del docente; in modalità Studente si apre la scheda (già senza note).
+  (!m ? scheda : m[1] === 'app' ? app : studente() ? scheda : proietta)(l);
 }
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('proiezione')) location.hash = location.hash.replace(/^#proietta\//, '#'); });
 addEventListener('hashchange', mostra);
 mostra();
 })();

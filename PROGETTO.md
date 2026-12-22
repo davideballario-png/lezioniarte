@@ -3,7 +3,7 @@
 Mappa sintetica da leggere prima di intervenire, per non rianalizzare tutto. Aggiornala quando cambiano struttura, convenzioni o problemi noti.
 Lo stato del lavoro e le pubblicazioni sono in `REGISTRO.md`. Le regole stabili sono in `CLAUDE.md`, `AGENTS.md` e `.claude/CLAUDE.md`. Il piano è in `ROADMAP.md`.
 
-Ultimo aggiornamento: 21 dicembre 2026 (analisi iniziale, nessuna modifica al sito).
+Ultimo aggiornamento: 22 dicembre 2026 (ripiego dei modelli 3D).
 
 ## 1. Che cos'è
 
@@ -77,7 +77,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 
 | File | Ruolo |
 | --- | --- |
-| `lettore.js` | `window.Lettore`: dissolvenza tra le slide, caricamento differito delle immagini, widget, `fitRows`, avvisi. Va caricato nel `<head>` (lo controlla `verifiche/lettore.mjs`) |
+| `lettore.js` | `window.Lettore`: dissolvenza tra le slide, caricamento differito delle immagini, widget, `fitRows`, avvisi. Modelli 3D: smontati 10 s dopo l'uscita dalla slide; se non si caricano (rete, WebGL assente, attesa oltre 20 s) compare una foto con «Riprova»: quella indicata con `poster` nell'elemento del modello, altrimenti la prima della slide, collocata nello spazio `data-cx/cy/rw/rh` (o `gw`, spazio libero vero) che la lezione riserva al modello. Va caricato nel `<head>` (lo controlla `verifiche/lettore.mjs`) |
 | `lim.js` + `lim.css` | Vista LIM con la barra destra in quest'ordine: indietro, avanti, T, domande, tema, schermo intero (+ cubo solo nelle slide 3D, fuori dal calcolo dell'altezza); tasto Home in alto a sinistra; animazione del cambio di vista con T |
 | `domande.js` | Tasto «?» e carta delle domande in 7 lingue (legge `domande.js` della lezione) |
 | `comandi.js` | Barre, indice e tasto T per la famiglia C |

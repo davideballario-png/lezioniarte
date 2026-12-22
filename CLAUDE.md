@@ -21,7 +21,12 @@ LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di
 
 - `index.html`, `sito.css`, `sito.js` ed `editoriale.css` gestiscono la home e lo stile del sito. Le sezioni delle classi sono in `prima/`, `seconda/` e `terza/`.
 - `dati/` contiene i dati delle lezioni, del catalogo, dell’indice e dei percorsi.
-- In `lezioni/comune/` controlla `lim.css` e `lim.js` per layout e barra laterale, `lettore.js` per navigazione e contenuti interattivi, `ingrandisci.js` per lo schermo intero, `comandi.js` e `domande.js` per i relativi comandi.
+- `studio/confronto.js` e `confronto.css` gestiscono «Confronta opere». La scala reale usa solo le schede di `dati/catalogo.json` con `dimensioni` e `scala`, cioè una foto verificata dell’opera intera e la sua porzione verticale.
+- `atlante/operazioni.html` e `operazioni.js` formano l’«Atlante delle operazioni artistiche». I dati sono in `dati/operazioni.js`: ogni esempio cita una frase già presente nella slide e le associazioni dubbie hanno `verifica`. Dopo le modifiche esegui `node verifiche/operazioni.mjs`.
+- `domande/` è «Le grandi domande»: percorsi visivi che attraversano epoche e culture. I dati sono in `dati/domande.js`: ogni tappa cita una frase già presente nella slide, gli spunti restano aperti e non chiedono confessioni personali, le opere religiose si presentano come testimonianze culturali. I percorsi in preparazione hanno `stato: "in-preparazione"`. Dopo le modifiche esegui `node verifiche/domande.mjs`.
+- `laboratori/trova.html` e `trova.js` sono «Trova un laboratorio», solo per il docente. Usano solo `laboratori/laboratori.js`. Ogni condizione dà sì, forse con un motivo dichiarato, non indicato o no. Non inventare dati: si confermano con `tempo`, `materiali`, `lavoro` o `condizioni`.
+- `prepara/` è «Prepara lezione», solo in modalità Docente: lezioni personalizzate salvate in localStorage `arte-mie-lezioni`, con esportazione e importazione. Le presentazioni le seguono tramite `?percorso=` e `lezioni/comune/percorso.js`, caricato da `museo.js`. Le slide originali non cambiano.
+- In `lezioni/comune/` controlla `lim.css` e `lim.js` per layout e barra laterale, `lettore.js` per navigazione e contenuti interattivi, `ingrandisci.js` per lo schermo intero, `comandi.js` e `domande.js` per i relativi comandi, `museo.js` per Solo opera, comandi che si ritirano, zoom fluido, tastiera, capitoli e ritorno all’ultima slide.
 - In `lezioni/<lezione>/` verifica come la singola presentazione carica dati e widget. Alcune lezioni, come i Sumeri, includono codice e dati direttamente in `index.html`. Evita di riformattare interi file con risorse incorporate.
 
 ## Criteri grafici e didattici
@@ -34,7 +39,7 @@ LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di
 
 ## Comandi e modelli 3D
 
-- Sul lato destro mantieni, in ordine, indietro, avanti, testo, domande se disponibili, cambio tema e schermo intero. Usa frecce orizzontali e un solo tasto sole/luna. Mantieni icone piccole, a tratto e semitrasparenti, con aree di tocco comode e focus visibile.
+- Sul lato destro mantieni, in ordine, indietro, avanti, testo, domande se disponibili, cambio tema, schermo intero e Solo opera. Usa frecce orizzontali e un solo tasto sole/luna. Mantieni icone piccole, a tratto e semitrasparenti, con aree di tocco comode e focus visibile.
 - Il cubo compare soltanto nelle slide 3D, sotto il tasto schermo intero. Rimane fuori dal calcolo dell’altezza della barra centrata. Gli altri tasti devono mantenere le stesse coordinate quando il cubo appare o scompare.
 - Lo zoom 3D raggiunge i bordi della finestra anche nella slide normale. Mantieni foto e comandi utilizzabili in sovrimpressione. Nella vista 3D a schermo intero il testo si può nascondere e ripristinare.
 - Un elemento con posizione CSS fissa può essere visibile anche se `offsetParent` è nullo. Tienine conto nel caricamento dei modelli.
@@ -51,6 +56,8 @@ node verifiche/lezioni.mjs
 node verifiche/unita.mjs
 node verifiche/laboratori.mjs
 node verifiche/ricerca.mjs
+node verifiche/operazioni.mjs
+node verifiche/domande.mjs
 git diff --check
 python verifiche/lim.py
 ```

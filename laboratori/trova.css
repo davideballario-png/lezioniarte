@@ -1,0 +1,60 @@
+/* Trova un laboratorio: condizioni come pulsanti da accendere, risultati con miniatura e dati essenziali. */
+.tr{padding-bottom:60px}
+.tr-testa{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px;margin:14px 0 0}
+.tr-h1{font:400 clamp(30px,3vw,42px)/1.05 Georgia,serif;margin:0}
+.tr h2{font:400 clamp(22px,2.2vw,28px)/1.1 Georgia,serif;margin:18px 0 10px}
+.tr h2 span{font:500 16px var(--fut);color:var(--mut);margin-left:6px}
+.tr-intro{font-size:17px;line-height:1.4;max-width:80ch;margin:0}
+.tr a{color:var(--och)}
+.tr :is(a,button,select):focus-visible{outline:3px solid var(--och);outline-offset:2px}
+/* filtri */
+.tr-filtri{display:grid;gap:6px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.tr-gr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 14px;align-items:start}
+.tr-leg{font:700 12.5px var(--fut);letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding-top:12px}
+.tr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tr-chips button{min-height:40px;padding:5px 13px;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);font:500 15.5px var(--fut);cursor:pointer;text-align:left}
+.tr-chips button[aria-pressed="true"]{background:var(--och);border-color:var(--och);color:#fff;font-weight:600}
+.tr-riga{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:2px}
+.tr-riga label{display:flex;align-items:center;gap:8px;font:500 16px var(--fut);color:var(--mut)}
+.tr-riga select,.tr-azzera{font:500 16px var(--fut);min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.tr-conta{font:600 16px var(--fut);color:var(--ink)}
+/* nessun risultato */
+.tr-vuoto{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--och);background:var(--card,var(--paper));border-radius:0 8px 8px 0}
+.tr-vuoto h2{margin:0 0 6px}
+.tr-vuoto p{margin:0 0 8px;font-size:17px}
+.tr-sug{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tr-sug button{min-height:44px;padding:6px 14px;border:1px solid var(--och);border-radius:22px;background:transparent;color:var(--och);font:600 16px var(--fut);cursor:pointer}
+.tr-sug span{font:500 15px var(--fut);color:var(--mut);margin-left:6px}
+.tr-nota,.tr-fonte{font:500 15px var(--fut);color:var(--mut);margin:-4px 0 10px}
+.tr-fonte{margin:30px 0 0;max-width:100ch}
+/* risultati */
+.tr-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
+.tr-lab{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--paper))}
+.tr-pic{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--line)}
+.tr-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tr-tx small{font:600 13px var(--fut);letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.tr-tx h3{font:400 21px/1.2 Georgia,serif;margin:2px 0 6px}
+.tr-tx h3 a{color:var(--ink);text-decoration:none}
+.tr-tx h3 a:hover{color:var(--och)}
+.tr-tx dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0 0 6px;font:500 14.5px/1.35 var(--fut)}
+.tr-tx dt{color:var(--mut)}
+.tr-tx dd{margin:0}
+.tr-tx dd.nd{color:var(--mut);font-style:italic}
+.tr-esiti{list-style:none;margin:0 0 6px;padding:0;font:500 14px/1.35 var(--fut)}
+.tr-esiti li.ok span{color:#2f7d32}
+.tr-esiti li.dub{color:var(--mut)}
+.tr-esiti li.dub span{display:inline-block;width:1em;text-align:center;font-weight:700;color:#b06d00}
+[data-theme="dark"] .tr-esiti li.ok span{color:#7ccf80}
+[data-theme="dark"] .tr-esiti li.dub span{color:#f0b45a}
+.tr-az{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font:600 15px var(--fut)}
+.tr-az a{display:inline-flex;align-items:center;min-height:40px}
+.tr-az .tr-apri{padding:0 14px;border-radius:20px;background:var(--och);color:#fff!important;text-decoration:none}
+.tr-altri{margin:26px 0 0}
+.tr-altri summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font:600 17px var(--fut);color:var(--och)}
+.tr-altri[open] summary{margin-bottom:10px}
+@media (max-width:760px){
+  .tr-gr{grid-template-columns:1fr}
+  .tr-leg{padding-top:6px}
+  .tr-lista{grid-template-columns:1fr}
+  .tr-lab{grid-template-columns:96px minmax(0,1fr)}
+}

@@ -18,7 +18,7 @@ export function collega(x){
  foto:x.file?base+x.file:null,nome:l.titolo};
 }
 export async function carica(){
- const risposta=await fetch('/dati/catalogo.json?v=3');
+ const risposta=await fetch('/dati/catalogo.json?v=4');
  if(!risposta.ok)throw Error('Catalogo non disponibile');
  const raw=await risposta.json();
  const dati=raw.map(x=>{
