@@ -345,7 +345,7 @@ function preparaIndice() {
 /* ---------- Laboratorio: tasto Lab, scheda dell'attività e scheda dei risultati ---------- */
 const APPS_HTML = {};
 (() => {
-  const btn = document.createElement('button'); btn.id = 'labb'; btn.textContent = 'Lab'; btn.hidden = true; btn.setAttribute('aria-label', 'Apri il laboratorio');
+  const btn = document.createElement('button'); btn.id = 'labb'; btn.textContent = 'Prova tu'; btn.hidden = true; btn.setAttribute('aria-label', 'Prova tu: apri il laboratorio');
   document.body.append(btn);
   const sheet = (cls) => { const d = document.createElement('div'); d.className = 'labz ' + cls; d.hidden = true;
     d.innerHTML = '<div class="labh"><button class="labk" aria-label="Indietro">←</button><b class="labt"></b><span class="labsp"></span><button class="labr btn f">Risultati</button><button class="labx" aria-label="Chiudi">✕</button></div><div class="labc"></div>';

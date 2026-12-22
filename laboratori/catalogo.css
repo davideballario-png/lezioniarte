@@ -1,0 +1,45 @@
+/* Pagina «Laboratori» (catalogo.js) */
+h1{font:400 clamp(30px,4vw,48px)/1.07 Georgia,serif;margin:14px 0 10px}
+h2{font:700 22px var(--fut);margin:26px 0 12px}
+.intro{max-width:62ch;color:var(--mut);margin:0 0 14px}
+.torna{margin:14px 0 0;font:500 16px var(--fut)}
+.torna a,.scheda-lab dd a{color:var(--och)}
+.filtri{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 12px;align-items:end;margin:8px 0 6px}
+.filtri label{display:flex;flex-direction:column;gap:4px;font:500 14px var(--fut);color:var(--mut)}
+.filtri .cerca{grid-column:1/-1}
+.filtri input,.filtri select,.filtri button,.actions a,.actions button{font:500 17px var(--fut);min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);text-decoration:none;max-width:100%}
+.filtri button,.actions button{cursor:pointer}
+.filtri :focus-visible,.actions :focus-visible,.lab:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.conta{color:var(--mut);font:500 15px var(--fut);margin:8px 0 0}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.lab{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card,var(--paper));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lab:hover{border-color:var(--och)}
+.lab .pic{aspect-ratio:16/10;background:var(--paper);display:block}
+.lab .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.lab .tx{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px}
+.lab small{color:var(--mut);font:500 13px var(--fut)}
+.lab b{font:700 18px/1.25 var(--fut);color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tags i{font:500 13px var(--fut);font-style:normal;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.scheda-lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;margin-top:12px;align-items:start}
+.scheda-lab figure{margin:0;background:var(--paper);border-radius:12px;overflow:hidden}
+.scheda-lab figure img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.scheda-lab small{color:var(--mut);font:500 15px var(--fut)}
+.consegna{font-size:20px;line-height:1.5;max-width:60ch}
+.nota{color:var(--mut)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.actions a.primo{background:var(--och);border-color:var(--och);color:#fff;font-weight:700}
+.scheda-lab dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:10px 0;font-size:17px}
+.scheda-lab dt{font:500 15px var(--fut);color:var(--mut)}
+.scheda-lab dd{margin:0}
+.manca{font-size:15px;color:var(--mut);border-left:3px solid var(--och);padding-left:10px}
+@media(max-width:760px){.scheda-lab{grid-template-columns:1fr}}
+/* app a tutta finestra */
+#app{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#app[hidden]{display:none}
+.appbar{display:flex;align-items:center;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line);font:500 16px var(--fut);min-height:48px;box-sizing:border-box}
+.appbar a{color:var(--och);text-decoration:none;min-height:36px;display:inline-flex;align-items:center;padding:0 8px;border-radius:8px}
+.appbar a.ritorno{background:var(--och);color:#fff;font-weight:700}
+.appbar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 17px var(--fut);color:var(--ink)}
+#app iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:560px){.appbar .nuova{display:none}}

@@ -34,36 +34,33 @@ const image = (id,p,alt) => `<img loading="lazy" src="${picture(id,p)}" alt="${e
 const kora=id=>byId[id]?.unita?link('/approfondimenti/#'+id,'Approfondimento'):'';
 const tabs=(id)=>`<div class="actions">${link('#leggi/'+id+'/1','Lettura')}${link('#ripasso/'+id,'Ripasso')}${link('#laboratorio/'+id,'Laboratorio')}${link('#confronto/'+id,'Confronto')}${kora(id)}${link(full(id,1),'Presentazione')}</div>`;
 const rows=()=>lessons.flatMap(l=>db[l.id].map(x=>({...x,id:l.id})));
+/* Cerca: motore comune /ricerca.js (indice dati/ricerca.json, scaricato alla prima ricerca).
+   Artisti, opere, movimenti, periodi, civiltà, luoghi, tecniche, testi delle slide, laboratori e schede dell'Atlante. */
 function search(id){
- const all=rows().map(x=>({...x,key:norm([byId[x.id].titolo,x.h,x.p,x.ch,...x.pics.map(p=>p[1]),...x.q].join(' '))}));
- main.innerHTML=`<h1>Cerca nelle ${all.length.toLocaleString('it-IT')} slide</h1>
- <p>${mode.value==='studente'?'Apri una lettura con domande e salva il punto raggiunto.':'Apri una slide da proiettare senza spostare il segnalibro della classe.'}</p>
- <div class="actions"><input id="query" type="search" aria-label="Cerca" placeholder="Prova “prospettiva”"><select aria-label="Lezione" id="filter"><option value="">Tutte le lezioni</option>${opts(id)}</select></div>
- <p role="status"></p><div id="results"></div>`;
- const q=$('#query'),f=$('#filter');
+ main.innerHTML=`<h1>Cerca</h1>
+ <p>Artisti, opere, movimenti, periodi, civiltà, luoghi, tecniche, testi delle slide, laboratori e schede dell’Atlante. ${mode.value==='studente'?'Apri una lettura con domande e salva il punto raggiunto.':'Apri una slide da proiettare senza spostare il segnalibro della classe.'}</p>
+ <div class="actions"><input id="query" type="search" aria-label="Cerca" placeholder="Prova “prospettiva”, “Giotto”, “romanico”" autocomplete="off"><select aria-label="Lezione" id="filter"><option value="">Tutte le lezioni</option>${opts(id)}</select></div>
+ <p role="status" aria-live="polite"></p><div id="results"></div>`;
+ const q=$('#query'),f=$('#filter'),R=window.Ricerca;let t=0;
+ if(!id)f.value='';
  q.value=new URLSearchParams(location.hash.split('?')[1]).get('q')||'';
  function update(){
-  const words=norm(q.value.trim()).split(/\s+/);
-  const hits=all.filter(x=>(!f.value||x.id===f.value)&&words.every(w=>x.key.includes(w)));
   history.replaceState(null,'','#cerca/'+f.value+'?q='+encodeURIComponent(q.value));
-  $('[role=status]').textContent=hits.length?hits.length+' slide trovate':'Nessuna slide trovata. Prova con meno parole.';
-  $('#results').innerHTML=lessons.map(l=>{
-   const a=hits.filter(x=>x.id===l.id);
-   if(!a.length)return '';
-   return `<details ${hits.length<40||f.value?'open':''}><summary>${title(l.id)} · ${a.length}</summary>${a.map(x=>{
-    const txt=[x.p,...x.pics.map(p=>p[1]),...x.q].filter(Boolean);
-    const line=txt.find(s=>words.some(w=>norm(s).includes(w)))||txt[0]||'';
-    const start=Math.max(0,norm(line).indexOf(words[0])-45);
-    return `<article>${link(jump(l.id,x.n),x.n+' · '+esc(x.h))}<p>${start?'…':''}${esc(line.slice(start,start+180))}${line.length>start+180?'…':''}</p></article>`
-   }).join('')}</details>`
-  }).join('');
+  const st=$('[role=status]'),box=$('#results');
+  if(!q.value.trim()){st.textContent='';box.replaceChildren();return}
+  if(!R){st.textContent='Ricerca non disponibile.';return}
+  if(!R.pronto()){st.textContent='Carico l’indice della ricerca…';R.carica().then(update,()=>{st.innerHTML='Impossibile caricare la ricerca. <a href="">Riprova</a>'});return}
+  const r=R.cerca(q.value,{lezione:f.value});
+  if(r.vuota){st.textContent='Scrivi almeno due lettere.';box.replaceChildren();return}
+  st.textContent=r.totale?r.totale+' risultati':'Nessun risultato. Prova con meno parole o con un sinonimo.';
+  box.replaceChildren(R.html(r,{slide:jump,lezione:f.value}));
  }
- q.oninput=f.onchange=update;update();
+ q.oninput=()=>{clearTimeout(t);t=setTimeout(update,140)};f.onchange=update;update();
 }
 function lesson(id,n){
  const a=db[id],x=a[n-1]||a[0]; n=x.n;
  save(K('studio-'+id),n);save(K('studio-ultimo'),id);
- const note=notes[id];
+ const note=notes[id]||{steps:[],terms:[]};   // lezioni senza tappe in percorsi.json (es. Gotico)
  const step=note.steps.indexOf(n);
  const guide=step<0?'':`<aside><b>Tappa ${step+1} di 5 · ${esc(note.terms[step][0])}</b>
  <p>${esc(note.terms[step][1])}</p>${step<4?link('#leggi/'+id+'/'+note.steps[step+1],'Tappa successiva →'):link('#ripasso/'+id,'Rivedi la scheda')}</aside>`;
@@ -99,12 +96,15 @@ function review(id){
  <div class="actions"><button id="print">Stampa A4 / PDF</button>${link('#leggi/'+id+'/'+o.steps[0],'Leggi la prima tappa')}${link('#laboratorio/'+id,'Vai al laboratorio')}${share('Ripasso · '+byId[id].titolo,[{etichetta:'Ripasso in cinque tappe',percorso:'/studio/',hash:'#ripasso/'+id}])}</div>`;
  $('#print').onclick=()=>window.print();
 }
+/* consegne dei laboratori: catalogo unico /laboratori/laboratori.js (id "studio-<lezione>") */
 function lab(id){
- const o=notes[id],x=db[id][({egitto:145,quattrocento:48,barocco:60,ottocento:30,preistoria:24}[id]||o.steps[2])-1];
- main.innerHTML=`${picker(id,'laboratorio')}<h1>${esc(o.lab)}</h1><div class="reader"><figure>${image(id,x.pics[0],x.h)}<figcaption>${link(jump(id,x.n),title(id)+' · '+esc(x.h))}</figcaption></figure>
- <section><b>Una lezione di circa 50 minuti</b><p>Materiali · ${esc(o.items)}</p><h2>Prova tu</h2><ol>${o.task.split('. ').map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><h2>Verifica il risultato</h2><p>${esc(o.check)}</p>
- ${id==='novecento'?link('/laboratori/kiki-bouba/','Prova anche Kiki e Bouba'):''}</section></div>
- ${tabs(id)}<div class="actions"><button id="print">Stampa la consegna</button>${share('Laboratorio · '+byId[id].titolo,[{etichetta:'Laboratorio: '+o.lab,percorso:'/studio/',hash:'#laboratorio/'+id}])}</div>`;
+ const L=(window.LABORATORI||[]).find(l=>l.id==='studio-'+id);
+ if(!L){main.innerHTML=`${picker(id,'laboratorio')}<h1>Laboratorio</h1><p>Per questa lezione non c’è ancora un laboratorio.</p>${tabs(id)}`;return}
+ const x=db[id][(L.slide||notes[id].steps[2])-1],altri=(window.LABORATORI||[]).filter(l=>l.lezione===id&&l.id!==L.id).length;
+ main.innerHTML=`${picker(id,'laboratorio')}<h1>${esc(L.titolo)}</h1><div class="reader"><figure>${image(id,x.pics[0],x.h)}<figcaption>${link(jump(id,x.n),title(id)+' · '+esc(x.h))}</figcaption></figure>
+ <section><b>Una lezione di circa ${L.tempo||50} minuti</b><p>Materiali · ${esc((L.materiali||[]).join(', '))}</p><h2>Prova tu</h2><ol>${String(L.consegna||'').split('. ').map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><h2>Verifica il risultato</h2><p>${esc(L.verifica)}</p>
+ ${id==='novecento'?link('/laboratori/kiki-bouba/','Prova anche Kiki e Bouba'):''} ${altri?link('/laboratori/?lezione='+id,'Altri laboratori di questa lezione ('+altri+')'):''}</section></div>
+ ${tabs(id)}<div class="actions"><button id="print">Stampa la consegna</button>${share('Laboratorio · '+byId[id].titolo,[{etichetta:'Laboratorio: '+L.titolo,percorso:'/studio/',hash:'#laboratorio/'+id}])}</div>`;
  $('#print').onclick=()=>window.print();
 }
 function compare(id,n,i){
@@ -135,10 +135,12 @@ function compare(id,n,i){
  $('#lim').hidden=!main.requestFullscreen;
 }
 function render(){
- if(!db||!notes)return;
  const [page,raw,num,idx]=location.hash.slice(1).split('?')[0].split('/');
  const id=Object.prototype.hasOwnProperty.call(byId,raw)?raw:null;
- if(page==='cerca')search(id);
+ // la ricerca usa il proprio indice compatto: i testi completi delle lezioni si scaricano solo per le altre pagine
+ if(page==='cerca'){search(id);main.focus({preventScroll:true});scrollTo(0,0);if(!$('#query').value)$('#query').focus();return}
+ if(!db||!notes){datiStudio();return}
+ if(id&&!notes[id]&&(page==='ripasso'||page==='confronto'))main.innerHTML=`${picker(id,page)}<h1>${title(id)}</h1><p>Per questa lezione ${page==='ripasso'?'il ripasso':'il confronto'} non è ancora pronto.</p>${tabs(id)}`;
  else if(page==='confronto')compare(id||'arte-greca',id?+num:85,+idx);
  else if(id&&page==='leggi')lesson(id,+num||Number(read(K('studio-'+id)))||1);
  else if(id&&page==='ripasso')review(id);
@@ -158,8 +160,14 @@ function render(){
  if(page==='cerca' && !$('#query').value)$('#query').focus();
 }
 addEventListener('hashchange',render);
-Promise.all(['indice','percorsi'].map(async name=>{
- const r=await fetch('/dati/'+name+'.json?v=1');
- if(!r.ok)throw Error(name);
- return r.json()
-})).then(data=>{[db,notes]=data;render()}).catch(e=>{console.error(e);main.innerHTML='<p>Impossibile aprire i materiali. <a href="">Riprova</a></p>'});
+let caricamento=null;
+function datiStudio(){
+ if(caricamento)return caricamento;
+ main.textContent='Caricamento delle lezioni…';
+ return caricamento=Promise.all(['indice','percorsi'].map(async name=>{
+  const r=await fetch('/dati/'+name+'.json?v=1');
+  if(!r.ok)throw Error(name);
+  return r.json()
+ })).then(data=>{[db,notes]=data;render()}).catch(e=>{console.error(e);main.innerHTML='<p>Impossibile aprire i materiali. <a href="">Riprova</a></p>'});
+}
+render();

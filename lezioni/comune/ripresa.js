@@ -37,6 +37,14 @@
       b.onclick=()=>condividi(n);
       nav.append(b);
     }
+    // Laboratori collegati alla lezione (catalogo /laboratori/laboratori.js, tramite provatu.js)
+    const P=window.ProvaTu, labs=P?P.labs():[];
+    if(labs.length){
+      const a=document.createElement('a');
+      a.textContent='Prova tu · '+(labs.length===1?'1 laboratorio':labs.length+' laboratori');
+      a.href=P.indirizzo(labs,n);a.style.cssText=stile;
+      nav.append(a);
+    }
     box.prepend(nav);
   }
   function condividi(n){
@@ -50,6 +58,8 @@
     if(window.Condividi)return apri();
     const s=document.createElement('script');s.src='/condividi.js';s.onload=apri;document.head.append(s);
   }
+  // Tasto «Prova tu» nelle slide collegate a un laboratorio
+  { const s=document.createElement('script');s.src='/lezioni/comune/provatu.js';s.defer=true;document.head.append(s); }
   document.addEventListener('click',e=>{
     if(e.target.closest?.('#idxb')){
       document.querySelector('.strumenti-arte')?.remove();

@@ -41,7 +41,7 @@ LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di
 
 ## Verifiche dalla radice
 
-Dopo modifiche a CSS o JavaScript esegui `node verifiche/versioni.mjs --aggiorna` e controlla i riferimenti aggiornati. Prima della pubblicazione esegui i controlli pertinenti.
+Dopo modifiche a CSS o JavaScript esegui `node verifiche/versioni.mjs --aggiorna` e controlla i riferimenti aggiornati. Dopo modifiche a lezioni, Atlante, laboratori o `dati/voci.js` esegui `node verifiche/ricerca.mjs --aggiorna`, che ricostruisce l’indice della ricerca. Prima della pubblicazione esegui i controlli pertinenti.
 
 ```powershell
 node verifiche/versioni.mjs
@@ -49,6 +49,8 @@ node verifiche/lettore.mjs
 node verifiche/catalogo.mjs
 node verifiche/lezioni.mjs
 node verifiche/unita.mjs
+node verifiche/laboratori.mjs
+node verifiche/ricerca.mjs
 git diff --check
 python verifiche/lim.py
 ```

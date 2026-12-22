@@ -112,7 +112,29 @@ function checked(key){return [...document.querySelectorAll('input[name="'+key+'"
 function results(list){
  $('risultati').hidden=false;
  $('risultati').innerHTML='<button id="chiudi">Chiudi ×</button>'+ (list.map(button).join('')||'Nessuna corrispondenza nel catalogo.');
- $('chiudi').onclick=()=>$('risultati').hidden=true;
+ $('chiudi').onclick=()=>{$('risultati').hidden=true;altrove('')};
+ altrove(list.length?'':$('cerca').value.trim());
+}
+/* Nessuna scheda trovata: propone artisti, opere, slide e laboratori delle altre sezioni (motore /ricerca.js, caricato solo qui) */
+let altroveT=0;
+function altrove(q){
+ let box=$('altrove');
+ if(!q||/^-?\d/.test(q)){if(box)box.hidden=true;return}
+ if(!box){box=document.createElement('div');box.id='altrove';box.className='ric-altrove';$('risultati').after(box)}
+ clearTimeout(altroveT);
+ altroveT=setTimeout(()=>{
+  const go=()=>window.Ricerca.carica().then(()=>{
+   if($('cerca').value.trim()!==q)return;
+   const r=window.Ricerca.cerca(q);r.atlante=[];
+   const tot=r.vuota?0:r.totale;
+   box.hidden=false;
+   box.innerHTML=tot?`<p>Nell’Atlante non ci sono schede per «${esc(q)}». Nelle altre sezioni del sito:</p>`:`<p>Nessun risultato per «${esc(q)}» neanche nelle lezioni e nei laboratori.</p>`;
+   if(tot){box.append(window.Ricerca.html(r,{compatto:true}));const a=document.createElement('p');a.innerHTML=`<a href="/studio/#cerca/?q=${encodeURIComponent(q)}">Tutti i risultati della ricerca →</a>`;box.append(a)}
+  },()=>{box.hidden=true});
+  if(window.Ricerca)return go();
+  const l=document.createElement('link');l.rel='stylesheet';l.href='/ricerca.css';document.head.append(l);
+  const s=document.createElement('script');s.src='/ricerca.js';s.onload=go;document.head.append(s);
+ },200);
 }
 function filter(){
  const q=normalizza($('cerca').value.trim());
@@ -121,7 +143,7 @@ function filter(){
  const regions=checked('aree'),types=checked('tipi');
  shown=db.filter(x=>regions.includes(String(x.area))&&types.includes(x.tipo)&&
   (year?+year[1]!==0&&x.a<=y&&x.b>=y:q.split(/\s+/).every(w=>x.cerca.includes(w))));
- if(q)results(shown);else $('risultati').hidden=true;
+ if(q)results(shown);else{$('risultati').hidden=true;altrove('')}
  if(selected&&!shown.includes(ids.get(selected)))clearCard();
  if(year&&+year[1]!==0&&y>=min&&y<=max)focusDate(y);
  else if(shown.length&&!shown.some(visible))focusDate(shown[0].a);

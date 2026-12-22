@@ -1,0 +1,30 @@
+/* Risultati della ricerca (ricerca.js): Cerca nello Studio e suggerimenti nell'Atlante */
+.ric-corr{font:500 17px var(--fut);margin:8px 0}
+.ric-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.ric-nav a{font:500 15px var(--fut);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;background:var(--paper)}
+.ric-nav a:hover{border-color:var(--och);color:var(--och)}
+.ric-nav small,.ric-cat h2 small{color:var(--mut);font-weight:500}
+.ric-cat{margin:18px 0 6px;scroll-margin-top:12px}
+.ric-cat h2{font:700 21px var(--fut);margin:0 0 8px;border:0;padding:0}
+.ric-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.ric-item,.ric-voce{display:flex;gap:12px;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--paper));color:var(--ink);text-decoration:none;min-height:44px;box-sizing:border-box}
+a.ric-item:hover{border-color:var(--och)}
+a.ric-item:focus-visible,.ric-voce a:focus-visible,.ric-nav a:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.ric-item img,.ric-voce img,.ric-vuota{flex:0 0 84px;width:84px;height:64px;object-fit:cover;border-radius:6px;background:var(--paper);display:block}
+.ric-voce .ric-pic{flex:0 0 84px}
+.ric-item>span,.ric-voce>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ric-item small,.ric-voce small{color:var(--mut);font:500 13px var(--fut)}
+.ric-item b,.ric-voce b{font:700 17px/1.25 var(--fut);color:var(--ink)}
+.ric-txt{font-size:15px;line-height:1.4;color:var(--ink);opacity:.85}
+.ric-txt mark{background:color-mix(in srgb,var(--och) 22%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.ric-voce p{margin:2px 0;font-size:15px;line-height:1.45}
+.ric-voce a{color:var(--och)}
+.ric-et{font:500 13px var(--fut);color:var(--mut);display:block}
+.ric-cit summary,.ric-altri summary{font:500 15px var(--fut);color:var(--och);cursor:pointer;padding:6px 0;min-height:34px;box-sizing:border-box}
+.ric-cit{border:0;padding:0}
+.ric-altri{border:0;padding:6px 0 0}
+.ric-altri .ric-lista{margin-top:6px}
+.ric-op b{color:var(--och)}
+/* Atlante: suggerimenti dalle altre sezioni */
+.ric-altrove{margin-top:10px}
+.ric-altrove>p{font:500 16px var(--fut);margin:6px 0}

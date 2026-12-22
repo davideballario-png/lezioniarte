@@ -8,6 +8,29 @@ Pubblicato: Paleocristiano a 108 slide con «L’antica basilica di San Pietro»
 
 ## Cronologia
 
+### 22 dicembre 2026 · Claude Code · Ricerca del sito unificata
+
+- **Stato** — Solo locale, nessun commit (insieme alla voce sui laboratori).
+- **Motore** — Nuovo `ricerca.js` + `ricerca.css` (radice), usato da «Cerca» dello Studio e dall’Atlante. Indice compatto `dati/ricerca.json` (715 KB, si scarica solo alla prima ricerca) generato da `verifiche/ricerca.mjs --aggiorna`: 1610 slide, 111 schede dell’Atlante, 72 laboratori, 218 voci. Accenti, maiuscole, apostrofi, prefissi/plurali, varianti e sinonimi (`dati/voci.js`, nuovo, modificabile) ed errori di battitura (distanza di modifica sul vocabolario del sito, con «Risultati per …»).
+- **Risultati** — Per categoria con miniature e link: artisti, opere, movimenti, periodi, civiltà, luoghi, tecniche, operazioni artistiche, laboratori, schede dell’Atlante, slide dedicate (voce nel titolo della slide o del capitolo), citazioni (solo nel testo), altri testi. Ogni voce mostra «Argomento principale» (lezione e intervalli di slide) separato da «Citato in N slide». Prime voci per categoria, il resto si disegna solo con «Mostra tutti»; immagini lazy.
+- **Studio** — `#cerca` usa il nuovo motore (stesso indirizzo `#cerca/<lezione>?q=`, filtro per lezione, link per docente e studente come prima) e non scarica più `indice.json`; le altre pagine lo scaricano solo quando servono. Corretto un errore già presente: lettura, ripasso e confronto del Gotico (assente in `percorsi.json`) si fermavano con un errore.
+- **Atlante** — Se la ricerca non trova schede, propone i risultati delle altre sezioni e il link a tutti i risultati. Menu Strumenti: «Cerca nelle slide» → «Cerca».
+- **Gotico** — Create le miniature `lezioni/gotico/img/th/` (171, lato lungo 360 px) per i risultati della ricerca.
+- **Verifiche** — Ricerche Giotto (13 dedicate, 36 citazioni, scheda Atlante), Romanico (17/1), David (15/11, Donatello e Michelangelo), Michelangelo (99/30; Caravaggio come voce separata), prospettiva (3/52 + operazione e laboratorio), Botticelli (15/7); refusi «prospetiva», «giottto», «PERSPETTIVA», «michelangiolo», «botticeli», «hagia sophia», «l’uomo leone». Processore rallentato 6×: 23–111 ms per ricerca. Playwright: indice scaricato una volta, nessun `indice.json` su Cerca, vecchi indirizzi, filtro lezione, Atlante «Botticelli», pagine dello Studio; 0 errori JS. `versioni`, `lettore`, `catalogo`, `unita`, `lezioni`, `laboratori`, `ricerca`.
+- **Problemi aperti** — Le voci di `dati/voci.js` e le loro varianti vanno riviste dal docente; ogni modifica a lezioni, Atlante o laboratori richiede `node verifiche/ricerca.mjs --aggiorna` (il controllo lo segnala).
+- **Prossimo passo** — Prova del docente sulla LIM; su richiesta commit e push.
+
+### 22 dicembre 2026 · Claude Code · Laboratori: catalogo unico, «Prova tu» e ricerca
+
+- **Stato** — Solo locale, nessun commit.
+- **Catalogo** — `laboratori/laboratori.js` è ora il catalogo unico (72 laboratori): 12 consegne analogiche dello Studio (spostate da `dati/percorsi.json`, che non ha più i campi lab/items/task/check), 55 app dei siti prime111 e seconde2 (titoli, sezioni e consegne prese dalle app; anteprime = disegni SVG dei siti in `laboratori/anteprime/`), Humument di Pinocchio, 2 attività dentro le lezioni (Ottocento 91, Novecento 145), Kiki e Bouba e Tre video (invariati). Campi: id, titolo, classe, lezione, slide, opera, scheda (Atlante), operazione, consegna, verifica, tempo, materiali, modalita, lavoro, app, sito, nota, anteprima. Tempo, materiali e lavoro delle app non sono indicati da nessuna parte: lasciati vuoti, la scheda li segnala al docente come «da completare».
+- **Collegamenti** — 19 laboratori collegati a lezione e slide (Preistoria 69/72/76/83, Egitto 147 «Il cielo di Nefertari», una consegna per lezione tranne Gotico, Ottocento 91, Novecento 145). Nessun URL inventato; le 10 app senza pagina propria rimandano al sito dei laboratori con una nota.
+- **Lezioni** — Nuovo `lezioni/comune/provatu.js` (caricato da `ripresa.js`): tasto «Prova tu» in basso a sinistra nelle slide collegate e voce «Prova tu · N laboratori» nell’indice. Preistoria: il tasto «Lab» esistente si chiama ora «Prova tu» (niente doppioni).
+- **Pagina** — Nuova `/laboratori/` (`index.html`, `catalogo.js`, `catalogo.css`): ricerca per testo, classe, lezione, operazione, durata, materiali, modalità; scheda `#id`; app a tutta finestra `#app/id` con «← Lezione, slide N» (parametri `da` e `slide`). Studente: niente Condividi né note per il docente. Menu Strumenti: «Ripassi» e «Laboratori». Pagine delle classi: link al catalogo e «Prova tu · N» nelle lezioni. Studio: legge le consegne dal catalogo.
+- **Verifiche** — Nuovo `verifiche/laboratori.mjs` (aggiunto a CLAUDE.md); `versioni --aggiorna`, `versioni`, `lettore`, `catalogo`, `unita`, `lezioni`, `lim.py` (0 errori); Playwright 31 controlli: Egitto 147 → app → ritorno alla slide, Preistoria senza doppioni, consegna analogica del Paleocristiano, filtri, Studio, pagina della prima, tema scuro, studente in browser vuoto a 390 px.
+- **Problemi aperti** — Le app dei siti esterni hanno un proprio elenco di classi (1A 1B 1C 1G 2A 2B **2D** 3A 3B 3D) diverso da `dati/sezioni.js`: va allineato nei loro repository. Da completare dal docente: tempo, materiali e lavoro delle app; operazioni artistiche da rivedere.
+- **Prossimo passo** — Controllo del docente; poi migliorare la ricerca del sito (richiesta successiva).
+
 ### 21 dicembre 2026 · Claude Code · Paleocristiano: San Pietro, nuovo ordine e due modelli 3D
 
 - **Stato** — Pubblicato il 21 dicembre 2026 (commit `7d12244`, deploy `6b29acf692fdd9886a59ee93`) e verificato online.

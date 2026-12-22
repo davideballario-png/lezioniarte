@@ -4,6 +4,8 @@
 const B = document.body, ROOT = B.dataset.root || '';
 const CL = window.CLASSI || [], LZ = window.LEZIONI || [];
 const LB = (window.LABORATORI || []).filter(x => x && x.titolo && x.foto && x.foto.length);
+/* laboratori del catalogo unico (laboratori/laboratori.js) collegati a una lezione: tasto «Prova tu» */
+const labLez = id => (window.LABORATORI || []).filter(x => x && x.lezione === id).length;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const N = (n, one, many) => n === 1 ? '1 ' + one : n + ' ' + many;
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
@@ -47,7 +49,7 @@ const indirizzo = (l,g) => ROOT + l.cartella + 'index.html?gruppo=' + g;
 const strumenti = document.createElement('nav');
 strumenti.className = 'strumenti';
 strumenti.setAttribute('aria-label','Strumenti per la lezione');
-strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/studio/#cerca">Cerca nelle slide</a><a href="/studio/#percorsi">Ripassi e laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a>
+strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/studio/#cerca">Cerca</a><a href="/studio/#percorsi">Ripassi</a><a href="/laboratori/">Laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a>
 <label>Modalità <select id="modo"><option value="docente">Docente</option><option value="studente">Studente</option></select></label>`;
 document.querySelector('.intro, .head').after(strumenti);
 const modo = strumenti.querySelector('select');
@@ -194,10 +196,12 @@ if (B.dataset.page === 'classe') {
       <div class="pic"><img decoding="async" src="${ROOT + esc(l.copertina)}" alt="" loading="lazy">${ruolo(l, c.id) ? `<span class="ruolo">${esc(ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento')} · dalla ${esc(nomeClasse(l.classe))}</span>` : ''}</div>
       <div class="bd"><b>${esc(l.titolo)}${l.sottotitolo ? `<em>${esc(l.sottotitolo)}</em>` : ''}</b><strong>${esc(l.domanda)}</strong><p>${esc(l.testo)}</p>
       <div class="facts">${[...l.info, "Domande in 7 lingue"].map(f => `<span>${esc(f)}</span>`).join('')}</div><span class="open">Apri dall’inizio →</span></div></a>
-      <div class="extra">${l.unita?`<a href="/approfondimenti/#${l.id}">Approfondimento</a>`:''}<a href="/studio/#ripasso/${l.id}">Ripasso</a><a href="/studio/#laboratorio/${l.id}">Laboratorio</a><a href="/studio/#confronto/${l.id}">Confronta</a><button type="button" class="condividi" data-lezione="${l.id}">Condividi con la classe</button></div></article>`).join('')}
+      <div class="extra">${l.unita?`<a href="/approfondimenti/#${l.id}">Approfondimento</a>`:''}<a href="/studio/#ripasso/${l.id}">Ripasso</a><a href="/studio/#laboratorio/${l.id}">Laboratorio</a>${labLez(l.id) ? `<a href="/laboratori/?lezione=${l.id}">Prova tu · ${labLez(l.id)}</a>` : ''}<a href="/studio/#confronto/${l.id}">Confronta</a><button type="button" class="condividi" data-lezione="${l.id}">Condividi con la classe</button></div></article>`).join('')}
       ${lz.length ? '' : `<div class="soon">${ICON_LEZ}<b>Lezioni in arrivo</b></div>`}</div>`;
 
+  const tutti = (window.LABORATORI || []).filter(x => x && x.classe === c.id).length;
   document.getElementById('lab').innerHTML = `<div class="ch">${ICON_LAB}<h2>Laboratori</h2><small>${lb.length ? N(lb.length, 'attività sul sito', 'attività sul sito') : ''}</small></div>
+    ${tutti ? `<p class="labtutti"><a href="/laboratori/?classe=${c.id}">Cerca tra i ${tutti} laboratori della ${esc(c.nome.toLowerCase())}: classe, durata, materiali, operazione artistica →</a></p>` : ''}
     ${c.sitoLab ? `<div class="labsite"><a class="labsite-a" href="${esc(c.sitoLab)}" target="_blank" rel="noopener">${esc(c.sitoLabNome)} <span>Apri in una nuova scheda ↗</span></a><iframe src="${esc(c.sitoLabFinestra || c.sitoLab)}" class="${c.sitoLabAltezza === 'tutto' ? 'auto' : 'scr'}" title="${esc(c.sitoLabNome || 'Sito dei laboratori')}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe></div>` : ''}
     <div class="cards">${lb.map(x => `${x.pagina ? '<article class="scheda">' : ''}<${x.pagina ? `a href="${ROOT + esc(x.pagina)}"` : 'button'} class="labc" data-i="${LB.indexOf(x)}">
       <div class="pic"><img src="${ROOT}laboratori/img/${esc(x.foto[0])}" alt="" loading="lazy">${x.foto.length > 1 ? `<span>${x.foto.length} foto</span>` : ''}</div>
