@@ -2,15 +2,15 @@
 
 ## Ultima pubblicazione confermata
 
-21 dicembre 2026 · Netlify (push su GitHub, commit `7d12244`) · deploy `6b29acf692fdd9886a59ee93` · [Sito pubblico](https://lezioniarte.netlify.app)
+22 dicembre 2026 · Netlify (push su GitHub, commit `34ea25e`) · deploy `6b2a269fd0f0f0bce8f328b0` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicato: Paleocristiano a 108 slide con «L’antica basilica di San Pietro» (22), «San Pietro in 3D» (23), Santa Costanza e Galla Placidia prima di Bisanzio e Santa Sofia, «Santa Sofia in 3D» (60); segnalibri rinumerati. Controllato online (Playwright, 1366 × 768): slide 23 e 60 con modello caricato, canvas attivo, tasto cubo, nessun errore JavaScript; `dati/lezioni.js` con 108 slide.
+Pubblicati: catalogo unico dei laboratori con «Prova tu» nelle lezioni e pagina /laboratori/; ricerca del sito unificata con indice dati/ricerca.json e suggerimenti nell’Atlante. Controllato online (Playwright, 1366 × 768): Egitto 147 → «Prova tu» → app «Il cielo di Nefertari» caricata nella finestra → ritorno alla slide 147; catalogo con 72 laboratori; ricerche Giotto, Romanico, David, Michelangelo, «prospetiva», Botticelli; Atlante «Botticelli» con suggerimenti; Studio laboratorio Preistoria; nessun errore JavaScript.
 
 ## Cronologia
 
 ### 22 dicembre 2026 · Claude Code · Ricerca del sito unificata
 
-- **Stato** — Solo locale, nessun commit (insieme alla voce sui laboratori).
+- **Stato** — Pubblicato il 22 dicembre 2026 (commit `34ea25e`, deploy `6b2a269fd0f0f0bce8f328b0`) e verificato online.
 - **Motore** — Nuovo `ricerca.js` + `ricerca.css` (radice), usato da «Cerca» dello Studio e dall’Atlante. Indice compatto `dati/ricerca.json` (715 KB, si scarica solo alla prima ricerca) generato da `verifiche/ricerca.mjs --aggiorna`: 1610 slide, 111 schede dell’Atlante, 72 laboratori, 218 voci. Accenti, maiuscole, apostrofi, prefissi/plurali, varianti e sinonimi (`dati/voci.js`, nuovo, modificabile) ed errori di battitura (distanza di modifica sul vocabolario del sito, con «Risultati per …»).
 - **Risultati** — Per categoria con miniature e link: artisti, opere, movimenti, periodi, civiltà, luoghi, tecniche, operazioni artistiche, laboratori, schede dell’Atlante, slide dedicate (voce nel titolo della slide o del capitolo), citazioni (solo nel testo), altri testi. Ogni voce mostra «Argomento principale» (lezione e intervalli di slide) separato da «Citato in N slide». Prime voci per categoria, il resto si disegna solo con «Mostra tutti»; immagini lazy.
 - **Studio** — `#cerca` usa il nuovo motore (stesso indirizzo `#cerca/<lezione>?q=`, filtro per lezione, link per docente e studente come prima) e non scarica più `indice.json`; le altre pagine lo scaricano solo quando servono. Corretto un errore già presente: lettura, ripasso e confronto del Gotico (assente in `percorsi.json`) si fermavano con un errore.
@@ -22,7 +22,7 @@ Pubblicato: Paleocristiano a 108 slide con «L’antica basilica di San Pietro»
 
 ### 22 dicembre 2026 · Claude Code · Laboratori: catalogo unico, «Prova tu» e ricerca
 
-- **Stato** — Solo locale, nessun commit.
+- **Stato** — Pubblicato il 22 dicembre 2026 (commit `34ea25e`, deploy `6b2a269fd0f0f0bce8f328b0`) e verificato online.
 - **Catalogo** — `laboratori/laboratori.js` è ora il catalogo unico (72 laboratori): 12 consegne analogiche dello Studio (spostate da `dati/percorsi.json`, che non ha più i campi lab/items/task/check), 55 app dei siti prime111 e seconde2 (titoli, sezioni e consegne prese dalle app; anteprime = disegni SVG dei siti in `laboratori/anteprime/`), Humument di Pinocchio, 2 attività dentro le lezioni (Ottocento 91, Novecento 145), Kiki e Bouba e Tre video (invariati). Campi: id, titolo, classe, lezione, slide, opera, scheda (Atlante), operazione, consegna, verifica, tempo, materiali, modalita, lavoro, app, sito, nota, anteprima. Tempo, materiali e lavoro delle app non sono indicati da nessuna parte: lasciati vuoti, la scheda li segnala al docente come «da completare».
 - **Collegamenti** — 19 laboratori collegati a lezione e slide (Preistoria 69/72/76/83, Egitto 147 «Il cielo di Nefertari», una consegna per lezione tranne Gotico, Ottocento 91, Novecento 145). Nessun URL inventato; le 10 app senza pagina propria rimandano al sito dei laboratori con una nota.
 - **Lezioni** — Nuovo `lezioni/comune/provatu.js` (caricato da `ripresa.js`): tasto «Prova tu» in basso a sinistra nelle slide collegate e voce «Prova tu · N laboratori» nell’indice. Preistoria: il tasto «Lab» esistente si chiama ora «Prova tu» (niente doppioni).
