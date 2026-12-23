@@ -2,18 +2,18 @@
 
 ## Ultima pubblicazione confermata
 
-23 dicembre 2026 · Netlify (push su GitHub, commit `58d250a`) · deploy `6b2bd6460564fa92e178c2b9` · [Sito pubblico](https://lezioniarte.netlify.app)
+23 dicembre 2026 · Netlify (push su GitHub, commit `c254375`) · deploy `6b2bdbb24a1c524c43788c65` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: home «Volti nel tempo», «Prova tu» fra i comandi a destra, impaginazione più ordinata. Controllato online: 7 file uguali al repository; home a 7 formati, al tocco e da tastiera; «Prova tu» aperto al tocco in 8 lezioni; 0 errori JavaScript.
+Pubblicata: home con volti più grandi e fasce sottili. Controllato online: 4 file uguali al repository; home a 8 formati, al tocco e da tastiera, 0 errori JavaScript.
 
 ## Cronologia
 
-### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: volti più grandi, fasce sottili (solo in locale)
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: volti più grandi, fasce sottili
 
 - **Obiettivo:** richiesta del docente: immagini tutte più grandi, fasce sopra e sotto più sottili ed essenziali.
 - **Risultato:** a 1366 × 768 i volti occupano 690 px su 768 (prima 547). «Riprendi» sta nella testata; la riga delle classi ha solo nome e freccia; «Crediti e fonti» in fondo alla stessa riga (sotto 1100 px resta in «Strumenti»). File: `index.html`, `editoriale.css`, `sito.js`, `sito.css`.
 - **Prove:** 13 verifiche `.mjs` OK; home a 8 formati, chiaro e scuro, senza scorrimento sulla LIM, 0 errori JavaScript. Non provati: pannello reale, Chrome 108/109.
-- **Stato:** non pubblicato, si attende la conferma del docente.
+- **Stato:** pubblicato dopo la conferma del docente.
 
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home «Volti nel tempo», «Prova tu» a destra, impaginazione
 
