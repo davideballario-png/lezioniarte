@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-23 dicembre 2026 · Netlify (push su GitHub, commit `2e3086b`) · deploy `6b2c214954cb38660d60e986` · [Sito pubblico](https://lezioniarte.netlify.app)
+24 dicembre 2026 · Netlify (push su GitHub, commit `2d747c1`) · deploy `6b2c564a8f92f121c5f228b3` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home a sedici fasce per periodo. Controllato online: 5 file uguali al repository; 16 fasce a 6 formati senza titoli tagliati, nessuno scorrimento nei 4 formati orizzontali, 6 fasce aperte al tocco sulla slide giusta, 0 errori JavaScript.
+Pubblicate: cinque lezioni separate al posto di Ottocento e Novecento; sei foto nuove nella home. Controllato online: 16 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta; cinque lezioni aperte all'inizio e nel ripasso; vecchi indirizzi; 0 errori JavaScript.
 
 ## Cronologia
 
