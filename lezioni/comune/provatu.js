@@ -1,7 +1,8 @@
 /* «Prova tu»: nelle slide collegate a un laboratorio (catalogo /laboratori/laboratori.js, campi lezione e slide)
-   compare in basso a sinistra un tasto che apre il laboratorio, con il ritorno a questa slide.
+   compare, sopra la barra dei comandi a destra, un cerchio arancione con la matita che apre il laboratorio,
+   con il ritorno a questa slide.
    Caricato da ripresa.js in tutte le lezioni. La Preistoria ha già il suo tasto (laboratorio dentro la lezione):
-   lì questo tasto non compare. */
+   lì questo tasto non compare, ma il suo (#labb) prende lo stesso posto e lo stesso aspetto. Stile in lim.css. */
 (() => {
   const m = location.pathname.match(/\/lezioni\/([a-z-]+)\/(?:index\.html)?$/);
   if (!m || window.ProvaTu) return;
@@ -21,27 +22,34 @@
     return '/laboratori/?' + p + '#' + (/^https?:\/\//.test(l.app || '') ? 'app/' : '') + encodeURIComponent(l.id);
   }
   window.ProvaTu = {labs, indirizzo, slide};
+  /* Dentro #limViews ma fuori dal suo flusso: gli altri comandi restano dove sono. */
+  const MATITA = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.3 4.3a2.1 2.1 0 0 1 3 3L8.3 18.5zM14.2 6.4l3 3"/></svg>';
+  function colloca(tasto) {
+    const barra = document.getElementById('limViews');
+    if (!barra || !tasto || tasto.parentNode === barra) return;
+    tasto.classList.add('prova-tu');
+    tasto.innerHTML = MATITA;
+    if (!tasto.title) tasto.title = 'Prova tu: apri il laboratorio';
+    barra.append(tasto);
+  }
   let btn = null;
   function aggiorna() {
     const n = slide();
     const qui = labs().filter(l => l.slide === n && l.app !== 'lezione');
     const proprio = document.getElementById('labb');
+    colloca(proprio);
     const vedi = qui.length && !(proprio && !proprio.hidden);
     if (!vedi) { if (btn) btn.style.display = 'none'; return; }
     if (!btn) {
       btn = document.createElement('a');
       btn.id = 'provatu';
-      btn.textContent = 'Prova tu';
-      btn.style.cssText = 'position:fixed;left:calc(max(1.5vw,10px) + 48px);bottom:8px;z-index:60;height:38px;min-width:44px;box-sizing:border-box;' +
-        'display:inline-flex;align-items:center;padding:0 16px;border-radius:19px;border:1px solid #b23f1c;background:#b23f1c;color:#fff;' +
-        'font:700 15px/1 Jost,system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.3)';
       for (const t of ['click', 'pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup']) btn.addEventListener(t, e => e.stopPropagation());
-      document.body.append(btn);
+      colloca(btn);
     }
     btn.href = indirizzo(qui, n);
     btn.title = qui.map(l => l.titolo).join(' · ');
     btn.setAttribute('aria-label', 'Prova tu: ' + btn.title);
-    btn.style.display = 'inline-flex';
+    btn.style.display = '';
   }
   const avvia = () => {
     aggiorna(); addEventListener('hashchange', aggiorna);

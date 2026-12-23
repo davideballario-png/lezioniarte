@@ -107,6 +107,8 @@ function disponiMedia(i) {
         if (s.gcap) [cA, cB].forEach((c, q) => { const p = document.createElement('p'); p.className = 'fc gc'; p.innerHTML = capHTML(s.gcap[q]); c.append(p); });
         media.replaceChildren(mk('mrow mmid', [cA, sp, cB]));
       }
+      /* una didascalia lunga non deve allargare la colonna e togliere spazio al modello */
+      if (s.gcap) [WL, WR].forEach((w, q) => { media.querySelectorAll('.mcol')[q].style.width = w + 'px'; });
       const row = media.querySelector('.mmid'); row.style.width = '100%'; if (s.mgap) { row.style.justifyContent = 'center'; const spx = media.querySelector('.mspace'); spx.style.flex = 'none'; spx.style.width = Wd * s.mgap + 'px'; } else row.style.justifyContent = 'space-between';
       caps(i, [], true);
       const m = Math.max(0, ...cells.map(c => c.querySelector('.fc').offsetHeight)) + 6;

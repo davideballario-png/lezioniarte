@@ -160,28 +160,47 @@ document.addEventListener('click', e => {
 });
 addEventListener('storage', aggiorna);
 
-/* ---------- HOME ---------- */
+/* ---------- HOME ----------
+   «Volti nel tempo»: un volto per lezione, tutti della stessa grandezza e con gli occhi alla stessa altezza
+   (img/home/volti/<id>.webp, 960 × 1200, occhi a 480 px). Il primo tocco apre la fascia e mostra la domanda,
+   il secondo apre la lezione. Sul telefono le fasce sono riquadri e si aprono subito. */
 if (B.dataset.page === 'home') {
-  document.getElementById('classi').innerHTML = CL.map(c => {
-    const lz = lezOf(c.id), lb = labsOf(c.id);
-    const cover = c.copertina || (lz[0] && lz[0].copertina) || (lb[0] && 'laboratori/img/' + lb[0].foto[0]);
-    return `<a class="cl" data-classe="${c.id}" href="${c.id}/index.html">
-      <div class="ph">${cover ? `<img src="${esc(cover)}" alt="" fetchpriority="high" decoding="async">` : ''}</div>
-      <div class="num" aria-hidden="true">${num(c)}</div>
-      <div class="tx"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>
-        <div class="what"><span>${conta(lz, c.id)}</span><span>${c.sitoLab ? 'Laboratori' : N(lb.length, 'laboratorio', 'laboratori')}</span></div></div>
-      <span class="go">${arrow}</span></a>`;
+  const volti = document.getElementById('volti');
+  const strette = matchMedia('(max-width:740px)');
+  volti.innerHTML = CL.map((c, t) => {
+    const ls = LZ.filter(l => l.linea && l.linea[0] === t).sort((a,b) => a.linea[1]-b.linea[1]);
+    return `<section class="vg" data-classe="${c.id}" style="--n:${ls.length}"><div class="vs">${ls.map(l =>
+      `<a class="volto" data-lezione="${l.id}" href="${esc(l.cartella)}index.html"><img src="img/home/volti/${l.id}.webp?v=1" alt="" width="960" height="1200" decoding="async"><span class="vt"><b>${esc(l.titolo.replace(/^L’arte dell’/, ''))}</b><span class="vd"><span>${esc(l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`).join('')}</div>
+      <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
   }).join('');
+  const fasce = [...volti.querySelectorAll('.volto')];
+  const apri = a => {
+    fasce.forEach(x => x.classList.toggle('aperta', x === a));
+    volti.querySelectorAll('.vg').forEach(g => g.classList.toggle('con-aperta', g.contains(a)));
+  };
+  // all'inizio è aperta l'ultima lezione usata, altrimenti l'Egitto
+  let prima = '';
+  try { prima = JSON.parse(leggi('arte-pos-' + leggi('arte-ultima')))?.id; } catch {}
+  apri(fasce.find(a => a.dataset.lezione === prima) || fasce.find(a => a.dataset.lezione === 'egitto') || fasce[0]);
+  let eraAperta = null;
+  volti.addEventListener('pointerdown', e => { const a = e.target.closest('.volto'); eraAperta = a && a.classList.contains('aperta') ? a : null; }, true);
+  volti.addEventListener('focusin', e => { const a = e.target.closest('.volto'); if (a && a.matches(':focus-visible')) apri(a); });
+  volti.addEventListener('click', e => {
+    const a = e.target.closest('.volto');
+    // e.detail è 0 quando si preme Invio: la fascia è già aperta dal focus
+    if (!a || strette.matches || !e.detail || a === eraAperta || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); apri(a);
+  });
+  // Strumenti: un solo tasto nell'intestazione, il pannello si apre sotto
+  const tasto = document.getElementById('strumentiTasto');
+  strumenti.id = 'strumenti'; strumenti.hidden = true;
+  document.querySelector('header.top').append(strumenti);
+  const mostra = si => { strumenti.hidden = !si; tasto.setAttribute('aria-expanded', String(si)); };
+  tasto.onclick = () => mostra(strumenti.hidden);
+  document.addEventListener('click', e => { if (!strumenti.hidden && !e.target.closest('#strumenti,#strumentiTasto')) mostra(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !strumenti.hidden) { mostra(false); tasto.focus(); } });
 }
 
-/* linea del tempo della home: ogni puntino porta alla sua lezione */
-const rail = document.getElementById('rail');
-if (rail) {
-  rail.innerHTML = CL.map((c,t) => {
-    const ls = LZ.filter(l => l.linea && l.linea[0] === t).sort((a,b) => a.linea[1]-b.linea[1]);
-    return `<div class="seg" data-classe="${c.id}">${ls.map(l => `<a data-lezione="${l.id}" href="${esc(l.cartella)}index.html">${esc(l.titolo)}</a>`).join('')}</div>`;
-  }).join('');
-}
 /* tasto tema chiaro / scuro: /tema.js, comune a tutte le pagine con l'intestazione */
 
 /* ---------- CLASSE ---------- */

@@ -267,6 +267,8 @@
       img.alt = alt;
       img.className = 'lim-art';
       img.onerror = () => { section.classList.remove('lim-extra'); img.remove(); };
+      // Le proporzioni si conoscono solo a immagine caricata: la composizione si ricalcola allora.
+      img.onload = () => { if (section.classList.contains('on')) window.dispatchEvent(new Event('resize')); };
       section.classList.add('lim-extra');
       section.prepend(img);
     }
@@ -542,18 +544,22 @@ window.componiSlide = function(ratios, canTile) {
 // didascalie già disposte, tenendo conto della scala della LIM a pieno schermo.
 window.allineaSlide = function(section) {
   const panel = document.getElementById('tp');
-  if (!section || panel.hidden || panel.dataset.slot || !panel.dataset.form) return;
+  if (!section) return;
+  requestAnimationFrame(() => window.stringiFonti(section));
+  if (panel.hidden || panel.dataset.slot || !panel.dataset.form) return;
   if (!panel.offsetHeight) return;
   const body = document.body, frame = body.getBoundingClientRect();
   const scale = frame.width / body.clientWidth || 1;
   const bounds = [];
   // Le copertine hanno uno sfondo pieno: conta il riquadro intero, non la foto.
-  const cover = section.matches('.cover') ? section : section.querySelector('.cover');
+  const cover = section.matches('.cover,.dark') || section.querySelector(':scope>.lim-art[src$="chirho_w.webp"]') ? section : section.querySelector('.cover');
   for (const el of cover ? [cover] : section.querySelectorAll('.media .cell,.leaf,.wdg,.caps,.mcaps,.bgi,.lim-art')) {
     const rect = el.getBoundingClientRect();
     if (!rect.width || !rect.height) continue;
     let x = (rect.left-frame.left)/scale, y = (rect.top-frame.top)/scale;
     let w = rect.width/scale, h = rect.height/scale;
+    // Senza proporzioni il riquadro vuoto sposterebbe il testo: si aspetta l'immagine.
+    if (el.matches('.lim-art') && !el.naturalWidth) return;
     if (el.tagName==='IMG' && el.naturalWidth) {
       const ratio = el.naturalWidth/el.naturalHeight;
       const style = getComputedStyle(el);
@@ -563,6 +569,7 @@ window.allineaSlide = function(section) {
     bounds.push({x,y,right:x+w,bottom:y+h});
   }
   if (!bounds.length) return;
+  if (!cover) didascaliaInLinea(section);
   const x = Math.min(...bounds.map(r=>r.x)), y = Math.min(...bounds.map(r=>r.y));
   const right = Math.max(...bounds.map(r=>r.right)), bottom = Math.max(...bounds.map(r=>r.bottom));
   const W = body.clientWidth, H = innerHeight;
@@ -600,6 +607,57 @@ window.allineaSlide = function(section) {
   }
 };
 
+// Larghezza visibile dell'opera; prima del caricamento vale il riquadro, che ha già le sue proporzioni.
+const larghezzaOpera = (img, r) => img.naturalWidth ? Math.min(r.width, r.height*img.naturalWidth/img.naturalHeight) : r.width;
+// La didascalia di una o più immagini parte dal loro bordo sinistro, come nelle altre tavole.
+function didascaliaInLinea(section) {
+  for (const label of section.querySelectorAll('.media:not(.tavola) .cell > .fc')) {
+    const img = label.parentNode.querySelector('.m.zo > img');
+    label.style.removeProperty('margin-inline'); label.classList.remove('in-linea');
+    if (!img || !label.offsetHeight) continue;
+    const r = img.getBoundingClientRect(), cell = label.parentNode.getBoundingClientRect(), height = label.offsetHeight;
+    const w = larghezzaOpera(img,r), left = r.left+(r.width-w)/2-cell.left;
+    if (left < -1 || label.getBoundingClientRect().top < r.bottom-6) continue;
+    label.classList.add('in-linea');
+    const right = Math.max(0,cell.width-left-w);
+    label.style.setProperty('margin-inline',Math.round(left)+'px '+Math.round(right)+'px','important');
+    if (label.offsetHeight > height+1) label.style.setProperty('margin-inline',Math.round(left)+'px 0px','important');
+    if (label.offsetHeight > height+1) { label.classList.remove('in-linea'); label.style.removeProperty('margin-inline'); }
+  }
+  const list = section.querySelector('.caps');
+  if (!list) return;
+  list.classList.remove('in-linea');
+  list.style.removeProperty('padding-left'); list.style.removeProperty('padding-right');
+  const area = list.getBoundingClientRect(), height = list.offsetHeight;
+  if (!height) return;
+  let left = Infinity, right = -Infinity, bottom = 0;
+  for (const img of section.querySelectorAll('.media .m.zo > img')) {
+    const r = img.getBoundingClientRect();
+    if (!r.width) return;
+    const w = larghezzaOpera(img,r);
+    left = Math.min(left, r.left+(r.width-w)/2); right = Math.max(right, r.right-(r.width-w)/2); bottom = Math.max(bottom, r.bottom);
+  }
+  // Solo sotto le immagini: quelle sovrapposte a uno sfondo restano dove sono.
+  if (!Number.isFinite(left) || area.top < bottom-6 || left < area.left-1) return;
+  list.classList.add('in-linea');
+  list.style.setProperty('padding-left',Math.round(left-area.left)+'px','important');
+  list.style.setProperty('padding-right',Math.max(0,Math.round(area.right-right))+'px','important');
+  if (list.offsetHeight > height+1) list.style.setProperty('padding-right','0px','important');
+  if (list.offsetHeight > height+1) {
+    list.classList.remove('in-linea');
+    list.style.removeProperty('padding-left'); list.style.removeProperty('padding-right');
+  }
+}
+
+// Il tasto «Fonti» diventa un cerchio nel margine quando testo, didascalie o immagini arrivano nel suo angolo.
+window.stringiFonti = function(section) {
+  const H = innerHeight;
+  const near = [document.getElementById('tp'), ...section.querySelectorAll('.media .cell,.leaf,.wdg,.caps li')].some(el => {
+    const r = el?.getBoundingClientRect();
+    return r && r.width && r.height && r.left < 104 && r.bottom > H-54;
+  });
+  document.documentElement.classList.toggle('fonti-strette',near);
+};
 
 /* La vista 3D riusa il modello aperto. Solo il testo viene duplicato. */
 (() => {

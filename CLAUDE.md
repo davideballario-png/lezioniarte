@@ -19,7 +19,7 @@ LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di
 
 ## Dove intervenire
 
-- `index.html`, `sito.css`, `sito.js` ed `editoriale.css` gestiscono la home e lo stile del sito. Le sezioni delle classi sono in `prima/`, `seconda/` e `terza/`.
+- `index.html`, `sito.css`, `sito.js` ed `editoriale.css` gestiscono la home e lo stile del sito. La home è «Volti nel tempo»: un volto per lezione in `img/home/volti/<id>.webp` (960 × 1200, occhi a 480 px dall’alto, distanza occhi–mento 330 px; solo sculture e fotografie, mai dipinti ritagliati). Le sezioni delle classi sono in `prima/`, `seconda/` e `terza/`.
 - `dati/` contiene i dati delle lezioni, del catalogo, dell’indice e dei percorsi.
 - `studio/confronto.js` e `confronto.css` gestiscono «Confronta opere». La scala reale usa solo le schede di `dati/catalogo.json` con `dimensioni` e `scala`, cioè una foto verificata dell’opera intera e la sua porzione verticale.
 - `atlante/operazioni.html` e `operazioni.js` formano l’«Atlante delle operazioni artistiche». I dati sono in `dati/operazioni.js`: ogni esempio cita una frase già presente nella slide e le associazioni dubbie hanno `verifica`. Dopo le modifiche esegui `node verifiche/operazioni.mjs`.
@@ -43,6 +43,7 @@ LezioniArte è una piattaforma di storia dell’arte per la scuola secondaria di
 ## Comandi e modelli 3D
 
 - Sul lato destro mantieni, in ordine, indietro, avanti, testo, domande se disponibili, cambio tema, schermo intero e Solo opera. Usa frecce orizzontali e un solo tasto sole/luna. Mantieni icone piccole, a tratto e semitrasparenti, con aree di tocco comode e focus visibile.
+- «Prova tu» è un cerchio arancione con la matita, sopra la barra e allineato con gli altri tasti (`provatu.js`, stile in `lim.css`). Compare solo nelle slide con un laboratorio e non sposta gli altri comandi.
 - Il cubo compare soltanto nelle slide 3D, sotto il tasto schermo intero. Rimane fuori dal calcolo dell’altezza della barra centrata. Gli altri tasti devono mantenere le stesse coordinate quando il cubo appare o scompare.
 - Lo zoom 3D raggiunge i bordi della finestra anche nella slide normale. Mantieni foto e comandi utilizzabili in sovrimpressione. Nella vista 3D a schermo intero il testo si può nascondere e ripristinare.
 - Un elemento con posizione CSS fissa può essere visibile anche se `offsetParent` è nullo. Tienine conto nel caricamento dei modelli.

@@ -746,7 +746,13 @@ W.model = (f, m) => {
   const center = () => {
     if (!v) return;
     if (f.matches('.fs-host,.fs-alternativa')) v.center(.5, .5, 1, 1);
-    else if (f.dataset.cx) v.center(+f.dataset.cx, +f.dataset.cy, +f.dataset.rw, +f.dataset.rh);
+    else if (f.dataset.cx) {
+      // Il disegno 3D occupa tutta la finestra: il centro calcolato sulla slide va riportato alla finestra.
+      const a = f.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (!a.width || !b.width || !b.height) return;
+      const kx = a.width / b.width, ky = a.height / b.height;
+      v.center((a.left - b.left) / b.width + f.dataset.cx * kx, (a.top - b.top) / b.height + f.dataset.cy * ky, f.dataset.rw * kx, f.dataset.rh * ky);
+    }
   };
   const mount = () => { if (v) return; if (!window.V3D) { loadV3D(); return; } v = V3D.mount(box, MODELS[m.model], { pebble: mak, museum: ['willendorf', 'lionman', 'hohlefels'].includes(m.model), onProgress: p => { const l = box.querySelector('.mload'); if (l) l.textContent = p < 1 ? `Carico il modello 3D… ${Math.round(p * 100)}%` : ''; } }); if (want) v.start(); center(); };
   addEventListener('v3d-ready', () => want && mount());

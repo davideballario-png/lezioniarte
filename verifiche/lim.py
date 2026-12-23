@@ -39,13 +39,14 @@ with sync_playwright() as pw:
  }''')
  t.reload()
  t.evaluate('Promise.all(Array.from(document.images, im => im.decode()))')
- for w,h in [(1366,700),(1280,720),(911,467),(390,844),(360,640),(320,568),(740,360),(1920,1080)]:
+ # sul telefono (fino a 740 px) i tredici volti sono riquadri e la pagina può scorrere in verticale
+ for w,h in [(1366,700),(1280,720),(911,467),(844,390),(390,844),(360,640),(320,568),(1920,1080)]:
   t.set_viewport_size(dict(width=w,height=h))
-  assert t.locator('.seg a').count()==13 and t.locator('.cl').count()==3
-  assert t.evaluate('''()=>document.documentElement.scrollHeight<=innerHeight &&
+  assert t.locator('.volto').count()==13 and t.locator('.cl').count()==3
+  assert t.evaluate('''()=>(innerWidth<=740 || document.documentElement.scrollHeight<=innerHeight) &&
    document.documentElement.scrollWidth<=innerWidth &&
-   [...document.querySelectorAll('.seg a,.cl,.strumenti a,.ripresa a')].every(a=>{
-     const r=a.getBoundingClientRect();return r.height>0 && r.top>=0 && r.bottom<=innerHeight+1
+   [...document.querySelectorAll('.volto,.cl,#strumentiTasto,.ripresa a')].every(a=>{
+     const r=a.getBoundingClientRect();return r.height>0 && r.top>=0 && (innerWidth<=740 || r.bottom<=innerHeight+1)
    })'''),(w,h)
  t.set_viewport_size(dict(width=1366,height=700))
  for p in sorted(Path('lezioni').glob('*/index.html')):

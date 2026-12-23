@@ -38,6 +38,9 @@ html.lim body #tp[data-measure]{height:auto!important;max-height:none!important}
  padding:3px 4px!important;background:none;color:inherit;border:0;border-radius:4px
 }
 .lim body #tp :is(#tl,.langs) [data-l]:is(.on,[aria-pressed=true],:hover),.lim body #qp .ql button[data-ql]:is([aria-pressed=true],:hover){color:white;background:var(--cobalto)}
+/* Le nove lingue stanno su una riga anche nella colonna laterale. */
+.lim body #tp[data-form=side]:not([data-dense]) :is(#tl,.langs){gap:0 1px!important}
+.lim body #tp[data-form=side] :is(#tl,.langs) [data-l]{font-size:clamp(11px,.84vw,12px)!important;padding-inline:3px!important}
 .lim body #tp :is(.kick,.ch,.pg){font:500 13px/1.25 var(--fut);color:var(--mut);margin:0 0 5px}
 .lim body #tp h2{color:var(--blu);font:460 clamp(22px,2vw,36px)/1.1 var(--serif);letter-spacing:-.03em;margin:0 0 .4em;text-wrap:pretty}
 .lim body #tp p:not(.kick){font:400 var(--reading,18px)/1.36 var(--fut);color:var(--ink);margin:0 0 .58em}
@@ -104,6 +107,16 @@ html.lim{--bg:light-dark(#ebe3d5,#17120f);--paper:light-dark(#f8f3ea,#241d18);
 /* Il cubo resta fuori dal calcolo dell'altezza della barra centrata. */
 .lim #limViews button[data-command=model]{position:absolute;top:calc(100% + 1px);right:0}
 .lim #limViews button[hidden]{display:none}
+/* «Prova tu»: cerchio arancione sopra la barra, in linea con gli altri comandi e fuori dal calcolo dell'altezza. */
+.lim body #limViews .prova-tu{
+ position:absolute;inset:auto 0 calc(100% + 7px) auto;width:38px;height:38px;min-height:0;margin:0;padding:0;box-sizing:border-box;
+ display:grid;place-items:center;border-radius:50%;border:3px solid transparent;background:#b23f1c;background-clip:padding-box;color:#fff!important;
+ opacity:1;box-shadow:none;cursor:pointer;touch-action:manipulation;text-decoration:none;transition:background-color .15s
+}
+.lim body #limViews .prova-tu[hidden]{display:none}
+.lim body #limViews .prova-tu:is(:hover,:active){background-color:#8f3014}
+.lim body #limViews .prova-tu:focus-visible{outline:2px solid var(--blu);outline-offset:1px}
+.lim body #limViews .prova-tu svg{width:16px;height:16px;stroke-width:1.7}
 .lim #limViews button[aria-pressed=true]{color:var(--blu)}
 .lim #limViews :is([data-command=text],[data-command=theme]){margin-top:9px}
 .lim #limViews svg{position:relative;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -163,6 +176,11 @@ html.lim{--bg:light-dark(#ebe3d5,#17120f);--paper:light-dark(#f8f3ea,#241d18);
 .lim body #deck .slide.dark,.lim body #deck .slide:has(.lim-art[src$="chirho_w.webp"]){
  background:#17120f!important;--ink:#f0e7d9;--och:#ffad89
 }
+/* La testata resta sul fondo chiaro; i comandi a destra e «Fonti» stanno sul nero. */
+.lim body:has(#deck .slide.dark.on) :is(.right,.u-right){color:var(--ink)!important}
+.lim body:has(#deck .slide.dark.on) #limViews button:not(.prova-tu),
+.lim body:has(#deck .slide.on>.lim-art[src$="chirho_w.webp"]) #limViews button:not(.prova-tu){color:#f0e7d9!important;opacity:.8}
+.lim body:not(.tpo):has(#deck .slide.dark.on) #fontiTasto{background:#17120f;color:#f0e7d9}
 .lim body #stage .cover .ccap[data-k]{
  display:block!important;position:absolute!important;inset:0!important;max-width:none!important;
  border-radius:0!important;opacity:0!important;cursor:zoom-in
@@ -239,6 +257,23 @@ img.lt-manca{opacity:0}
 
 .lim body #deck .media .cell .fc,.lim body #deck .caps li,.lim body #stage .mcaps{font-size:var(--didascalia)}
 .lim body #stage .leaf .cap{font-size:var(--capfs,13px)}
+/* I tasti del modello non finiscono sotto la barra dei comandi. */
+@media(min-width:600px){.lim #deck .slide.hasbg:not(.midbg) .bgw .wbtns{right:52px}}
+/* Didascalie in elenco: stessi colori e stesso allineamento delle altre. */
+.lim #deck .caps li,.lim #deck .media .fc{color:var(--mut)}
+.lim #deck .media .fc b{color:var(--ink);font-weight:500}
+.lim #deck .cell > .fc.in-linea{align-self:stretch;width:auto;max-width:none;text-align:start;padding-inline:0}
+.lim #deck .caps b,.lim #deck .caps li b{color:var(--ink);font-weight:500}
+.lim #deck .caps.in-linea{justify-content:flex-start;text-align:start;max-width:none;width:100%;box-sizing:border-box;margin-inline:0}
+.lim #deck .caps.in-linea li{padding-left:0;padding-right:0;background:none}
+/* Citazioni con il carattere dei titoli; testi delle copertine con quello della spiegazione. */
+.lim #stage .quote .q{font-family:var(--serif)!important}
+.lim #deck .cover .ct>p:not(.kick){font-family:var(--fut)}
+/* Con il pannello aperto la presentazione del capitolo non si legge due volte. */
+.lim body.tpo #deck .cover .ct>p:not(.kick){display:none}
+/* «Fonti»: solo il simbolo, nel margine, quando il contenuto arriva nell'angolo. */
+.fonti-strette #fontiTasto{left:3px;bottom:8px;width:34px;min-width:34px;min-height:34px;padding:0;justify-content:center;border-color:transparent}
+.fonti-strette #fontiTasto span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Modello a tutta finestra. Testi e comandi restano sopra la scena. */
 .lim .lt-modello:is(.fs-host,.fs-alternativa){

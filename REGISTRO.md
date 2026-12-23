@@ -8,6 +8,17 @@ Pubblicati: tutte le 13 lezioni in tutte le nove lingue; tasto «Fonti» in ogni
 
 ## Cronologia
 
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home «Volti nel tempo», «Prova tu» a destra, impaginazione
+
+- **Obiettivo:** pubblicare la home con i 13 volti scelta dal docente; riordinare le slide con piccole correzioni, senza cambiare stile; spostare «Prova tu» fra i comandi a destra.
+- **Home:** 13 strisce raggruppate per classe, con volti della stessa grandezza (`img/home/volti/`). Il primo tocco apre la striscia, il secondo la lezione; sul telefono basta un tocco. «Strumenti» e «Cerca» sono nella testata. File: `index.html`, `sito.js`, `editoriale.css`.
+- **«Prova tu»:** cerchio arancione con la matita sopra la barra; gli altri comandi non si spostano (`provatu.js`, `lim.css`).
+- **Impaginazione (`lim.js`, `lim.css`):** didascalie grigie e allineate al bordo sinistro dell'immagine; nove lingue su una riga; «Fonti» si riduce al simbolo quando coprirebbe il testo; testi fuori posto in Egitto 191–199 e Paleocristiana 7 e 9; comandi visibili sulle slide nere.
+- **Corretti anche:** proporzioni sbagliate di due immagini del Cinquecento (16 e 106); modelli 3D di Preistoria (72–83) che coprivano le foto con il testo aperto; tasti della maschera di Tutankhamon sotto la barra (Egitto 35).
+- **Prove:** 13 verifiche `.mjs` OK; misurate 1610 slide con il testo aperto a 1366 × 768, segnalazioni restanti riviste a campione; home a 7 formati e da tastiera; tocco di «Prova tu» in 12 lezioni (Gotico non ne ha); prova a campione di arabo e tema scuro. `lim.py` aggiornato alla nuova home ma non eseguito. Non provati: pannello reale, Chrome 108/109.
+- **Problemi aperti:** le slide con testi molto lunghi (per esempio Egitto 198) restano fitte.
+- **Prossimo passo:** provare home e «Prova tu» sul pannello della classe.
+
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Traduzioni complete e fonti di tutte le immagini
 
 - **Obiettivo:** completare le traduzioni di tutte le presentazioni, didascalie comprese, e indicare le fonti di ogni immagine di ogni slide.
