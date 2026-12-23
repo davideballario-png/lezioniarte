@@ -2,16 +2,16 @@
 
 ## Ultima pubblicazione confermata
 
-24 dicembre 2026 · Netlify (push su GitHub, commit `8605cb1`) · deploy `6b2c5c4c734f998059a98bc5` · [Sito pubblico](https://lezioniarte.netlify.app)
+24 dicembre 2026 · Netlify (push su GitHub, commit `0c7579f`) · deploy `6b2c5cdd1d40b63af38a5452` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home con foto nuove per Neoclassicismo e Realismo e lamassu più grande. Controllato online: 5 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
+Pubblicata: home con la testa di Brancusi su Postimpressionismo e Decadentismo. Controllato online: 3 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
 
 ## Cronologia
 
 ### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: altre foto
 
-- **Obiettivo:** richiesta del docente: foto più grande del guerriero con elmo, testa di Rodin, lamassu ingrandito.
-- **Risultato:** guerriero su Neoclassicismo e Romanticismo; «Il pensiero» di Rodin su Realismo e Impressionismo (fascia scelta da Claude: Rodin è in quella lezione); lamassu ritagliato più stretto (la punta della corona esce dal bordo). File: `img/home/volti/`, `sito.js`, `index.html`.
+- **Obiettivo:** richiesta del docente: foto più grande del guerriero con elmo, testa di Rodin, lamassu ingrandito, Brancusi per il Decadentismo.
+- **Risultato:** guerriero su Neoclassicismo e Romanticismo; «Il pensiero» di Rodin su Realismo e Impressionismo (fascia scelta da Claude: Rodin è in quella lezione); lamassu ritagliato più stretto (la punta della corona esce dal bordo); testa di Brancusi su Postimpressionismo e Decadentismo (non ha occhi scolpiti: a fascia chiusa si vedono naso e bocca). File: `img/home/volti/`, `sito.js`, `index.html`.
 - **Prove:** 13 verifiche `.mjs`; home a 6 formati in locale e online. Non provati: pannello reale, Chrome 108/109.
 - **Problemi aperti:** autore e licenza delle fotografie non indicati.
 - **Stato:** pubblicato.
