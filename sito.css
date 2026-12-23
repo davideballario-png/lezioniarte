@@ -196,6 +196,7 @@ a.labc{text-decoration:none;cursor:pointer}
 .ripresa{margin-bottom:20px;font:500 16px/1.35 var(--fut);color:var(--mut)}
 .ripresa:has(div:only-child:empty){display:none}
 .ripresa a,select{background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px 16px;text-decoration:none;font:inherit;cursor:pointer}
+.ripresa a b{font-weight:inherit}
 .ripresa strong,.ripresa a:hover{color:var(--och)}
 progress{width:96px;accent-color:var(--och)}
 .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}

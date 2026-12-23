@@ -116,7 +116,7 @@ function aggiorna() {
   const m = /^#(?:slide-)?([1-9]\d*)$/.exec(pos?.hash);
   if (!l || !m) return;
   const totale = parseInt(l.info[0],10);
-  stato.innerHTML = `<a href="${indirizzo(l,g)+pos.hash}"><strong>Riprendi · ${g.length===1 ? c.nome : g}</strong> ${esc(l.titolo)} <span>Slide ${m[1]} di ${totale}</span><progress aria-label="Punto raggiunto" max="${totale}" value="${m[1]}"></progress> →</a>`;
+  stato.innerHTML = `<a href="${indirizzo(l,g)+pos.hash}"><strong>Riprendi${classe ? ' · ' + (g.length===1 ? c.nome : g) : g.length===2 ? ' · ' + g : ''}</strong> <b>${esc(l.titolo)}</b> <span>Slide ${m[1]} di ${totale}</span><progress aria-label="Punto raggiunto" max="${totale}" value="${m[1]}"></progress> →</a>`;
 }
 /* Slide rinumerate (dati/lezioni.js): applica a un segnalibro le tabelle che non ha ancora applicato. */
 function rinumera(pos) {
@@ -192,6 +192,7 @@ if (B.dataset.page === 'home') {
     e.preventDefault(); apri(a);
   });
   // Strumenti: un solo tasto nell'intestazione, il pannello si apre sotto
+  document.querySelector('.azioni').before(barra);   // «Riprendi» sta nell'intestazione, senza una riga propria
   const tasto = document.getElementById('strumentiTasto');
   strumenti.id = 'strumenti'; strumenti.hidden = true;
   document.querySelector('header.top').append(strumenti);

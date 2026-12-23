@@ -8,6 +8,13 @@ Pubblicati: home «Volti nel tempo», «Prova tu» fra i comandi a destra, impag
 
 ## Cronologia
 
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: volti più grandi, fasce sottili (solo in locale)
+
+- **Obiettivo:** richiesta del docente: immagini tutte più grandi, fasce sopra e sotto più sottili ed essenziali.
+- **Risultato:** a 1366 × 768 i volti occupano 690 px su 768 (prima 547). «Riprendi» sta nella testata; la riga delle classi ha solo nome e freccia; «Crediti e fonti» in fondo alla stessa riga (sotto 1100 px resta in «Strumenti»). File: `index.html`, `editoriale.css`, `sito.js`, `sito.css`.
+- **Prove:** 13 verifiche `.mjs` OK; home a 8 formati, chiaro e scuro, senza scorrimento sulla LIM, 0 errori JavaScript. Non provati: pannello reale, Chrome 108/109.
+- **Stato:** non pubblicato, si attende la conferma del docente.
+
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home «Volti nel tempo», «Prova tu» a destra, impaginazione
 
 - **Obiettivo:** pubblicare la home con i 13 volti scelta dal docente; riordinare le slide con piccole correzioni, senza cambiare stile; spostare «Prova tu» fra i comandi a destra.
