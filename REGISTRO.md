@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-23 dicembre 2026 · Netlify (push su GitHub, commit `8d32130`) · deploy `6b2c174c329826e12853ccef` · [Sito pubblico](https://lezioniarte.netlify.app)
+23 dicembre 2026 · Netlify (push su GitHub, commit `2e3086b`) · deploy `6b2c214954cb38660d60e986` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home con foto fino in fondo, nomi bianchi su ombra sfumata alla base, fasce sopra e sotto uguali. Controllato online: 5 file uguali al repository; 7 formati orizzontali senza scorrimento, tocco su LIM e telefono, tastiera, 0 errori JavaScript.
+Pubblicata: home a sedici fasce per periodo. Controllato online: 5 file uguali al repository; 16 fasce a 6 formati senza titoli tagliati, nessuno scorrimento nei 4 formati orizzontali, 6 fasce aperte al tocco sulla slide giusta, 0 errori JavaScript.
 
 ## Cronologia
 
