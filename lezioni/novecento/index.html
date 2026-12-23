@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{var t=localStorage.getItem("lez-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Il Novecento · Lezioni di arte</title>
+<title>Avanguardie · Lezioni di arte</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -277,7 +277,7 @@ body.dk #lib{color:#e8dccb}body.dk #lib button{background:rgba(0,0,0,.4);color:#
 <body>
 <a class='homel' aria-label='Torna alla classe terza' href='/terza/'>← <span>Terza</span></a>
 <div class="prog" id="prog"></div>
-<button class="bar top" id="prev" aria-label="Indietro"><span class="brand">Il Novecento</span><span class="lab"><svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Indietro <small>(tocca in alto)</small></span></button>
+<button class="bar top" id="prev" aria-label="Indietro"><span class="brand">Avanguardie</span><span class="lab"><svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Indietro <small>(tocca in alto)</small></span></button>
 <div id="lib" aria-label="Pagina del libro"></div>
 <div class="right"><span id="cnt"></span><button class="idxb" id="idxb">Indice</button></div>
 <main id="deck"></main>
@@ -291,13 +291,14 @@ body.dk #lib{color:#e8dccb}body.dk #lib button{background:rgba(0,0,0,.4);color:#
  <aside class="zinf"><h3 id="zcap"></h3><p id="ztxt"></p><ol class="zl" id="zl"></ol><p class="zhint">Tocca l’immagine per ingrandire un dettaglio, tocca di nuovo per tornare.</p></aside>
 </div>
 <div id="idx" hidden><div id="idxin"></div></div>
-<script src="immagini.js?v=f4ccd6b8"></script>
-<script src="ratios.js?v=e8ebde2a"></script>
+<script>/* collegamenti salvati prima della divisione della lezione */{const n=+(/^#slide-(\d+)$/.exec(location.hash)||[])[1];if(n>126)location.replace("/lezioni/dopoguerra/"+location.search+"#slide-"+Math.min(72,n-124));else if(n>124)location.replace("#slide-"+(n-7))}</script>
+<script src="immagini.js?v=b917dbe1"></script>
+<script src="ratios.js?v=f588a88b"></script>
 <script src="../comune/geo.js?v=8887b359"></script>
 <script src="../preistoria/worldmap.js?v=f7f26837"></script>
-<script src="data.js?v=991435ef"></script>
+<script src="data.js?v=61e52353"></script>
 <script src="../preistoria/widgets.js?v=56941aeb"></script>
-<script src="widgets-lezione.js?v=dda1aca0"></script>
+<script src="widgets-lezione.js?v=bf856fcc"></script>
 <script src="../preistoria/app.js?v=6786e1d3"></script>
 <script src="/lezioni/comune/schermo.js?v=7d29d51e"></script>
 <script src="/lezioni/comune/lim.js?v=46c7c830"></script>

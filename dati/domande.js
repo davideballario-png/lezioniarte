@@ -70,13 +70,13 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi-e-romani", n: 77, frase: "Augusto è giovane e ideale; Caracalla aggressivo e realistico; Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
       {lez: "arte-paleocristiana", n: 55, frase: "un mosaico lo mostra con la corona di perle e l’aureola"},
       {lez: "barocco", n: 10, frase: "Fuori è sobrio e ordinato; dentro è pieno di ori, specchi e lampadari."},
-      {lez: "novecento", n: 142, frase: "Il denaro diventa un'icona, un oggetto da guardare."},
-      {lez: "novecento", n: 148, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
+      {lez: "dopoguerra", n: 18, frase: "Il denaro diventa un'icona, un oggetto da guardare."},
+      {lez: "dopoguerra", n: 24, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
     ],
     confronti: [
       {a: {lez: "sumeri", n: 45, j: 0}, b: {lez: "etruschi-e-romani", n: 75, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
       {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "etruschi-e-romani", n: 77, j: 2}, guida: "Augusto e Costantino: quale volto sembra una persona, quale un simbolo?"},
-      {a: {lez: "arte-paleocristiana", n: 55, j: 0}, b: {lez: "novecento", n: 148, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
+      {a: {lez: "arte-paleocristiana", n: 55, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
     ],
     laboratori: [
       {id: "studio-egitto", verifica: "Il canone egizio vale per tutte le figure, non solo per i faraoni: usarlo per osservare come si rappresenta chi comanda."},
@@ -103,13 +103,13 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-paleocristiana", n: 20, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 59, j: 2, frase: "Lo scheletro sul sarcofago, particolare."},
       {lez: "ottocento", n: 15, frase: "Courbet dipinge il funerale di una persona del suo paese, Ornans."},
-      {lez: "novecento", n: 82, frase: "Picasso ritrae ancora l'amico morto, con colori più freddi."},
-      {lez: "novecento", n: 162, frase: "Col tempo uno dei due rimarrà indietro."}
+      {lez: "novecento", n: 75, frase: "Picasso ritrae ancora l'amico morto, con colori più freddi."},
+      {lez: "dopoguerra", n: 38, frase: "Col tempo uno dei due rimarrà indietro."}
     ],
     confronti: [
       {a: {lez: "egitto", n: 70, j: 1}, b: {lez: "etruschi-e-romani", n: 69, j: 0}, guida: "Una maschera d’oro e un volto dipinto, lontani più di mille anni: quale sembra più vicino a una persona vera?"},
       {a: {lez: "etruschi", n: 25, j: 0}, b: {lez: "etruschi-e-romani", n: 44, j: 0}, guida: "Un volto semplificato e un volto pieno di rughe: che cosa vuole conservare ciascuno?"},
-      {a: {lez: "ottocento", n: 15, j: 0}, b: {lez: "novecento", n: 162, j: 0}, guida: "Una folla dipinta e due orologi: in quale opera si vede la persona che manca?"}
+      {a: {lez: "ottocento", n: 15, j: 0}, b: {lez: "dopoguerra", n: 38, j: 0}, guida: "Una folla dipinta e due orologi: in quale opera si vede la persona che manca?"}
     ],
     laboratori: [
       {id: "studio-etruschi", verifica: "La scena di banchetto richiama il Sarcofago degli Sposi e le pitture delle tombe: verificare che la consegna sia adatta al percorso."},
@@ -123,12 +123,12 @@ window.GRANDI_DOMANDE = [
     ]
   },
   {id: "ricordati", domanda: "Perché vogliamo essere ricordati?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["preistoria", "egitto", "quattrocento", "cinquecento"]},
-  {id: "bello", domanda: "Chi decide che cosa è bello?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["preistoria", "arte-greca", "quattrocento", "barocco", "ottocento", "novecento"]},
+  {id: "bello", domanda: "Chi decide che cosa è bello?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["preistoria", "arte-greca", "quattrocento", "barocco", "neoclassicismo", "ottocento", "postimpressionismo", "novecento", "dopoguerra"]},
   {id: "paura", domanda: "Perché abbiamo paura della morte?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["egitto", "etruschi", "gotico", "quattrocento"]},
-  {id: "distruggere", domanda: "Perché distruggiamo le immagini?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["cinquecento", "barocco", "novecento"]},
-  {id: "vedere", domanda: "Possiamo fidarci di ciò che vediamo?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["quattrocento", "cinquecento", "barocco", "ottocento"]},
-  {id: "prezioso", domanda: "Che cosa rende prezioso un oggetto?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["preistoria", "egitto", "gotico", "novecento"]},
-  {id: "mondi", domanda: "Perché inventiamo mondi?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["sumeri", "cinquecento", "novecento"]},
-  {id: "invisibile", domanda: "Come si rappresenta l'invisibile?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["arte-paleocristiana", "gotico", "barocco", "novecento"]},
-  {id: "resta", domanda: "Che cosa resta di noi?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["preistoria", "sumeri", "etruschi-e-romani", "novecento"]}
+  {id: "distruggere", domanda: "Perché distruggiamo le immagini?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["cinquecento", "barocco", "novecento", "dopoguerra"]},
+  {id: "vedere", domanda: "Possiamo fidarci di ciò che vediamo?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["quattrocento", "cinquecento", "barocco", "neoclassicismo", "ottocento", "postimpressionismo"]},
+  {id: "prezioso", domanda: "Che cosa rende prezioso un oggetto?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["preistoria", "egitto", "gotico", "novecento", "dopoguerra"]},
+  {id: "mondi", domanda: "Perché inventiamo mondi?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["sumeri", "cinquecento", "novecento", "dopoguerra"]},
+  {id: "invisibile", domanda: "Come si rappresenta l'invisibile?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["arte-paleocristiana", "gotico", "barocco", "novecento", "dopoguerra"]},
+  {id: "resta", domanda: "Che cosa resta di noi?", stato: "in-preparazione", tappe: [], confronti: [], laboratori: [], spunti: [], lezioni: ["preistoria", "sumeri", "etruschi-e-romani", "novecento", "dopoguerra"]}
 ];

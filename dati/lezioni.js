@@ -139,26 +139,59 @@ window.LEZIONI = [
     info: ["91 slide"],
   },
   {
+    id: "neoclassicismo", classe: "terza",
+    titolo: "Neoclassicismo e Romanticismo",
+    sottotitolo: "Da Canova a Hayez",
+    domanda: "Meglio la bellezza calma o il sentimento?",
+    testo: "La calma delle statue antiche e la forza delle emozioni: David, Canova, Friedrich, Turner, Delacroix e Hayez.",
+    linea: [2, 0.22],
+    cartella: "lezioni/neoclassicismo/",
+    copertina: "lezioni/neoclassicismo/img/r024_210156.webp",
+    info: ["42 slide"],
+  },
+  {
     id: "ottocento", classe: "terza",
-    titolo: "L’arte dell’Ottocento",
-    sottotitolo: "Realismo, Impressionismo, Postimpressionismo",
+    titolo: "Realismo e Impressionismo",
+    sottotitolo: "Da Courbet a Rodin",
     domanda: "Di che colore è un’ombra al sole?",
-    testo: "Un secolo in cui i pittori escono dagli studi e dipingono la vita vera, la luce e le emozioni.",
-    linea: [2, 0.4],
+    testo: "I realisti dipingono la vita vera, gli impressionisti la luce di un momento.",
+    linea: [2, 0.42],
     cartella: "lezioni/ottocento/",
     copertina: "lezioni/ottocento/img/o103_0c9461.webp",
-    info: ["111 slide"],
+    info: ["64 slide"],
+  },
+  {
+    id: "postimpressionismo", classe: "terza",
+    titolo: "Postimpressionismo e Decadentismo",
+    sottotitolo: "Da Cézanne a Redon",
+    domanda: "Perché il cielo di Van Gogh sembra muoversi?",
+    testo: "Alla fine dell’Ottocento la luce non basta più: gli artisti dipingono emozioni, simboli e sogni.",
+    linea: [2, 0.6],
+    cartella: "lezioni/postimpressionismo/",
+    copertina: "lezioni/postimpressionismo/img/o036_78b3d5.webp",
+    info: ["63 slide"],
   },
   {
     id: "novecento", classe: "terza",
-    titolo: "Il Novecento",
-    sottotitolo: "Le avanguardie e l’arte di oggi",
+    titolo: "Avanguardie",
+    sottotitolo: "Espressionismo, Astrattismo, Cubismo, Futurismo, Dada",
     domanda: "Si può dipingere un suono?",
-    testo: "Un secolo di rivoluzioni nell’arte: dai sogni dei simbolisti alle installazioni di oggi.",
-    linea: [2, 0.75],
+    testo: "All’inizio del Novecento gli artisti cambiano tutto: i colori, le forme, il movimento e perfino l’idea di opera d’arte.",
+    linea: [2, 0.78],
     cartella: "lezioni/novecento/",
     copertina: "lezioni/novecento/img/n049_e16f7d.webp",
-    info: ["196 slide", "Video"],
+    info: ["124 slide"],
+  },
+  {
+    id: "dopoguerra", classe: "terza",
+    titolo: "Dopoguerra e oggi",
+    sottotitolo: "Da Pollock a Eliasson",
+    domanda: "Una banana attaccata al muro può essere arte?",
+    testo: "L’arte esce dal quadro e diventa gesto, oggetto, spazio da vivere.",
+    linea: [2, 1],
+    cartella: "lezioni/dopoguerra/",
+    copertina: "lezioni/dopoguerra/img/n138_845c5e.webp",
+    info: ["72 slide", "Video"],
   },
   {
     id: "arte-paleocristiana", classe: "prima", anche: { seconda: "ripasso" },
@@ -183,7 +216,11 @@ window.INDIRIZZO_SLIDE = (l, n) => "/" + l.cartella + (l.indirizzo || "#slide-")
    che ripresa.js scrive in «r» nei nuovi salvataggi.
    Arte paleocristiana, 21/12/2026: 1) «Pani e pesci» dalla 47 alla 21;
    2) nuova slide 22 «L’antica basilica di San Pietro»; Bisanzio e Santa Sofia (61-92) dopo Galla Placidia (49-80). */
-window.RINUMERATE = { "arte-paleocristiana": [
+/* 23/12/2026: Ottocento e Novecento divise in quattro lezioni. "lezione/numero" = la slide è passata a un'altra lezione. */
+window.RINUMERATE = {
+  "ottocento": [ {}, { 107: 60, 108: 61, 109: 62, 110: 63, 111: 64, 106: "postimpressionismo/5", 60: "postimpressionismo/6", 61: "postimpressionismo/7", 62: "postimpressionismo/8", 63: "postimpressionismo/9", 64: "postimpressionismo/10", 65: "postimpressionismo/11", 66: "postimpressionismo/12", 67: "postimpressionismo/13", 68: "postimpressionismo/14", 69: "postimpressionismo/15", 70: "postimpressionismo/16", 71: "postimpressionismo/17", 72: "postimpressionismo/18", 73: "postimpressionismo/19", 74: "postimpressionismo/20", 75: "postimpressionismo/21", 76: "postimpressionismo/22", 77: "postimpressionismo/23", 78: "postimpressionismo/24", 79: "postimpressionismo/25", 80: "postimpressionismo/26", 81: "postimpressionismo/27", 82: "postimpressionismo/28", 83: "postimpressionismo/29", 84: "postimpressionismo/30", 85: "postimpressionismo/31", 86: "postimpressionismo/32", 87: "postimpressionismo/33", 88: "postimpressionismo/34", 89: "postimpressionismo/35", 90: "postimpressionismo/36", 91: "postimpressionismo/37", 92: "postimpressionismo/38", 93: "postimpressionismo/39", 94: "postimpressionismo/40", 95: "postimpressionismo/41", 96: "postimpressionismo/42", 97: "postimpressionismo/43", 98: "postimpressionismo/44", 99: "postimpressionismo/45", 100: "postimpressionismo/46", 101: "postimpressionismo/47", 102: "postimpressionismo/48", 103: "postimpressionismo/49", 104: "postimpressionismo/50", 105: "postimpressionismo/51" } ],
+  "novecento": [ {}, { 3: "postimpressionismo/52", 4: "postimpressionismo/53", 5: "postimpressionismo/54", 6: "postimpressionismo/55", 7: "postimpressionismo/56", 8: "postimpressionismo/57", 9: "postimpressionismo/58", 10: 3, 11: 4, 12: 5, 13: 6, 14: 7, 15: 8, 16: 9, 17: 10, 18: 11, 19: 12, 20: 13, 21: 14, 22: 15, 23: 16, 24: 17, 25: 18, 26: 19, 27: 20, 28: 21, 29: 22, 30: 23, 31: 24, 32: 25, 33: 26, 34: 27, 35: 28, 36: 29, 37: 30, 38: 31, 39: 32, 40: 33, 41: 34, 42: 35, 43: 36, 44: 37, 45: 38, 46: 39, 47: 40, 48: 41, 49: 42, 50: 43, 51: 44, 52: 45, 53: 46, 54: 47, 55: 48, 56: 49, 57: 50, 58: 51, 59: 52, 60: 53, 61: 54, 62: 55, 63: 56, 64: 57, 65: 58, 66: 59, 67: 60, 68: 61, 69: 62, 70: 63, 71: 64, 72: 65, 73: 66, 74: 67, 75: 68, 76: 69, 77: 70, 78: 71, 79: 72, 80: 73, 81: 74, 82: 75, 83: 76, 84: 77, 85: 78, 86: 79, 87: 80, 88: 81, 89: 82, 90: 83, 91: 84, 92: 85, 93: 86, 94: 87, 95: 88, 96: 89, 97: 90, 98: 91, 99: 92, 100: 93, 101: 94, 102: 95, 103: 96, 104: 97, 105: 98, 106: 99, 107: 100, 108: 101, 109: 102, 110: 103, 111: 104, 112: 105, 113: 106, 114: 107, 115: 108, 116: 109, 117: 110, 118: 111, 119: 112, 120: 113, 121: 114, 122: 115, 123: 116, 124: 117, 125: 118, 126: 119, 192: 120, 193: 121, 194: 122, 195: 123, 196: 124, 127: "dopoguerra/3", 128: "dopoguerra/4", 129: "dopoguerra/5", 130: "dopoguerra/6", 131: "dopoguerra/7", 132: "dopoguerra/8", 133: "dopoguerra/9", 134: "dopoguerra/10", 135: "dopoguerra/11", 136: "dopoguerra/12", 137: "dopoguerra/13", 138: "dopoguerra/14", 139: "dopoguerra/15", 140: "dopoguerra/16", 141: "dopoguerra/17", 142: "dopoguerra/18", 143: "dopoguerra/19", 144: "dopoguerra/20", 145: "dopoguerra/21", 146: "dopoguerra/22", 147: "dopoguerra/23", 148: "dopoguerra/24", 149: "dopoguerra/25", 150: "dopoguerra/26", 151: "dopoguerra/27", 152: "dopoguerra/28", 153: "dopoguerra/29", 154: "dopoguerra/30", 155: "dopoguerra/31", 156: "dopoguerra/32", 157: "dopoguerra/33", 158: "dopoguerra/34", 159: "dopoguerra/35", 160: "dopoguerra/36", 161: "dopoguerra/37", 162: "dopoguerra/38", 163: "dopoguerra/39", 164: "dopoguerra/40", 165: "dopoguerra/41", 166: "dopoguerra/42", 167: "dopoguerra/43", 168: "dopoguerra/44", 169: "dopoguerra/45", 170: "dopoguerra/46", 171: "dopoguerra/47", 172: "dopoguerra/48", 173: "dopoguerra/49", 174: "dopoguerra/50", 175: "dopoguerra/51", 176: "dopoguerra/52", 177: "dopoguerra/53", 178: "dopoguerra/54", 179: "dopoguerra/55", 180: "dopoguerra/56", 181: "dopoguerra/57", 182: "dopoguerra/58", 183: "dopoguerra/59", 184: "dopoguerra/60", 185: "dopoguerra/61", 186: "dopoguerra/62", 187: "dopoguerra/63", 188: "dopoguerra/64", 189: "dopoguerra/65", 190: "dopoguerra/66", 191: "dopoguerra/67" } ],
+  "arte-paleocristiana": [
   { 21: 22, 22: 23, 23: 24, 24: 25, 25: 26, 26: 27, 27: 28, 28: 29, 29: 30, 30: 31, 31: 32, 32: 33, 33: 34, 34: 35, 35: 36, 36: 37, 37: 38, 38: 39, 39: 40, 40: 41, 41: 42, 42: 43, 43: 44, 44: 45, 45: 46, 46: 47, 47: 21 },
   { 22: 24, 23: 25, 24: 26, 25: 27, 26: 28, 27: 29, 28: 30, 29: 31, 30: 32, 31: 33, 32: 34, 33: 35, 34: 36, 35: 37, 36: 38, 37: 39, 38: 40, 39: 41, 40: 42, 41: 43, 42: 44, 43: 45, 44: 46, 45: 47, 46: 48, 47: 49, 48: 83, 49: 84, 50: 85, 51: 86, 52: 87, 53: 88, 54: 89, 55: 90, 56: 91, 57: 92, 58: 93, 59: 94, 60: 95, 61: 50, 62: 51, 63: 52, 64: 53, 65: 54, 66: 55, 67: 56, 68: 57, 69: 58, 70: 59, 71: 61, 72: 62, 73: 63, 74: 64, 75: 65, 76: 66, 77: 67, 78: 68, 79: 69, 80: 70, 81: 71, 82: 72, 83: 73, 84: 74, 85: 75, 86: 76, 87: 77, 88: 78, 89: 79, 90: 80, 91: 81, 92: 82, 93: 96, 94: 97, 95: 98, 96: 99, 97: 100, 98: 101, 99: 102, 100: 103, 101: 104, 102: 105, 103: 106, 104: 107, 105: 108 }
 ] };

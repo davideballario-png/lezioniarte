@@ -115,38 +115,6 @@ W.mappa=(f,m)=>{
   let started=false;
   return{enter(){setView(curV);started=true},resize(){if(started){const c=[vb[0]+vb[2]/2,vb[1]+vb[3]/2];const w=vb[2];fit([c[0]-w/2,c[1]-vb[3]/2,w,vb[3]])}}};
 };
-W.amuleti=(f)=>{
-  const A=AMULETI;const ci=2;
-  f.innerHTML=`<div class="amw" data-noswipe><div class="hint2">Tocca un oggetto per scoprire che cosa simboleggia.</div><div class="amz"><img alt=""><div><h4></h4><p></p></div></div></div>`;
-  const box=$(".amw",f),z=$(".amz",f);
-  const bs=A.map((a,k)=>{const b=el("button","am");b.setAttribute("aria-label","Oggetto "+(k+1));b.appendChild(img(a.f));b.addEventListener("click",()=>{$("img",z).src=IMGS[a.f];$("h4",z).textContent=a.n;$("p",z).textContent=a.t;z.classList.add("on")});box.appendChild(b);return b});
-  z.addEventListener("click",()=>z.classList.remove("on"));
-  function lay(){
-    const Wd=box.clientWidth,H=box.clientHeight-30;if(!Wd)return;const pad=14;
-    const others=A.map((a,k)=>k).filter(k=>k!==ci);
-    const place=u=>{const R0=[];const sz=k=>{const r=R[A[k].f]||1;const hh=u*A[k].s*(k===ci?1.7:1);return[hh*Math.sqrt(r),hh/Math.sqrt(r)]};
-      const[cw,chh]=sz(ci);R0[ci]={x:Wd/2-cw/2,y:H/2-chh/2,w:cw,h:chh};
-      others.forEach((k,j)=>{const[w,h]=sz(k);const th=-Math.PI/2+j*2*Math.PI/others.length+Math.PI/others.length;const ax=Wd/2-w/2-pad,ay=H/2-h/2-pad;if(ax<0||ay<0){R0[k]=null;return}R0[k]={x:Wd/2+ax*Math.cos(th)-w/2,y:H/2+ay*Math.sin(th)-h/2,w,h}});
-      return R0};
-    const ok=R0=>{if(R0.some(r=>!r))return false;for(let i=0;i<R0.length;i++)for(let j=i+1;j<R0.length;j++){const a=R0[i],b=R0[j];if(a.x<b.x+b.w+pad&&b.x<a.x+a.w+pad&&a.y<b.y+b.h+pad&&b.y<a.y+a.h+pad)return false}return true};
-    let lo=10,hi=Math.min(Wd,H);for(let i=0;i<26;i++){const mid=(lo+hi)/2;if(ok(place(mid)))lo=mid;else hi=mid}
-    const R0=place(lo);bs.forEach((b,k)=>{const r=R0[k];if(!r)return;Object.assign(b.style,{left:r.x+"px",top:r.y+"px",width:r.w+"px",height:r.h+"px"})});
-  }
-  return{enter:lay,resize:lay};
-};
-W.poesia=(f)=>{
-  const P=POESIA;
-  f.innerHTML=`<div class="pow"><div class="ph"></div><div class="pt"><div class="maph"><button class="wbtn on" data-m="2">Francese e italiano</button><button class="wbtn" data-m="fr">Solo francese</button><button class="wbtn" data-m="it">Solo italiano</button></div><div class="cols"></div></div></div>`;
-  const ph=$(".ph",f);const im=img(P.img);im.addEventListener("click",()=>openZoom({f:P.img,c:P.cap}));ph.appendChild(im);ph.appendChild(el("small",null,capHTML(P.cap)));
-  const cols=$(".cols",f);
-  function draw(mode){cols.className="cols"+(mode==="2"?"":" one");cols.innerHTML="";
-    if(mode==="2"){cols.appendChild(el("div","hd","Charles Baudelaire, 1857"));cols.appendChild(el("div","hd","Traduzione italiana"))}else cols.appendChild(el("div","hd",mode==="fr"?"Charles Baudelaire, 1857":"Traduzione italiana"));
-    P.fr.forEach((v,i)=>{if(mode!=="it")cols.appendChild(el("div","v vfr",esc(v)||"&nbsp;"));if(mode!=="fr")cols.appendChild(el("div","v vit",esc(P.it[i])||"&nbsp;"))});
-    $$("[data-m]",f).forEach(b=>b.classList.toggle("on",b.dataset.m===mode))}
-  $$("[data-m]",f).forEach(b=>b.addEventListener("click",()=>draw(b.dataset.m)));
-  draw(innerWidth<600?"it":"2");
-  return{};
-};
 W.simili=(f)=>{
   const D=SIMILI;const items=[];D.sim.forEach((t,i)=>{items.push([0,t]);if(D.dif[i])items.push([1,D.dif[i]])});
   f.innerHTML=`<div class="siw"><div class="si"></div><div class="sl"><div class="ctr"><button class="wbtn on" data-a="next">Mostra la prossima →</button><button class="wbtn" data-a="all">Mostra tutto</button><button class="wbtn" data-a="reset">Ricomincia</button></div><div class="cols"><div><h4>Simili</h4><ul></ul></div><div><h4>Diversi</h4><ul></ul></div></div></div></div>`;
@@ -169,27 +137,6 @@ W.mondrian=(f)=>{
   set(0);
   return{leave:stop};
 };
-W.pop=(f,m)=>{
-  const PAL=[["#f7d000","#ff5fa2","#1b1b1b"],["#3fd0e0","#f6a6c8","#1e1e5a"],["#ff7a00","#8be36a","#2a1608"],["#ff3b3b","#ffd6ea","#111111"],["#9b5de5","#fee440","#00121f"],["#00bbf9","#f15bb5","#1d1d1d"],["#ffffff","#bdbdbd","#000000"],["#2ec4b6","#ffbf69","#3d0c11"]];
-  f.innerHTML=`<div class="popw"><div class="grid" data-noswipe></div><div class="side" data-noswipe><div>Tocca un riquadro, poi scegli i suoi colori.</div><div class="pal"></div><div class="row"><label>Luci <input type="color" data-c="0"></label><label>Pelle <input type="color" data-c="1"></label><label>Inchiostro <input type="color" data-c="2"></label></div><label>Quanto inchiostro nero <input type="range" min="40" max="140" value="88" data-t="1"></label><label>Quanta luce <input type="range" min="120" max="230" value="185" data-t="2"></label><button class="wbtn" data-r>Colori a caso</button></div></div>`;
-  const grid=$(".grid",f),pal=$(".pal",f);let sel=0,lum=null,cw=0,chh=0;const cfg=[0,1,2,3].map(i=>PAL[i].slice());let t1=88,t2=185;
-  const cvs=[0,1,2,3].map(i=>{const c=document.createElement("canvas");c.addEventListener("click",()=>{sel=i;mark()});grid.appendChild(c);return c});
-  PAL.forEach(p=>{const b=el("button");b.style.background=`conic-gradient(${p[0]} 0 33%,${p[1]} 0 66%,${p[2]} 0)`;b.setAttribute("aria-label","Tavolozza");b.addEventListener("click",()=>{cfg[sel]=p.slice();paint(sel);mark()});pal.appendChild(b)});
-  $$("[data-c]",f).forEach(inp=>inp.addEventListener("input",()=>{cfg[sel][+inp.dataset.c]=inp.value;paint(sel)}));
-  $$("[data-t]",f).forEach(inp=>inp.addEventListener("input",()=>{if(inp.dataset.t==="1")t1=+inp.value;else t2=+inp.value;[0,1,2,3].forEach(paint)}));
-  $("[data-r]",f).addEventListener("click",()=>{[0,1,2,3].forEach(i=>{cfg[i]=PAL[Math.floor(Math.random()*PAL.length)].slice();paint(i)});mark()});
-  function mark(){cvs.forEach((c,i)=>c.classList.toggle("sel",i===sel));$$("[data-c]",f).forEach(inp=>inp.value=cfg[sel][+inp.dataset.c])}
-  const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-  function paint(i){if(!lum)return;const c=cvs[i],x=c.getContext("2d");const d=x.createImageData(cw,chh);const p=cfg[i].map(hex);for(let j=0;j<lum.length;j++){const v=lum[j];const q=v<t1?p[2]:v<t2?p[1]:p[0];d.data[j*4]=q[0];d.data[j*4+1]=q[1];d.data[j*4+2]=q[2];d.data[j*4+3]=255}x.putImageData(d,0,0)}
-  const src=new Image();src.onload=()=>{const r=src.width/src.height;cw=360;chh=Math.round(cw/r);const o=document.createElement("canvas");o.width=cw;o.height=chh;const ox=o.getContext("2d");ox.drawImage(src,0,0,cw,chh);const dd=ox.getImageData(0,0,cw,chh).data;lum=new Float32Array(cw*chh);
-    for(let j=0;j<lum.length;j++)lum[j]=.3*dd[j*4]+.59*dd[j*4+1]+.11*dd[j*4+2];
-    // leggera sfocatura per macchie più "stampate"
-    const b=new Float32Array(lum.length);for(let y=0;y<chh;y++)for(let xx=0;xx<cw;xx++){let s=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,x2=xx+dx;if(yy>=0&&yy<chh&&x2>=0&&x2<cw){s+=lum[yy*cw+x2];n++}}b[y*cw+xx]=s/n}lum=b;
-    cvs.forEach(c=>{c.width=cw;c.height=chh});[0,1,2,3].forEach(paint);mark();size()};
-  src.src=IMGS[m.f];
-  function size(){if(!cw)return;const gw=grid.clientWidth,gh=grid.clientHeight;const r=cw/chh;let w=(gw-6)/2,h=w/r;if(h>(gh-6)/2){h=(gh-6)/2;w=h*r}grid.style.gridTemplateColumns=`${w}px ${w}px`;grid.style.gridTemplateRows=`${h}px ${h}px`}
-  return{resize:size,enter:size};
-};
 W.glossario=(f)=>{
   const g=el("div","glw");f.appendChild(g);
   GLOS.forEach(x=>{const b=el("button","flip");b.innerHTML=`<div class="in"><div class="fa"><img alt=""><b>${esc(x.t)}</b></div><div class="fb"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`;const im=$("img",b);im.src=IMGS[x.f]||"";b.addEventListener("click",()=>b.classList.toggle("on"));g.appendChild(b)});
@@ -211,7 +158,7 @@ W.riassunto=(f)=>{
   const lay=()=>fitGrid(g,SUMMARY.length,2.3,260);
   return{enter:lay,resize:lay};
 };
-/* Mappe nello stile della Preistoria, video */
+/* Mappe nello stile della Preistoria */
 {
 const V={mondo:{id:"mondo",label:"Mondo",b:[-170,-58,190,80]},europa:{id:"europa",label:"Europa",b:[-11,35,32,62]},italia:{id:"italia",label:"Italia",b:[6,36.3,19,47.3]},spagna:{id:"spagna",label:"Spagna",b:[-10,35.5,4.5,44.2]}};
 const base=W.worldmap;
@@ -225,11 +172,6 @@ W.mappa=(f,m)=>{
   if(m.view==="spagna")views.push(V.spagna);
   views=views.concat([V.europa,V.mondo,V.italia].filter(v=>!views.includes(v)));
   return base(f,{points,views,start:views[0].id,c:m.c});
-};
-W.video=(f,m)=>{
-  f.innerHTML=`<video src="${VIDS[m.v]}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>`;
-  const v=f.firstChild;v.addEventListener("click",e=>e.stopPropagation());
-  return {leave:()=>v.pause()};
 };
 }
 

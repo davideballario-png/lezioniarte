@@ -111,7 +111,7 @@ with sync_playwright() as pw:
  t.locator('.lt-modello>.fs-x:visible').tap(timeout=30000)
  t.wait_for_function('!document.fullscreenElement && !document.querySelector(".lt-t3d")',timeout=30000)
  assert t.url==url
- for key,n in [('sumeri',2),('etruschi-e-romani',6),('novecento',35),('quattrocento',80),('arte-paleocristiana',2)]:
+ for key,n in [('sumeri',2),('etruschi-e-romani',6),('novecento',28),('quattrocento',80),('arte-paleocristiana',2)]:
   go(key,n)
   url=t.url
   t.locator('.lt-espandi:visible,.wmx:visible').first.tap()

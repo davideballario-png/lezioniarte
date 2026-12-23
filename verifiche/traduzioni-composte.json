@@ -94,10 +94,7 @@
  ],
  "ottocento": [
   "La linea va dal {} al {}: {} anni. Ogni barra grigia è la vita di un artista; ogni pallino è un'opera, colorato come il movimento dell'artista.",
-  "Accademia",
-  "Post­impressionismo",
-  "— Edvard Munch, dal suo diario",
-  "«Camminavo lungo la strada con due amici – era il tramonto –, sentii come un soffio di malinconia. Tutto d'un tratto il cielo si trasformò in rosso sangue. Mi fermai, mi appoggiai alla staccionata stanco morto – vidi le nuvole fiammanti come sangue e simili a sciabole sopra il fiordo e la città nero pesto. I miei amici continuarono – io stavo lì, tremante di angoscia – e sentii come un grido forte, infinito che attraversava la natura.»"
+  "Accademia"
  ],
  "quattrocento": [
   "PRIMO RINASCIMENTO",
@@ -108,6 +105,19 @@
   "Carta {} di {} · risposta"
  ],
  "novecento": [
+  "{} di {} · {}",
+  "Dal {} al {}. Strisce = movimenti · pallini = opere famose · fasce a righe = guerre mondiali. Trascina per scorrere, usa + e − per ingrandire."
+ ],
+ "postimpressionismo": [
+  "La linea va dal {} al {}: {} anni. Ogni barra grigia è la vita di un artista; ogni pallino è un'opera, colorato come il movimento dell'artista.",
+  "Post­impressionismo",
+  "— Edvard Munch, dal suo diario",
+  "«Camminavo lungo la strada con due amici – era il tramonto –, sentii come un soffio di malinconia. Tutto d'un tratto il cielo si trasformò in rosso sangue. Mi fermai, mi appoggiai alla staccionata stanco morto – vidi le nuvole fiammanti come sangue e simili a sciabole sopra il fiordo e la città nero pesto. I miei amici continuarono – io stavo lì, tremante di angoscia – e sentii come un grido forte, infinito che attraversava la natura.»"
+ ],
+ "neoclassicismo": [
+  "La linea va dal {} al {}: {} anni. Ogni barra grigia è la vita di un artista; ogni pallino è un'opera, colorato come il movimento dell'artista."
+ ],
+ "dopoguerra": [
   "{} di {} · {}",
   "Performance e installazioni (1970–oggi)",
   "Dal {} al {}. Strisce = movimenti · pallini = opere famose · fasce a righe = guerre mondiali. Trascina per scorrere, usa + e − per ingrandire."

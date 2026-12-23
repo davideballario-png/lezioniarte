@@ -1049,8 +1049,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 71,
+    "lezione": "postimpressionismo",
+    "slide": 17,
     "file": "img/o029_760942.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1178,7 +1178,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 70
+    "slide": 63
   },
   {
     "id": "urlo",
@@ -1197,8 +1197,8 @@
     "nota": "La slide accosta versioni diverse. La data si riferisce alla versione del 1893.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 104,
+    "lezione": "postimpressionismo",
+    "slide": 50,
     "file": "img/o080_539276.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1230,7 +1230,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 92,
+    "slide": 85,
     "file": "img/n228_34dd39.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1258,8 +1258,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 128
+    "lezione": "dopoguerra",
+    "slide": 4
   },
   {
     "id": "tutankhamon",
@@ -1299,8 +1299,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 137
+    "lezione": "dopoguerra",
+    "slide": 13
   },
   {
     "id": "guernica",
@@ -1320,7 +1320,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 107,
+    "slide": 100,
     "file": "img/n025_fed330.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1348,8 +1348,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 139,
+    "lezione": "dopoguerra",
+    "slide": 15,
     "file": "img/n065_4530c5.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1380,8 +1380,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 182,
+    "lezione": "dopoguerra",
+    "slide": 58,
     "file": "img/n128_88c959.webp",
     "immagine": 0,
     "thumb": "/atlante/miniature/murakami.webp"
@@ -1400,8 +1400,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 168,
+    "lezione": "dopoguerra",
+    "slide": 44,
     "file": "img/n103_b0739b.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1432,8 +1432,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 154,
+    "lezione": "dopoguerra",
+    "slide": 30,
     "file": "img/n082_94d60e.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1464,8 +1464,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 190,
+    "lezione": "dopoguerra",
+    "slide": 66,
     "file": "img/n138_845c5e.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1496,8 +1496,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 185,
+    "lezione": "dopoguerra",
+    "slide": 61,
     "file": "img/n131_410d76.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1528,8 +1528,8 @@
     "nota": null,
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 189,
+    "lezione": "dopoguerra",
+    "slide": 65,
     "file": "img/n137_961ddf.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1674,8 +1674,8 @@
     "nota": "Cronologia della lezione, dati biografici.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 61
+    "lezione": "postimpressionismo",
+    "slide": 7
   },
   {
     "id": "vita-monet",
@@ -1742,8 +1742,8 @@
     "nota": "Cronologia della lezione, dati biografici.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 81
+    "lezione": "postimpressionismo",
+    "slide": 27
   },
   {
     "id": "vita-vangogh",
@@ -1759,8 +1759,8 @@
     "nota": "Cronologia della lezione, dati biografici.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 65
+    "lezione": "postimpressionismo",
+    "slide": 11
   },
   {
     "id": "vita-seurat",
@@ -1776,8 +1776,8 @@
     "nota": "Cronologia della lezione, dati biografici.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 89
+    "lezione": "postimpressionismo",
+    "slide": 35
   },
   {
     "id": "vita-munch",
@@ -1793,8 +1793,8 @@
     "nota": "Cronologia della lezione, dati biografici.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 101
+    "lezione": "postimpressionismo",
+    "slide": 47
   },
   {
     "id": "vita-lautrec",
@@ -1810,8 +1810,8 @@
     "nota": "Cronologia della lezione, dati biografici.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 98
+    "lezione": "postimpressionismo",
+    "slide": 44
   },
   {
     "id": "periodo-arte-accademica-salon",
@@ -1878,8 +1878,8 @@
     "nota": "Estremi orientativi della cronologia didattica. Il movimento può interessare più aree.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "ottocento",
-    "slide": 60
+    "lezione": "postimpressionismo",
+    "slide": 6
   },
   {
     "id": "periodo-simbolismo",
@@ -1895,8 +1895,8 @@
     "nota": "Estremi orientativi della cronologia didattica. Il movimento può interessare più aree.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 2
+    "lezione": "postimpressionismo",
+    "slide": 52
   },
   {
     "id": "periodo-fauves",
@@ -1913,7 +1913,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 10
+    "slide": 3
   },
   {
     "id": "periodo-die-br-cke",
@@ -1930,7 +1930,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 10
+    "slide": 3
   },
   {
     "id": "periodo-cubismo",
@@ -1947,7 +1947,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 64
+    "slide": 57
   },
   {
     "id": "periodo-futurismo",
@@ -1964,7 +1964,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 113
+    "slide": 106
   },
   {
     "id": "periodo-astrattismo",
@@ -1981,7 +1981,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 36
+    "slide": 29
   },
   {
     "id": "periodo-dada",
@@ -1998,7 +1998,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "novecento",
-    "slide": 124
+    "slide": 117
   },
   {
     "id": "periodo-espressionismo-astratto",
@@ -2014,8 +2014,8 @@
     "nota": "Estremi orientativi della cronologia didattica. Il movimento può interessare più aree.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 127
+    "lezione": "dopoguerra",
+    "slide": 3
   },
   {
     "id": "periodo-pop-art",
@@ -2031,8 +2031,8 @@
     "nota": "Fascia indicativa centrata sugli Stati Uniti. Il movimento si sviluppa anche nel Regno Unito.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 136
+    "lezione": "dopoguerra",
+    "slide": 12
   },
   {
     "id": "periodo-arte-povera",
@@ -2048,8 +2048,8 @@
     "nota": "Estremi orientativi della cronologia didattica. Il movimento può interessare più aree.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 168
+    "lezione": "dopoguerra",
+    "slide": 44
   },
   {
     "id": "periodo-street-art",
@@ -2065,8 +2065,8 @@
     "nota": "Estremi orientativi della cronologia didattica. Il movimento può interessare più aree.",
     "fonte": null,
     "natura": "documentazione",
-    "lezione": "novecento",
-    "slide": 136
+    "lezione": "dopoguerra",
+    "slide": 12
   },
   {
     "id": "guerra-1914",
@@ -2492,5 +2492,226 @@
     "unita": "arte-greca",
     "fonte": "https://www.theacropolismuseum.gr/en/statue-kore-peplos-kore",
     "nota": "La scheda del museo distingue le tracce attuali dal colore finale dei capelli. Fotografie nella fonte."
+  },
+  {
+    "id": "orazi",
+    "titolo": "Il giuramento degli Orazi",
+    "tipo": "opera",
+    "area": 0,
+    "inizio": 1784,
+    "fine": 1784,
+    "circa": false,
+    "luogo": null,
+    "coordinate": null,
+    "autoreCultura": "Jacques-Louis David",
+    "nota": null,
+    "fonte": null,
+    "natura": "documentazione",
+    "lezione": "neoclassicismo",
+    "slide": 7,
+    "file": "img/r007_1a14af.webp",
+    "immagine": 0,
+    "tecnica": null,
+    "materiali": null,
+    "dimensioni": null,
+    "conservazione": "Museo del Louvre, Parigi",
+    "provenienza": null,
+    "fonteMuseale": null,
+    "bibliografia": null,
+    "creditiFoto": null,
+    "licenzaImmagine": null,
+    "thumb": "/atlante/miniature/orazi.webp"
+  },
+  {
+    "id": "amore-psiche",
+    "titolo": "Amore e Psiche",
+    "tipo": "opera",
+    "area": 0,
+    "inizio": 1787,
+    "fine": 1793,
+    "circa": false,
+    "luogo": "Roma, Italia",
+    "coordinate": [
+      12.49,
+      41.9
+    ],
+    "autoreCultura": "Antonio Canova",
+    "nota": null,
+    "fonte": null,
+    "natura": "documentazione",
+    "lezione": "neoclassicismo",
+    "slide": 16,
+    "file": "img/r013_15c78c.webp",
+    "immagine": 0,
+    "tecnica": null,
+    "materiali": null,
+    "dimensioni": null,
+    "conservazione": "Museo del Louvre, Parigi",
+    "provenienza": null,
+    "fonteMuseale": null,
+    "bibliografia": null,
+    "creditiFoto": null,
+    "licenzaImmagine": null,
+    "thumb": "/atlante/miniature/amore-psiche.webp"
+  },
+  {
+    "id": "viandante",
+    "titolo": "Viandante sul mare di nebbia",
+    "tipo": "opera",
+    "area": 0,
+    "inizio": 1818,
+    "fine": 1818,
+    "circa": true,
+    "luogo": "Dresda, Germania",
+    "coordinate": [
+      13.738,
+      51.05
+    ],
+    "autoreCultura": "Caspar David Friedrich",
+    "nota": null,
+    "fonte": null,
+    "natura": "documentazione",
+    "lezione": "neoclassicismo",
+    "slide": 20,
+    "file": "img/r024_210156.webp",
+    "immagine": 0,
+    "tecnica": null,
+    "materiali": null,
+    "dimensioni": null,
+    "conservazione": "Hamburger Kunsthalle, Amburgo",
+    "provenienza": null,
+    "fonteMuseale": null,
+    "bibliografia": null,
+    "creditiFoto": null,
+    "licenzaImmagine": null,
+    "thumb": "/atlante/miniature/viandante.webp"
+  },
+  {
+    "id": "annibale",
+    "titolo": "Bufera di neve: Annibale e il suo esercito attraversano le Alpi",
+    "tipo": "opera",
+    "area": 0,
+    "inizio": 1812,
+    "fine": 1812,
+    "circa": false,
+    "luogo": "Londra, Regno Unito",
+    "coordinate": [
+      -0.128,
+      51.507
+    ],
+    "autoreCultura": "William Turner",
+    "nota": null,
+    "fonte": null,
+    "natura": "documentazione",
+    "lezione": "neoclassicismo",
+    "slide": 28,
+    "file": "img/r027_d8ecf3.webp",
+    "immagine": 0,
+    "tecnica": null,
+    "materiali": null,
+    "dimensioni": null,
+    "conservazione": "Tate, Londra",
+    "provenienza": null,
+    "fonteMuseale": null,
+    "bibliografia": null,
+    "creditiFoto": null,
+    "licenzaImmagine": null,
+    "thumb": "/atlante/miniature/annibale.webp"
+  },
+  {
+    "id": "medusa",
+    "titolo": "La zattera della Medusa",
+    "tipo": "opera",
+    "area": 0,
+    "inizio": 1818,
+    "fine": 1819,
+    "circa": false,
+    "luogo": "Parigi, Francia",
+    "coordinate": [
+      2.352,
+      48.857
+    ],
+    "autoreCultura": "Théodore Géricault",
+    "nota": null,
+    "fonte": null,
+    "natura": "documentazione",
+    "lezione": "neoclassicismo",
+    "slide": 32,
+    "file": "img/r033_abc404.webp",
+    "immagine": 0,
+    "tecnica": null,
+    "materiali": null,
+    "dimensioni": null,
+    "conservazione": "Museo del Louvre, Parigi",
+    "provenienza": null,
+    "fonteMuseale": null,
+    "bibliografia": null,
+    "creditiFoto": null,
+    "licenzaImmagine": null,
+    "thumb": "/atlante/miniature/medusa.webp"
+  },
+  {
+    "id": "liberta",
+    "titolo": "La Libertà che guida il popolo",
+    "tipo": "opera",
+    "area": 0,
+    "inizio": 1830,
+    "fine": 1830,
+    "circa": false,
+    "luogo": "Parigi, Francia",
+    "coordinate": [
+      2.352,
+      48.857
+    ],
+    "autoreCultura": "Eugène Delacroix",
+    "nota": null,
+    "fonte": null,
+    "natura": "documentazione",
+    "lezione": "neoclassicismo",
+    "slide": 33,
+    "file": "img/r034_d6b81f.webp",
+    "immagine": 0,
+    "tecnica": null,
+    "materiali": null,
+    "dimensioni": null,
+    "conservazione": "Museo del Louvre, Parigi",
+    "provenienza": null,
+    "fonteMuseale": null,
+    "bibliografia": null,
+    "creditiFoto": null,
+    "licenzaImmagine": null,
+    "thumb": "/atlante/miniature/liberta.webp"
+  },
+  {
+    "id": "bacio-hayez",
+    "titolo": "Il bacio",
+    "tipo": "opera",
+    "area": 0,
+    "inizio": 1859,
+    "fine": 1859,
+    "circa": false,
+    "luogo": "Milano, Italia",
+    "coordinate": [
+      9.19,
+      45.464
+    ],
+    "autoreCultura": "Francesco Hayez",
+    "nota": null,
+    "fonte": null,
+    "natura": "documentazione",
+    "lezione": "neoclassicismo",
+    "slide": 36,
+    "file": "img/r040_36ebf5.webp",
+    "immagine": 0,
+    "tecnica": null,
+    "materiali": null,
+    "dimensioni": null,
+    "conservazione": "Pinacoteca di Brera, Milano",
+    "provenienza": null,
+    "fonteMuseale": null,
+    "bibliografia": null,
+    "creditiFoto": null,
+    "licenzaImmagine": null,
+    "thumb": "/atlante/miniature/bacio-hayez.webp"
   }
 ]

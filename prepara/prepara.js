@@ -98,13 +98,17 @@ const pronti = Promise.all([
   IND = i || {};
   (Array.isArray(c) ? c : []).forEach(o => { if (o && o.lezione && o.slide) OPERE.add(o.lezione + '/' + o.slide); });
   // Se una presentazione è stata rinumerata, la slide si ritrova dal titolo.
+  const DIVISE = {ottocento: ['postimpressionismo'], novecento: ['postimpressionismo', 'dopoguerra']};
   let cambiate = false;
   DB.lezioni.forEach(L => L.passi.forEach(s => {
     if (s.t !== 'slide' || !IND[s.lez]) return;
     const x = IND[s.lez][s.n - 1];
     if (x && (!s.h || x.h === s.h)) { if (!s.h) { s.h = x.h; cambiate = true; } return; }
-    const j = s.h ? IND[s.lez].findIndex(y => y.h === s.h) : -1;
-    if (j >= 0) { s.n = j + 1; s.u = urlSlide(s.lez, s.n); cambiate = true; }
+    // …anche se è passata a un'altra lezione (Ottocento e Novecento divise il 23/12/2026).
+    for (const l of [s.lez, ...(DIVISE[s.lez] || [])]) {
+      const j = s.h && IND[l] ? IND[l].findIndex(y => y.h === s.h) : -1;
+      if (j >= 0) { s.lez = l; s.n = j + 1; s.u = urlSlide(l, s.n); cambiate = true; break; }
+    }
   }));
   if (cambiate) salva();
 });

@@ -147,37 +147,6 @@ W.confronto=(box,m)=>{
   let t=0;
   return {enter:()=>{ if(RM.matches) return; let v=0; const t0=performance.now(); const an=n=>{const u=(n-t0)/2600; if(u>1.4){return} v=u<.5?0:u<1?(u-.5)*2*100:100; rng.value=v; upd(); t=requestAnimationFrame(an)}; setTimeout(()=>{t=requestAnimationFrame(an)},700); }, leave:()=>cancelAnimationFrame(t)};
 };
-W.puntini=(box,m)=>{
-  const c=el("div",{cls:"dots"}); box.append(c);
-  const cvw=el("div",{cls:"cv","data-noswipe":""}); const cv=el("canvas"); cvw.append(cv);
-  const rng=el("input",{type:"range",min:0,max:100,value:0,"aria-label":"Distanza dal quadro","data-noswipe":""});
-  c.append(el("div",{cls:"wtxt"},"Seurat non mescola i colori sulla tavolozza: mette puntini di colore uno accanto all'altro. È il tuo occhio, da lontano, a mescolarli."),cvw,el("div",{cls:"ctl"},el("span",{},"Da lontano"),rng,el("span",{},"Da vicino")));
-  const im=new Image(); let cells=null, CX=0, CY=0; const fx=.56, fy=.5;
-  im.onload=()=>{ CX=230; CY=Math.round(CX/(im.width/im.height)); const o=document.createElement("canvas"); o.width=CX;o.height=CY; const x=o.getContext("2d"); x.drawImage(im,0,0,CX,CY); cells=x.getImageData(0,0,CX,CY).data; draw(); };
-  im.src=img(m.f);
-  const rnd=(i)=>{let x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
-  function draw(){
-    if(!cells) return; const bw=cvw.clientWidth, bh=cvw.clientHeight; if(bw<10) return;
-    const ar=CX/CY; let w=bw, h=w/ar; if(h>bh){h=bh;w=h*ar}
-    const dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); cv.style.width=w+"px"; cv.style.height=h+"px";
-    const ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle="#f3ecdc"; ctx.fillRect(0,0,w,h);
-    const z=1+Math.pow(rng.value/100,1.6)*13; const vw=CX/z, vh=CY/z; const x0=Math.max(0,Math.min(CX-vw,CX*fx-vw/2)), y0=Math.max(0,Math.min(CY-vh,CY*fy-vh/2));
-    const s=w/vw; // px per cell
-    const r=s*.5;
-    for(let cy=Math.floor(y0);cy<Math.ceil(y0+vh);cy++) for(let cx=Math.floor(x0);cx<Math.ceil(x0+vw);cx++){
-      const i=(cy*CX+cx)*4; let R0=cells[i],G0=cells[i+1],B0=cells[i+2];
-      for(let d=0;d<3;d++){ const q=rnd(cy*1000+cx*3+d); const jx=(rnd(q*7+d)-.5)*.55, jy=(rnd(q*11+d)-.5)*.55;
-        const sat=1.35, m0=(R0+G0+B0)/3; let rr=m0+(R0-m0)*sat, gg=m0+(G0-m0)*sat, bb=m0+(B0-m0)*sat;
-        const j=(q-.5)*56; if(d===1){rr+=j;}else if(d===2){bb+=j;gg-=j*.4}else{gg+=j*.6}
-        ctx.fillStyle=`rgb(${rr|0},${gg|0},${bb|0})`;
-        ctx.beginPath(); ctx.arc((cx-x0+.5+jx*(d?1:0)+(d===1?.3:d===2?-.3:0))*s,(cy-y0+.5+jy*(d?1:0)+(d===0?-.22:.2))*s,r*(d?0.72:1),0,6.283); ctx.fill(); }
-    }
-  }
-  rng.addEventListener("input",draw);
-  return {resize:()=>draw()};
-};
-W.citazione=(box,m)=>{ const q=el("div",{cls:"quo"},el("blockquote",{},"«"+m.t+"»",el("cite",{},"— "+m.a)),el("div",{cls:"qi"},el("img",{src:img(m.f),alt:"",onclick:()=>openZoom({f:m.f,c:"Edvard Munch, L'urlo, 1893"}),style:{cursor:"zoom-in"}}))); box.append(q); };
-W.link=(box,m)=>{ box.append(el("div",{cls:"lnk"},el("b",{},m.t),el("span",{cls:"wtxt"},"Un sito esterno con tutte le versioni dell'Urlo (in inglese)."),el("a",{href:m.u,target:"_blank",rel:"noopener"},"Apri in una nuova pagina ↗"))); };
 W.glossario=(box)=>{
   const g=el("div",{cls:"gl"}); box.append(g);
   const cards=GLOSS.map(([w,f,d])=>{ const b=el("button",{cls:"flip","aria-label":w},el("div",{cls:"fi"},el("div",{cls:"fa"},el("div",{style:{backgroundImage:`url("${thumb(f)}")`}}),el("span",{},w)),el("div",{cls:"fb"},el("b",{},w),d))); b.onclick=()=>b.classList.toggle("on"); g.append(b); return b; });
@@ -205,8 +174,7 @@ W.riassunto=(box)=>{
 W.crediti=(box)=>{
   box.append(el("div",{cls:"cred"},
     el("div",{cls:"big"},"Grazie e… alla prossima!"),
-    el("p",{},"Abbiamo visto un secolo che ha cambiato il modo di guardare: dalla realtà del Realismo, alla luce degli impressionisti, alle emozioni dei postimpressionisti."),
-    el("p",{},"Dopo l'Ottocento arriveranno le avanguardie del Novecento: Espressionismo, Cubismo, Futurismo…"),
+    el("p",{},"Abbiamo visto come i pittori imparano a guardare la vita vera e la luce. Nella prossima lezione incontreremo Cézanne, Van Gogh, Gauguin e Munch."),
     el("button",{cls:"wbtn",onclick:()=>goSlide(0)},"‹ Ricomincia"),
     el("small",{},"Immagini: dalla presentazione dell'insegnante. Le opere dell'Ottocento sono di pubblico dominio; per le fotografie moderne, le mappe e le immagini di Naruto valgono i diritti dei rispettivi autori. Mappa del mondo: Natural Earth (pubblico dominio). Carattere: Jost (SIL Open Font License).")));
 };

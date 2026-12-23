@@ -37,6 +37,12 @@
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/ottocento/img/*
   Cache-Control: public, max-age=0, must-revalidate
+/lezioni/neoclassicismo/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/postimpressionismo/img/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lezioni/dopoguerra/*
+  Cache-Control: public, max-age=0, must-revalidate
 /lezioni/novecento/*
   Cache-Control: public, max-age=0, must-revalidate
 /lezioni/cinquecento/video/*

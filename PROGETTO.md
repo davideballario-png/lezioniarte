@@ -39,7 +39,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 | `dati/catalogo.json` + `catalogo.js` | Catalogo dell'Atlante: 111 schede (opere, artisti, periodi, eventi) con id permanenti e `lezione`/`slide` |
 | `dati/indice.json` | Testi, immagini e domande di tutte le slide per Studio, generati dai dati delle lezioni (`LezioniArte-indice.py` è fuori dal progetto) |
 | `dati/percorsi.json`, `dati/unita.json` | Percorsi di ripasso di Studio e unità didattiche (Preistoria, Egitto, Arte greca) |
-| `lezioni/<id>/` | Le 13 presentazioni (§ 4) |
+| `lezioni/<id>/` | Le 16 presentazioni (§ 4) |
 | `lezioni/comune/` | Lettore e comandi condivisi (§ 5) |
 | `atlante/` | Atlante del tempo (`index.html`), Mappa delle opere (`opere.html`), verifica del catalogo (`gestione.html`) |
 | `studio/` | Ricerca nelle slide, lettura, ripassi e stampa (legge `indice.json` e `percorsi.json`) |
@@ -53,7 +53,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 
 | Famiglia | Lezioni | File | Indirizzo slide |
 | --- | --- | --- | --- |
-| A · Motore della Preistoria (`S`, `CH`, `W`) | preistoria, barocco, ottocento, novecento, gotico (con `../preistoria/app.js` e `widgets.js`); quattrocento (`../preistoria/app.js` senza i widget comuni) | `data.js`, `immagini.js` (chiave → `img/…webp`, `I()`), `ratios.js` (`R`), `tr.js` (`TR[lingua][titolo]`), `domande.js`, `widgets-lezione.js` | `#slide-N` |
+| A · Motore della Preistoria (`S`, `CH`, `W`) | preistoria, barocco, neoclassicismo, ottocento, postimpressionismo, novecento, dopoguerra, gotico (con `../preistoria/app.js` e `widgets.js`); quattrocento (`../preistoria/app.js` senza i widget comuni) | `data.js`, `immagini.js` (chiave → `img/…webp`, `I()`), `ratios.js` (`R`), `tr.js` (`TR[lingua][titolo]`), `domande.js`, `widgets-lezione.js` | `#slide-N` |
 | B · Motori propri derivati | egitto, arte-greca, arte-paleocristiana (`app.js`, `widgets.js`, `viewer3d.js`), etruschi-e-romani (`tdict.js`, `worldmap.js`, `geo-hi.js`, `immagini2.js`) | `data.js`, `ratios.js`, `tr.js`, `domande.js`; paleocristiana anche `testi.js`, `en.js` e `libro/` | `#slide-N` |
 | C · Motore incorporato (`window.LESSON`) | sumeri, etruschi, cinquecento | Codice e dati dentro `index.html` (776 KB, 423 KB, 512 KB). Comandi da `comune/comandi.js` | `#N` |
 
@@ -70,7 +70,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
   - Arte greca: `vaso-francois.html`.
 - Media pesanti:
   - modelli GLB nella Preistoria (6, 20 MB) e nell'Egitto (1);
-  - video in Cinquecento (31 MB), Quattrocento e Novecento;
+  - video in Cinquecento (31 MB), Quattrocento e Dopoguerra;
   - circa 600 MB di lezioni in tutto, quasi solo WebP.
 - Traduzioni: `lingue.js`, 9 lingue; inglese e francese dove c'è `lingue/en.json` e `fr.json`. Copertura: `node verifiche/traduzioni.mjs`. Le 7 lingue originali (it, bn, ary, ar, zh, es, wo), con arabo e darija da destra a sinistra. Le lezioni non sono uniformi: «Testi in 7 lingue» compare in `info` solo dove c'è.
 
@@ -137,7 +137,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
    - testi, didascalie e domande scritti da Claude, da rivedere;
    - solo italiano;
    - `GOTICA 2025.pptx.pptx` (177 MB) è nella cartella ma ignorato da git.
-9. **`verifiche/lim.py`** contiene il numero delle lezioni scritto a mano (13).
+9. **`verifiche/lim.py`** contiene il numero delle lezioni scritto a mano (16).
 10. **Intestazione comune** (dal 21/12/2026): home, classi, Atlante, Mappa delle opere, Verifica del catalogo, Studio, Approfondimenti e 404 usano lo stesso `header.top` (stili in `sito.css`) e la stessa riga `nav.strumenti`. Il tasto tema `#thb` è gestito solo da `/tema.js`. Se si aggiunge una sezione, copiare intestazione e riga strumenti da `atlante/index.html` e caricare `compat.js` e `tema.js`; nei CSS delle sezioni non usare selettori generici `header`, `nav`, `svg`, `.logo`.
 11. **Organizzazione delle lezioni** (dal 21/12/2026): `dati/lezioni.js` è l'unica configurazione. «classe» = classe principale = tappa di «linea»; «anche» = altre classi con ruolo (ripasso/approfondimento); «indirizzo» = "#" per le presentazioni con window.LESSON; «info[0]» si corregge con `node verifiche/lezioni.mjs --aggiorna`. Dopo aver riordinato le slide di una lezione rigenerare la sua voce in `dati/indice.json` e rinumerare catalogo, percorsi e unità: `catalogo.mjs`/`lezioni.mjs`/`lim.py` segnalano le incongruenze.
 12. **Romani** (`lezioni/etruschi-e-romani/`): il file contiene 173 slide di Etruschi, Romani e Paleocristiano; `window.RANGE=[40,113]` in `immagini.js` mostra solo i Romani. Non cancellare le altre.

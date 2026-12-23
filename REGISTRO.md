@@ -8,6 +8,26 @@ Pubblicata: home a sedici fasce per periodo. Controllato online: 5 file uguali a
 
 ## Cronologia
 
+### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: sei foto nuove
+
+- **Obiettivo:** richiesta del docente: sostituire le foto di Preistoria, Mesopotamia, Egitto, Etruschi, Romani e Neoclassicismo con quelle fornite da lui.
+- **Risultato:** Dama di Brassempouy, toro androcefalo assiro, maschera di Tutankhamon, Apollo di Veio, busto di Caracalla, guerriero con elmo in marmo (opera non indicata) in `img/home/volti/` (816 × 1200); punto dell'occhio aggiornato in `FASCE` di `sito.js`.
+- **Prove:** 13 verifiche `.mjs`; home a 6 formati senza titoli tagliati; le sei fasce viste aperte e chiuse. Non provati: pannello reale, Chrome 108/109.
+- **Problemi aperti:** autore e licenza delle sei fotografie non indicati dal docente.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
+### 24 dicembre 2026 · Claude Code (Opus 5.6) · Una lezione per ogni fascia della home
+
+- **Obiettivo:** richiesta del docente: dividere le presentazioni, con slide dedicate a Neoclassicismo e Romanticismo e a ogni altra fascia.
+- **Risultato:** Ottocento e Novecento diventano cinque lezioni: Neoclassicismo e Romanticismo (42 slide, nuova, dalla presentazione del docente), Realismo e Impressionismo (64), Postimpressionismo e Decadentismo (63, con il Simbolismo che era nel Novecento), Avanguardie (124), Dopoguerra e oggi (72). Ognuna ha copertina, linea del tempo, glossario, carte di ripasso, riassunto e mappa. Ogni fascia apre la sua lezione dall'inizio. Le lezioni del sito passano da 13 a 16.
+- **Collegamenti aggiornati:** Atlante (sette opere nuove), operazioni, grandi domande, laboratori, Studio, ricerca, copie senza connessione, registro delle immagini. I vecchi segnalibri passano alla lezione giusta.
+- **Traduzioni:** testi, domande e didascalie delle cinque lezioni in tutte le otto lingue (di Claude, non riviste da madrelingua).
+- **Errore corretto:** la fascia Neoclassicismo e Romanticismo pubblicata il 23 dicembre apre per sbaglio la slide di Vitruvio (Etruschi e Romani 9).
+- **Prove:** 13 verifiche `.mjs`; le 42 slide nuove viste una per una; delle altre quattro lezioni viste le slide nuove o cambiate; tema chiaro e scuro, sole immagini, cinque lingue, home a 6 formati. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Da rivedere dal docente:** testi e domande della lezione nuova. Esclusa la diapositiva 51 dell'originale (cavaliere in armatura): opera non identificata con certezza. Il titolo di Constable «La casa di Willy Lott a Flatford» è probabile, non certo.
+- **Limite:** un vecchio indirizzo salvato a mano di una slide con numero ancora esistente (per esempio `novecento/#slide-5`) apre la slide che oggi ha quel numero.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home a sedici fasce
 
 - **Obiettivo:** richiesta del docente: sedici fasce per periodo, con i titoli indicati da lui.
