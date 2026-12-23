@@ -89,7 +89,8 @@ function aggiorna() {
   document.querySelectorAll('[data-lezione]').forEach(a => {
     const l = LZ.find(x => x.id === a.dataset.lezione);
     const base = CL[l.linea[0]];
-    a.href = studente ? '/studio/#leggi/'+l.id+'/1' : indirizzo(l, classe ? g : gruppoDi(inClass(l,base.id) ? base : CL.find(x=>x.id===l.classe)));
+    const da = CL.find(x => x.id === a.dataset.da), n = a.dataset.slide;   // fasce della home: classe e slide di partenza
+    a.href = studente ? '/studio/#leggi/'+l.id+'/'+(n || 1) : indirizzo(l, classe ? g : gruppoDi(da || (inClass(l,base.id) ? base : CL.find(x=>x.id===l.classe)))) + (n ? '#slide-'+n : '');
   });
   if(studente){
     // avanzamento dello studente, separato per sezione; mai i segnalibri del docente
@@ -166,12 +167,31 @@ addEventListener('storage', aggiorna);
    il secondo apre la lezione. Sul telefono le fasce sono riquadri e si aprono subito. */
 if (B.dataset.page === 'home') {
   const volti = document.getElementById('volti');
-  // punto della foto (% da sinistra, % dall'alto) dove cade l'occhio che resta visibile a fascia chiusa
-  const OCCHIO = {preistoria:[33,35],sumeri:[24,38],egitto:[32,36],'arte-greca':[39,28],etruschi:[31,36],'etruschi-e-romani':[64,33],'arte-paleocristiana':[47,36],gotico:[31,35],quattrocento:[40,43],cinquecento:[39,37],barocco:[46,59],ottocento:[50,39],novecento:[37,36]};
+  // Le sedici fasce: [classe, foto, lezione, slide di partenza (0 = inizio), titolo, domanda ('' = quella della lezione),
+  // punto della foto (% da sinistra, % dall'alto) dove cade l'occhio che resta visibile a fascia chiusa]
+  const FASCE = [
+    [0,'preistoria','preistoria',0,'Preistoria','',33,35],
+    [0,'sumeri','sumeri',0,'Mesopotamia','',24,38],
+    [0,'egitto','egitto',0,'Egitto','',32,36],
+    [0,'arte-greca','arte-greca',0,'Greci','',39,28],
+    [0,'etruschi','etruschi',0,'Etruschi','',31,36],
+    [0,'etruschi-e-romani','etruschi-e-romani',0,'Romani','',64,33],
+    [0,'arte-paleocristiana','arte-paleocristiana',0,'Arte paleocristiana','',47,36],
+    [1,'gotico','gotico',0,'Romanico e Gotico','',31,35],
+    [1,'quattrocento','quattrocento',0,'Primo Rinascimento','',40,43],
+    [1,'cinquecento','cinquecento',0,'Tardo Rinascimento','',39,37],
+    [2,'barocco','barocco',0,'Barocco e Settecento','',46,59],
+    [2,'neoclassicismo','etruschi-e-romani',9,'Neoclassicismo e Romanticismo','Meglio la bellezza calma o il sentimento?',61,36],
+    [2,'realismo','ottocento',11,'Realismo e Impressionismo','',50,36],
+    [2,'ottocento','ottocento',60,'Postimpressionismo e Decadentismo','Perché il cielo di Van Gogh sembra muoversi?',50,39],
+    [2,'novecento','novecento',10,'Avanguardie','',37,36],
+    [2,'dopoguerra','novecento',127,'Dopoguerra e oggi','Una banana attaccata al muro può essere arte?',50,36]
+  ];
   volti.innerHTML = CL.map((c, t) => {
-    const ls = LZ.filter(l => l.linea && l.linea[0] === t).sort((a,b) => a.linea[1]-b.linea[1]);
-    return `<section class="vg" data-classe="${c.id}" style="--n:${ls.length}"><div class="vs">${ls.map(l =>
-      `<a class="volto" data-lezione="${l.id}" style="--x:${(OCCHIO[l.id] || [50,38])[0]}%;--y:${(OCCHIO[l.id] || [50,38])[1]}%" href="${esc(l.cartella)}index.html"><span class="vf"><img src="img/home/volti/${l.id}.webp?v=3" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(l.titolo.replace(/^L’arte dell’/, ''))}</b><span class="vd"><span>${esc(l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`).join('')}</div>
+    const fs = FASCE.filter(f => f[0] === t);
+    return `<section class="vg" data-classe="${c.id}" style="--n:${fs.length}"><div class="vs">${fs.map(([, foto, id, slide, titolo, domanda, x, y]) => {
+      const l = LZ.find(k => k.id === id);
+      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf"><img src="img/home/volti/${foto}.webp?v=3" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
       <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
   }).join('');
   const fasce = [...volti.querySelectorAll('.volto')];

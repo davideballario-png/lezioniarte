@@ -22,7 +22,7 @@ body .cl .tx{background:linear-gradient(transparent,#100d0be8)}
 body .cl .go{color:white}
 @media(max-width:520px){body .cl .tx{padding-right:58px}}
 
-/* Home «Volti nel tempo»: tredici fasce della stessa altezza, una aperta. Nessuno scorrimento sulla LIM. */
+/* Home «Volti nel tempo»: sedici fasce della stessa altezza, una aperta. Nessuno scorrimento sulla LIM. */
 .home{--fascia:clamp(46px,5.4vh,60px)}
 .home body{height:100vh;height:100dvh;display:flex;flex-direction:column;margin:0}
 .home .top{position:relative;z-index:9;border:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -63,9 +63,11 @@ body .cl .go{color:white}
 @media(min-width:741px) and (orientation:landscape){.volto.aperta[data-lezione=barocco] .vf img{transform:translate(-50%,-11%)}}
 .vt{position:absolute;left:0;right:0;bottom:0;max-height:100%;box-sizing:border-box;padding:0 0 clamp(10px,2vh,22px);display:flex;justify-content:center}
 .vt b{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:500 clamp(13px,min(1.7vw,3.05vh),34px)/1.1 var(--fut)}
+.vt b span{display:block}
 .vd{display:none}
 .volto.aperta .vt{display:block;padding:clamp(8px,1.5vh,18px) 6% clamp(8px,1.6vh,20px) clamp(12px,1.1vw,22px);animation:volto .4s .08s backwards}
-.volto.aperta .vt b{writing-mode:horizontal-tb;transform:none;font:500 clamp(20px,min(2.55vw,5vh),52px)/1.05 var(--serif);letter-spacing:-.025em}
+.volto.aperta .vt b{writing-mode:horizontal-tb;transform:none;white-space:normal;font:500 clamp(20px,min(2.55vw,5vh),52px)/1.05 var(--serif);letter-spacing:-.025em}
+.volto.aperta.lungo .vt b{font-size:clamp(14px,min(1.8vw,4.2vh),38px)}
 .volto.aperta .vd{display:block;margin-top:.3em;font:400 clamp(14px,min(1.35vw,2.5vh),28px)/1.25 var(--fut)}
 .vd span{display:block;text-wrap:pretty}
 .vd i{display:block;margin-top:.25em;font-style:normal;font-weight:500;color:#ffc3a3}
@@ -102,7 +104,8 @@ body .cl .go{color:white}
  .vt b{writing-mode:horizontal-tb;transform:none;font:500 clamp(17px,2.5vw,26px)/1.15 var(--fut)}
  .volto.aperta{height:clamp(380px,56vh,780px)}
  .volto.aperta .vt{padding:10px 12px 14px}
- .volto.aperta .vt b{font-size:clamp(28px,4.4vw,46px)}
+ .volto.aperta .vt b,.volto.aperta.lungo .vt b{font-size:clamp(26px,4.4vw,46px)}
+ .vt b span{display:inline}
  .volto.aperta .vd{font-size:clamp(17px,2.4vw,24px)}
 }
 @media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.home .azioni a span{display:none}.home .azioni{gap:0}}

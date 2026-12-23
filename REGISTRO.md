@@ -2,18 +2,26 @@
 
 ## Ultima pubblicazione confermata
 
-23 dicembre 2026 · Netlify (push su GitHub, commit `010aaa8`) · deploy `6b2bddfb73efaf0fa0383634` · [Sito pubblico](https://lezioniarte.netlify.app)
+23 dicembre 2026 · Netlify (push su GitHub, commit `8d32130`) · deploy `6b2c174c329826e12853ccef` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home con un occhio visibile in ogni fascia, senza ombre né «Riprendi», fasce orizzontali sul telefono. Controllato online: 5 file uguali al repository; tocco su LIM e telefono, tastiera, 0 errori JavaScript.
+Pubblicata: home con foto fino in fondo, nomi bianchi su ombra sfumata alla base, fasce sopra e sotto uguali. Controllato online: 5 file uguali al repository; 7 formati orizzontali senza scorrimento, tocco su LIM e telefono, tastiera, 0 errori JavaScript.
 
 ## Cronologia
+
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home a sedici fasce
+
+- **Obiettivo:** richiesta del docente: sedici fasce per periodo, con i titoli indicati da lui.
+- **Risultato:** elenco `FASCE` in `sito.js`. Cinque fasce aprono una slide precisa: Neoclassicismo e Romanticismo → Etruschi e Romani 9; Realismo e Impressionismo → Ottocento 11; Postimpressionismo e Decadentismo → Ottocento 60; Avanguardie → Novecento 10; Dopoguerra e oggi → Novecento 127. Foto nuove da immagini delle lezioni: Perseo di Canova, Manet, Basquiat. I titoli delle lezioni non cambiano.
+- **Domande nuove (di Claude, da rivedere):** Neoclassicismo, Postimpressionismo, Dopoguerra.
+- **Prove:** 13 verifiche `.mjs` OK; 16 fasce a 6 formati senza titoli tagliati; le cinque slide di partenza al tocco. `lim.py` aggiornato ma non eseguito. Non provati: pannello reale, Chrome 108/109.
+- **Problemi aperti:** su Neoclassicismo e Romanticismo esiste una sola slide; Simbolismo (Novecento 3-9) resta fuori dal percorso della fascia «Postimpressionismo e Decadentismo».
 
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: foto fino in fondo, nomi dentro le foto
 
 - **Obiettivo:** richiesta del docente: allungare le foto verso il basso, scritte dentro le foto, fascia sotto uguale a quella sopra.
 - **Risultato:** foto alte 676 px su 768 (prima 499), ritagliate di nuovo (volto intero, un occhio sempre visibile); nome bianco su un'ombra sfumata nera solo alla base (scelta del docente dopo aver visto l'etichetta piena); fasce sopra e sotto della stessa altezza (`--fascia` in `editoriale.css`). Sul telefono le fasce sono larghe quanto lo schermo. File: `index.html`, `sito.js`, `editoriale.css`, `img/home/volti/`.
 - **Prove:** 13 verifiche `.mjs` OK; home a 9 formati, due temi, tocco e tastiera. Non provati: `lim.py`, pannello reale, Chrome 108/109.
-- **Stato:** pronto in locale, non ancora pubblicato.
+- **Stato:** pubblicato dopo l'approvazione del docente.
 
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: un occhio in ogni fascia, nessuna ombra, telefono con fasce orizzontali
 

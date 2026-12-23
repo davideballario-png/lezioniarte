@@ -39,10 +39,10 @@ with sync_playwright() as pw:
  }''')
  t.reload()
  t.evaluate('Promise.all(Array.from(document.images, im => im.decode()))')
- # sul telefono (fino a 740 px) i tredici volti sono riquadri e la pagina può scorrere in verticale
+ # sul telefono (fino a 740 px) i sedici volti sono riquadri e la pagina può scorrere in verticale
  for w,h in [(1366,700),(1280,720),(911,467),(844,390),(390,844),(360,640),(320,568),(1920,1080)]:
   t.set_viewport_size(dict(width=w,height=h))
-  assert t.locator('.volto').count()==13 and t.locator('.cl').count()==3
+  assert t.locator('.volto').count()==16 and t.locator('.cl').count()==3
   assert t.evaluate('''()=>(innerWidth<=740 || document.documentElement.scrollHeight<=innerHeight) &&
    document.documentElement.scrollWidth<=innerWidth &&
    [...document.querySelectorAll('.volto,.cl,#strumentiTasto,.ripresa a')].every(a=>{
