@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-23 dicembre 2026 · Netlify (push su GitHub, commit `e199140`) · deploy `6b2baeb990627b6e9373571e` · [Sito pubblico](https://lezioniarte.netlify.app)
+23 dicembre 2026 · Netlify (push su GitHub, commit `58d250a`) · deploy `6b2bd6460564fa92e178c2b9` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: tutte le 13 lezioni in tutte le nove lingue; tasto «Fonti» in ogni slide con immagini e registro di 2465 immagini; titoli delle copertine sempre interi. Controllato online: 5 file uguali al repository; una slide ciascuna di Barocco (ar), Etruschi e Romani (zh), Preistoria (wo), Quattrocento (es), Ottocento (bn), Novecento (ary): tasto «Fonti» presente, 0 errori JavaScript.
+Pubblicati: home «Volti nel tempo», «Prova tu» fra i comandi a destra, impaginazione più ordinata. Controllato online: 7 file uguali al repository; home a 7 formati, al tocco e da tastiera; «Prova tu» aperto al tocco in 8 lezioni; 0 errori JavaScript.
 
 ## Cronologia
 
