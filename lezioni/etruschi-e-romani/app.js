@@ -75,7 +75,7 @@ const deck = $('#deck'), rm = matchMedia('(prefers-reduced-motion: reduce)').mat
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ratio = m => m.r || R[m.f] || 1.5;
 const H1 = t => t.toUpperCase().split(' ').map((w, k) => `<span class="wd">${[...w].map((c, j) => `<span style="--i:${k * 4 + j}">${c}</span>`).join('')}</span>`).join(' ');
-const TT = x => { let L = 'it'; try { L = lang; } catch (e) {} if (x == null || L === 'it') return x; const d = TDICT[L]; if (!d) return Lingue.t(x); const k = String(x).trim(); return d[k] != null ? d[k] : x; }; window.TT = x => TT(x);
+const TT = x => { let L = 'it'; try { L = lang; } catch (e) {} if (x == null || L === 'it') return x; const d = TDICT[L]; if (!d) return Lingue.t(x); const k = String(x).trim(); return d[k] != null ? d[k] : Lingue.t(x); }; window.TT = x => TT(x);
 const capHTML = c => { if (!c) return ''; c = TT(c); const m = /(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
 
 /* ---------- costruzione delle slide ---------- */
