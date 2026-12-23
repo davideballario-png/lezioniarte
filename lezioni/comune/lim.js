@@ -547,7 +547,9 @@ window.allineaSlide = function(section) {
   const body = document.body, frame = body.getBoundingClientRect();
   const scale = frame.width / body.clientWidth || 1;
   const bounds = [];
-  for (const el of section.querySelectorAll('.media .cell,.leaf,.wdg,.caps,.mcaps,.bgi,.lim-art,.cover>img')) {
+  // Le copertine hanno uno sfondo pieno: conta il riquadro intero, non la foto.
+  const cover = section.matches('.cover') ? section : section.querySelector('.cover');
+  for (const el of cover ? [cover] : section.querySelectorAll('.media .cell,.leaf,.wdg,.caps,.mcaps,.bgi,.lim-art')) {
     const rect = el.getBoundingClientRect();
     if (!rect.width || !rect.height) continue;
     let x = (rect.left-frame.left)/scale, y = (rect.top-frame.top)/scale;
@@ -570,11 +572,11 @@ window.allineaSlide = function(section) {
     // Allineare il primo rigo al bordo alto. Centrare il gruppo intero.
     const tw = panel.offsetWidth, start = (W-(right-x)-tw-gap)/2;
     const dx = start+tw+gap-x;
-    if (start>=0) {
+    if (start>=(cover ? 24 : 0)) {
       set('--offset',parseFloat(body.style.getPropertyValue('--offset'))+dx);
       set('--end',parseFloat(body.style.getPropertyValue('--end'))-dx);
       set('--tx-left',start);
-    }
+    } else if (cover) set('--tx-left',20);
     set('--tx-top',Math.max(54,Math.min(y,H-10-panel.offsetHeight)));
   } else {
     // La fascia segue la larghezza dell'ultima composizione. Se il testo
