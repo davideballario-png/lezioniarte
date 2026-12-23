@@ -27,7 +27,7 @@
     };
     $('lezione').onchange = disegna; disegna();
     $('fonti').innerHTML = Object.entries(db.fonti).map(([id, f]) =>
-      `<li>${esc(f.ente)} · <a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.titolo)}</a> <small>${f.consultata ? 'consultata il ' + F.data(f.consultata) : 'non ancora consultata'}</small></li>`).join('');
+      `<li>${esc(f.ente)} · ${F.linkFonte(f)} <small>${f.consultata ? 'consultata il ' + F.data(f.consultata) : 'non ancora consultata'}</small></li>`).join('');
     // indirizzo con il nome di un'opera (/fonti/#ur): la apre e la mostra, anche cambiando indirizzo a pagina già aperta
     const vai = () => {
       const h = location.hash.slice(1); if (!db.opere.some(o => o.id === h)) return;
@@ -36,5 +36,16 @@
       a.querySelector('details').open = true; requestAnimationFrame(() => a.scrollIntoView({block: 'start'}));
     };
     addEventListener('hashchange', vai); vai();
+    // registro delle immagini: una riga per lezione, l'elenco si scarica solo quando si apre
+    $('registroImg').innerHTML = (window.LEZIONI || []).map(l => `<details class="fn-lez" data-lezione="${esc(l.id)}"><summary>${esc(l.titolo)}</summary><div class="fn-corpo"><p class="fn-vuoto">Caricamento…</p></div></details>`).join('');
+    document.querySelectorAll('#registroImg details').forEach(d => d.addEventListener('toggle', () => {
+      const corpo = d.querySelector('.fn-corpo'), id = d.dataset.lezione; if (!d.open || corpo.dataset.fatto) return;
+      F.immagini(id).then(r => {
+        corpo.dataset.fatto = '1';
+        const voci = Object.entries(r.immagini), note = voci.filter(v => v[1].stato !== 'non-documentata');
+        const link = n => n.map(k => { const u = slideUrl(id, k); return u ? `<a href="${esc(u)}">slide ${k}</a>` : 'slide ' + k; }).join(', ');
+        corpo.innerHTML = `<p>${voci.length} immagini: ${note.length ? note.length + ' con autore o fonte indicati, ' : ''}${voci.length - note.length} con provenienza non documentata.</p>` + (note.length ? F.crediti(note, {slide: link, note: false}) : '');
+      }).catch(() => { corpo.innerHTML = '<p class="fn-vuoto">Il registro non è disponibile in questo momento.</p>'; });
+    }));
   }).catch(() => { $('riepilogo').textContent = 'Le fonti non sono disponibili in questo momento.'; });
 })();

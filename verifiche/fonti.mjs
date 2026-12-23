@@ -22,7 +22,7 @@ if (!giorno(db.aggiornato)) err('aggiornato: data non valida o futura');
 for (const [id, f] of Object.entries(db.fonti)) {
   if (!/^[a-z0-9-]+$/.test(id)) err(`fonte ${id}: identificativo`);
   if (!f.ente || !f.titolo) err(`fonte ${id}: ente o titolo mancante`);
-  if (!/^https:\/\//.test(f.url || '')) err(`fonte ${id}: collegamento https mancante`);
+  if (f.tipo === 'libro di testo' ? f.url !== null : !/^https:\/\//.test(f.url || '')) err(`fonte ${id}: collegamento https mancante`);
   if (f.consultata !== null && !giorno(f.consultata)) err(`fonte ${id}: data di consultazione non valida o futura`);
 }
 const consultata = id => !!db.fonti[id]?.consultata;
@@ -103,6 +103,7 @@ for (const v of db.daVerificare || []) {
   if (!PRIORITA.includes(v.priorita)) err(`${d}: priorità`);
   if (!v.testo || !v.problema) err(`${d}: testo o problema mancante`);
   if (!giorno(v.aperto)) err(`${d}: data di apertura`);
+  if (v.chiuso && (!giorno(v.chiuso) || !v.esito)) err(`${d}: una voce chiusa vuole data ed esito`);
   if (v.opera != null && !ids.has(v.opera)) err(`${d}: opera «${v.opera}» inesistente`);
   if (v.lezione != null) lezioneOk(v.lezione, v.slide, d);
   fontiOk(v.fonti, d, false);
@@ -110,4 +111,4 @@ for (const v of db.daVerificare || []) {
 
 if (errori.length) { console.error(errori.join('\n')); process.exit(1); }
 const ver = db.opere.filter(o => o.verificata).length, img = db.opere.flatMap(o => o.immagini || []);
-console.log(`${db.opere.length} opere (${ver} verificate), ${Object.keys(db.fonti).length} fonti, ${img.length} immagini (${img.filter(i => i.stato === 'documentata').length} documentate), ${vid.size} voci da verificare. Fonti verificate.`);
+console.log(`${db.opere.length} opere (${ver} verificate), ${Object.keys(db.fonti).length} fonti, ${img.length} immagini (${img.filter(i => i.stato === 'documentata').length} documentate), ${db.daVerificare.filter(v => !v.chiuso).length} voci da verificare. Fonti verificate.`);

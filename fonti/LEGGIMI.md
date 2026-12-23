@@ -51,4 +51,17 @@ Sistema centrale per documentare da dove vengono le informazioni e le immagini d
 4. Se la lezione e la fonte non coincidono, non correggere la slide di nascosto. Aggiungi una voce in `daVerificare`: decide il docente.
 5. Se l'opera ha una scheda nel catalogo, i campi `tecnica`, `materiali`, `dimensioni` e `conservazione` del catalogo devono coincidere con i dati verificati.
 6. Procedi una lezione alla volta. Il caso pilota è la Mesopotamia (`sumeri`). Per una nuova lezione aggiungi le opere della sua slide «Le opere» e poi le altre.
-7. Dopo ogni modifica esegui `node verifiche/fonti.mjs`. Se cambi `fonti.js` o `fonti.css`, esegui anche `node verifiche/versioni.mjs --aggiorna` e `node verifiche/offline.mjs --aggiorna`.
+7. Una voce risolta non si cancella: si aggiungono `chiuso` (data) ed `esito` (che cosa è stato deciso e da chi). Il registro non la mostra più.
+8. Un libro di testo si cita con `"tipo": "libro di testo"` e `url: null`. Serve a sapere da dove viene una frase; se un museo dice altro, resta la voce in `daVerificare`.
+9. Dopo ogni modifica esegui `node verifiche/fonti.mjs`. Se cambi `fonti.js` o `fonti.css`, esegui anche `node verifiche/versioni.mjs --aggiorna` e `node verifiche/offline.mjs --aggiorna`.
+
+## Registro delle immagini
+
+`dati/immagini/<lezione>.json` elenca tutte le immagini di tutte le slide, una riga per immagine: `slide`, `didascalia`, `stato` e, quando ci sono, `titolo`, `url`, `autore`, `licenza`, `licenzaUrl`, `nota` e `verificata`. Il tasto «Fonti» le mostra slide per slide; la pagina «Crediti e fonti» le raccoglie per lezione.
+
+- `commons`: un confronto automatico ha trovato la stessa immagine su Wikimedia Commons. Autore e licenza sono quelli scritti in quella pagina. Non prova che la foto della lezione venga da lì.
+- `documentata`: scritta a mano, dopo aver letto la fonte. L'aggiornamento automatico non la modifica.
+- `dichiarata`: l'autore è indicato nella didascalia della lezione.
+- `non-documentata`: tutte le altre.
+
+Dopo ogni modifica alle immagini di una lezione esegui `node verifiche/ricerca.mjs --aggiorna`, poi `node verifiche/immagini.mjs --aggiorna`.

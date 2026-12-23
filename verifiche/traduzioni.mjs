@@ -72,7 +72,7 @@ export function testi(l) {
       const g = LINGUE.filter(q => TR[q] && (Array.isArray(TR[q]) ? TR[q][n] : TR[q][n] || TR[q][s.h])), te = c.TE?.[n];
       add('testi', s.h, [...g, ...d(s.h)]); const p = l === 'egitto' ? s.tt || s.p : l === 'arte-greca' ? s.tx || s.p : s.p; add('testi', p, [...g, ...d(p)]);
       if (te) { add('testi', te.h, [...g, 'en']); add('testi', te.p, [...g, 'en']); }
-      ['kick', 'mv', 'sub', 'gcap'].forEach(k => [].concat(s[k] || []).forEach(x => add('didascalie', x, d(x), true)));
+      ['kick', 'mv', 'sub', 'gcap', 'chip', 'k'].forEach(k => [].concat(s[k] || []).forEach(x => add('didascalie', x, d(x), true)));
       const media = m => {
         if (!m || typeof m !== 'object') return;
         if (typeof m.c === 'string') add('didascalie', m.c, d(m.c));

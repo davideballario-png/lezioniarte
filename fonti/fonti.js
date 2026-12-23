@@ -6,6 +6,8 @@
    window.Fonti.scheda(db, opera)        → HTML del contenuto (senza <details>)
    window.Fonti.opera(db, id) / perCatalogo(db, id) / perSlide(db, lezione, n)
    window.Fonti.registro(db)             → voci da verificare: quelle scritte e quelle ricavate dai dati
+   window.Fonti.immagini(lezione)        → Promise con il registro delle immagini (/dati/immagini/<lezione>.json)
+   window.Fonti.crediti(voci)            → HTML dell'elenco delle immagini con stato, autore, licenza e collegamento
    window.Fonti.lezione(M, lezione)      → tasto «Fonti» nelle presentazioni (chiamato da museo.js) */
 (() => {
   'use strict';
@@ -16,7 +18,7 @@
     'verificato': 'Verificato', 'incerto': 'Incerto nelle fonti', 'discordante': 'La lezione dice altro',
     'dalla-lezione': 'Dalla lezione, senza fonte', 'dal-catalogo': 'Dal catalogo, non ancora verificato', 'da-verificare': 'Da verificare'
   };
-  const STATI_IMG = {'documentata': 'Documentata', 'dichiarata': 'Dichiarata, da verificare', 'non-documentata': 'Provenienza non documentata'};
+  const STATI_IMG = {'documentata': 'Documentata', 'commons': 'Trovata su Wikimedia Commons', 'dichiarata': 'Dichiarata, da verificare', 'non-documentata': 'Provenienza non documentata'};
   const RUBRICA = [['osservare','Cosa possiamo osservare'],['fonti','Cosa sappiamo dalle fonti'],
     ['interpretazioni','Quali interpretazioni sono state proposte'],['incerto','Cosa resta incerto']];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,6 +30,29 @@
       .then(r => { if (!r.ok) throw Error('Fonti non disponibili'); return r.json(); })
       .catch(e => { promessa = null; throw e; });
     return promessa;
+  }
+  const registri = {};
+  function immagini(lezione) {
+    registri[lezione] ||= fetch('/dati/immagini/' + encodeURIComponent(lezione) + '.json', {cache: 'no-cache'})
+      .then(r => { if (!r.ok) throw Error('Registro non disponibile'); return r.json(); })
+      .catch(e => { delete registri[lezione]; throw e; });
+    return registri[lezione];
+  }
+  // voci: [[file, dati], …] dal registro delle immagini
+  const NOTE_IMG = {
+    'commons': 'Un confronto automatico ha trovato la stessa immagine su Wikimedia Commons. Non è detto che la foto della lezione venga da lì.',
+    'non-documentata': 'Non sappiamo ancora chi ha realizzato la foto né a quali condizioni si può riusare.'
+  };
+  function crediti(voci, opz = {}) {
+    const usate = new Set();
+    return `<ul class="fn-img fn-crediti">${voci.map(([file, i], n) => {
+      const righe = [['Autore', i.autore && esc(i.autore)],
+        ['File', i.url && `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.titolo || 'pagina della fonte')}</a>`],
+        ['Licenza indicata', i.licenza && (i.licenzaUrl ? `<a href="${esc(i.licenzaUrl)}" rel="noopener" target="_blank">${esc(i.licenza)}</a>` : esc(i.licenza))],
+        ['Ultima verifica', i.verificata && data(i.verificata)]].filter(r => r[1]).map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join('');
+      const nota = usate.has(i.stato) || opz.note === false ? '' : NOTE_IMG[i.stato] || ''; usate.add(i.stato);
+      return `<li><span>${esc(i.didascalia || 'Immagine ' + (n + 1))}${opz.slide ? ' · ' + opz.slide(i.slide) : ''}</span> ${bollo(i.stato, STATI_IMG)}${righe ? `<ul>${righe}</ul>` : ''}${nota || i.nota ? `<small>${esc([nota, i.nota].filter(Boolean).join(' '))}</small>` : ''}</li>`;
+    }).join('')}</ul>`;
   }
   const opera = (db, id) => db.opere.find(o => o.id === id) || null;
   const perCatalogo = (db, id) => db.opere.find(o => o.catalogo === id) || null;
@@ -44,6 +69,7 @@
   }
   const rimandi = (ids, ordine, pre) => (ids || []).filter(id => ordine.includes(id))
     .map(id => `<a class="fn-rif" href="#fn-${esc(pre)}-${esc(id)}" title="Fonte ${ordine.indexOf(id) + 1}">[${ordine.indexOf(id) + 1}]</a>`).join('');
+  const linkFonte = f => f.url ? `<a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.titolo)}</a>` : esc(f.titolo); // il libro di testo non ha un indirizzo
   const bollo = (stato, mappa) => stato ? `<span class="fn-stato fn-${esc(stato)}">${esc((mappa || STATI)[stato] || stato)}</span>` : '';
 
   function scheda(db, o, opz = {}) {
@@ -68,7 +94,7 @@
       return `<div class="fn-r fn-r-${k}"><h4><span>${n + 1}</span>${nome}</h4>${voci ? `<ul>${voci}</ul>` : `<p class="fn-vuoto">${k === 'interpretazioni' ? 'Le fonti consultate non riportano interpretazioni diverse.' : 'Ancora da documentare.'}</p>`}</div>`;
     }).join('')}</section>` : (opz.rubrica === false ? '' : '<p class="fn-vuoto">La rubrica «Le cose stanno proprio così?» per quest’opera è in preparazione.</p>');
     const fonti = ordine.length ? `<ol class="fn-fonti">${ordine.map(id => { const f = db.fonti[id];
-      return `<li id="fn-${esc(o.id)}-${esc(id)}">${esc(f.ente)} · <a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.titolo)}</a> <small>${f.consultata ? 'consultata il ' + data(f.consultata) : 'non ancora consultata'}${f.nota ? ' · ' + esc(f.nota) : ''}</small></li>`; }).join('')}</ol>`
+      return `<li id="fn-${esc(o.id)}-${esc(id)}">${esc(f.ente)} · ${linkFonte(f)} <small>${f.consultata ? 'consultata il ' + data(f.consultata) : 'non ancora consultata'}${f.nota ? ' · ' + esc(f.nota) : ''}</small></li>`; }).join('')}</ol>`
       : '<p class="fn-vuoto">Nessuna fonte ancora consultata: i dati vengono dalla lezione.</p>';
     return `<p class="fn-verifica">${o.verificata ? 'Ultima verifica: ' + data(o.verificata) : 'Non ancora verificata con fonti esterne.'}</p>
       <dl class="fn-dati">${righe}</dl>
@@ -105,7 +131,7 @@
 
   // voci del registro interno: quelle scritte in daVerificare più le lacune ricavate dai dati
   function registro(db) {
-    const voci = (db.daVerificare || []).map(v => ({...v, origine: 'scritta'}));
+    const voci = (db.daVerificare || []).filter(v => !v.chiuso).map(v => ({...v, origine: 'scritta'}));
     for (const o of db.opere) {
       const nome = o.dati?.titolo?.valore || o.id;
       for (const [k, etichetta] of CAMPI) {
@@ -123,11 +149,13 @@
     return voci.sort((a, b) => peso[a.priorita] - peso[b.priorita] || (a.origine === b.origine ? 0 : a.origine === 'scritta' ? -1 : 1));
   }
 
-  /* ---------- presentazioni: tasto discreto in basso a sinistra, solo nelle slide documentate ---------- */
+  /* ---------- presentazioni: tasto discreto in basso a sinistra: opere documentate e immagini della slide ---------- */
   function lezione(M, id) {
     if (!M || !id || document.getElementById('fontiTasto')) return;
-    carica().then(db => {
-      if (!db.opere.some(o => o.lezione === id)) return;
+    Promise.all([carica(), immagini(id).catch(() => null)]).then(([db, reg]) => {
+      const perPagina = new Map(); // slide → immagini del registro
+      for (const v of Object.entries(reg?.immagini || {})) for (const n of v[1].slide) { if (!perPagina.has(n)) perPagina.set(n, []); perPagina.get(n).push(v); }
+      if (!perPagina.size && !db.opere.some(o => o.lezione === id)) return;
       const d = document;
       if (!d.querySelector('link[href^="/fonti/fonti.css"]')) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = '/fonti/fonti.css'; d.head.append(l); }
       const tasto = d.createElement('button');
@@ -141,12 +169,13 @@
         el.addEventListener('keydown', e => { if (!['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)) e.stopPropagation(); }); };
       ferma(tasto); ferma(foglio);
       d.body.append(tasto, foglio);
-      let attuali = [];
+      let attuali = [], foto = [];
       const apri = (on, fuoco = true) => {
         foglio.hidden = !on; tasto.setAttribute('aria-expanded', String(on));
         if (on) {
           foglio.innerHTML = `<header><h2>Fonti e crediti</h2><button type="button" class="fn-chiudi" aria-label="Chiudi le fonti">×</button></header>` +
-            attuali.map(o => `<section><h2 class="fn-titolo">${esc(o.dati?.titolo?.valore || o.id)}</h2>${scheda(db, o)}</section>`).join('');
+            attuali.map(o => `<section><h2 class="fn-titolo">${esc(o.dati?.titolo?.valore || o.id)}</h2>${scheda(db, o)}</section>`).join('') +
+            (foto.length ? `<section><h2 class="fn-titolo">${foto.length > 1 ? 'Immagini di questa slide' : 'Immagine di questa slide'}</h2>${crediti(foto)}<p class="fn-altro"><a href="/fonti/#img">Crediti e fonti del sito</a></p></section>` : '');
           foglio.querySelector('.fn-chiudi').onclick = () => { apri(false); tasto.focus(); };
           if (fuoco) foglio.querySelector('.fn-chiudi').focus();
         }
@@ -162,15 +191,15 @@
       // nascosto anche con l'immagine ingrandita o l'indice aperto
       const coperto = () => { try { return !!(M.zoomAperto?.() || M.indiceAperto?.()); } catch (e) { return false; } };
       // si scrive solo se cambia: riscrivere «hidden» risveglierebbe l'osservatore a ogni fotogramma
-      const mostra = () => { attesa = 0; const n = !attuali.length || (coperto() && foglio.hidden); if (tasto.hidden !== n) tasto.hidden = n; };
+      const mostra = () => { attesa = 0; const n = !(attuali.length || foto.length) || (coperto() && foglio.hidden); if (tasto.hidden !== n) tasto.hidden = n; };
       new MutationObserver(() => { attesa ||= requestAnimationFrame(mostra); })
         .observe(d.body, {attributes: true, subtree: true, attributeFilter: ['class', 'hidden']});
       const aggiorna = () => {
         const i = M.cur(); if (i === ultima) return; ultima = i;
-        attuali = perSlide(db, id, i + 1);
+        attuali = perSlide(db, id, i + 1); foto = perPagina.get(i + 1) || [];
         mostra();
-        tasto.title = attuali.length ? 'Fonti e crediti: ' + attuali.map(o => o.dati?.titolo?.valore || o.id).join(', ') : '';
-        if (!foglio.hidden) { if (attuali.length) apri(true, false); else apri(false); }
+        tasto.title = attuali.length ? 'Fonti e crediti: ' + attuali.map(o => o.dati?.titolo?.valore || o.id).join(', ') : 'Fonti e crediti delle immagini';
+        if (!foglio.hidden) { if (attuali.length || foto.length) apri(true, false); else apri(false); }
       };
       new MutationObserver(aggiorna).observe(M.contatore, {childList: true, characterData: true, subtree: true});
       aggiorna();
@@ -183,5 +212,5 @@
     e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({block: 'nearest'});
   });
 
-  window.Fonti = {carica, opera, perCatalogo, perSlide, scheda, pannello, pannelloCatalogo, daCatalogo, registro, lezione, esc, data, CAMPI, STATI, STATI_IMG, RUBRICA};
+  window.Fonti = {carica, immagini, crediti, linkFonte, opera, perCatalogo, perSlide, scheda, pannello, pannelloCatalogo, daCatalogo, registro, lezione, esc, data, CAMPI, STATI, STATI_IMG, RUBRICA};
 })();

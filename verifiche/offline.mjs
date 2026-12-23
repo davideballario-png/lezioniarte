@@ -48,7 +48,7 @@ for (const l of LEZ) {
   const video = propri.filter(f => VIDEO.test(f));
   const file = propri.filter(f => !VIDEO.test(f));
   // versioni (?v=) e risorse comuni richiamate dalle pagine HTML della lezione
-  const query = new Map(), comuni = new Set(COMUNI_SEMPRE);
+  const query = new Map(), comuni = new Set([...COMUNI_SEMPRE, `dati/immagini/${l.id}.json`].filter(f => tracciati.has(f)));
   for (const h of file.filter(f => f.endsWith('.html'))) {
     for (const [f, q] of riferimenti(readFileSync(join(root, h), 'utf8'), posix.dirname(h))) {
       if (!tracciati.has(f)) continue;
