@@ -188,7 +188,7 @@ if (B.dataset.page === 'home') {
     [2,'barocco','barocco',0,'Barocco e Settecento','',46,59],
     [2,'neoclassicismo','neoclassicismo',0,'Neoclassicismo e Romanticismo','',42,48],
     [2,'realismo','ottocento',0,'Realismo e Impressionismo','',53,38],
-    [2,'ottocento','postimpressionismo',0,'Postimpressionismo e Decadentismo','',50,39],
+    [2,'ottocento','postimpressionismo',0,'Postimpressionismo e Decadentismo','',49,45],
     [2,'novecento','novecento',0,'Avanguardie','',37,36],
     [2,'dopoguerra','dopoguerra',0,'Dopoguerra e oggi','',50,36]
   ];
@@ -196,7 +196,7 @@ if (B.dataset.page === 'home') {
     const fs = FASCE.filter(f => f[0] === t);
     return `<section class="vg" data-classe="${c.id}" style="--n:${fs.length}"><div class="vs">${fs.map(([, foto, id, slide, titolo, domanda, x, y]) => {
       const l = LZ.find(k => k.id === id);
-      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf"><img src="img/home/volti/${foto}.webp?v=7" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
+      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf"><img src="img/home/volti/${foto}.webp?v=8" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
       <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
   }).join('');
   const fasce = [...volti.querySelectorAll('.volto')];
