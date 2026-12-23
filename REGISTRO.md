@@ -2,11 +2,22 @@
 
 ## Ultima pubblicazione confermata
 
-23 dicembre 2026 · Netlify (push su GitHub, commit `cfe7f3c`) · deploy `6b2b0c89fabbf58269150d29` · [Sito pubblico](https://lezioniarte.netlify.app)
+23 dicembre 2026 · Netlify (push su GitHub, commit `e199140`) · deploy `6b2baeb990627b6e9373571e` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: lingue comuni, inglese e francese in Sumeri, Etruschi, Arte greca, Gotico, Arte paleocristiana e Barocco; correzioni a fonti, tasto «Fonti» e salvataggio senza connessione. Controllato online: file `lingue/fr.json` serviti nelle ultime quattro lezioni; una slide ciascuna di Barocco (francese), Gotico e Arte paleocristiana (inglese), 0 errori JavaScript.
+Pubblicati: tutte le 13 lezioni in tutte le nove lingue; tasto «Fonti» in ogni slide con immagini e registro di 2465 immagini; titoli delle copertine sempre interi. Controllato online: 5 file uguali al repository; una slide ciascuna di Barocco (ar), Etruschi e Romani (zh), Preistoria (wo), Quattrocento (es), Ottocento (bn), Novecento (ary): tasto «Fonti» presente, 0 errori JavaScript.
 
 ## Cronologia
+
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Traduzioni complete e fonti di tutte le immagini
+
+- **Obiettivo:** completare le traduzioni di tutte le presentazioni, didascalie comprese, e indicare le fonti di ogni immagine di ogni slide.
+- **Lingue:** testi, didascalie, domande, dettagli, capitoli e attività completi in tutte le 13 lezioni e in tutte le nove lingue. Traduzioni di Claude, non riviste da madrelingua. `traduzioni.mjs` conta anche `tdict.js` e le etichette delle copertine.
+- **Fonti:** nuovo registro `dati/immagini/<lezione>.json` (2465 immagini: 7 con autore dichiarato nella didascalia, 2458 di provenienza non documentata), controllo `verifiche/immagini.mjs`, tasto «Fonti» in ogni slide con immagini, elenco per lezione in «Crediti e fonti». Regole in `fonti/LEGGIMI.md`.
+- **Decisione del docente:** la slide 45 dei Sumeri resta com'è (voce `ur-funzione` chiusa con data ed esito). Il libro di testo (Unità 2, pp. 14–29) è registrato come fonte; dove il museo dice altro la voce resta aperta.
+- **Corretti:** titoli tradotti che uscivano dallo schermo nelle copertine di Sumeri ed Etruschi; testo della copertina che toccava la foto.
+- **Prove:** 13 verifiche `.mjs` OK; copertine delle 13 lezioni in 8 lingue senza titoli tagliati a 1366 × 768; schermate a campione. Non eseguiti: `lim.py`, prova sul pannello reale, Chrome 108/109.
+- **Problemi aperti:** Wikimedia Commons blocca i programmi che non indicano un contatto (429, «robot policy»): nessuna foto è stata riconosciuta. Le pagine del libro di testo sono visibili nel sito pubblico (voce `libro-pagine`).
+- **Prossimo passo:** il docente decide se indicare un contatto a Wikimedia; `--importa` di `immagini.mjs` è pronto per ricevere i risultati. Rilettura delle traduzioni da parte di madrelingua, prima wolof e darija.
 
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Inglese e francese, seconda tappa
 
