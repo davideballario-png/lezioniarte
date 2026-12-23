@@ -2,11 +2,19 @@
 
 ## Ultima pubblicazione confermata
 
-24 dicembre 2026 · Netlify (push su GitHub, commit `2d747c1`) · deploy `6b2c564a8f92f121c5f228b3` · [Sito pubblico](https://lezioniarte.netlify.app)
+24 dicembre 2026 · Netlify (push su GitHub, commit `8605cb1`) · deploy `6b2c5c4c734f998059a98bc5` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicate: cinque lezioni separate al posto di Ottocento e Novecento; sei foto nuove nella home. Controllato online: 16 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta; cinque lezioni aperte all'inizio e nel ripasso; vecchi indirizzi; 0 errori JavaScript.
+Pubblicata: home con foto nuove per Neoclassicismo e Realismo e lamassu più grande. Controllato online: 5 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
 
 ## Cronologia
+
+### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: altre foto
+
+- **Obiettivo:** richiesta del docente: foto più grande del guerriero con elmo, testa di Rodin, lamassu ingrandito.
+- **Risultato:** guerriero su Neoclassicismo e Romanticismo; «Il pensiero» di Rodin su Realismo e Impressionismo (fascia scelta da Claude: Rodin è in quella lezione); lamassu ritagliato più stretto (la punta della corona esce dal bordo). File: `img/home/volti/`, `sito.js`, `index.html`.
+- **Prove:** 13 verifiche `.mjs`; home a 6 formati in locale e online. Non provati: pannello reale, Chrome 108/109.
+- **Problemi aperti:** autore e licenza delle fotografie non indicati.
+- **Stato:** pubblicato.
 
 ### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: sei foto nuove
 
