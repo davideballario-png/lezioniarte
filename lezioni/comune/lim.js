@@ -576,7 +576,14 @@ window.allineaSlide = function(section) {
       set('--offset',parseFloat(body.style.getPropertyValue('--offset'))+dx);
       set('--end',parseFloat(body.style.getPropertyValue('--end'))-dx);
       set('--tx-left',start);
-    } else if (cover) set('--tx-left',20);
+    } else if (cover) {
+      // Tra il testo e la copertina resta sempre un margine.
+      set('--tx-left',20);
+      if (20+tw>x-gap) {
+        panel.style.setProperty('--tw',Math.round(x-gap-20)+'px');
+        set('--th',Math.min(H-64,panel.scrollHeight+6));
+      }
+    }
     set('--tx-top',Math.max(54,Math.min(y,H-10-panel.offsetHeight)));
   } else {
     // La fascia segue la larghezza dell'ultima composizione. Se il testo
@@ -708,4 +715,30 @@ window.allineaSlide = function(section) {
     image.classList.toggle('lim-foto',!!crop);
     if (!crop && image.src) cover.style.setProperty('--lim-fondo','url('+JSON.stringify(image.src)+')');
   };
+})();
+
+/* Titolo grande della copertina (Sumeri, Etruschi, Cinquecento): nelle lingue
+   con parole più lunghe si rimpicciolisce quanto basta per restare intero. */
+(() => {
+  const stage = document.getElementById('stage');
+  if (!stage || typeof ResizeObserver !== 'function') return;
+  const misura = title => {
+    const width = title.clientWidth;
+    if (!width) return;
+    for (const line of title.querySelectorAll('.b,.s')) {
+      line.style.removeProperty('font-size');
+      const large = line.scrollWidth;
+      if (large <= width + 1) continue;
+      const size = parseFloat(getComputedStyle(line).fontSize);
+      line.style.setProperty('font-size',Math.floor(size*width/large*.985)+'px','important');
+    }
+  };
+  const resize = new ResizeObserver(list => list.forEach(e => misura(e.target)));
+  const cerca = () => {
+    resize.disconnect();
+    stage.querySelectorAll('.cover .ttl').forEach(title => { misura(title); resize.observe(title); });
+  };
+  new MutationObserver(cerca).observe(stage,{childList:true,subtree:true,characterData:true});
+  document.fonts?.ready.then(cerca);
+  cerca();
 })();

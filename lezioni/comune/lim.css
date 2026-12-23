@@ -216,7 +216,7 @@ img.lt-manca{opacity:0}
 .lim #deck .cover .ct h1 span{animation:none}
 .lim #stage .cover .ttl{pointer-events:none}
 /* Con il testo aperto la copertina è già spostata: il titolo non si sposta due volte. */
-.lim body.tpo #stage .cover .ttl{left:5%!important;right:5%!important}
+.lim body.tpo #stage .cover .ttl,.lim body:has(#tbtn.on) #stage .cover .ttl{left:5%!important;right:5%!important}
 .lim #deck .cover .chip{max-width:100%;white-space:normal;text-align:left}
 .lim #deck .cover .ct .kick{color:#fff}
 .lim #limViews[hidden]{display:none}
