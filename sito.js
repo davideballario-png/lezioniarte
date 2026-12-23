@@ -167,11 +167,11 @@ addEventListener('storage', aggiorna);
 if (B.dataset.page === 'home') {
   const volti = document.getElementById('volti');
   // punto della foto (% da sinistra, % dall'alto) dove cade l'occhio che resta visibile a fascia chiusa
-  const OCCHIO = {preistoria:[31,38],sumeri:[21,38],egitto:[27,37],'arte-greca':[32,37],etruschi:[30,37],'etruschi-e-romani':[64,35],'arte-paleocristiana':[46,38],gotico:[31,37],quattrocento:[42,35],cinquecento:[39,38],barocco:[53,52],ottocento:[47,43],novecento:[34,36]};
+  const OCCHIO = {preistoria:[33,35],sumeri:[24,38],egitto:[32,36],'arte-greca':[39,28],etruschi:[31,36],'etruschi-e-romani':[64,33],'arte-paleocristiana':[47,36],gotico:[31,35],quattrocento:[40,43],cinquecento:[39,37],barocco:[46,59],ottocento:[50,39],novecento:[37,36]};
   volti.innerHTML = CL.map((c, t) => {
     const ls = LZ.filter(l => l.linea && l.linea[0] === t).sort((a,b) => a.linea[1]-b.linea[1]);
     return `<section class="vg" data-classe="${c.id}" style="--n:${ls.length}"><div class="vs">${ls.map(l =>
-      `<a class="volto" data-lezione="${l.id}" style="--x:${(OCCHIO[l.id] || [50,38])[0]}%;--y:${(OCCHIO[l.id] || [50,38])[1]}%" href="${esc(l.cartella)}index.html"><span class="vf"><img src="img/home/volti/${l.id}.webp?v=2" alt="" width="960" height="1200" decoding="async"></span><span class="vt"><b>${esc(l.titolo.replace(/^L’arte dell’/, ''))}</b><span class="vd"><span>${esc(l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`).join('')}</div>
+      `<a class="volto" data-lezione="${l.id}" style="--x:${(OCCHIO[l.id] || [50,38])[0]}%;--y:${(OCCHIO[l.id] || [50,38])[1]}%" href="${esc(l.cartella)}index.html"><span class="vf"><img src="img/home/volti/${l.id}.webp?v=3" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(l.titolo.replace(/^L’arte dell’/, ''))}</b><span class="vd"><span>${esc(l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`).join('')}</div>
       <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
   }).join('');
   const fasce = [...volti.querySelectorAll('.volto')];

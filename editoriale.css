@@ -23,9 +23,10 @@ body .cl .go{color:white}
 @media(max-width:520px){body .cl .tx{padding-right:58px}}
 
 /* Home «Volti nel tempo»: tredici fasce della stessa altezza, una aperta. Nessuno scorrimento sulla LIM. */
+.home{--fascia:clamp(46px,5.4vh,60px)}
 .home body{height:100vh;height:100dvh;display:flex;flex-direction:column;margin:0}
 .home .top{position:relative;z-index:9;border:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
-.home .top .wrap{max-width:none;min-height:clamp(46px,5.4vh,60px);padding-inline:clamp(12px,1.1vw,22px)}
+.home .top .wrap{max-width:none;min-height:var(--fascia);padding-inline:clamp(12px,1.1vw,22px)}
 .home .logo{margin-right:auto;min-height:38px;gap:0}
 .home .logo b{font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
 .home .logo .firma{width:clamp(88px,7vw,128px);height:clamp(34px,3.6vh,46px);margin-left:14px;border:0;opacity:.62}
@@ -48,26 +49,30 @@ body .cl .go{color:white}
 .vg{flex:var(--n) 1 0;min-width:0;display:flex;flex-direction:column}
 .vg.con-aperta{flex-grow:calc(var(--n) + 3)}
 .vs{flex:1;min-height:0;display:flex;gap:2px;padding-right:2px}
-.volto{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);text-decoration:none;touch-action:manipulation}
+.volto{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;overflow:hidden;color:#fff;text-decoration:none;touch-action:manipulation}
 .volto.aperta{flex-grow:4}
 .vg,.volto{transition:flex-grow .38s cubic-bezier(.22,.65,.3,1)}
-/* la foto sta sopra e il nome sotto, su fondo pulito: nessuna ombra. A fascia chiusa si vede sempre un occhio. */
-.vf{flex:1;min-height:0;position:relative;overflow:hidden}
+/* la foto riempie la fascia; il nome sta dentro, bianco, su un'ombra sfumata solo alla base. A fascia chiusa si vede sempre un occhio. */
+.vf{position:absolute;inset:0;overflow:hidden;background:#0b0806}
+.vf:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.62) 48%,rgba(11,8,6,.93) 78%,#0b0806)}
 .vf img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;object-fit:cover;object-position:50% 30%;transform:translateX(calc(var(--x)*-1));transition:transform .38s cubic-bezier(.22,.65,.3,1)}
 .volto.aperta .vf img{min-width:100%;transform:translateX(-50%)}
-.volto:not(.aperta):hover .vt{color:var(--och)}
-.vt{flex:none;height:27%;box-sizing:border-box;padding:10px 0 12px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.vt b{writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(13px,min(1.7vw,3.05vh),34px)/1.05 var(--fut);max-height:100%}
+.volto.aperta[data-lezione=barocco] .vf:after{background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.6) 42%,#0b0806 70%)}
+.volto:not(.aperta):hover .vt{color:#ffc3a3}
+/* il viso di Dafne è in basso nella foto: da aperta si alza un poco, il vuoto resta sotto l'ombra piena */
+@media(min-width:741px) and (orientation:landscape){.volto.aperta[data-lezione=barocco] .vf img{transform:translate(-50%,-11%)}}
+.vt{position:absolute;left:0;right:0;bottom:0;max-height:100%;box-sizing:border-box;padding:0 0 clamp(10px,2vh,22px);display:flex;justify-content:center}
+.vt b{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:500 clamp(13px,min(1.7vw,3.05vh),34px)/1.1 var(--fut)}
 .vd{display:none}
-.volto.aperta .vt{flex-direction:column;align-items:flex-start;justify-content:center;padding:0 6% 0 clamp(12px,1.1vw,22px);animation:volto .4s .08s backwards}
-.volto.aperta .vt b{writing-mode:horizontal-tb;transform:none;white-space:nowrap;font:500 clamp(20px,min(2.55vw,5.6vh),54px)/1.05 var(--serif);letter-spacing:-.025em}
-.volto.aperta .vd{display:block;margin-top:.45em;font:400 clamp(14px,min(1.4vw,2.7vh),29px)/1.25 var(--fut)}
+.volto.aperta .vt{display:block;padding:clamp(8px,1.5vh,18px) 6% clamp(8px,1.6vh,20px) clamp(12px,1.1vw,22px);animation:volto .4s .08s backwards}
+.volto.aperta .vt b{writing-mode:horizontal-tb;transform:none;font:500 clamp(20px,min(2.55vw,5vh),52px)/1.05 var(--serif);letter-spacing:-.025em}
+.volto.aperta .vd{display:block;margin-top:.3em;font:400 clamp(14px,min(1.35vw,2.5vh),28px)/1.25 var(--fut)}
 .vd span{display:block;text-wrap:pretty}
-.vd i{display:block;margin-top:.4em;font-style:normal;font-weight:500;color:var(--och)}
-.volto:focus-visible{outline:3px solid var(--och);outline-offset:-3px;z-index:3}
+.vd i{display:block;margin-top:.25em;font-style:normal;font-weight:500;color:#ffc3a3}
+.volto:focus-visible{outline:3px solid #ffc3a3;outline-offset:-3px;z-index:3}
 @keyframes volto{from{opacity:0}}
 .vg .cl{flex:none;min-height:0;display:flex;flex-direction:row;justify-content:flex-start;gap:10px;align-items:center;overflow:hidden;isolation:auto;
- border-radius:0;background:none;color:var(--ink);border-top:3px solid var(--c);height:clamp(38px,4.8vh,56px);box-sizing:border-box;padding:0 12px 0 clamp(12px,1.1vw,22px)}
+ border-radius:0;background:none;color:var(--ink);border-top:3px solid var(--c);height:var(--fascia);box-sizing:border-box;padding:0 12px 0 clamp(12px,1.1vw,22px)}
 .vg[data-classe=prima]{--c:#b0401d}.vg[data-classe=seconda]{--c:#2a5597}.vg[data-classe=terza]{--c:#1f7264}
 .vg .cl:after{content:none}
 .vg .cl h2{font:500 clamp(18px,min(1.5vw,2.7vh),30px)/1.1 var(--fut);letter-spacing:0;white-space:nowrap}
@@ -77,7 +82,7 @@ body .cl .go{color:white}
 .vg .cl:focus-visible{outline-offset:-3px}
 /* i crediti stanno in fondo alla riga delle classi */
 .home footer{position:absolute;right:0;bottom:0;margin:0;border:0;padding:0;font-size:13px}
-.home footer a{display:flex;align-items:center;height:clamp(35px,calc(4.8vh - 3px),53px);padding:0 clamp(12px,1.1vw,22px);color:var(--mut);text-decoration:none}
+.home footer a{display:flex;align-items:center;height:calc(var(--fascia) - 3px);padding:0 clamp(12px,1.1vw,22px);color:var(--mut);text-decoration:none}
 .home footer a:hover{color:var(--och)}
 @media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.home footer{display:none}}
 @media(prefers-reduced-motion:reduce){.vg,.volto,.vf img{transition:none}.volto.aperta .vt{animation:none}}
@@ -90,16 +95,16 @@ body .cl .go{color:white}
  .volti{display:block}
  .vg{display:flex;flex-direction:column-reverse}
  .vs{display:block;padding:0}
- .volto{flex-direction:row-reverse;height:clamp(56px,5.6vh,92px);margin-bottom:2px;transition:height .32s cubic-bezier(.22,.65,.3,1)}
- .volto .vf{flex:1.7}
- .vf img,.volto.aperta .vf img{top:50%;left:0;width:100%;height:auto;transform:translateY(calc(var(--y)*-1));transition:none}
- .vt,.volto.aperta .vt{flex:1;height:auto;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 8px 0 12px}
- .vt b{writing-mode:horizontal-tb;transform:none;font:500 clamp(17px,2.5vw,26px)/1.08 var(--fut)}
- .volto.aperta{flex-direction:column;height:clamp(330px,44vh,620px)}
- .volto.aperta .vt{flex:none;padding:10px 12px 14px}
+ .volto{height:clamp(74px,8.6vh,120px);margin-bottom:2px;transition:height .32s cubic-bezier(.22,.65,.3,1)}
+ .vf img,.volto.aperta .vf img{top:38%;left:0;width:100%;height:auto;transform:translateY(calc(var(--y)*-1));transition:none}
+ .vt{padding:0 12px 5px;justify-content:flex-start}
+ .volto:not(.aperta) .vf:after{height:70%}
+ .vt b{writing-mode:horizontal-tb;transform:none;font:500 clamp(17px,2.5vw,26px)/1.15 var(--fut)}
+ .volto.aperta{height:clamp(380px,56vh,780px)}
+ .volto.aperta .vt{padding:10px 12px 14px}
  .volto.aperta .vt b{font-size:clamp(28px,4.4vw,46px)}
  .volto.aperta .vd{font-size:clamp(17px,2.4vw,24px)}
 }
 @media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.home .azioni a span{display:none}.home .azioni{gap:0}}
-@media(max-height:480px) and (orientation:landscape){.vt{height:35%;padding:6px 0}.volto:not(.aperta) .vt b{white-space:nowrap}.vg .cl{height:35px}.home .top .wrap{min-height:40px}}
+@media(max-height:480px) and (orientation:landscape){.home{--fascia:40px}}
 @media(max-width:380px){.home .azioni a span{display:none}}

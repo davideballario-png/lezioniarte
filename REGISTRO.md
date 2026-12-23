@@ -8,6 +8,13 @@ Pubblicata: home con un occhio visibile in ogni fascia, senza ombre né «Ripren
 
 ## Cronologia
 
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: foto fino in fondo, nomi dentro le foto
+
+- **Obiettivo:** richiesta del docente: allungare le foto verso il basso, scritte dentro le foto, fascia sotto uguale a quella sopra.
+- **Risultato:** foto alte 676 px su 768 (prima 499), ritagliate di nuovo (volto intero, un occhio sempre visibile); nome bianco su un'ombra sfumata nera solo alla base (scelta del docente dopo aver visto l'etichetta piena); fasce sopra e sotto della stessa altezza (`--fascia` in `editoriale.css`). Sul telefono le fasce sono larghe quanto lo schermo. File: `index.html`, `sito.js`, `editoriale.css`, `img/home/volti/`.
+- **Prove:** 13 verifiche `.mjs` OK; home a 9 formati, due temi, tocco e tastiera. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pronto in locale, non ancora pubblicato.
+
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: un occhio in ogni fascia, nessuna ombra, telefono con fasce orizzontali
 
 - **Obiettivo:** richiesta del docente: titolo in alto migliore, via «Riprendi», occhio visibile a fascia chiusa, via le ombre sfumate, fasce orizzontali sul telefono.
