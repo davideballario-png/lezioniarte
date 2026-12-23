@@ -85,6 +85,7 @@ export function testi(l) {
   if (existsSync(base(l) + 'domande.js')) { const c = contesto([[base(l) + 'domande.js']]); for (const r of c.DOMANDE || []) (r?.[1]?.it || []).forEach(q => add('domande', q, LINGUE.filter(g => r[1][g]?.length))); }
   for (const f of ['widgets-lezione.js', 'widgets.js', 'app.js']) if (existsSync(base(l) + f)) for (const x of frasi(leggi(base(l) + f))) add('attività', x);
   for (const x of COMPOSTE[l] || []) if (!voci.has(x)) voci.set(x, {tipo: 'attività', gia: new Set()});
+  if (existsSync(base(l) + 'tdict.js')) { const TD = contesto([[base(l) + 'tdict.js', ';this.TD=typeof TDICT==="undefined"?{}:TDICT;']]).TD || {}; for (const [it, v] of voci) LINGUE.forEach(g => { if (TD[g]?.[it] != null) v.gia.add(g); }); } // il dizionario interno vale per ogni testo della lezione
   return [...voci].map(([it, v], n) => ({n: n + 1, it, ...v}));
 }
 const file = (l, g) => `${base(l)}lingue/${g}.json`;
