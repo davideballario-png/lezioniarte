@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-24 dicembre 2026 · Netlify (push su GitHub, commit `0c7579f`) · deploy `6b2c5cdd1d40b63af38a5452` · [Sito pubblico](https://lezioniarte.netlify.app)
+24 dicembre 2026 · Netlify (push su GitHub, commit `907aa69`) · deploy `6b2c6006d2d785e7d0cdd55c` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home con la testa di Brancusi su Postimpressionismo e Decadentismo. Controllato online: 3 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
+Pubblicata: home con David di Donatello, Dafne, Picasso e Venere degli stracci. Controllato online: 7 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
 
 ## Cronologia
 
