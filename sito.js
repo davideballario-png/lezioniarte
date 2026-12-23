@@ -166,11 +166,12 @@ addEventListener('storage', aggiorna);
    il secondo apre la lezione. Sul telefono le fasce sono riquadri e si aprono subito. */
 if (B.dataset.page === 'home') {
   const volti = document.getElementById('volti');
-  const strette = matchMedia('(max-width:740px)');
+  // punto della foto (% da sinistra, % dall'alto) dove cade l'occhio che resta visibile a fascia chiusa
+  const OCCHIO = {preistoria:[31,38],sumeri:[21,38],egitto:[27,37],'arte-greca':[32,37],etruschi:[30,37],'etruschi-e-romani':[64,35],'arte-paleocristiana':[46,38],gotico:[31,37],quattrocento:[42,35],cinquecento:[39,38],barocco:[53,52],ottocento:[47,43],novecento:[34,36]};
   volti.innerHTML = CL.map((c, t) => {
     const ls = LZ.filter(l => l.linea && l.linea[0] === t).sort((a,b) => a.linea[1]-b.linea[1]);
     return `<section class="vg" data-classe="${c.id}" style="--n:${ls.length}"><div class="vs">${ls.map(l =>
-      `<a class="volto" data-lezione="${l.id}" href="${esc(l.cartella)}index.html"><img src="img/home/volti/${l.id}.webp?v=1" alt="" width="960" height="1200" decoding="async"><span class="vt"><b>${esc(l.titolo.replace(/^L’arte dell’/, ''))}</b><span class="vd"><span>${esc(l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`).join('')}</div>
+      `<a class="volto" data-lezione="${l.id}" style="--x:${(OCCHIO[l.id] || [50,38])[0]}%;--y:${(OCCHIO[l.id] || [50,38])[1]}%" href="${esc(l.cartella)}index.html"><span class="vf"><img src="img/home/volti/${l.id}.webp?v=2" alt="" width="960" height="1200" decoding="async"></span><span class="vt"><b>${esc(l.titolo.replace(/^L’arte dell’/, ''))}</b><span class="vd"><span>${esc(l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`).join('')}</div>
       <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
   }).join('');
   const fasce = [...volti.querySelectorAll('.volto')];
@@ -188,11 +189,11 @@ if (B.dataset.page === 'home') {
   volti.addEventListener('click', e => {
     const a = e.target.closest('.volto');
     // e.detail è 0 quando si preme Invio: la fascia è già aperta dal focus
-    if (!a || strette.matches || !e.detail || a === eraAperta || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!a || !e.detail || a === eraAperta || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); apri(a);
   });
   // Strumenti: un solo tasto nell'intestazione, il pannello si apre sotto
-  document.querySelector('.azioni').before(barra);   // «Riprendi» sta nell'intestazione, senza una riga propria
+  barra.remove();   // nella home niente «Riprendi»: si apre già la fascia dell'ultima lezione usata
   const tasto = document.getElementById('strumentiTasto');
   strumenti.id = 'strumenti'; strumenti.hidden = true;
   document.querySelector('header.top').append(strumenti);

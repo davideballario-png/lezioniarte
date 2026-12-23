@@ -8,6 +8,13 @@ Pubblicata: home con volti più grandi e fasce sottili. Controllato online: 4 fi
 
 ## Cronologia
 
+### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: un occhio in ogni fascia, nessuna ombra, telefono con fasce orizzontali
+
+- **Obiettivo:** richiesta del docente: titolo in alto migliore, via «Riprendi», occhio visibile a fascia chiusa, via le ombre sfumate, fasce orizzontali sul telefono.
+- **Risultato:** 13 foto rifatte in primo piano a tutto riquadro, dalle stesse immagini delle lezioni (Dafne nella posizione reale; fondo grigio dove la foto era scontornata: Egitto, Etruschi). Nome sotto la foto. Anche sul telefono il primo tocco apre la fascia e il secondo la lezione. File: `index.html`, `sito.js`, `editoriale.css`, `img/home/volti/`.
+- **Prove:** 13 verifiche `.mjs` OK; home a 9 formati, due temi, tocco e tastiera. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Limite:** le foto di Picasso, Dafne e Mesopotamia sono piccole in origine e su uno schermo 4K risultano morbide.
+
 ### 23 dicembre 2026 · Claude Code (Opus 5.6) · Home: volti più grandi, fasce sottili
 
 - **Obiettivo:** richiesta del docente: immagini tutte più grandi, fasce sopra e sotto più sottili ed essenziali.
