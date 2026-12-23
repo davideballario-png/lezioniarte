@@ -735,7 +735,7 @@ window.HMap = function (host, cfg) {
   function view(i, dur) { const v = views[i]; if (V !== v) { V = v; build(v); } stop(); tween(bbox(v.b), dur); apply(); }
   function stop() { cancelAnimationFrame(pa); pa = 0; play.textContent = '▶'; }
   play.onclick = e => { e.stopPropagation(); if (pa) { stop(); return; }
-    if (+year >= +V.tl.max) year = +V.tl.min; play.textContent = '❚❚'; let last = performance.now(); const sp = (V.tl.max - V.tl.min) / (V.tl.dur || 12000);
+    if (!V.tl) return; if (+year >= +V.tl.max) year = +V.tl.min; play.textContent = '❚❚'; let last = performance.now(); const sp = (V.tl.max - V.tl.min) / (V.tl.dur || 12000);
     const st = n => { year = Math.min(+V.tl.max, year + (n - last) * sp); last = n; rng.value = year; apply(); if (year < V.tl.max) pa = requestAnimationFrame(st); else stop(); };
     pa = requestAnimationFrame(st); };
   rng.oninput = () => { stop(); year = +rng.value; apply(); };

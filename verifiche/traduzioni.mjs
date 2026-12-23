@@ -11,8 +11,10 @@ const base = l => `lezioni/${l}/`;
 const leggi = p => readFileSync(p, 'utf8');
 const lezioni = readdirSync('lezioni').filter(l => existsSync(base(l) + 'index.html')).sort();
 const FILE_IGNORA = 'verifiche/traduzioni-ignora.json', IGNORA = new Set(existsSync(FILE_IGNORA) ? JSON.parse(leggi(FILE_IGNORA)) : []);
+// frasi che la pagina compone unendo più pezzi (per esempio «Peso 2 di 4: …»): non si ricavano dal codice, si elencano qui per lezione
+const FILE_COMPOSTE = 'verifiche/traduzioni-composte.json', COMPOSTE = existsSync(FILE_COMPOSTE) ? JSON.parse(leggi(FILE_COMPOSTE)) : {};
 const SIGLE = new Set(['sea', 'riv', 'reg', 'des']); // tipi di etichetta delle mappe, non testi
-const umano = x => typeof x === 'string' && !SIGLE.has(x) && /\p{L}{2,}/u.test(x) && !/^(https?:|\/)|\.(webp|jpg|png|mp4|glb|html|svg)(\?.*)?$/i.test(x.trim());
+const umano = x => typeof x === 'string' && !SIGLE.has(x) && !/^\S{80,}$/.test(x) && !/^(data:|#[\da-f]{3,8}$)/i.test(x) && /\p{L}{2,}/u.test(x) && !/^(https?:|\/)|\.(webp|jpg|png|mp4|glb|html|svg)(\?.*)?$/i.test(x.trim());
 
 function contesto(files) {
   const c = {console: {log() {}}}; c.window = c; vm.createContext(c);
@@ -33,7 +35,7 @@ function frasi(js) {
   while ((m = re.exec(js))) {
     let x = m[1] ?? m[2] ?? m[3]; if (x == null || x.length > 3000) continue; const modello = m[3] != null;
     x = x.replace(/\\n/g, '\n').replace(/\\(["'`])/g, '$1').replace(/&nbsp;/g, '\u00a0'); if (modello) x = x.replace(/\$\{[^{}]*\}/g, '\n');
-    for (const y of x.split(/<[^>]*>|\n/)) { const k = y.trim(); if (/\p{L}{3,}/u.test(k) && !/[{}<>=$|#\\_]|;(?! \p{L})|\$|^[.-]|^\d(?!° \p{L})|^[a-z-]+$|^[a-z][A-Za-z]+$|^M-?\d|\w\(|--|px|pointer-events|^\p{L}+(?: [a-z]+)?\d$|^card q$/u.test(k) && !(/^[a-z .:-]+$/.test(k) && /[-.:]/.test(k))) out.add(k); }
+    for (const y of x.split(/<[^>]*>|\n/)) { const k = y.trim(); if (/\p{L}{3,}/u.test(k) && !/[{}<>=$|#\\_]|;(?! \p{L})|\$|^[.-]|^\d(?!° \p{L}|.* \p{L}{3,})|^[a-z-]+$|^[a-z][A-Za-z]+$|^M-?\d|\w\(|--|px|pointer-events|^\p{L}+(?: [a-z]+)?\d$|^card q$/u.test(k) && !(/^[a-z .:-]+$/.test(k) && /[-.:]/.test(k))) out.add(k); }
   }
   return out;
 }
@@ -61,7 +63,8 @@ export function testi(l) {
     for (const m of mappe) { (m.p || []).forEach(p => dett(p)); (m.lab || []).forEach(p => dett(p)); }
     dett(L.places);
   } else {
-    const c = contesto([[base(l) + 'data.js', ';this.S=typeof S==="undefined"?[]:S;this.CH=typeof CH==="undefined"?[]:CH;'], [base(l) + 'tr.js', ';this.TR=typeof TR==="undefined"?{}:TR;'], [base(l) + 'tdict.js', ';this.TD=typeof TDICT==="undefined"?{}:TDICT;'], [base(l) + 'testi.js', ';this.TE=typeof TESTI==="undefined"?window.TESTI||[]:TESTI;'], [base(l) + 'en.js', ';this.ENX=typeof EN==="undefined"?window.EN||{}:EN;']]);
+    const altri = existsSync(base(l) + 'data.js') ? [...leggi(base(l) + 'data.js').matchAll(/^(?:const|let) ([A-Za-z_$]\w*)\s*=/gm)].map(m => m[1]).filter(k => k !== 'S' && k !== 'CH') : []; // linee del tempo, glossari, carte di ripasso
+    const c = contesto([[base(l) + 'data.js', altri.map(k => `;this.${k}=${k}`).join('') + ';this.S=typeof S==="undefined"?[]:S;this.CH=typeof CH==="undefined"?[]:CH;'], [base(l) + 'tr.js', ';this.TR=typeof TR==="undefined"?{}:TR;'], [base(l) + 'tdict.js', ';this.TD=typeof TDICT==="undefined"?{}:TDICT;'], [base(l) + 'testi.js', ';this.TE=typeof TESTI==="undefined"?window.TESTI||[]:TESTI;'], [base(l) + 'en.js', ';this.ENX=typeof EN==="undefined"?window.EN||{}:EN;']]);
     const TR = c.TR || {}, TD = c.TD || {}, EN = c.ENX || {};
     const d = x => [...LINGUE.filter(g => TD[g] && TD[g][x] != null), ...(EN[x] ? ['en'] : [])];
     c.CH.forEach(x => add('capitoli', x, d(x)));
@@ -80,7 +83,8 @@ export function testi(l) {
     for (const k in c) if (!['S', 'CH', 'TR', 'TD', 'TE', 'ENX', 'EN', 'TDICT', 'TESTI', 'console', 'window', 'DOMANDE'].includes(k) && typeof c[k] === 'object') dett(c[k], q => ['id', 'col', 'cls', 'img', 'f', 'src'].includes(q)); // punti delle mappe, viaggi
   }
   if (existsSync(base(l) + 'domande.js')) { const c = contesto([[base(l) + 'domande.js']]); for (const r of c.DOMANDE || []) (r?.[1]?.it || []).forEach(q => add('domande', q, LINGUE.filter(g => r[1][g]?.length))); }
-  for (const f of ['widgets-lezione.js', 'widgets.js']) if (existsSync(base(l) + f)) for (const x of frasi(leggi(base(l) + f))) add('attività', x);
+  for (const f of ['widgets-lezione.js', 'widgets.js', 'app.js']) if (existsSync(base(l) + f)) for (const x of frasi(leggi(base(l) + f))) add('attività', x);
+  for (const x of COMPOSTE[l] || []) if (!voci.has(x)) voci.set(x, {tipo: 'attività', gia: new Set()});
   return [...voci].map(([it, v], n) => ({n: n + 1, it, ...v}));
 }
 const file = (l, g) => `${base(l)}lingue/${g}.json`;
