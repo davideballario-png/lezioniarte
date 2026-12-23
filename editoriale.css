@@ -57,10 +57,10 @@ body .cl .go{color:white}
 .vf:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.62) 48%,rgba(11,8,6,.93) 78%,#0b0806)}
 .vf img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;object-fit:cover;object-position:50% 30%;transform:translateX(calc(var(--x)*-1));transition:transform .38s cubic-bezier(.22,.65,.3,1)}
 .volto.aperta .vf img{min-width:100%;transform:translateX(-50%)}
-.volto.aperta[data-lezione=barocco] .vf:after{background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.6) 42%,#0b0806 70%)}
+/* marmo chiaro fino in basso: a fascia chiusa l’ombra sale di più, per leggere il nome */
+@media(orientation:landscape) and (min-width:741px){.volto:not(.aperta)[data-fascia=dopoguerra] .vf:after{height:58%;background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.78) 40%,rgba(11,8,6,.95) 70%,#0b0806)}}
 .volto:not(.aperta):hover .vt{color:#ffc3a3}
 /* il viso di Dafne è in basso nella foto: da aperta si alza un poco, il vuoto resta sotto l'ombra piena */
-@media(min-width:741px) and (orientation:landscape){.volto.aperta[data-lezione=barocco] .vf img{transform:translate(-50%,-11%)}}
 .vt{position:absolute;left:0;right:0;bottom:0;max-height:100%;box-sizing:border-box;padding:0 0 clamp(10px,2vh,22px);display:flex;justify-content:center}
 .vt b{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:500 clamp(13px,min(1.7vw,3.05vh),34px)/1.1 var(--fut)}
 .vt b span{display:block}

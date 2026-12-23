@@ -8,6 +8,14 @@ Pubblicata: home con la testa di Brancusi su Postimpressionismo e Decadentismo. 
 
 ## Cronologia
 
+### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: Picasso, Venere degli stracci, David di Donatello e Dafne
+
+- **Obiettivo:** richiesta del docente: scultura di Picasso e, alla fine, la Venere degli stracci; David di Donatello nel Primo Rinascimento; Dafne nel Barocco.
+- **Risultato:** Dafne di Bernini su Barocco e Settecento (tolte da `editoriale.css` le due regole che servivano alla vecchia foto); David di Donatello su Primo Rinascimento (ritaglio dalla copertina di un libro Giunti, senza titolo né marchi); Picasso su Avanguardie; Venere degli stracci su Dopoguerra e oggi (foto della lezione, slide 44, 633 × 337: un po' sgranata), con ombra più alta a fascia chiusa. File: `img/home/volti/`, `sito.js`, `index.html`, `editoriale.css`.
+- **Prove:** 13 verifiche `.mjs`; home a 6 formati in locale. Non provati: pannello reale, Chrome 108/109.
+- **Problemi aperti:** autore e licenza delle foto di Picasso e di Dafne non indicati; la foto del David viene da una copertina Giunti / Firenze Musei: diritti da verificare.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: altre foto
 
 - **Obiettivo:** richiesta del docente: foto più grande del guerriero con elmo, testa di Rodin, lamassu ingrandito, Brancusi per il Decadentismo.

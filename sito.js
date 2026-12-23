@@ -183,20 +183,20 @@ if (B.dataset.page === 'home') {
     [0,'etruschi-e-romani','etruschi-e-romani',0,'Romani','',48,30],
     [0,'arte-paleocristiana','arte-paleocristiana',0,'Arte paleocristiana','',47,36],
     [1,'gotico','gotico',0,'Romanico e Gotico','',31,35],
-    [1,'quattrocento','quattrocento',0,'Primo Rinascimento','',40,43],
+    [1,'quattrocento','quattrocento',0,'Primo Rinascimento','',32,48],
     [1,'cinquecento','cinquecento',0,'Tardo Rinascimento','',39,37],
-    [2,'barocco','barocco',0,'Barocco e Settecento','',46,59],
+    [2,'barocco','barocco',0,'Barocco e Settecento','',41,45],
     [2,'neoclassicismo','neoclassicismo',0,'Neoclassicismo e Romanticismo','',42,48],
     [2,'realismo','ottocento',0,'Realismo e Impressionismo','',53,38],
     [2,'ottocento','postimpressionismo',0,'Postimpressionismo e Decadentismo','',49,45],
-    [2,'novecento','novecento',0,'Avanguardie','',37,36],
-    [2,'dopoguerra','dopoguerra',0,'Dopoguerra e oggi','',50,36]
+    [2,'novecento','novecento',0,'Avanguardie','',36,31],
+    [2,'dopoguerra','dopoguerra',0,'Dopoguerra e\u00a0oggi','',50,18]
   ];
   volti.innerHTML = CL.map((c, t) => {
     const fs = FASCE.filter(f => f[0] === t);
     return `<section class="vg" data-classe="${c.id}" style="--n:${fs.length}"><div class="vs">${fs.map(([, foto, id, slide, titolo, domanda, x, y]) => {
       const l = LZ.find(k => k.id === id);
-      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf"><img src="img/home/volti/${foto}.webp?v=8" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
+      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf"><img src="img/home/volti/${foto}.webp?v=11" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
       <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
   }).join('');
   const fasce = [...volti.querySelectorAll('.volto')];
