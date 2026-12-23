@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-23 dicembre 2026 · Netlify (push su GitHub, commit `c254375`) · deploy `6b2bdbb24a1c524c43788c65` · [Sito pubblico](https://lezioniarte.netlify.app)
+23 dicembre 2026 · Netlify (push su GitHub, commit `010aaa8`) · deploy `6b2bddfb73efaf0fa0383634` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home con volti più grandi e fasce sottili. Controllato online: 4 file uguali al repository; home a 8 formati, al tocco e da tastiera, 0 errori JavaScript.
+Pubblicata: home con un occhio visibile in ogni fascia, senza ombre né «Riprendi», fasce orizzontali sul telefono. Controllato online: 5 file uguali al repository; tocco su LIM e telefono, tastiera, 0 errori JavaScript.
 
 ## Cronologia
 
