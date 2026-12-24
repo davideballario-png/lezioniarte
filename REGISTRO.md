@@ -8,6 +8,14 @@ Pubblicata: home con il profilo della Venere degli stracci visibile a fascia chi
 
 ## Cronologia
 
+### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: volto della Venere degli stracci
+
+- **Obiettivo:** richiesta del docente: sostituire l'ultima immagine con una foto in cui si vede il volto.
+- **Risultato:** `img/home/volti/dopoguerra.webp` rifatta; l'occhio è visibile anche a fascia chiusa (`FASCE` in `sito.js`).
+- **Prove:** 13 verifiche `.mjs`; home a 6 formati in locale. Non provati: pannello reale, Chrome 108/109.
+- **Problemi aperti:** autore e licenza della foto non indicati.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: profilo della Venere a fascia chiusa
 
 - **Obiettivo:** richiesta del docente: il profilo della Venere degli stracci si deve vedere anche a fascia chiusa.
