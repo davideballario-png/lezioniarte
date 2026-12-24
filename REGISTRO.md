@@ -8,6 +8,13 @@ Pubblicata: home con la foto nuova della Venere degli stracci. Controllato onlin
 
 ## Cronologia
 
+### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: profilo della Venere a fascia chiusa
+
+- **Obiettivo:** richiesta del docente: il profilo della Venere degli stracci si deve vedere anche a fascia chiusa.
+- **Risultato:** inquadratura della striscia spostata sul contorno destro della testa (`FASCE` in `sito.js`); fascia aperta invariata.
+- **Prove:** 13 verifiche `.mjs`; home a 6 formati in locale. Non provati: pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: foto nuova della Venere degli stracci
 
 - **Obiettivo:** richiesta del docente: usare la sua foto, inquadrando la nuca grande come i volti delle altre fasce.

@@ -190,7 +190,7 @@ if (B.dataset.page === 'home') {
     [2,'realismo','ottocento',0,'Realismo e Impressionismo','',53,38],
     [2,'ottocento','postimpressionismo',0,'Postimpressionismo e Decadentismo','',49,45],
     [2,'novecento','novecento',0,'Avanguardie','',36,31],
-    [2,'dopoguerra','dopoguerra',0,'Dopoguerra e\u00a0oggi','',50,32]
+    [2,'dopoguerra','dopoguerra',0,'Dopoguerra e\u00a0oggi','',76,32]
   ];
   volti.innerHTML = CL.map((c, t) => {
     const fs = FASCE.filter(f => f[0] === t);
