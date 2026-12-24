@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-24 dicembre 2026 · Netlify (push su GitHub, commit `5a08411`) · deploy `6b2c61d8d9b08a7d23a0a731` · [Sito pubblico](https://lezioniarte.netlify.app)
+24 dicembre 2026 · Netlify (push su GitHub, commit `9bebe2e`) · deploy `6b2c632c243a7f98e33c0553` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home con la foto nuova della Venere degli stracci. Controllato online: 3 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
+Pubblicata: home con il profilo della Venere degli stracci visibile a fascia chiusa. Controllato online: 3 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
 
 ## Cronologia
 
