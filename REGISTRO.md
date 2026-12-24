@@ -8,6 +8,14 @@ Pubblicata: home con David di Donatello, Dafne, Picasso e Venere degli stracci. 
 
 ## Cronologia
 
+### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: foto nuova della Venere degli stracci
+
+- **Obiettivo:** richiesta del docente: usare la sua foto, inquadrando la nuca grande come i volti delle altre fasce.
+- **Risultato:** `img/home/volti/dopoguerra.webp` rifatta dalla foto fornita (1080 × 1440); punto dell'inquadratura aggiornato in `sito.js`.
+- **Prove:** 13 verifiche `.mjs`; home a 6 formati in locale. Non provati: pannello reale, Chrome 108/109.
+- **Problemi aperti:** autore e licenza della foto non indicati.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: Picasso, Venere degli stracci, David di Donatello e Dafne
 
 - **Obiettivo:** richiesta del docente: scultura di Picasso e, alla fine, la Venere degli stracci; David di Donatello nel Primo Rinascimento; Dafne nel Barocco.
