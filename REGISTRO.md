@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `559cd7f`) · deploy `6b2f93c4da82eda1e8b2f292` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `8cc5b91`) · deploy `6b2f9aa81b0b9be3295a4161` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: Mesopotamia, slide 6 senza titolo e con il tasto giallo della deviazione. Controllato online: 4 file uguali al repository; tasto giallo, avanti e indietro, indice a 1366 × 768.
+Pubblicata: Mesopotamia numerata da 1 a 53, storia di Gilgamesh da 6.1 a 6.22. Controllato online: 18 file uguali al repository; contatore, tasto giallo e salto con la tastiera nella presentazione; elenco delle slide in Prepara lezione.
 
 ## Cronologia
 
