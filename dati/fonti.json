@@ -144,7 +144,7 @@
       "id": "ur",
       "catalogo": "ur",
       "lezione": "sumeri",
-      "slide": [40, 45],
+      "slide": [41, 46],
       "verificata": "2026-12-23",
       "dati": {
         "titolo": {"valore": "Stendardo di Ur", "fonti": ["ga-bm-ur"], "stato": "verificato", "nota": "Nome moderno: nel museo «The Standard of Ur»."},
@@ -157,8 +157,8 @@
         "provenienza": {"valore": "Ur (Tell al-Muqayyar, Iraq meridionale), Cimitero reale, tomba PG 779; scavi di C. Leonard Woolley", "fonti": ["ga-bm-ur"], "stato": "verificato", "nota": "La scheda non indica gli anni dello scavo."}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6048_a9d341.webp", "slide": 41, "descrizione": "Lo Stendardo nella vetrina del museo", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"},
-        {"file": "lezioni/sumeri/img/s6049_5e89b8.webp", "slide": 40, "descrizione": "Copertina del capitolo e scheda dell'Atlante", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6048_a9d341.webp", "slide": 42, "descrizione": "Lo Stendardo nella vetrina del museo", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"},
+        {"file": "lezioni/sumeri/img/s6049_5e89b8.webp", "slide": 41, "descrizione": "Copertina del capitolo e scheda dell'Atlante", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ],
       "rubrica": {
         "osservare": [
@@ -186,7 +186,7 @@
       "id": "ishtar",
       "catalogo": "ishtar",
       "lezione": "sumeri",
-      "slide": [49, 53],
+      "slide": [50, 54],
       "verificata": "2026-12-23",
       "dati": {
         "titolo": {"valore": "Porta di Ishtar (ricostruzione della porta esterna)", "fonti": ["ga-smb-ishtar"], "stato": "verificato"},
@@ -199,7 +199,7 @@
         "provenienza": {"valore": "Babilonia, Kasr; scavi della Deutsche Orient-Gesellschaft, 1899–1917", "fonti": ["ga-smb-ishtar", "smb-ishtar-mostra"], "stato": "verificato"}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6065_fcded2.webp", "slide": 49, "descrizione": "La porta ricomposta nel museo di Berlino", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6065_fcded2.webp", "slide": 50, "descrizione": "La porta ricomposta nel museo di Berlino", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ],
       "rubrica": {
         "osservare": [
@@ -225,7 +225,7 @@
       "id": "lamassu",
       "catalogo": null,
       "lezione": "sumeri",
-      "slide": [64, 66],
+      "slide": [65, 66],
       "verificata": "2026-12-23",
       "dati": {
         "titolo": {"valore": "Lamassu (rilievo con toro alato a testa umana)", "fonti": ["louvre-ao19859"], "stato": "verificato", "nota": "Nel museo: «relief mural», AO 19859. Il Louvre ne espone una coppia: quale dei due sia nella foto della lezione è da controllare."},
@@ -239,7 +239,7 @@
       },
       "immagini": [
         {"file": "lezioni/sumeri/img/s6096_85006d.webp", "slide": 66, "descrizione": "Lamassu visto di lato", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"},
-        {"file": "lezioni/sumeri/glb.js", "slide": 65, "descrizione": "Modello 3D del Lamassu", "provenienza": "Indicata nella lezione", "autore": "Benoît Rogez", "url": null, "licenza": "CC BY-NC 4.0", "condizioni": null, "verificata": null, "stato": "dichiarata", "nota": "Autore e licenza sono scritti nella slide, ma manca il collegamento alla pagina originale del modello."}
+        {"file": "lezioni/sumeri/glb.js", "slide": 66, "descrizione": "Modello 3D del Lamassu", "provenienza": "Indicata nella lezione", "autore": "Benoît Rogez", "url": null, "licenza": "CC BY-NC 4.0", "condizioni": null, "verificata": null, "stato": "dichiarata", "nota": "Autore e licenza sono scritti nella slide, ma manca il collegamento alla pagina originale del modello."}
       ],
       "rubrica": {
         "osservare": [
@@ -265,7 +265,7 @@
       "id": "torre-babele",
       "catalogo": null,
       "lezione": "sumeri",
-      "slide": [61, 61],
+      "slide": [62, 62],
       "verificata": "2026-12-22",
       "dati": {
         "titolo": {"valore": "La Torre di Babele", "fonti": ["khm-gg1026"], "stato": "verificato"},
@@ -278,7 +278,7 @@
         "provenienza": {"valore": "1566 Nicolaas Jongelinck; probabilmente città di Anversa; Rodolfo II; collezione dell'arciduca Leopoldo Guglielmo", "fonti": ["khm-gg1026"], "stato": "verificato"}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6085_4ae219.webp", "slide": 61, "descrizione": "Il dipinto intero", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6085_4ae219.webp", "slide": 62, "descrizione": "Il dipinto intero", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ],
       "rubrica": {
         "osservare": [
@@ -300,7 +300,7 @@
       "id": "ziqqurat-ur",
       "catalogo": null,
       "lezione": "sumeri",
-      "slide": [31, 33],
+      "slide": [32, 34],
       "verificata": "2026-12-23",
       "dati": {
         "titolo": {"valore": "Ziqqurat di Ur", "fonti": ["libro-u2"], "stato": "verificato", "nota": "Libro di testo, p. 16."},
@@ -309,9 +309,9 @@
         "materiali": {"valore": "Mattoni crudi (le rovine)", "fonti": ["unesco-ahwar"], "stato": "verificato"}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6038_98abcd.webp", "slide": 29, "descrizione": "La prima piattaforma restaurata", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6038_98abcd.webp", "slide": 30, "descrizione": "La prima piattaforma restaurata", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ],
-      "anche": [29],
+      "anche": [30],
       "rubrica": {
         "osservare": [
           "È una grande piattaforma di mattoni con i muri inclinati.",
@@ -331,7 +331,7 @@
       "id": "oranti-eshnunna",
       "catalogo": null,
       "lezione": "sumeri",
-      "slide": [37, 39],
+      "slide": [38, 40],
       "verificata": "2026-12-23",
       "dati": {
         "titolo": {"valore": "Statue di oranti", "fonti": ["met-40156"], "stato": "verificato", "nota": "Al Met: «Standing male worshiper»."},
@@ -343,7 +343,7 @@
         "dimensioni": {"valore": "29,5 × 12,9 × 10 cm (statua del Met)", "fonti": ["met-40156"], "stato": "verificato", "nota": "Le altre statue hanno misure diverse."}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6006_d84f1e.webp", "slide": 37, "descrizione": "Gruppo di statue di oranti", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6006_d84f1e.webp", "slide": 38, "descrizione": "Gruppo di statue di oranti", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ],
       "rubrica": {
         "osservare": [
@@ -367,7 +367,7 @@
       "id": "caccia-leoni",
       "catalogo": null,
       "lezione": "sumeri",
-      "slide": [70, 71],
+      "slide": [69, 70],
       "verificata": "2026-12-23",
       "dati": {
         "titolo": {"valore": "Rilievi della caccia ai leoni", "fonti": [], "stato": "dalla-lezione"},
@@ -379,7 +379,7 @@
         "autore": {"valore": "Assiri · regno di Assurbanipal", "fonti": ["ga-bm-caccia-s", "ga-bm-leone"], "stato": "verificato"}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6100_d6a216.webp", "slide": 71, "descrizione": "Il re affronta il leone", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6100_d6a216.webp", "slide": 70, "descrizione": "Il re affronta il leone", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ],
       "rubrica": {
         "osservare": [
@@ -403,7 +403,7 @@
       "id": "tavolette-gilgamesh",
       "catalogo": null,
       "lezione": "sumeri",
-      "slide": [6, 6],
+      "slide": [7, 7],
       "verificata": "2026-12-23",
       "dati": {
         "titolo": {"valore": "Tavolette dell'Epopea di Gilgamesh", "fonti": [], "stato": "dalla-lezione"},
@@ -414,7 +414,7 @@
         "dimensioni": {"valore": "Tavoletta del Diluvio: 15,24 × 13,33 × 3,17 cm", "fonti": ["ga-bm-diluvio"], "stato": "verificato"}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6013_0e0a47.webp", "slide": 6, "descrizione": "Tavolette d'argilla", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6013_0e0a47.webp", "slide": 7, "descrizione": "Tavolette d'argilla", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ],
       "rubrica": {
         "osservare": [
@@ -437,7 +437,7 @@
       "id": "maschera-humbaba",
       "catalogo": null,
       "lezione": "sumeri",
-      "slide": [26, 26],
+      "slide": [27, 27],
       "verificata": null,
       "dati": {
         "titolo": {"valore": "Maschera di Humbaba", "fonti": [], "stato": "dalla-lezione", "nota": "Il British Museum conserva una maschera dello stesso demone, chiamato Huwawa (1800–1600 a.C., da Sippar): non è certo che sia quella della foto."},
@@ -446,7 +446,7 @@
         "collocazione": {"valore": null, "fonti": [], "stato": "da-verificare", "nota": "La lezione non dice dove si trova."}
       },
       "immagini": [
-        {"file": "lezioni/sumeri/img/s6034_8a8ec2.webp", "slide": 26, "descrizione": "La maschera", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
+        {"file": "lezioni/sumeri/img/s6034_8a8ec2.webp", "slide": 27, "descrizione": "La maschera", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
       ]
     },
     {
@@ -468,24 +468,24 @@
     }
   ],
   "daVerificare": [
-    {"id": "ur-funzione", "opera": "ur", "lezione": "sumeri", "slide": 41, "testo": "«era usato dai Sumeri per le processioni. Posto in cima a un’asta verticale, serviva a esaltare la potenza del re»", "problema": "La lezione presenta come certa un'ipotesi: secondo la scheda del British Museum la funzione originaria non è nota e l'asta è un'ipotesi di Woolley.", "fonti": ["ga-bm-ur", "libro-u2"], "priorita": "alta", "aperto": "2026-12-22", "chiuso": "2026-12-23", "esito": "Il docente ha deciso il 23/12/2026 di lasciare com’è la slide «La celebrazione di una vittoria» (oggi 21). La frase viene dal libro di testo (p. 17). Nella rubrica «Le cose stanno proprio così?» resta scritto che la funzione è incerta."},
-    {"id": "ur-materiali", "opera": "ur", "lezione": "sumeri", "slide": 40, "testo": "«piccola cassa di legno … mosaico di conchiglia, calcare rosso e lapislazzuli» (slide 20); «calcare rosso, madreperla e lapislazzuli» (slide 21); «legno intarsiato con lapislazzuli, conchiglie e madreperla» (didascalia)", "problema": "Tre elenchi di materiali diversi. La scheda del museo: conchiglia, calcare, lapislazzuli, bitume; il legno originale non si è conservato. La madreperla non è nominata. Il libro (p. 17) dice le stesse cose della lezione: calcare rosso, madreperla e lapislazzuli nel testo; legno, lapislazzuli, conchiglie e madreperla nella didascalia.", "fonti": ["ga-bm-ur", "libro-u2"], "priorita": "bassa", "aperto": "2026-12-22"},
-    {"id": "bm-pagina", "opera": "ur", "lezione": "sumeri", "slide": 40, "testo": "Scheda del British Museum 1928,1010.3", "problema": "La pagina del British Museum non si è lasciata leggere in modo automatico: confrontarla a mano con la scheda su Google Arts & Culture.", "fonti": ["bm-ur"], "priorita": "bassa", "aperto": "2026-12-22"},
-    {"id": "ishtar-misure", "opera": "ishtar", "lezione": "sumeri", "slide": 49, "testo": "«altezza 14,75 m, larghezza 15,70 m» (didascalia); «Alta quasi 15 metri» (slide 30)", "problema": "La scheda del museo indica larghezza 26,41 m e altezza 14,73 m per tutta la ricostruzione. I 15,70 m possono misurare solo una parte: serve una fonte che lo dica. Le due misure vengono dal libro di testo (p. 18), che non dice a quale parte si riferiscono.", "fonti": ["ga-smb-ishtar", "libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
-    {"id": "ishtar-mattoni", "opera": "ishtar", "lezione": "sumeri", "slide": 49, "testo": "«una sua ricostruzione con i mattoni originali»", "problema": "Il museo spiega che ai frammenti antichi furono aggiunti mattoni moderni: «con i mattoni originali» andrebbe precisato.", "fonti": ["smb-ishtar-mostra"], "priorita": "media", "aperto": "2026-12-22"},
-    {"id": "ishtar-museo", "opera": "ishtar", "lezione": "sumeri", "slide": 49, "testo": "«Oggi una sua ricostruzione … si trova nel Pergamonmuseum di Berlino»", "problema": "Più preciso: Vorderasiatisches Museum, nell’edificio del Pergamonmuseum. Il museo annuncia la riapertura per il 4 giugno 2027 senza nominare la Porta: controllare prima di una visita.", "fonti": ["ga-smb-ishtar", "smb-riapertura"], "priorita": "bassa", "aperto": "2026-12-22"},
-    {"id": "ishtar-scavi", "opera": "ishtar", "lezione": "sumeri", "slide": 50, "testo": "«Nabucodonosor II … nel VI secolo a.C.»; «scavi di Babilonia del 1904-1914»; «Ishtar, dea della fertilità e dell’amore»", "problema": "Il re è confermato. Il museo data gli scavi 1899–1917, non 1904–1914. La descrizione della dea non compare nelle fonti consultate. Le date 1904-1914 e la descrizione della dea vengono dal libro di testo (p. 18).", "fonti": ["smb-ishtar-mostra", "libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "ur-funzione", "opera": "ur", "lezione": "sumeri", "slide": 42, "testo": "«era usato dai Sumeri per le processioni. Posto in cima a un’asta verticale, serviva a esaltare la potenza del re»", "problema": "La lezione presenta come certa un'ipotesi: secondo la scheda del British Museum la funzione originaria non è nota e l'asta è un'ipotesi di Woolley.", "fonti": ["ga-bm-ur", "libro-u2"], "priorita": "alta", "aperto": "2026-12-22", "chiuso": "2026-12-23", "esito": "Il docente ha deciso il 23/12/2026 di lasciare com’è la slide «La celebrazione di una vittoria» (oggi 21). La frase viene dal libro di testo (p. 17). Nella rubrica «Le cose stanno proprio così?» resta scritto che la funzione è incerta."},
+    {"id": "ur-materiali", "opera": "ur", "lezione": "sumeri", "slide": 41, "testo": "«piccola cassa di legno … mosaico di conchiglia, calcare rosso e lapislazzuli» (slide 20); «calcare rosso, madreperla e lapislazzuli» (slide 21); «legno intarsiato con lapislazzuli, conchiglie e madreperla» (didascalia)", "problema": "Tre elenchi di materiali diversi. La scheda del museo: conchiglia, calcare, lapislazzuli, bitume; il legno originale non si è conservato. La madreperla non è nominata. Il libro (p. 17) dice le stesse cose della lezione: calcare rosso, madreperla e lapislazzuli nel testo; legno, lapislazzuli, conchiglie e madreperla nella didascalia.", "fonti": ["ga-bm-ur", "libro-u2"], "priorita": "bassa", "aperto": "2026-12-22"},
+    {"id": "bm-pagina", "opera": "ur", "lezione": "sumeri", "slide": 41, "testo": "Scheda del British Museum 1928,1010.3", "problema": "La pagina del British Museum non si è lasciata leggere in modo automatico: confrontarla a mano con la scheda su Google Arts & Culture.", "fonti": ["bm-ur"], "priorita": "bassa", "aperto": "2026-12-22"},
+    {"id": "ishtar-misure", "opera": "ishtar", "lezione": "sumeri", "slide": 50, "testo": "«altezza 14,75 m, larghezza 15,70 m» (didascalia); «Alta quasi 15 metri» (slide 30)", "problema": "La scheda del museo indica larghezza 26,41 m e altezza 14,73 m per tutta la ricostruzione. I 15,70 m possono misurare solo una parte: serve una fonte che lo dica. Le due misure vengono dal libro di testo (p. 18), che non dice a quale parte si riferiscono.", "fonti": ["ga-smb-ishtar", "libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "ishtar-mattoni", "opera": "ishtar", "lezione": "sumeri", "slide": 50, "testo": "«una sua ricostruzione con i mattoni originali»", "problema": "Il museo spiega che ai frammenti antichi furono aggiunti mattoni moderni: «con i mattoni originali» andrebbe precisato.", "fonti": ["smb-ishtar-mostra"], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "ishtar-museo", "opera": "ishtar", "lezione": "sumeri", "slide": 50, "testo": "«Oggi una sua ricostruzione … si trova nel Pergamonmuseum di Berlino»", "problema": "Più preciso: Vorderasiatisches Museum, nell’edificio del Pergamonmuseum. Il museo annuncia la riapertura per il 4 giugno 2027 senza nominare la Porta: controllare prima di una visita.", "fonti": ["ga-smb-ishtar", "smb-riapertura"], "priorita": "bassa", "aperto": "2026-12-22"},
+    {"id": "ishtar-scavi", "opera": "ishtar", "lezione": "sumeri", "slide": 51, "testo": "«Nabucodonosor II … nel VI secolo a.C.»; «scavi di Babilonia del 1904-1914»; «Ishtar, dea della fertilità e dell’amore»", "problema": "Il re è confermato. Il museo data gli scavi 1899–1917, non 1904–1914. La descrizione della dea non compare nelle fonti consultate. Le date 1904-1914 e la descrizione della dea vengono dal libro di testo (p. 18).", "fonti": ["smb-ishtar-mostra", "libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
     {"id": "lamassu-materiale", "opera": "lamassu", "lezione": "sumeri", "slide": 66, "testo": "«alabastro calcareo» (didascalia)", "problema": "Il Louvre indica «albâtre gypseux», alabastro gessoso. «Alabastro calcareo» viene dal libro di testo (p. 19).", "fonti": ["louvre-ao19859", "libro-u2"], "priorita": "bassa", "aperto": "2026-12-22"},
-    {"id": "lamassu-porte", "opera": "lamassu", "lezione": "sumeri", "slide": 65, "testo": "«nei sette ingressi del palazzo reale altrettante coppie di Lamassu … testa umana (che richiama forse proprio il volto del re)»", "problema": "Numero degli ingressi e somiglianza con il re non compaiono nelle fonti consultate. I sette ingressi e la somiglianza con il re vengono dal libro di testo (p. 19): manca la conferma di una fonte museale.", "fonti": ["libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
-    {"id": "lamassu-modello", "opera": "lamassu", "lezione": "sumeri", "slide": 65, "testo": "«Modello 3D: Benoît Rogez, CC BY-NC 4.0»", "problema": "Manca il collegamento alla pagina originale del modello per confermare autore e licenza.", "fonti": [], "priorita": "media", "aperto": "2026-12-22"},
-    {"id": "babele-tecnica", "opera": "torre-babele", "lezione": "sumeri", "slide": 61, "testo": "«olio su tavola» (didascalia); «come un enorme Colosseo a spirale» (testo)", "problema": "La scheda del museo indica la tavola di quercia ma non la tecnica pittorica; il paragone con il Colosseo non è del museo.", "fonti": ["khm-gg1026"], "priorita": "bassa", "aperto": "2026-12-22"},
-    {"id": "ziqqurat-livelli", "opera": "ziqqurat-ur", "lezione": "sumeri", "slide": 31, "testo": "«In origine contava quattro livelli» e «piccolo santuario in cima che funge anche da osservatorio astronomico»", "problema": "Numero dei livelli e uso come osservatorio da confrontare con una fonte archeologica. I quattro livelli e l’osservatorio vengono dal libro di testo (p. 16): manca la conferma di una fonte archeologica.", "fonti": ["libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
-    {"id": "ziqqurat-nome", "opera": "ziqqurat-ur", "lezione": "sumeri", "slide": 31, "testo": "«ziqqurat, un nome che nella loro lingua significa “essere elevato”»", "problema": "Da controllare quale lingua (sumero o accadico) e quale significato riportano le fonti. La spiegazione del nome viene dal libro di testo (p. 16).", "fonti": ["libro-u2"], "priorita": "bassa", "aperto": "2026-12-22"},
-    {"id": "caccia-date", "opera": "caccia-leoni", "lezione": "sumeri", "slide": 70, "testo": "«tra il 645 e il 635 a.C.» (testo); «ca 645 a.C.» (didascalia)", "problema": "Il British Museum data 645–635 a.C. un pannello della stessa serie. Manca il numero d’inventario del rilievo mostrato. Le due date vengono dal libro di testo (p. 19).", "fonti": ["ga-bm-caccia-s", "libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
-    {"id": "ishtar-infografica", "opera": "ishtar", "lezione": "sumeri", "slide": 50, "testo": "Infografica «Ishtar Gate» con testi in inglese e due ricostruzioni della porta", "problema": "Sembra presa da una pubblicazione: individuare editore, autore e condizioni d'uso prima di riusarla fuori dalla classe.", "fonti": [], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "lamassu-porte", "opera": "lamassu", "lezione": "sumeri", "slide": 66, "testo": "«nei sette ingressi del palazzo reale altrettante coppie di Lamassu … testa umana (che richiama forse proprio il volto del re)»", "problema": "Numero degli ingressi e somiglianza con il re non compaiono nelle fonti consultate. I sette ingressi e la somiglianza con il re vengono dal libro di testo (p. 19): manca la conferma di una fonte museale.", "fonti": ["libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "lamassu-modello", "opera": "lamassu", "lezione": "sumeri", "slide": 66, "testo": "«Modello 3D: Benoît Rogez, CC BY-NC 4.0»", "problema": "Manca il collegamento alla pagina originale del modello per confermare autore e licenza.", "fonti": [], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "babele-tecnica", "opera": "torre-babele", "lezione": "sumeri", "slide": 62, "testo": "«olio su tavola» (didascalia); «come un enorme Colosseo a spirale» (testo)", "problema": "La scheda del museo indica la tavola di quercia ma non la tecnica pittorica; il paragone con il Colosseo non è del museo.", "fonti": ["khm-gg1026"], "priorita": "bassa", "aperto": "2026-12-22"},
+    {"id": "ziqqurat-livelli", "opera": "ziqqurat-ur", "lezione": "sumeri", "slide": 32, "testo": "«In origine contava quattro livelli» e «piccolo santuario in cima che funge anche da osservatorio astronomico»", "problema": "Numero dei livelli e uso come osservatorio da confrontare con una fonte archeologica. I quattro livelli e l’osservatorio vengono dal libro di testo (p. 16): manca la conferma di una fonte archeologica.", "fonti": ["libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "ziqqurat-nome", "opera": "ziqqurat-ur", "lezione": "sumeri", "slide": 32, "testo": "«ziqqurat, un nome che nella loro lingua significa “essere elevato”»", "problema": "Da controllare quale lingua (sumero o accadico) e quale significato riportano le fonti. La spiegazione del nome viene dal libro di testo (p. 16).", "fonti": ["libro-u2"], "priorita": "bassa", "aperto": "2026-12-22"},
+    {"id": "caccia-date", "opera": "caccia-leoni", "lezione": "sumeri", "slide": 69, "testo": "«tra il 645 e il 635 a.C.» (testo); «ca 645 a.C.» (didascalia)", "problema": "Il British Museum data 645–635 a.C. un pannello della stessa serie. Manca il numero d’inventario del rilievo mostrato. Le due date vengono dal libro di testo (p. 19).", "fonti": ["ga-bm-caccia-s", "libro-u2"], "priorita": "media", "aperto": "2026-12-22"},
+    {"id": "ishtar-infografica", "opera": "ishtar", "lezione": "sumeri", "slide": 51, "testo": "Infografica «Ishtar Gate» con testi in inglese e due ricostruzioni della porta", "problema": "Sembra presa da una pubblicazione: individuare editore, autore e condizioni d'uso prima di riusarla fuori dalla classe.", "fonti": [], "priorita": "media", "aperto": "2026-12-22"},
     {"id": "sito-jost", "opera": null, "lezione": null, "slide": null, "testo": "Carattere Jost (cartella fonts/)", "problema": "La licenza SIL Open Font License è dichiarata nella lezione sull'Ottocento, ma nel repository manca il file di licenza (c'è solo quello di Source Serif 4).", "fonti": [], "priorita": "bassa", "aperto": "2026-12-22"},
     {"id": "lamassu-luogo", "opera": "lamassu", "lezione": "sumeri", "slide": 66, "testo": "Il Lamassu è collocato nel palazzo di Sargon II (didascalia)", "problema": "La scheda del Louvre AO 19859 indica, secondo Albenda, la porta n. 3 della città. Capire quale dei due Lamassu è nella foto.", "fonti": ["louvre-ao19859"], "priorita": "media", "aperto": "2026-12-23"},
-    {"id": "humbaba-quale", "opera": "maschera-humbaba", "lezione": "sumeri", "slide": 26, "testo": "Maschera di Humbaba", "problema": "Trovare in quale museo si trova la maschera della foto. Il British Museum ne ha una simile (1883,0118,AH.2598), ma non è stata riconosciuta come la stessa.", "fonti": ["ga-bm-huwawa"], "priorita": "media", "aperto": "2026-12-23"},
+    {"id": "humbaba-quale", "opera": "maschera-humbaba", "lezione": "sumeri", "slide": 27, "testo": "Maschera di Humbaba", "problema": "Trovare in quale museo si trova la maschera della foto. Il British Museum ne ha una simile (1883,0118,AH.2598), ma non è stata riconosciuta come la stessa.", "fonti": ["ga-bm-huwawa"], "priorita": "media", "aperto": "2026-12-23"},
     {"id": "libro-pagine", "opera": null, "lezione": "sumeri", "slide": 1, "testo": "Pagine del libro di testo riprodotte nelle lezioni (tasto con la pagina, in alto)", "problema": "Il sito è pubblico e le pagine del libro sono protette dal diritto d’autore: completare i dati del volume e chiedere all’editore se si possono mostrare in rete.", "fonti": ["libro-u2"], "priorita": "media", "aperto": "2026-12-23"}
   ]
 }

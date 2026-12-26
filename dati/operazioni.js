@@ -50,8 +50,8 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "cinquecento", n: 72, frase: "Michelangelo scolpisce il David, una statua colossale alta più di 5 metri"},
       {lez: "egitto", n: 94, frase: "Davanti a ciascuno c’è una statua gigantesca di Ramses II nelle vesti del dio Osiride."},
-      {lez: "sumeri", n: 41, frase: "il re si riconosce perché è la figura più grande"},
-      {lez: "sumeri", n: 37, frase: "Gli occhi sono enormi, fatti di conchiglia e lapislazzuli."},
+      {lez: "sumeri", n: 42, frase: "il re si riconosce perché è la figura più grande"},
+      {lez: "sumeri", n: 38, frase: "Gli occhi sono enormi, fatti di conchiglia e lapislazzuli."},
       {lez: "etruschi-e-romani", n: 77, j: 2, frase: "Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
       {lez: "cinquecento", n: 221, frase: "la mano in primo piano diventa enorme"},
       {lez: "preistoria", n: 97, frase: "sette torri di massi enormi, impilati uno sull’altro e dipinti con colori fluorescenti", epoca: "novecento"}
@@ -134,7 +134,7 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "cinquecento", n: 9, frase: "Nell'Uomo vitruviano disegna il corpo in due posizioni sovrapposte"},
       {lez: "cinquecento", n: 36, frase: "sovrapponendo tante velature di colore quasi trasparente"},
-      {lez: "sumeri", n: 41, frase: "Su entrambi i lati le scene sono divise in tre fasce orizzontali sovrapposte"},
+      {lez: "sumeri", n: 42, frase: "Su entrambi i lati le scene sono divise in tre fasce orizzontali sovrapposte"},
       {lez: "arte-paleocristiana", n: 6, frase: "Due lettere greche intrecciate: X (chi) e P (rho)", verifica: "La slide dice «intrecciate»; la parola «sovrapposte» è nella slide seguente (7), che non ha immagini."},
       {lez: "preistoria", n: 43, frase: "le pareti sono coperte di incisioni e piccole pitture, una sull’altra"},
       {lez: "etruschi-e-romani", n: 20, j: 1, frase: "il canale correva su file di archi sovrapposti"}
@@ -181,7 +181,7 @@ window.OPERAZIONI = [
       {lez: "gotico", n: 30, frase: "Le vetrate sono fatte di tanti pezzi di vetro colorato tenuti insieme da strisce di piombo."},
       {lez: "postimpressionismo", n: 36, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
       {lez: "preistoria", n: 83, j: 3, frase: "Ricomposti, formano una statuetta alta circa 30 centimetri", verifica: "A ricomporre sono gli studiosi, non l’artista: distinguere in classe."},
-      {lez: "sumeri", n: 50, frase: "è stata ricomposta con i frammenti ritrovati negli scavi di Babilonia", verifica: "Ricomposizione moderna, in museo: distinguere in classe."},
+      {lez: "sumeri", n: 51, frase: "è stata ricomposta con i frammenti ritrovati negli scavi di Babilonia", verifica: "Ricomposizione moderna, in museo: distinguere in classe."},
       {lez: "cinquecento", n: 65, frase: "I restauratori raccolsero quasi tutti i frammenti e ricomposero la statua.", verifica: "Ricomposizione dei restauratori dopo un danno: distinguere in classe."}
     ],
     laboratori: [{id: "pinocchio-humument"}, {id: "studio-etruschi-e-romani"}]
@@ -260,7 +260,7 @@ window.OPERAZIONI = [
       {lez: "dopoguerra", n: 41, frase: "Scava dentro una trave di legno seguendo gli anelli, e ritrova l'albero giovane che c'era dentro."},
       {lez: "preistoria", n: 59, j: 1, frase: "Gli artisti hanno raschiato la parete per renderla più chiara"},
       {lez: "preistoria", n: 87, frase: "ci sono oltre 140.000 figure incise su più di 2.000 rocce dall’antico popolo dei Camuni"},
-      {lez: "sumeri", n: 48, frase: "Il sigillo è una piccola pietra incisa."},
+      {lez: "sumeri", n: 49, frase: "Il sigillo è una piccola pietra incisa."},
       {lez: "etruschi", n: 10, frase: "Dentro, le stanze sono scavate nel tufo, una pietra tenera, e imitano le case dei vivi"}
     ],
     laboratori: [{id: "seconde-notan", verifica: "Nel Notan si ritaglia una forma dal quadrato e la si ribalta: è anche un’operazione di sottrazione."}]

@@ -33,7 +33,7 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "preistoria", n: 99, j: 2, frase: "A Göbekli Tepe grandi pilastri a forma di T, alti fino a 5 metri, sono disposti in cerchio"},
       {lez: "preistoria", n: 89, frase: "Non erano case, ma luoghi per il culto, per le sepolture e per osservare il cielo."},
-      {lez: "sumeri", n: 31, frase: "Per dare agli dei una casa nelle città realizzano quindi delle montagne artificiali."},
+      {lez: "sumeri", n: 32, frase: "Per dare agli dei una casa nelle città realizzano quindi delle montagne artificiali."},
       {lez: "egitto", n: 155, frase: "Le piramidi di Giza nel deserto."},
       {lez: "egitto", n: 65, j: 2, frase: "Le piramidi di Meroe, in Sudan."},
       {lez: "etruschi-e-romani", n: 39, frase: "Rimase la più grande del mondo per 1300 anni, finché Brunelleschi non costruì quella del Duomo di Firenze."},
@@ -60,8 +60,8 @@ window.GRANDI_DOMANDE = [
     id: "potere", domanda: "Come si rappresenta il potere?", stato: "completo",
     soglia: "Re, faraoni, imperatori, papi, duchi. E poi il denaro, e un artista che disegna una corona. Guarda le immagini prima di leggere.",
     tappe: [
-      {lez: "sumeri", n: 41, frase: "il re si riconosce perché è la figura più grande"},
-      {lez: "sumeri", n: 64, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
+      {lez: "sumeri", n: 42, frase: "il re si riconosce perché è la figura più grande"},
+      {lez: "sumeri", n: 65, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
       {lez: "egitto", n: 90, frase: "La facciata del grande tempio con i quattro colossi di Ramses II."},
       {lez: "etruschi-e-romani", n: 70, frase: "con le braccia incrociate tiene lo scettro e il flagello ed è raffigurato come il dio Osiride"},
       {lez: "etruschi-e-romani", n: 48, frase: "E due statue celebri mostrano come gli imperatori volevano essere visti"},
@@ -74,7 +74,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 24, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
     ],
     confronti: [
-      {a: {lez: "sumeri", n: 41, j: 0}, b: {lez: "etruschi-e-romani", n: 75, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
+      {a: {lez: "sumeri", n: 42, j: 0}, b: {lez: "etruschi-e-romani", n: 75, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
       {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "etruschi-e-romani", n: 77, j: 2}, guida: "Augusto e Costantino: quale volto sembra una persona, quale un simbolo?"},
       {a: {lez: "arte-paleocristiana", n: 55, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
     ],

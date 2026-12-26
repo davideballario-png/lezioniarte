@@ -157,7 +157,7 @@
       if (!devia) return;
       var bivio = DEV.filter(function (v) { return c === v.da - 1; })[0], dentro = DEV.filter(function (v) { return c >= v.dal - 1 && c < v.al; })[0];
       devia.hidden = !bivio && !dentro;
-      if (bivio) { uscita = bivio.dal - 1; devia.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + num(bivio.dal) + '–' + num(bivio.al); }
+      if (bivio) { uscita = bivio.dal - 1; devia.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + num(bivio.dal) + (bivio.al > bivio.dal ? '–' + num(bivio.al) : ''); }
       if (dentro) { uscita = dentro.al; devia.title = 'Torna alla lezione: slide ' + num(dentro.al + 1); }
       devia.setAttribute('aria-label', devia.title);
       var barra = $('limViews');

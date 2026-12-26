@@ -8,6 +8,15 @@ Pubblicati: volti degli oranti riuniti nella slide 39 della Mesopotamia (numero 
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Lamassu in una slide, tolta la 41, nuova 5.1
+
+- **Obiettivo:** richiesta del docente (numeri mostrati): unire le pagine 37 e 38, eliminare la 41, mettere alla 5 il cartello verso una 5.1 ancora vuota.
+- **Risultato:** «Strani animali proteggono il palazzo» è una sola slide (66) con i due modelli 3D, uno alla volta, scelti con «Di lato» e «Di fronte» (`models` nella slide; vale anche a schermo intero). A destra i due Lamassu del Louvre, la vista di fronte e quella di lato. La foto `s6093` non è ripetuta qui: resta nella «Scoperta dei Lamassu». Tolta la vecchia 69, la cui foto è nella 66; la sua domanda è passata alla slide precedente. Nuova slide 6 (5.1) «La scrittura: approfondimento», vuota, aperta dal tasto giallo della 5.
+- **Numerazione:** 72 slide, 43 mostrate. Deviazioni: 5.1 (6), 6.1–6.22 (8–29), 35.1–35.6 (59–64). Aggiornati rimandi, segnalibri (`RINUMERATE`, `VERSIONE_SLIDE` 4) e traduzioni nelle otto lingue.
+- **Prove:** Chrome 158 con tocco: cartello, frecce, cambio dei modelli, schermo intero, testo acceso e spento, telefono, tema scuro; 13 verifiche `.mjs`. Non provati il pannello vero, Chrome 108/109 e `lim.py`.
+- **Da completare:** contenuto della 5.1, che attende il docente.
+- **Stato:** pubblicato.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: tolto lo sfondo bianco tra le statue di oranti
 
 - **Obiettivo:** richiesta del docente: a pagina 15 (slide 37) togliere il bianco dello sfondo sotto le ascelle delle statue.
