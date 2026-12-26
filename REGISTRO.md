@@ -8,6 +8,13 @@ Pubblicata: Mesopotamia con deviazione su Gilgamesh (slide 6) e indice rivisto. 
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: tasto giallo al posto del cartello
+
+- **Obiettivo:** richiesta del docente: dalla slide 6 togliere titolo e cartello e mettere lo stesso tasto giallo delle slide 7–28.
+- **Risultato:** un solo tasto (`#devia` in `comandi.js`), sotto la barra: sulla 6 apre la 7, nella deviazione riporta alla 29. Copertina della 6 senza titolo né sfumatura (`lezioni/sumeri/index.html`); tolte le due traduzioni del titolo non più usate.
+- **Prove:** 13 verifiche `.mjs`; tutti i passaggi con tocco e frecce; 1366 × 768 e telefono. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: deviazione su Gilgamesh e indice rivisto
 
 - **Obiettivo:** richiesta del docente: alla slide 6 un cartello a freccia apre le slide 7–28; senza toccarlo si passa alla 29. Rivedere l'indice.

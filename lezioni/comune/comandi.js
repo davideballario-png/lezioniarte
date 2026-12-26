@@ -61,18 +61,11 @@
     '#uidx .ig .im{width:100%;aspect-ratio:16/10;display:block;object-fit:cover;border:0;background:light-dark(#ddd,#2a231d)}' +
     '#uidx .ixn{position:absolute;left:8px;top:8px;min-width:42px;height:42px;padding:0 9px;border-radius:21px;background:var(--u-och);color:#fff;font:700 21px/42px var(--u-fut);font-style:normal;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}' +
     '#uidx .ig span{display:block;padding:10px 12px;font:500 15px/1.25 var(--u-fut)}' +
-    /* deviazione: cartello a freccia sulla slide del bivio e tasto per tornare alla lezione */
-    '#devia{position:fixed;right:max(5vw,62px);top:47%;z-index:40;padding:0;border:0;background:none;color:#221a14;cursor:pointer;touch-action:manipulation;transform:translateY(-50%);filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}' +
-    '#devia[hidden]{display:none}' +
-    '#devia b{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:min(46vw,420px);min-height:60px;padding:.62em 2.1em .62em 1em;background:#efb93a;clip-path:polygon(0 0,calc(100% - 1.5em) 0,100% 50%,calc(100% - 1.5em) 100%,0 100%);font:700 clamp(19px,2vw,38px)/1.15 var(--u-fut);text-align:start;direction:ltr}' +
-    '#devia i{display:block;width:.55em;height:4em;margin:-.4em 0 0 28%;background:#8a7a68;font-size:clamp(14px,1.5vw,28px)}' +
-    '#devia:hover b,#devia:active b{background:#ffcd55}#devia:focus-visible{outline:3px solid #fff;outline-offset:6px}' +
-    'html #limViews #rientra{position:absolute;top:calc(100% + 8px);right:0;width:38px;height:38px;min-height:0;border-radius:50%;background:#efb93a;background-clip:padding-box;border:3px solid transparent;color:#221a14!important;opacity:1}' +
-    'html #limViews #rientra[hidden]{display:none}html #limViews #rientra svg{width:18px;height:18px}' +
-    '.museo-solo #devia{visibility:hidden}' +
+    /* deviazione: tasto giallo sotto la barra */
+    'html #limViews #devia{position:absolute;top:calc(100% + 8px);right:0;width:38px;height:38px;min-height:0;border-radius:50%;background:#efb93a;background-clip:padding-box;border:3px solid transparent;color:#221a14!important;opacity:1}' +
+    'html #limViews #devia[hidden]{display:none}html #limViews #devia svg{width:18px;height:18px}' +
     '#uidx .ig .ixdev{background:#efb93a;color:#221a14;min-height:120px;border-color:#efb93a}#uidx .ig .ixdev span{padding:16px;font:700 18px/1.25 var(--u-fut)}#uidx .ixdev small{display:block;margin-top:8px;font:500 14px/1.3 var(--u-fut)}' +
     '#uidx .ig.dev{margin-top:12px;padding:12px;border-radius:12px;border:2px solid #efb93a}#uidx .ig.dev[hidden]{display:none}' +
-    '@media(max-width:600px){#devia{top:50%}#devia b{min-height:48px}#devia i{height:1.6em}}' +
     '@media(max-width:600px){.u-bar small{display:none}.homel span{display:none}#lib{left:72px;top:5px;gap:4px}#lib .lt{display:none}#lib button,#lib .pp{height:34px;padding:2px 6px 2px 2px;font-size:11px}#lib img{height:28px}#lib .no{max-width:58px;font-size:10px;line-height:1.15}}' +
     '@media(max-width:380px){.u-top .lab{font-size:0;gap:0}}';
   var st = d.createElement('style'); st.id = 'comandi'; st.textContent = css;
@@ -139,28 +132,25 @@
     };
     $('lib').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b && A.zoom) A.zoom(b.dataset.k); });
 
-    /* deviazioni (LESSON.deviazioni): dalla slide «da» un cartello apre le slide «dal»–«al», che le frecce altrimenti saltano */
+    /* deviazioni (LESSON.deviazioni): sotto la barra un tasto giallo; sulla slide «da» apre le slide «dal»–«al»,
+       che le frecce altrimenti saltano, e dentro la deviazione riporta alla lezione */
     var DEV = /[?&]percorso=/.test(location.search) ? [] : L.deviazioni || [];
-    var cartello = null, rientra = null, uscita = 0;
+    var devia = null, uscita = 0;
     if (DEV.length) {
-      cartello = d.createElement('button'); cartello.id = 'devia'; cartello.type = 'button'; cartello.hidden = true;
-      cartello.innerHTML = '<b></b><i></i>';
-      rientra = d.createElement('button'); rientra.id = 'rientra'; rientra.type = 'button'; rientra.hidden = true;
-      rientra.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21V3M4 5h12l4 3.5-4 3.5H4z"/></svg>';
-      [cartello, rientra].forEach(function (b) {
-        ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(function (t) { b.addEventListener(t, stop, {passive: true}); });
-        b.addEventListener('click', function (e) { e.stopPropagation(); b.blur(); A.go(uscita); });
-      });
-      host.appendChild(cartello);
+      devia = d.createElement('button'); devia.id = 'devia'; devia.type = 'button'; devia.hidden = true;
+      devia.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21V3M4 5h12l4 3.5-4 3.5H4z"/></svg>';
+      ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(function (t) { devia.addEventListener(t, stop, {passive: true}); });
+      devia.addEventListener('click', function (e) { e.stopPropagation(); devia.blur(); A.go(uscita); });
     }
     var segnaDevia = function (c) {
-      if (!cartello) return;
+      if (!devia) return;
       var bivio = DEV.filter(function (v) { return c === v.da - 1; })[0], dentro = DEV.filter(function (v) { return c >= v.dal - 1 && c < v.al; })[0];
-      cartello.hidden = !bivio; rientra.hidden = !dentro;
-      if (bivio) { uscita = bivio.dal - 1; cartello.firstChild.textContent = bivio.t; cartello.title = 'Deviazione: ' + bivio.t + ', slide ' + bivio.dal + '–' + bivio.al; }
-      if (dentro) { uscita = dentro.al; rientra.title = 'Torna alla lezione: slide ' + (dentro.al + 1); rientra.setAttribute('aria-label', rientra.title); }
+      devia.hidden = !bivio && !dentro;
+      if (bivio) { uscita = bivio.dal - 1; devia.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + bivio.dal + '–' + bivio.al; }
+      if (dentro) { uscita = dentro.al; devia.title = 'Torna alla lezione: slide ' + (dentro.al + 1); }
+      devia.setAttribute('aria-label', devia.title);
       var barra = $('limViews');
-      if (barra && !rientra.parentNode) barra.appendChild(rientra);
+      if (barra && !devia.parentNode) barra.appendChild(devia);
       else if (!barra) setTimeout(function () { segnaDevia(A.cur()); }, 200);
     };
 
