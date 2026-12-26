@@ -69,9 +69,6 @@
 "Tell el-Muqaiyir (Iraq)":"তেল এল-মুকাইয়ির (ইরাক)",
 "Dall'alto si vedono la pianta rettangolare e le tre scale che si incontrano davanti all'ingresso.":"উপর থেকে আয়তাকার নকশা আর প্রবেশপথের সামনে মেলা তিনটি সিঁড়ি দেখা যায়।",
 "La Ziqqurat di Ur di notte":"রাতে উরের জিগুরাত",
-"Com'era la ziqqurat":"জিগুরাত কেমন ছিল",
-"disegno della possibile costruzione originaria":"সম্ভাব্য মূল নির্মাণের আঁকা ছবি",
-"Una montagna artificiale a gradoni, con un piccolo santuario in cima.":"ধাপে ধাপে গড়া কৃত্রিম পাহাড়, চূড়ায় ছোট মন্দির।",
 "Santuario":"মন্দির",
 "il piccolo tempio in cima, dedicato al dio e usato anche come osservatorio":"চূড়ার ছোট মন্দির, দেবতার উদ্দেশে, মানমন্দির হিসেবেও ব্যবহৃত",
 "Muro a scarpa":"হেলানো দেয়াল",
@@ -425,4 +422,11 @@
 "La Porta di Ishtar":"ইশতার তোরণ",
 "Riprova":"আবার চেষ্টা করো",
 "Oggi e com’era":"আজ ও আগে",
-"A sinistra la ricostruzione, a destra i resti di oggi.":"বাঁয়ে পুনর্নির্মাণ, ডানে আজকের ধ্বংসাবশেষ।"}
+"A sinistra la ricostruzione, a destra i resti di oggi.":"বাঁয়ে পুনর্নির্মাণ, ডানে আজকের ধ্বংসাবশেষ।",
+"Ritrovata":"খুঁজে পাওয়ার সময়",
+"Confronta":"তুলনা করো",
+"Come fu ritrovata":"যেমন পাওয়া গিয়েছিল",
+"Tre momenti a confronto":"তিন সময়ের তুলনা",
+"Prima dei restauri era una collina di mattoni e detriti. Le tre rampe si riconoscono ancora.":"মেরামতের আগে এটি ছিল ইট ও ধ্বংসাবশেষের একটি টিলা। তিনটি ঢালু পথ এখনও চেনা যায়।",
+"Da sinistra: com’era, come fu ritrovata e com’è oggi. Trascina le linee.":"বাঁ দিক থেকে: আগে যেমন ছিল, যেমন পাওয়া গিয়েছিল এবং আজ যেমন। রেখাগুলো টেনে সরাও।",
+"modello 3D: com’era, come fu ritrovata e com’è oggi":"৩ডি মডেল: আগে যেমন ছিল, যেমন পাওয়া গিয়েছিল এবং আজ যেমন"}

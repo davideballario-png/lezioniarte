@@ -69,9 +69,6 @@
 "Tell el-Muqaiyir (Iraq)":"穆凯伊尔丘（伊拉克）",
 "Dall'alto si vedono la pianta rettangolare e le tre scale che si incontrano davanti all'ingresso.":"从上面可以看到长方形的平面，以及在入口前汇合的三条台阶。",
 "La Ziqqurat di Ur di notte":"夜晚的乌尔塔庙",
-"Com'era la ziqqurat":"塔庙原来的样子",
-"disegno della possibile costruzione originaria":"可能的原始建筑图",
-"Una montagna artificiale a gradoni, con un piccolo santuario in cima.":"一座阶梯形的人造山，顶上有小神殿。",
 "Santuario":"神殿",
 "il piccolo tempio in cima, dedicato al dio e usato anche come osservatorio":"顶上的小庙，献给神，也用作观星台",
 "Muro a scarpa":"斜墙",
@@ -425,4 +422,11 @@
 "La Porta di Ishtar":"伊什塔尔城门",
 "Riprova":"重试",
 "Oggi e com’era":"今天和当年",
-"A sinistra la ricostruzione, a destra i resti di oggi.":"左边是复原，右边是今天的遗迹。"}
+"A sinistra la ricostruzione, a destra i resti di oggi.":"左边是复原，右边是今天的遗迹。",
+"Ritrovata":"发现时",
+"Confronta":"对比",
+"Come fu ritrovata":"发现时的样子",
+"Tre momenti a confronto":"三个时期的对比",
+"Prima dei restauri era una collina di mattoni e detriti. Le tre rampe si riconoscono ancora.":"修复之前，它是一座由砖块和碎石堆成的小山。三条坡道仍然可以辨认。",
+"Da sinistra: com’era, come fu ritrovata e com’è oggi. Trascina le linee.":"从左到右：当年的样子、发现时的样子和今天的样子。拖动竖线。",
+"modello 3D: com’era, come fu ritrovata e com’è oggi":"3D模型：当年、发现时和今天"}

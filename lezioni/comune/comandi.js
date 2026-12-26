@@ -189,7 +189,7 @@
       var k = s.cover || null;
       if (!k && s.leaves) s.leaves.forEach(function (lf) { if (!k && lf.t === 'img') k = lf.cl.m[0].k; });
       if (k && IMG[k]) return IMG[k].s;
-      var vp = null; if (s.leaves) s.leaves.forEach(function (lf) { if (!vp && lf.t === 'video' && lf.poster) vp = lf.poster; });
+      var vp = null; if (s.leaves) s.leaves.forEach(function (lf) { if (!vp && (lf.t === 'video' || lf.t === 'app') && lf.poster) vp = lf.poster; });
       if (vp) return vp;
       if (s.widget === 'opere' && L.opere && IMG[L.opere[0]]) return IMG[L.opere[0]].s;
       return '';

@@ -8,6 +8,16 @@ Pubblicati: barra «Oggi – Com'era» nelle due ziqqurat 3D e schermo intero de
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Ziqqurat di Ur: solo il modello, con tre momenti a confronto
+
+- **Obiettivo:** richiesta del docente per la slide della ziqqurat di Ur (11): togliere il disegno e lasciare il modello con le sue indicazioni, eliminare la barra orizzontale tenendo la linea verticale, aggiungere un terzo modello con la ziqqurat come fu ritrovata (foto allegata).
+- **Risultato:** disegno `s6041` tolto da slide, file, miniatura, traduzioni e indici. «Santuario», «Muro a scarpa» e «Rampa» sono sul modello e, toccati, danno la spiegazione che era sul disegno. Viste: Com'era, Ritrovata, Oggi, Confronta (tre fasce con due linee verticali), Altra ipotesi, Dentro. Anche in Babilonia (37.6) c'è solo la linea verticale.
+- **Modello «Ritrovata»:** non è un rilievo. Parte dalle misure del modello Blender di oggi e le consuma seguendo le foto d'archivio (cupola di macerie, tre rampe, due bastioni, facciate in parte visibili). Sta in `modelli/ur.json` e `ur.bin`, gruppo «Ritrovata».
+- **Indice:** `dati/indice.json` usa per la slide 33 (posizione) la foto `s6038`; nell'indice della lezione un riquadro può avere `poster` (`comandi.js`).
+- **Prove:** linee trascinate col tocco, scritte, LIM, telefono in francese, arabo; 13 verifiche `.mjs`. Non provati: pannello reale, Chrome 108/109.
+- **Dubbio:** il docente ha scritto «pag 56»; la richiesta è stata applicata alla slide 11, l'unica con la ziqqurat di Ur e il modello.
+- **Stato:** pubblicato.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Schermo intero dei riquadri e barra «Oggi – Com'era»
 
 - **Obiettivo:** il docente segnala che il modello non va a schermo intero e che «nella versione originale» c'era una barra da scorrere.

@@ -35,9 +35,9 @@
     if (motivo) console.warn('Modello 3D: ' + motivo);
     var im = $('foto'); if (!im) { im = d.createElement('img'); im.id = 'foto'; im.alt = ''; $('stage').insertBefore(im, $('stage').firstChild); }
     var foto = function (i) { im.src = 'modelli/' + window.MODELLO.file + '-' + (i + 1) + '.webp'; scritta(i); };
-    viste(foto); foto(1); $('c').style.visibility = 'hidden';
+    viste(foto); foto(0); $('c').style.visibility = 'hidden';
     var a = $('avviso'); a.hidden = false; a.className = 'riprova'; a.textContent = '';
-    var b = d.createElement('button'); b.type = 'button'; b.textContent = 'Riprova'; b.onclick = function () { location.reload(); }; a.appendChild(b); $('tempo').hidden = true;
+    var b = d.createElement('button'); b.type = 'button'; b.textContent = 'Riprova'; b.onclick = function () { location.reload(); }; a.appendChild(b);
     icona($('rest'), 'dacapo', 'Riprova'); $('rest').onclick = b.onclick; schermo($('fs'));
   }
   window.Riquadro = {viste: viste, scritta: scritta, ripiego: ripiego, icona: icona, schermo: schermo, visibile: visibile};

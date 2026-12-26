@@ -6,8 +6,10 @@ import {OrbitControls} from '/lezioni/preistoria/vendor/jsm/controls/OrbitContro
 const M = window.MODELLO, $ = id => document.getElementById(id), R = window.Riquadro;
 let canvas = $('c');
 const CIELO = 0xd9d3c5, piano = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.01);
-let renderer, scene, camera, controlli, sole, pezzi = [], sporco = true, vista = -1, quota = 1, antica = 1; // quota: parte della finestra che mostra la ricostruzione
-const tempo = $('tempo'), linea = $('linea');
+let renderer, scene, camera, controlli, sole, pezzi = [], sporco = true, vista = -1;
+/* M.tempi: viste affiancate da sinistra a destra (com'era, ritrovata, oggi). tagli: dove cadono le linee verticali, da 0 a 1.
+   La prima fascia può mostrare anche l'altra ipotesi. */
+let tagli = M.tempi.slice(1).map(() => 1), prima = M.tempi[0], maniglie = [], etichette = [];
 const attendi = ms => new Promise(r => setTimeout(r, ms));
 // un file che non arriva si richiede altre tre volte, prima di arrendersi
 async function insisti(fn) {
@@ -51,42 +53,91 @@ function misura() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w * h > 1500000 ? 1.25 : 2));
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.2 ? 46 : 34; camera.updateProjectionMatrix(); sporco = true; if (vista >= 0) segna();
 }
-function inquadra(dove, mira = M.mira) {
+function inquadra(dove, mira) {
   const [x, y, z] = dove, [a, b, c] = mira; controlli.target.set(a, c, -b); camera.position.set(x, z, -y); controlli.update(); sporco = true;
 }
 function prepara(i) {
   const v = M.viste[i];
   for (const p of pezzi) {
     const sez = p.g.o.startsWith('Sezione');
-    p.mesh.visible = v[1].includes(p.g.c) && (!sez || !!v[2]);
+    p.mesh.visible = (v[1].includes(p.g.c) || v[1].includes('Oggi/suolo') && p.g.o === 'Terreno attuale') && (!sez || !!v[2]);
   }
   piano.constant = v[2] ? 0.01 : 1e5;
 }
-function segna() {
-  tempo.hidden = !!M.viste[vista][2]; tempo.value = Math.round(quota * 1000);
-  // il cursore non arriva ai bordi: la linea passa per il suo centro
-  linea.hidden = tempo.hidden || quota <= 0 || quota >= 1; linea.style.left = divisione() + 'px';
+// posizione della linea in pixel: agli estremi la maniglia resta afferrabile dentro il riquadro
+const LARGA = 22, posto = q => LARGA + q * (innerWidth - 2 * LARGA);
+const affiancate = () => { const v = M.viste[vista]; return !v[2]; };
+function fasce() {
+  const w = innerWidth, x = [0, ...tagli.map(q => q <= 0 ? 0 : q >= 1 ? w : posto(q)), w];
+  return M.tempi.map((t, k) => [k ? t : prima, x[k], x[k + 1] - x[k]]).filter(f => f[2] > 0);
 }
-const divisione = () => 17 + quota * (innerWidth - 34);
-// barra: a sinistra del cursore la ricostruzione, a destra i resti di oggi, dalla stessa posizione
-function scorri() {
-  quota = tempo.value / 1000; vista = quota <= 0 ? 0 : antica;
-  if (quota <= 0 || quota >= 1) { prepara(vista); R.scritta(vista); renderer.shadowMap.needsUpdate = true; }
-  else { $('capT').textContent = 'Oggi e com’era'; $('capD').textContent = 'A sinistra la ricostruzione, a destra i resti di oggi.'; [...$('viste').children].forEach(b => b.setAttribute('aria-pressed', false)); }
-  segna(); sporco = true;
+function segna() {
+  const si = affiancate();
+  maniglie.forEach((m, k) => {
+    m.hidden = !si; m.style.left = posto(tagli[k]) + 'px'; m.classList.toggle('ferma', tagli[k] <= 0 || tagli[k] >= 1);
+    m.setAttribute('aria-valuenow', Math.round(tagli[k] * 100));
+  });
+}
+// dopo ogni spostamento: una sola fascia è una vista normale, altrimenti è il confronto
+function dopoTagli() {
+  const f = fasce();
+  vista = f.length === 1 ? f[0][0] : M.confronto; R.scritta(vista); segna(); sporco = true;
+  if (f.length === 1) { prepara(vista); renderer.shadowMap.needsUpdate = true; }
+}
+function sposta(k, q) {
+  q = q < .015 ? 0 : q > .985 ? 1 : q; tagli[k] = q;
+  for (let i = 0; i < tagli.length; i++) if (i < k) tagli[i] = Math.min(tagli[i], q); else if (i > k) tagli[i] = Math.max(tagli[i], q);
+  dopoTagli();
+}
+function creaManiglie() {
+  maniglie = tagli.map((_, k) => {
+    const m = document.createElement('div'); m.className = 'maniglia'; m.tabIndex = 0;
+    m.setAttribute('role', 'slider'); m.setAttribute('aria-label', 'Confronta'); m.setAttribute('aria-valuemin', 0); m.setAttribute('aria-valuemax', 100);
+    m.style.setProperty('--y', (tagli.length > 1 ? 40 + k * 22 : 50) + '%');
+    m.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>';
+    let da = null;
+    m.onpointerdown = e => { da = e.clientX - posto(tagli[k]); m.setPointerCapture(e.pointerId); e.preventDefault(); m.focus({preventScroll: true}); };
+    m.onpointermove = e => { if (da !== null) sposta(k, Math.min(1, Math.max(0, (e.clientX - da - LARGA) / (innerWidth - 2 * LARGA)))); };
+    m.onpointerup = m.onpointercancel = () => { da = null; };
+    m.onkeydown = e => { const p = {ArrowLeft: -.05, ArrowRight: .05}[e.key]; if (p) { e.preventDefault(); e.stopPropagation(); sposta(k, Math.min(1, Math.max(0, tagli[k] + p))); } };
+    $('stage').insertBefore(m, $('cap')); return m;
+  });
+}
+/* scritte sulla ricostruzione: [nome, spiegazione, punto x y z, da quale lato si vede (x, y)] */
+function creaEtichette() {
+  etichette = (M.etichette || []).map(e => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'etichetta'; b.textContent = e[0]; b.hidden = true;
+    b.onclick = () => { $('capT').textContent = e[0]; $('capD').textContent = e[1]; };
+    $('stage').insertBefore(b, $('cap')); return {b, e, v: new THREE.Vector3(e[2][0], e[2][2], -e[2][1])};
+  });
+}
+function posaEtichette() {
+  camera.updateMatrixWorld();
+  const v = M.viste[vista], f = affiancate() ? fasce()[0] : null, fine = f && f[0] === prima ? f[1] + f[2] : 0;
+  for (const {b, e, v: p} of etichette) {
+    const s = p.clone().project(camera), x = (s.x + 1) / 2 * innerWidth, y = (1 - s.y) / 2 * innerHeight, [lx, ly] = e[3];
+    const davanti = !(lx || ly) || lx * (camera.position.x - p.x) + ly * (-camera.position.z + p.z) > 0;
+    b.hidden = !fine || s.z > 1 || !davanti || x > fine - 8 || x < 0 || y < 40 || y > innerHeight;
+    if (!b.hidden) { b.style.left = x + 'px'; b.style.top = y + 'px'; }
+  }
 }
 function disegna() {
-  const w = innerWidth, h = innerHeight;
-  if (M.viste[vista][2] || quota <= 0 || quota >= 1) { renderer.setScissorTest(false); renderer.render(scene, camera); return; }
-  const x = divisione(); renderer.setScissorTest(true);
-  for (const [i, da, largo] of [[antica, 0, x], [0, x, w - x]]) { prepara(i); renderer.shadowMap.needsUpdate = true; renderer.setScissor(da, 0, largo, h); renderer.render(scene, camera); }
+  posaEtichette();
+  const h = innerHeight, f = affiancate() ? fasce() : [];
+  if (f.length < 2) { renderer.setScissorTest(false); renderer.render(scene, camera); return; }
+  renderer.setScissorTest(true);
+  for (const [i, x, largo] of f) { prepara(i); renderer.shadowMap.needsUpdate = true; renderer.setScissor(x, 0, largo, h); renderer.render(scene, camera); }
 }
 function mostra(i, muovi) {
   const v = M.viste[i]; if (!v) return;
-  const prima = M.viste[vista]; vista = i; if (i && !v[2]) antica = i; quota = i ? 1 : 0;
-  prepara(i); R.scritta(i); segna();
-  const suoOggi = M.miraOggi && (i === 0) !== (prima === M.viste[0]);
-  if (muovi || (prima && (prima[2] !== v[2] || suoOggi))) inquadra(v[2] ? M.camDentro : i === 0 ? M.camOggi : M.cam, i === 0 ? M.miraOggi : undefined);
+  const posa = n => n < 0 ? '' : JSON.stringify(M.pose[n] || M.pose[0]), era = posa(vista); vista = i;
+  if (i === M.confronto) { tagli = tagli.map((_, k) => (k + 1) / (tagli.length + 1)); }
+  else if (!v[2]) {
+    let k = M.tempi.indexOf(i); if (k < 0) { prima = i; k = 0; } else if (!k) prima = i;
+    tagli = tagli.map((_, n) => n < k ? 0 : 1); prepara(i);
+  } else prepara(i);
+  R.scritta(i); segna();
+  if (muovi || era !== posa(i)) inquadra(...(M.pose[i] || M.pose[0]));
   renderer.shadowMap.needsUpdate = true; sporco = true;
 }
 async function avvia() {
@@ -123,10 +174,10 @@ async function avvia() {
     }
   }
   misura(); addEventListener('resize', misura); R.viste(i => mostra(i));
-  tempo.oninput = scorri; mostra(1, true); $('avviso').hidden = true;
+  creaManiglie(); creaEtichette(); mostra(0, true); $('avviso').hidden = true;
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); R.ripiego('scheda grafica interrotta'); });
   canvas.addEventListener('webglcontextrestored', () => location.reload());
   (function giro() { requestAnimationFrame(giro); if (sporco && R.visibile()) { sporco = false; disegna(); } })();
-  window.__modello = {mostra, inquadra, pronto: true};
+  window.__modello = {sposta, mostra, inquadra, pronto: true};
 }
 avvia().catch(e => R.ripiego(e.message));

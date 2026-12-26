@@ -69,9 +69,6 @@
 "Tell el-Muqaiyir (Iraq)":"Tell el-Muqaiyir (Irak)",
 "Dall'alto si vedono la pianta rettangolare e le tre scale che si incontrano davanti all'ingresso.":"Ci kaw, ñuy gis rectangle bi ak ñetti iskale yi daje ci kanamu dugguwaay bi.",
 "La Ziqqurat di Ur di notte":"Ziggourat bu Ur guddi",
-"Com'era la ziqqurat":"Naka la ziggourat bi meloon",
-"disegno della possibile costruzione originaria":"nataalu tabax bi, ni mu mënoon a melee",
-"Una montagna artificiale a gradoni, con un piccolo santuario in cima.":"Tund wu nit defar, am ay etaas, jaamookaay bu ndaw nekk ci kaw.",
 "Santuario":"Jaamookaay",
 "il piccolo tempio in cima, dedicato al dio e usato anche come osservatorio":"jaamookaay bu ndaw bi ci kaw, yàlla la ñu ko jagleel, ñu daan ci xool biddiiw yi itam",
 "Muro a scarpa":"Miir bu jeng",
@@ -425,4 +422,11 @@
 "La Porta di Ishtar":"Buntu Ishtar",
 "Riprova":"Jéemaatal",
 "Oggi e com’era":"Tey ak ni mu meloon",
-"A sinistra la ricostruzione, a destra i resti di oggi.":"Ci càmmoñ li ñu tabaxaat, ci ndeyjoor li fi des tey."}
+"A sinistra la ricostruzione, a destra i resti di oggi.":"Ci càmmoñ li ñu tabaxaat, ci ndeyjoor li fi des tey.",
+"Ritrovata":"Bi ñu ko gisee",
+"Confronta":"Méngale",
+"Come fu ritrovata":"Ni ñu ko gisee",
+"Tre momenti a confronto":"Ñetti jamono ñu méngale",
+"Prima dei restauri era una collina di mattoni e detriti. Le tre rampe si riconoscono ancora.":"Balaa ñu koy defaraat, tundu móol ak tojit la woon. Ñetti yéegukaay yi mën nañu leen a ràññee ba tey.",
+"Da sinistra: com’era, come fu ritrovata e com’è oggi. Trascina le linee.":"Dale ko ci càmmoñ: ni mu meloon, ni ñu ko gisee ak ni mu mel tey. Diril rëdd yi.",
+"modello 3D: com’era, come fu ritrovata e com’è oggi":"modèle 3D: ni mu meloon, ni ñu ko gisee ak ni mu mel tey"}

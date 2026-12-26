@@ -69,9 +69,6 @@
 "Tell el-Muqaiyir (Iraq)":"تل المقيّر (العراق)",
 "Dall'alto si vedono la pianta rettangolare e le tre scale che si incontrano davanti all'ingresso.":"من الفوق كيبان الشكل المستطيل والثلاثة ديال الدروج اللي كيتلاقاو قدّام الدخلة.",
 "La Ziqqurat di Ur di notte":"زقورة أور بالليل",
-"Com'era la ziqqurat":"كيفاش كانت الزقورة",
-"disegno della possibile costruzione originaria":"رسم للبناية الأصلية المحتملة",
-"Una montagna artificiale a gradoni, con un piccolo santuario in cima.":"جبل اصطناعي بالدرجات، فوقو معبد صغير.",
 "Santuario":"المعبد الصغير",
 "il piccolo tempio in cima, dedicato al dio e usato anche come osservatorio":"المعبد الصغير الفوق، ديال الإله وكان حتى مرصد",
 "Muro a scarpa":"حيط مايل",
@@ -425,4 +422,11 @@
 "La Porta di Ishtar":"باب عشتار",
 "Riprova":"عاود جرّب",
 "Oggi e com’era":"اليوم وكيف كانت",
-"A sinistra la ricostruzione, a destra i resti di oggi.":"على اليسر إعادة البناء، وعلى اليمن اللي بقى اليوم."}
+"A sinistra la ricostruzione, a destra i resti di oggi.":"على اليسر إعادة البناء، وعلى اليمن اللي بقى اليوم.",
+"Ritrovata":"ملي تلقات",
+"Confronta":"قارن",
+"Come fu ritrovata":"كيفاش تلقات",
+"Tre momenti a confronto":"ثلاثة د اللحظات للمقارنة",
+"Prima dei restauri era una collina di mattoni e detriti. Le tre rampe si riconoscono ancora.":"قبل الترميم كانت تلة د الآجر والردم. الطلعات بثلاثة باقين كيبانو.",
+"Da sinistra: com’era, come fu ritrovata e com’è oggi. Trascina le linee.":"من اليسر: كيف كانت، كيفاش تلقات وكيف هي اليوم. جرّ الخطوط.",
+"modello 3D: com’era, come fu ritrovata e com’è oggi":"موديل 3D: كيف كانت، كيفاش تلقات وكيف هي اليوم"}
