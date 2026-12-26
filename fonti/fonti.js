@@ -85,7 +85,7 @@
         ['Collegamento alla fonte', i.url ? `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.url.replace(/^https:\/\/(www\.)?/, '').split('/')[0])}</a>` : null, true],
         ['Licenza', i.licenza], ['Condizioni di riutilizzo', i.condizioni], ['Ultima verifica', data(i.verificata)]]
         .filter(v => v[1]).map(([n, v, html]) => `<li><b>${n}:</b> ${html ? v : esc(v)}</li>`).join('');
-      return `<li><span>${esc(i.descrizione || i.file.split('/').pop())}${i.slide ? ` · slide ${i.slide}` : ''}</span> ${bollo(i.stato, STATI_IMG)}
+      return `<li><span>${esc(i.descrizione || i.file.split('/').pop())}${i.slide ? ` · slide ${window.numSlide ? numSlide(o.lezione, i.slide) : i.slide}` : ''}</span> ${bollo(i.stato, STATI_IMG)}
         ${voci ? `<ul>${voci}</ul>` : ''}${i.stato === 'non-documentata' ? '<small>Non sappiamo ancora chi ha scattato la foto né a quali condizioni si può riusare.</small>' : ''}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</li>`;
     }).join('');
     const r = o.rubrica;

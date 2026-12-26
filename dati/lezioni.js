@@ -17,6 +17,7 @@
      punto da 0 (inizio della tappa) a 1 (fine).
   "id" e "cartella" formano gli indirizzi: non cambiarli, altrimenti si rompono segnalibri e collegamenti.
      Il titolo invece si può cambiare liberamente (es. "Sumeri" → "Mesopotamia").
+  "deviazioni": slide laterali, uguali a quelle dichiarate nella lezione (LESSON.deviazioni); vedi numSlide.
   "indirizzo": "#" per le tre presentazioni che usano #12 invece di #slide-12.
   "info": il primo elemento "N slide" si aggiorna da solo con  node verifiche/lezioni.mjs --aggiorna
   Il tasto "← Classe" della lezione riporta alla classe da cui la si è aperta (lezioni/comune/ripresa.js).
@@ -42,7 +43,7 @@ window.LEZIONI = [
     info: ["107 slide", "Modelli 3D", "Testi in 7 lingue"],
   },
   {
-    id: "sumeri", classe: "prima", indirizzo: "#",
+    id: "sumeri", classe: "prima", indirizzo: "#", deviazioni: [{ da: 6, dal: 7, al: 28 }],
     titolo: "Mesopotamia",
     sottotitolo: "Sumeri, Babilonesi, Assiri",
     domanda: "Come si racconta una battaglia sullo Stendardo di Ur?",
@@ -210,6 +211,15 @@ window.LEZIONI = [
 window.ALTRE_CLASSI = l => Array.isArray(l.anche) ? l.anche : Object.keys(l.anche || {});
 window.RUOLO = (l, classe) => l.classe === classe ? "" : (Array.isArray(l.anche) ? (l.anche.includes(classe) ? "ripasso" : "") : (l.anche || {})[classe] || "");
 window.INDIRIZZO_SLIDE = (l, n) => "/" + l.cartella + (l.indirizzo || "#slide-") + n;
+/* Numero da mostrare. Indirizzi, segnalibri e dati usano sempre la posizione (1, 2, 3…); nelle lezioni con una
+   deviazione («deviazioni»: dalla slide «da» si aprono «dal»–«al») le slide laterali si leggono 6.1, 6.2… e le
+   altre proseguono da 7. Stessa regola in lezioni/comune/comandi.js per la presentazione. */
+window.numSlide = (id, n) => {
+  const dev = (window.LEZIONI.find(l => l.id === id) || {}).deviazioni || [];
+  const num = k => String(k - dev.reduce((t, v) => t + (v.al < k ? v.al - v.dal + 1 : 0), 0));
+  const v = dev.find(x => n >= x.dal && n <= x.al);
+  return v ? num(v.da) + "." + (n - v.dal + 1) : num(+n);
+};
 /* Slide rinumerate: una tabella per ogni rinumerazione, in ordine (vecchio numero: nuovo numero).
    I segnalibri «Riprendi» ricordano con «r» quante tabelle hanno già applicato (nessuna r = 0) e si
    aggiornano una volta sola (sito.js). La lezione dichiara in window.VERSIONE_SLIDE il numero di tabelle,

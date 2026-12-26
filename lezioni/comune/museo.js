@@ -23,7 +23,7 @@
     const L = window.LESSON, A = window.LEZ;
     if (L && A && L.slides && $('ucnt')) {
       const S = L.slides;
-      return {classico:true, n:S.length, cur:() => A.cur(), go:i => A.go(i), ch:i => S[i]?.ch,
+      return {classico:true, n:S.length, numero:i => A.numero ? A.numero(i + 1) : String(i + 1), quota:i => A.quota ? A.quota(i) : i / (S.length - 1) * 100, cur:() => A.cur(), go:i => A.go(i), ch:i => S[i]?.ch,
         capitolo:i => { const c = L.chapters?.[S[i]?.ch]; return c ? String(c.t?.it ?? c.t ?? '') : ''; },
         contatore:$('ucnt'), indice:$('uidx'), indiceIn:$('uidxin'),
         zoomAperto:() => !!$('zoom')?.classList.contains('on'), indiceAperto:() => !$('uidx').hidden};
@@ -32,7 +32,7 @@
     const DS = typeof S !== 'undefined' ? S : null, DC = typeof CH !== 'undefined' ? CH : null;
     const cnt = $('cnt');
     if (!Array.isArray(DS) || !DC || !window.goSlide || !cnt || !$('idx')) return null;
-    return {classico:false, n:DS.length, go:i => window.goSlide(i), ch:i => DS[i]?.ch,
+    return {classico:false, n:DS.length, numero:i => String(i + 1), quota:i => i / (DS.length - 1) * 100, go:i => window.goSlide(i), ch:i => DS[i]?.ch,
       cur:() => Math.max(0, (parseInt(cnt.textContent, 10) || 1) - 1),
       capitolo:i => String(DC[DS[i]?.ch] ?? ''), contatore:cnt, indice:$('idx'), indiceIn:$('idxin'),
       zoomAperto:() => !!$('zoom') && !$('zoom').hidden, indiceAperto:() => !$('idx').hidden};
@@ -63,10 +63,11 @@
     M.contatore.before(cap);
     if (M.n > 1 && inizi.length > 1) {
       const tacche = d.createElement('div'); tacche.id = 'museoTacche'; tacche.setAttribute('aria-hidden','true');
-      for (const i of inizi.slice(1)) { const t = d.createElement('i'); t.style.left = (i / (M.n - 1) * 100) + '%'; tacche.append(t); }
+      for (const i of inizi.slice(1)) { const t = d.createElement('i'); t.style.left = M.quota(i) + '%'; tacche.append(t); }
       d.body.append(tacche);
     }
-    const etichetta = i => 'slide ' + (i + 1) + (M.capitolo(i) ? ' · ' + M.capitolo(i) : '');
+    const trova = scritto => { const c = scritto.replace(/^0+/, ''); for (let i = 0; i < M.n; i++) if (M.numero(i) === c) return i; return -1; };
+    const etichetta = i => 'slide ' + M.numero(i) + (M.capitolo(i) ? ' · ' + M.capitolo(i) : '');
 
     /* ---------- punto raggiunto: per lezione e, se c'è, per classe (docente e studenti separati) ---------- */
     const ARTE = window.ARTE;
@@ -94,7 +95,7 @@
       const i = M.cur();
       cap.textContent = M.capitolo(i);
       cap.title = M.capitolo(i);
-      M.contatore.title = 'Slide ' + (i + 1) + ' di ' + M.n + (M.capitolo(i) ? ', capitolo «' + M.capitolo(i) + '»' : '');
+      M.contatore.title = 'Slide ' + M.contatore.textContent.replace(' / ', ' di ') + (M.capitolo(i) ? ', capitolo «' + M.capitolo(i) + '»' : '');
       if (i === ultima) return;
       if (salto && Math.abs(i - ultima) > 1) {
         precedente = ultima;
@@ -136,7 +137,7 @@
         const g = h.nextElementSibling, nn = g ? [...g.querySelectorAll('[data-go]')].map(b => +b.dataset.go + 1) : [];
         if (!nn.length) return;
         const s = d.createElement('small'); s.className = 'museo-int';
-        s.textContent = nn.length === 1 ? 'slide ' + nn[0] : 'slide ' + Math.min(...nn) + '–' + Math.max(...nn);
+        s.textContent = nn.length === 1 ? 'slide ' + M.numero(nn[0] - 1) : 'slide ' + M.numero(Math.min(...nn) - 1) + '–' + M.numero(Math.max(...nn) - 1);
         h.append(s);
       });
       M.indiceIn.querySelectorAll('img:not([decoding])').forEach(im => { im.decoding = 'async'; });
@@ -384,16 +385,16 @@
         if ((k === 'i' || k === 'I') && !M.classico) { e.preventDefault(); $('idxb')?.click(); }
         return;
       }
-      if (/^[0-9]$/.test(k)) {
-        cifre = (cifre + k).slice(-4); clearTimeout(cifreT);
+      if (/^[0-9]$/.test(k) || (cifre && /^[.,]$/.test(k))) {
+        cifre = (cifre + k.replace(',', '.')).slice(-5); clearTimeout(cifreT);
         cifreT = setTimeout(() => { cifre = ''; if (azione.textContent.startsWith('Vai')) nascondiAvviso(); }, 2500);
-        const n = +cifre;
-        if (n >= 1 && n <= M.n) avviso('Vai alla slide ' + n + ' (Invio)', () => { cifre = ''; vai(n - 1); }, 2500);
+        const i = trova(cifre);
+        if (i >= 0) avviso('Vai alla slide ' + cifre + ' (Invio)', () => { cifre = ''; vai(i); }, 2500);
         return;
       }
       if (k === 'Enter' && cifre) {
-        const n = +cifre; cifre = ''; e.preventDefault();
-        if (n >= 1 && n <= M.n) { nascondiAvviso(); vai(n - 1); }
+        const i = trova(cifre); cifre = ''; e.preventDefault();
+        if (i >= 0) { nascondiAvviso(); vai(i); }
         return;
       }
       if (k === 'o' || k === 'O') { e.preventDefault(); impostaSolo(!solo); }

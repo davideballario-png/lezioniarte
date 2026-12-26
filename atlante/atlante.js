@@ -168,9 +168,9 @@ function choose(id,scroll=true){
  <div><small>${aree[x.area]} · ${periodo(x)} · ${esc(x.natura)}</small>
  <h2 tabindex="-1">${esc(x.titolo)}</h2><p>${extra}</p><p>${esc(x.nota)}</p>
  <div class="tools">${x.unita?anchor('/approfondimenti/#'+x.unita,'Approfondimento'):''}
- ${anchor(link.slide,link.nome+' · slide '+x.slide)}${anchor(link.lettura,'Lettura')}${anchor(link.confronto,'Confronta')}${anchor(link.lezione,'Lezione completa')}
+ ${anchor(link.slide,link.nome+' · slide '+numSlide(x.lezione,x.slide))}${anchor(link.lettura,'Lettura')}${anchor(link.confronto,'Confronta')}${anchor(link.lezione,'Lezione completa')}
  ${anchor(x.fonte,x.fonte?.includes('unesco')?'Fonte UNESCO':'Fonte e documentazione')}
- ${x.slideFonte?anchor(link.slide.replace(/\d+$/,x.slideFonte),'Fonte · slide '+x.slideFonte):''}
+ ${x.slideFonte?anchor(link.slide.replace(/\d+$/,x.slideFonte),'Fonte · slide '+numSlide(x.lezione,x.slideFonte)):''}
  <button id="torna">Torna alla cronologia ↑</button></div></div>`;
  $('torna').onclick=()=>{board.focus();board.scrollIntoView({block:'center'})};
  // Fonti e crediti (/fonti/fonti.js, dati in /dati/fonti.json): pannello discreto sotto i collegamenti.

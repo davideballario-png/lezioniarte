@@ -48,7 +48,7 @@ function card(l) {
   const L = lez(l.lezione), im = src(l.anteprima);
   return `<a class="lab" href="#${esc(l.id)}">
     <span class="pic">${im ? `<img src="${esc(im)}" alt="" loading="lazy" decoding="async">` : ''}</span>
-    <span class="tx"><small>${esc(NOMI[l.classe] || '')}${L ? ' · ' + esc(L.titolo) : ''}${l.slide && L ? ', slide ' + l.slide : ''}</small>
+    <span class="tx"><small>${esc(NOMI[l.classe] || '')}${L ? ' · ' + esc(L.titolo) : ''}${l.slide && L ? ', slide ' + numSlide(l.lezione, l.slide) : ''}</small>
     <b>${esc(l.titolo)}</b>
     <span class="tags">${[l.operazione, MOD[l.modalita], minuti(l.tempo)].filter(Boolean).map(x => `<i>${esc(x)}</i>`).join('')}</span></span></a>`;
 }
@@ -57,7 +57,7 @@ function elenco() {
   box.hidden = true; main.hidden = false;
   const ops = uniq(LAB.map(l => l.operazione)), mats = uniq(LAB.flatMap(materiali));
   const lzs = LEZ.filter(l => LAB.some(x => x.lezione === l.id));
-  main.innerHTML = `${da ? `<p class="torna"><a href="${esc(slideUrl(da.l, da.n))}">← Torna a ${esc(da.l.titolo)}, slide ${da.n}</a></p>` : ''}
+  main.innerHTML = `${da ? `<p class="torna"><a href="${esc(slideUrl(da.l, da.n))}">← Torna a ${esc(da.l.titolo)}, slide ${numSlide(da.l.id, da.n)}</a></p>` : ''}
     <h1>Laboratori</h1>
     <p class="intro">Attività pratiche collegate alle lezioni: consegne da fare in classe e app dei laboratori. Cerca per classe, durata, materiali o operazione artistica.</p>
     ${studente() ? '' : '<p class="trova-link"><a href="/laboratori/trova.html">Trova un laboratorio adatto alla tua classe →</a> <span>tempo, materiali, internet, supplenza…</span></p>'}
@@ -110,7 +110,7 @@ function contesto(l) {
     },
     app: x => {
       if (!url || url.startsWith('/studio/')) return '';
-      if (x.app === 'lezione') return {html: `<p><a class="primo" href="${esc(url)}">Apri l’attività nella slide ${x.slide} →</a></p>`};
+      if (x.app === 'lezione') return {html: `<p><a class="primo" href="${esc(url)}">Apri l’attività nella slide ${numSlide(x.lezione, x.slide)} →</a></p>`};
       return {html: `<p><a class="primo" href="#app/${esc(x.id)}">Prova tu →</a> <a href="${esc(url)}" target="_blank" rel="noopener">Apri in una nuova scheda ↗</a></p>${x.sito ? `<p class="nota">${esc(x.sito)}</p>` : ''}`};
     },
     stampabili: x => (x.stampabili || []).length ? {html: '<ul>' + x.stampabili.map(m => typeof m === 'string' ? `<li><a href="${esc(src(m))}" target="_blank" rel="noopener">${esc(m.split('/').pop())}</a></li>` : `<li><a href="${esc(src(m.file))}" target="_blank" rel="noopener">${esc(m.titolo || m.file)}</a></li>`).join('') + '</ul>'} : '',
@@ -123,14 +123,14 @@ function contesto(l) {
     opera: x => {
       const sl = slideDi(x), p = sl && sl.pics && sl.pics[0];
       const atl = x.scheda ? ` · <a href="/atlante/#${esc(x.scheda)}">Scheda dell’Atlante</a>` : '';
-      if (p) return {html: `<figure class="rif"><img src="${esc(picUrl(x, p[0]))}" alt="${esc(p[1] || sl.h)}" loading="lazy"><figcaption><b>${esc(x.opera || sl.h)}</b> ${esc(p[1] && p[1] !== x.opera ? p[1] : '')}<br><a href="${esc(slideUrl(L, x.slide))}">${esc(L.titolo)}, slide ${x.slide}</a>${atl}</figcaption></figure>`};
-      if (x.opera) return {html: `<p><b>${esc(x.opera)}</b>${L && x.slide ? ` · <a href="${esc(slideUrl(L, x.slide))}">${esc(L.titolo)}, slide ${x.slide}</a>` : ''}${atl}</p>`};
+      if (p) return {html: `<figure class="rif"><img src="${esc(picUrl(x, p[0]))}" alt="${esc(p[1] || sl.h)}" loading="lazy"><figcaption><b>${esc(x.opera || sl.h)}</b> ${esc(p[1] && p[1] !== x.opera ? p[1] : '')}<br><a href="${esc(slideUrl(L, x.slide))}">${esc(L.titolo)}, slide ${numSlide(x.lezione, x.slide)}</a>${atl}</figcaption></figure>`};
+      if (x.opera) return {html: `<p><b>${esc(x.opera)}</b>${L && x.slide ? ` · <a href="${esc(slideUrl(L, x.slide))}">${esc(L.titolo)}, slide ${numSlide(x.lezione, x.slide)}</a>` : ''}${atl}</p>`};
       return '';
     },
     domande: x => {
       const sl = slideDi(x), q = [...(sl && sl.q || [])];
       if (L && L.domanda && !q.includes(L.domanda)) q.push(L.domanda);
-      const fonte = sl && sl.q && sl.q.length ? 'Dalla slide ' + x.slide + (L && L.domanda ? ' e dalla domanda guida della lezione.' : '.') : 'Dalla domanda guida della lezione.';
+      const fonte = sl && sl.q && sl.q.length ? 'Dalla slide ' + numSlide(x.lezione, x.slide) + (L && L.domanda ? ' e dalla domanda guida della lezione.' : '.') : 'Dalla domanda guida della lezione.';
       return q.length ? {html: '<ul>' + q.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul><p class="fonte">' + fonte + '</p>'} : '';
     },
     collegati: x => {
@@ -156,11 +156,11 @@ function scheda(l) {
   box.hidden = true; main.hidden = false; document.body.classList.remove('proiezione');
   const L = lez(l.lezione), im = src(l.anteprima), c = contesto(l), doc = !studente();
   const tag = [l.operazione, MOD[l.modalita], minuti(l.tempo), cap(l.lavoro)].filter(Boolean);
-  main.innerHTML = `<p class="torna">${da ? `<a href="${esc(slideUrl(da.l, da.n))}">← Torna a ${esc(da.l.titolo)}, slide ${da.n}</a> · ` : ''}<a href="${esc(location.pathname + location.search)}">Tutti i laboratori</a></p>
+  main.innerHTML = `<p class="torna">${da ? `<a href="${esc(slideUrl(da.l, da.n))}">← Torna a ${esc(da.l.titolo)}, slide ${numSlide(da.l.id, da.n)}</a> · ` : ''}<a href="${esc(location.pathname + location.search)}">Tutti i laboratori</a></p>
     <article class="scheda-lab">
       <figure>${im ? `<img src="${esc(im)}" alt="">` : ''}</figure>
       <div>
-        <small>${esc(c.etichetta(l))}${L && l.slide ? `, <a href="${esc(slideUrl(L, l.slide))}">slide ${l.slide}</a>` : ''}${l.sito ? ' · ' + esc(l.sito) : ''}</small>
+        <small>${esc(c.etichetta(l))}${L && l.slide ? `, <a href="${esc(slideUrl(L, l.slide))}">slide ${numSlide(l.lezione, l.slide)}</a>` : ''}${l.sito ? ' · ' + esc(l.sito) : ''}</small>
         <h1>${esc(l.titolo)}</h1>
         ${tag.length ? `<p class="tags">${tag.map(x => `<i>${esc(x)}</i>`).join('')}</p>` : ''}
         ${l.descrizione && l.consegna ? `<p>${esc(l.descrizione)}</p>` : ''}
@@ -204,7 +204,7 @@ function app(l) {
   document.title = l.titolo + ' · Laboratori · Lezioni di arte';
   main.hidden = true; box.hidden = false;
   const back = box.querySelector('.ritorno'), L = da ? da.l : lez(l.lezione), n = da ? da.n : l.slide;
-  if (L) { back.href = slideUrl(L, n || 1); back.textContent = '← ' + L.titolo + (n ? ', slide ' + n : ''); }
+  if (L) { back.href = slideUrl(L, n || 1); back.textContent = '← ' + L.titolo + (n ? ', slide ' + numSlide(L.id, n) : ''); }
   else { back.href = '#' + l.id; back.textContent = '← Scheda'; }
   box.querySelector('.apptit').textContent = l.titolo;
   box.querySelector('.nuova').href = url;

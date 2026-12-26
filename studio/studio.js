@@ -64,14 +64,14 @@ function lesson(id,n){
  const step=note.steps.indexOf(n);
  const guide=step<0?'':`<aside><b>Tappa ${step+1} di 5 · ${esc(note.terms[step][0])}</b>
  <p>${esc(note.terms[step][1])}</p>${step<4?link('#leggi/'+id+'/'+note.steps[step+1],'Tappa successiva →'):link('#ripasso/'+id,'Rivedi la scheda')}</aside>`;
- main.innerHTML=`<div class="actions">${picker(id,'leggi')}<select id="slide" aria-label="Indice delle slide">${a.map(y=>`<option value="${y.n}" ${y.n===n?'selected':''}>${y.n} · ${esc(y.h)}</option>`).join('')}</select></div>
- <p>${esc(x.ch)} · ${n} di ${a.length} <progress value="${n}" max="${a.length}"></progress></p>
+ main.innerHTML=`<div class="actions">${picker(id,'leggi')}<select id="slide" aria-label="Indice delle slide">${a.map(y=>`<option value="${y.n}" ${y.n===n?'selected':''}>${numSlide(id,y.n)} · ${esc(y.h)}</option>`).join('')}</select></div>
+ <p>${esc(x.ch)} · ${numSlide(id,n)} di ${numSlide(id,a.length)} <progress value="${n}" max="${a.length}"></progress></p>
  <h1>${esc(x.h)}</h1><div class="reader"><div class="photos">${x.pics.map((p,i)=>`<figure>${link(picture(id,p),image(id,p,x.h))}<figcaption>${esc(p[1])}</figcaption>${link('#confronto/'+id+'/'+n+'/'+i,'Confronta')}</figure>`).join('')||link(full(id,n),'Apri i contenuti interattivi')}</div>
  <section>${guide}<p>${esc(x.p)}</p><details open><summary>Metti alla prova la memoria</summary>${x.q.map(q=>`<p>${esc(q)}</p>`).join('')}<textarea aria-label="Risposta" placeholder="Scrivi qui la tua risposta"></textarea><small>Appunti temporanei, cancellati al cambio di slide.</small></details>
  <details><summary>Glossario</summary>${concepts(note)}</details></section></div>
- <div class="actions">${n>1?link('#leggi/'+id+'/'+(n-1),'← Indietro'):''}${kora(id)}${link(full(id,n),'Proietta questa slide')}${n<a.length?link('#leggi/'+id+'/'+(n+1),'Avanti →'):''}${link('#ripasso/'+id,'Ripasso')}${link('#laboratorio/'+id,'Laboratorio')}${share(byId[id].titolo+' · slide '+n,[
-  {etichetta:'Lettura guidata dalla slide '+n,percorso:'/studio/',hash:'#leggi/'+id+'/'+n},
-  {etichetta:'Presentazione dalla slide '+n,percorso:'/'+byId[id].cartella,hash:full(id,n).replace(/^[^#]*/,'')}])}</div>`;
+ <div class="actions">${n>1?link('#leggi/'+id+'/'+(n-1),'← Indietro'):''}${kora(id)}${link(full(id,n),'Proietta questa slide')}${n<a.length?link('#leggi/'+id+'/'+(n+1),'Avanti →'):''}${link('#ripasso/'+id,'Ripasso')}${link('#laboratorio/'+id,'Laboratorio')}${share(byId[id].titolo+' · slide '+numSlide(id,n),[
+  {etichetta:'Lettura guidata dalla slide '+numSlide(id,n),percorso:'/studio/',hash:'#leggi/'+id+'/'+n},
+  {etichetta:'Presentazione dalla slide '+numSlide(id,n),percorso:'/'+byId[id].cartella,hash:full(id,n).replace(/^[^#]*/,'')}])}</div>`;
  // Risolvi i rimandi allo stesso catalogo anche quando si arriva da Studio.
  const current=$('#slide');
  import('/dati/catalogo.js?v=3').then(m=>catalogPromise??=m.carica()).then(({dati})=>{
@@ -88,7 +88,7 @@ function review(id){
  const a=o.steps.map(n=>db[id][n-1]);
  main.innerHTML=`${picker(id,'ripasso')}<h1>${title(id)}</h1><p>${esc(o.time)} · Ripasso in cinque tappe</p>
  <div class="strip">${[a[0],a[2],a[4]].map(x=>`<figure>${image(id,x.pics[0],x.h)}<figcaption>${esc(x.h)}</figcaption></figure>`).join('')}</div>
- ${o.terms.map(([k,v],i)=>`<article>${link(jump(id,a[i].n),(i+1)+' · '+esc(k))} <small>Slide ${a[i].n}</small><p>${esc(v)}</p></article>`).join('')}
+ ${o.terms.map(([k,v],i)=>`<article>${link(jump(id,a[i].n),(i+1)+' · '+esc(k))} <small>Slide ${numSlide(id,a[i].n)}</small><p>${esc(v)}</p></article>`).join('')}
  ${id==='egitto'?`<details class="brevi"><summary>Percorsi brevi sull’Egitto</summary>${[
  ['Il Nilo e il territorio', [1,2,43,162]],['La scoperta di Tutankhamon',[12,18,24,30,32]],['Le piramidi',[155,156,158,168]],['Abu Simbel e Karnak',[90,96,110,120,126]],['La pittura di Nefertari',[138,140,145,148,199]]
  ].map(([label,seq])=>`<p><b>${label}</b> · ${seq.map(n=>link(jump(id,n),n)).join(' → ')}</p>`).join('')}</details>`:''}
@@ -132,7 +132,7 @@ function render(){
   const last=read(K('studio-ultimo')), g=A?A.gruppoVisita():'';
   main.innerHTML=`<h1>${mode.value==='studente'?'Studia al tuo ritmo':'Prepara la lezione'}</h1>
    ${g?`<p><strong>${g.length===2?'Sezione '+esc(g):esc(A.etichetta(g))}</strong> · i tuoi progressi restano in questo browser, separati per sezione.</p>`:''}
-   ${byId[last]?link('#leggi/'+last,'Riprendi la lettura · '+title(last)+' · slide '+read(K('studio-'+last))):''}
+   ${byId[last]?link('#leggi/'+last,'Riprendi la lettura · '+title(last)+' · slide '+numSlide(last,read(K('studio-'+last)))):''}
    <p>${mode.value==='studente'?'Scegli una lettura, rispondi alle domande e rivedi i concetti chiave.':'Cerca una slide da proiettare, confronta le opere o stampa le schede. Per registrare il punto della classe entra dalla sua pagina.'}</p>
    ${(window.CLASSI||[]).map(c=>`<h2 class="classe-studio" id="classe-${c.id}">${esc(c.nome)} · ${esc(c.periodo)}</h2>
    <div class="grid">${lessons.filter(l=>l.classe===c.id).map(l=>`<article>${image(l.id,[l.copertina.slice(l.cartella.length)],l.titolo)}<h2>${title(l.id)}</h2>${tabs(l.id)}</article>`).join('')}</div>`).join('')}`;

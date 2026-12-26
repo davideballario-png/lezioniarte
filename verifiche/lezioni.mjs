@@ -53,6 +53,7 @@ for (const l of LEZIONI) {
   // indirizzo delle slide e tasto "← Classe" predefinito
   const html = readFileSync(l.cartella + 'index.html', 'utf8');
   const vere = slideVere(l);
+  if (vere.motore === 'C') check(JSON.stringify((lessonC(html).deviazioni || []).map(v => [v.da, v.dal, v.al])) === JSON.stringify((l.deviazioni || []).map(v => [v.da, v.dal, v.al])), nome + ': "deviazioni" diverse tra dati/lezioni.js e la lezione');
   check((l.indirizzo === '#') === (vere.motore === 'C'), nome + ': "indirizzo" deve essere "#" solo per le presentazioni con window.LESSON');
   check(INDIRIZZO_SLIDE(l, 2) === '/' + l.cartella + (vere.motore === 'C' ? '#2' : '#slide-2'), nome + ': indirizzo delle slide');
   const homel = /<a class='homel'[^>]*href='\/([a-z]+)\/'/.exec(html);

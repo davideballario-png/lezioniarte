@@ -145,7 +145,7 @@ window.Confronto = (() => {
     function didascalia(i) {
       const it = S.opere[i], box = qa('.cf-dida')[i];
       box.innerHTML = `<b class="cf-lettera">${i ? 'B' : 'A'}</b><img src="${esc(miniatura(it))}" alt="" onerror="this.onerror=null;this.src='${esc(originale(it))}'">
-<span class="cf-testo"><span class="cf-cap">${esc(it.c)}</span> <a href="${esc(jump(it.k, it.n))}">${esc(titoloLez(it.k))}, slide ${it.n}</a></span>
+<span class="cf-testo"><span class="cf-cap">${esc(it.c)}</span> <a href="${esc(jump(it.k, it.n))}">${esc(titoloLez(it.k))}, slide ${numSlide(it.k, it.n)}</a></span>
 <button type="button" class="cf-cambia">Cambia opera</button>`;
       box.querySelector('.cf-cambia').onclick = () => scegli(i);
     }
@@ -511,7 +511,7 @@ window.Confronto = (() => {
         const lista = tutti.slice(0, 240);
         vedi.disconnect();
         griglia.innerHTML = lista.map((it, n) => `<button type="button" data-n="${n}" ${it.k === corrente.k && it.f === corrente.f ? 'aria-current="true"' : ''}>
-<img data-src="${esc(miniatura(it))}" data-o="${esc(originale(it))}" alt="" onerror="this.onerror=null;this.src=this.dataset.o"><span>${esc(it.c)}</span><small>${esc(titoloLez(it.k))} · ${it.n}</small></button>`).join('');
+<img data-src="${esc(miniatura(it))}" data-o="${esc(originale(it))}" alt="" onerror="this.onerror=null;this.src=this.dataset.o"><span>${esc(it.c)}</span><small>${esc(titoloLez(it.k))} · ${numSlide(it.k, it.n)}</small></button>`).join('');
         conta.textContent = tutti.length ? (tutti.length > lista.length ? 'Prime ' + lista.length + ' di ' + tutti.length + ' immagini: scrivi qualche parola per restringere.' : tutti.length + (tutti.length === 1 ? ' immagine' : ' immagini')) : 'Nessuna immagine trovata.';
         griglia.querySelectorAll('img').forEach(im => vedi.observe(im));
         griglia.onclick = e => {
@@ -547,7 +547,7 @@ window.Confronto = (() => {
     }
     async function esporta() {
       const b = palco.getBoundingClientRect(), k = Math.min(2, Math.max(1, devicePixelRatio || 1));
-      const testo = S.opere.map((it, i) => (i ? 'B · ' : 'A · ') + it.c + ' (' + titoloLez(it.k) + ', slide ' + it.n + ')');
+      const testo = S.opere.map((it, i) => (i ? 'B · ' : 'A · ') + it.c + ' (' + titoloLez(it.k) + ', slide ' + numSlide(it.k, it.n) + ')');
       const piede = cf.classList.contains('blind') ? 0 : 64;
       const out = document.createElement('canvas');
       out.width = Math.round(b.width * k); out.height = Math.round((b.height + piede) * k);

@@ -60,7 +60,7 @@ function percorso(d) {
   <ol class="gd-tappe">${tappe.map((t, i) => `<li${t.verifica && doc ? ' class="dubbio"' : ''}>
     <a class="gd-foto" href="#${esc(d.id)}/${i + 1}" aria-label="Guarda a tutto schermo: ${esc(didascalia(t))}"><img src="${esc(img(t.lez, foto(t)[0]))}" alt="${esc(didascalia(t))}" loading="lazy" decoding="async"></a>
     <p class="gd-dida"><span>${esc(nomeEpoca(epocaDi(t)))}</span> ${esc(didascalia(t))}</p>
-    <p class="gd-cita">«${esc(t.frase)}» <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${t.n}</a></p>
+    <p class="gd-cita">«${esc(t.frase)}» <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${numSlide(t.lez, t.n)}</a></p>
     ${t.verifica && doc ? `<p class="gd-nota">Da verificare: ${esc(t.verifica)}</p>` : ''}</li>`).join('')}</ol>
   ${(d.confronti || []).length ? `<section><h2>Guardare insieme</h2><ul class="gd-confronti">${d.confronti.map(c => `<li>
     <a href="/studio/#confronto/${[c.a.lez, c.a.n, c.a.j || 0, c.b.lez, c.b.n, c.b.j || 0].map(encodeURIComponent).join('/')}">
@@ -128,9 +128,9 @@ addEventListener('pointerup', e => {
 /* ---------- da verificare (solo docente) ---------- */
 function daVerificare() {
   document.title = 'Da verificare · Le grandi domande · Lezioni di arte';
-  const voci = GD.flatMap(d => [...d.tappe.filter(t => t.verifica).map(t => `<li><b>${esc(d.domanda)}</b> · <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${t.n}</a>: ${esc(t.verifica)}</li>`),
+  const voci = GD.flatMap(d => [...d.tappe.filter(t => t.verifica).map(t => `<li><b>${esc(d.domanda)}</b> · <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${numSlide(t.lez, t.n)}</a>: ${esc(t.verifica)}</li>`),
     ...(d.laboratori || []).filter(r => r.verifica).map(r => `<li><b>${esc(d.domanda)}</b> · laboratorio <a href="/laboratori/#${esc(r.id)}">${esc((LAB.find(l => l.id === r.id) || {}).titolo || r.id)}</a>: ${esc(r.verifica)}</li>`)]);
-  const sito = GD.flatMap(d => d.tappe.filter(t => /da verificare/i.test(didascalia(t))).map(t => `<li><b>${esc(d.domanda)}</b> · <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${t.n}</a>: ${esc(didascalia(t))}</li>`));
+  const sito = GD.flatMap(d => d.tappe.filter(t => /da verificare/i.test(didascalia(t))).map(t => `<li><b>${esc(d.domanda)}</b> · <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${numSlide(t.lez, t.n)}</a>: ${esc(didascalia(t))}</li>`));
   const completi = GD.filter(d => d.stato === 'completo');
   main.innerHTML = `<nav class="gd-briciole"><a href="#">← Tutte le domande</a></nav><h1 class="gd-h1">Contenuti da verificare</h1>
   <p class="gd-intro">Ogni tappa cita una frase già presente nella slide (controllata da <code>node verifiche/domande.mjs</code>). Qui ci sono i collegamenti interpretativi e i testi nuovi. Si correggono in <code>dati/domande.js</code>.</p>

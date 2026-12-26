@@ -138,9 +138,10 @@ window.Ricerca = (() => {
   }
   const img = src => src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : '<span class="ric-vuota" aria-hidden="true"></span>';
   const thumbS = s => s.im ? '/lezioni/' + s.id + '/img/th/' + s.im : '';
+  const numero = (id, n) => window.numSlide ? window.numSlide(id, n) : String(n), laterale = (id, n) => numero(id, n).includes('.');
   function intervalli(lista) {   // slide di una lezione → «12–15, 18»
-    const n = lista.map(s => s.n).sort((a, b) => a - b), out = [];
-    for (let i = 0; i < n.length; i++) { let j = i; while (j + 1 < n.length && n[j + 1] === n[j] + 1) j++; out.push(i === j ? '' + n[i] : n[i] + '–' + n[j]); i = j; }
+    const id = lista[0].id, num = x => numero(id, x), n = lista.map(s => s.n).sort((a, b) => a - b), out = [];
+    for (let i = 0; i < n.length; i++) { let j = i; while (j + 1 < n.length && n[j + 1] === n[j] + 1 && laterale(id, n[j + 1]) === laterale(id, n[j])) j++; out.push(i === j ? num(n[i]) : num(n[i]) + '–' + num(n[j])); i = j; }
     return out.join(', ');
   }
   function perLezione(idx, o) {
@@ -157,7 +158,7 @@ window.Ricerca = (() => {
       ${citN ? `<details class="ric-cit"><summary>Citato in ${citN === 1 ? 'una slide' : citN + ' slide'}</summary><p>${perLezione(e.cit, o)}</p></details>` : ''}
       ${a ? `<p><a href="/atlante/#${esc(a.id)}">Scheda dell’Atlante →</a></p>` : ''}</div></article>`;
   }
-  const rigaSlide = (s, o, parole) => `<a class="ric-item" href="${esc(o.slide(s.id, s.n))}">${img(thumbS(s))}<span><small>${esc(lezTitolo(s.id))} · slide ${s.n}${s.ch && s.ch !== s.h ? ' · ' + esc(s.ch) : ''}</small>
+  const rigaSlide = (s, o, parole) => `<a class="ric-item" href="${esc(o.slide(s.id, s.n))}">${img(thumbS(s))}<span><small>${esc(lezTitolo(s.id))} · slide ${numero(s.id, s.n)}${s.ch && s.ch !== s.h ? ' · ' + esc(s.ch) : ''}</small>
     <b>${esc(s.h || s.ch)}</b><span class="ric-txt">${evidenzia(s.t || '', parole)}</span></span></a>`;
   const rigaAtl = a => `<a class="ric-item" href="/atlante/#${esc(a.id)}">${img(a.im)}<span><small>Atlante · ${esc(a.tipo)}${a.luogo ? ' · ' + esc(a.luogo) : ''}</small><b>${esc(a.titolo)}</b>${a.autore ? `<span class="ric-txt">${esc(a.autore)}</span>` : ''}</span></a>`;
   const rigaLab = x => `<a class="ric-item" href="/laboratori/#${esc(x.id)}">${img(x.im ? '/' + x.im : '')}<span><small>Laboratorio · ${esc(x.classe)}${x.lezione ? ' · ' + esc(lezTitolo(x.lezione)) : ''}</small><b>${esc(x.titolo)}</b>${x.op ? `<span class="ric-txt">${esc(x.op)}</span>` : ''}</span></a>`;

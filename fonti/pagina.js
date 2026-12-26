@@ -21,7 +21,7 @@
       $('opere').innerHTML = db.opere.filter(o => !scelta || o.lezione === scelta).map(o => {
         const u = slideUrl(o.lezione, o.slide[0]);
         return `<article class="fn-opera" id="${esc(o.id)}"><h3 class="fn-nome">${esc(o.dati?.titolo?.valore || o.id)}</h3>
-          <p class="fn-dove">${esc(nomeLezione(o.lezione))} · slide ${o.slide[0]}${o.slide[1] !== o.slide[0] ? '–' + o.slide[1] : ''}${(o.anche || []).map(n => ', ' + n).join('')}${u ? ` · <a href="${esc(u)}">apri la slide</a>` : ''}${o.catalogo ? ` · <a href="/atlante/#${esc(o.catalogo)}">scheda dell’Atlante</a>` : ''}</p>
+          <p class="fn-dove">${esc(nomeLezione(o.lezione))} · slide ${numSlide(o.lezione, o.slide[0])}${o.slide[1] !== o.slide[0] ? '–' + numSlide(o.lezione, o.slide[1]) : ''}${(o.anche || []).map(n => ', ' + numSlide(o.lezione, n)).join('')}${u ? ` · <a href="${esc(u)}">apri la slide</a>` : ''}${o.catalogo ? ` · <a href="/atlante/#${esc(o.catalogo)}">scheda dell’Atlante</a>` : ''}</p>
           <details${location.hash === '#' + o.id ? ' open' : ''}><summary>${o.verificata ? 'Dati, immagini e fonti' : 'Dati dalla lezione, da verificare'}</summary>${F.scheda(db, o, {collegamento: false})}</details></article>`;
       }).join('');
     };
@@ -43,7 +43,7 @@
       F.immagini(id).then(r => {
         corpo.dataset.fatto = '1';
         const voci = Object.entries(r.immagini), note = voci.filter(v => v[1].stato !== 'non-documentata');
-        const link = n => n.map(k => { const u = slideUrl(id, k); return u ? `<a href="${esc(u)}">slide ${k}</a>` : 'slide ' + k; }).join(', ');
+        const link = n => n.map(k => { const u = slideUrl(id, k); return u ? `<a href="${esc(u)}">slide ${numSlide(id, k)}</a>` : 'slide ' + numSlide(id, k); }).join(', ');
         corpo.innerHTML = `<p>${voci.length} immagini: ${note.length ? note.length + ' con autore o fonte indicati, ' : ''}${voci.length - note.length} con provenienza non documentata.</p>` + (note.length ? F.crediti(note, {slide: link, note: false}) : '');
       }).catch(() => { corpo.innerHTML = '<p class="fn-vuoto">Il registro non è disponibile in questo momento.</p>'; });
     }));

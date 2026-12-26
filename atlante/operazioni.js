@@ -112,7 +112,7 @@ function scheda(o) {
   main.innerHTML = `<nav class="op-briciole"><a href="#">← Tutte le operazioni</a><span><a href="#${esc(prima.id)}" aria-label="Operazione precedente: ${esc(prima.verbo)}">‹ ${esc(prima.verbo)}</a> <a href="#${esc(dopo.id)}" aria-label="Operazione seguente: ${esc(dopo.verbo)}">${esc(dopo.verbo)} ›</a></span></nav>
   <article class="op-scheda">
     <div class="op-apertura">
-      <figure>${c ? `<img src="${esc(img(c.lez, c.pic[0]))}" alt="${esc(didascalia(c))}"><figcaption>${esc(didascalia(c))} <a href="${esc(urlSlide(c.lez, c.n))}">${esc((lez(c.lez) || {}).titolo || c.lez)}, slide ${c.n}</a></figcaption>` : ''}</figure>
+      <figure>${c ? `<img src="${esc(img(c.lez, c.pic[0]))}" alt="${esc(didascalia(c))}"><figcaption>${esc(didascalia(c))} <a href="${esc(urlSlide(c.lez, c.n))}">${esc((lez(c.lez) || {}).titolo || c.lez)}, slide ${numSlide(c.lez, c.n)}</a></figcaption>` : ''}</figure>
       <div><small>Operazione</small><h1>${esc(o.verbo)}</h1><p class="op-spiega">${esc(o.spiegazione)}</p>
         <p class="op-domanda"><span>Domanda aperta</span>${esc(o.domanda)}</p></div>
     </div>
@@ -120,7 +120,7 @@ function scheda(o) {
     <section><h2>Nelle lezioni</h2>
       ${lista.length ? `<ul class="op-esempi">${lista.map(x => `<li${x.verifica && doc ? ' class="dubbio"' : ''}>
         <a href="${esc(urlSlide(x.lez, x.n))}" class="op-es-img">${x.pic ? `<img src="${esc(mini(x.lez, x.pic[0]))}" alt="" loading="lazy" decoding="async">` : ''}</a>
-        <div><small>${esc((lez(x.lez) || {}).titolo || x.lez)} · slide ${x.n} · ${esc(nomeEpoca(x.epoca))}</small>
+        <div><small>${esc((lez(x.lez) || {}).titolo || x.lez)} · slide ${numSlide(x.lez, x.n)} · ${esc(nomeEpoca(x.epoca))}</small>
         <b>${esc(x.s.h)}</b><q>${esc(x.frase)}</q>
         ${x.verifica && doc ? `<p class="op-nota">Da verificare: ${esc(x.verifica)}</p>` : ''}
         <a href="${esc(urlSlide(x.lez, x.n))}">Apri la slide →</a></div></li>`).join('')}</ul>` : '<p class="op-vuoto">Nessun esempio con questi filtri.</p>'}
@@ -149,13 +149,13 @@ function daVerificare() {
   <h1 class="op-h1">Contenuti da verificare</h1>
   <p class="op-intro">Elenco per il docente. Ogni esempio cita una frase già presente nella slide (controllata da <code>node verifiche/operazioni.mjs</code>); qui sono raccolte le associazioni interpretative e i testi nuovi. Si correggono in <code>dati/operazioni.js</code>.</p>
   <section><h2>Associazioni da controllare (${ass.length + labs.length})</h2><ul class="op-lista">
-    ${ass.map(({o, x}) => `<li><b>${esc(o.verbo)}</b> · <a href="${esc(urlSlide(x.lez, x.n))}">${esc((lez(x.lez) || {}).titolo)}, slide ${x.n}</a> «${esc(x.s.h)}»: ${esc(x.verifica)}</li>`).join('')}
+    ${ass.map(({o, x}) => `<li><b>${esc(o.verbo)}</b> · <a href="${esc(urlSlide(x.lez, x.n))}">${esc((lez(x.lez) || {}).titolo)}, slide ${numSlide(x.lez, x.n)}</a> «${esc(x.s.h)}»: ${esc(x.verifica)}</li>`).join('')}
     ${labs.map(({o, r, l}) => `<li><b>${esc(o.verbo)}</b> · laboratorio <a href="/laboratori/#${esc(r.id)}">${esc(l ? l.titolo : r.id)}</a>: ${esc(r.verifica)}</li>`).join('')}
   </ul></section>
   <section><h2>Operazioni con pochi esempi sicuri (${pochi.length})</h2><p class="op-fonte">Meno di tre esempi senza dubbi: il sito per ora ha poco materiale su queste azioni.</p><ul class="op-lista">
     ${pochi.map(o => `<li><a href="#${esc(o.id)}">${esc(o.verbo)}</a>: ${esempi(o).filter(x => !x.verifica).length} sicuri su ${esempi(o).length}${(o.laboratori || []).length ? '' : ', nessun laboratorio'}</li>`).join('')}
   </ul></section>
-  ${sito.length ? `<section><h2>Didascalie già segnate «da verificare» nelle lezioni</h2><ul class="op-lista">${sito.map(({o, x}) => `<li><b>${esc(o.verbo)}</b> · <a href="${esc(urlSlide(x.lez, x.n))}">${esc((lez(x.lez) || {}).titolo)}, slide ${x.n}</a>: ${esc(x.pic[1])}</li>`).join('')}</ul></section>` : ''}
+  ${sito.length ? `<section><h2>Didascalie già segnate «da verificare» nelle lezioni</h2><ul class="op-lista">${sito.map(({o, x}) => `<li><b>${esc(o.verbo)}</b> · <a href="${esc(urlSlide(x.lez, x.n))}">${esc((lez(x.lez) || {}).titolo)}, slide ${numSlide(x.lez, x.n)}</a>: ${esc(x.pic[1])}</li>`).join('')}</ul></section>` : ''}
   <section><h2>Testi nuovi scritti per questa sezione (${OP.length * 2})</h2><p class="op-fonte">Spiegazioni e domande aperte sono redazionali: generali, senza date né attribuzioni, ma da rileggere.</p><ul class="op-lista">
     ${OP.map(o => `<li><b>${esc(o.verbo)}</b>: ${esc(o.spiegazione)} <i>Domanda:</i> ${esc(o.domanda)}</li>`).join('')}
   </ul></section>

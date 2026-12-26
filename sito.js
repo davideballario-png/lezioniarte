@@ -101,10 +101,10 @@ function aggiorna() {
     if (vg) try {
       const p = JSON.parse(leggi('arte-studente-' + vg)), lp = LZ.find(x => x.id === p?.id);
       if (rinumera(p)) try { localStorage.setItem('arte-studente-' + vg, JSON.stringify(p)); } catch {}
-      if (lp && /^#(?:slide-)?\d+$/.test(p.hash) && (!classe || inClass(lp,classe.id))) pres = `<a href="${A.linkStudente('/'+lp.cartella, vg, p.hash)}">Riprendi la presentazione · ${esc(lp.titolo)} · slide ${p.hash.replace(/\D/g,'')}</a>`;
+      if (lp && /^#(?:slide-)?\d+$/.test(p.hash) && (!classe || inClass(lp,classe.id))) pres = `<a href="${A.linkStudente('/'+lp.cartella, vg, p.hash)}">Riprendi la presentazione · ${esc(lp.titolo)} · slide ${numSlide(lp.id, p.hash.replace(/\D/g,''))}</a>`;
     } catch {}
     stato.innerHTML=(vg ? `<strong>${vg.length === 2 ? 'Sezione ' + esc(vg) : esc(A.etichetta(vg))}</strong>` : '') + pres + (l && n && (!classe || inClass(l,classe.id)) ?
-      `<a href="/studio/#leggi/${l.id}">Riprendi la lettura · ${esc(l.titolo)} · slide ${n}</a>` :
+      `<a href="/studio/#leggi/${l.id}">Riprendi la lettura · ${esc(l.titolo)} · slide ${numSlide(l.id, n)}</a>` :
       (pres ? '' : 'Apri una lettura con immagini, domande e glossario.'));
     return;
   }
@@ -117,7 +117,7 @@ function aggiorna() {
   const m = /^#(?:slide-)?([1-9]\d*)$/.exec(pos?.hash);
   if (!l || !m) return;
   const totale = parseInt(l.info[0],10);
-  stato.innerHTML = `<a href="${indirizzo(l,g)+pos.hash}"><strong>Riprendi${classe ? ' · ' + (g.length===1 ? c.nome : g) : g.length===2 ? ' · ' + g : ''}</strong> <b>${esc(l.titolo)}</b> <span>Slide ${m[1]} di ${totale}</span><progress aria-label="Punto raggiunto" max="${totale}" value="${m[1]}"></progress> →</a>`;
+  stato.innerHTML = `<a href="${indirizzo(l,g)+pos.hash}"><strong>Riprendi${classe ? ' · ' + (g.length===1 ? c.nome : g) : g.length===2 ? ' · ' + g : ''}</strong> <b>${esc(l.titolo)}</b> <span>Slide ${numSlide(l.id, +m[1])} di ${numSlide(l.id, totale)}</span><progress aria-label="Punto raggiunto" max="${totale}" value="${m[1]}"></progress> →</a>`;
 }
 /* Slide rinumerate (dati/lezioni.js): applica a un segnalibro le tabelle che non ha ancora applicato. */
 function rinumera(pos) {
@@ -150,7 +150,7 @@ document.addEventListener('click', e => {
     const l = LZ.find(x => x.id === b.dataset.lezione), p = '/' + l.cartella, scelte = [];
     try {
       const pos = JSON.parse(leggi('arte-pos-' + g));
-      if (pos && pos.id === l.id && /^#(?:slide-)?\d+$/.test(pos.hash)) scelte.push({etichetta: 'Presentazione dalla slide ' + pos.hash.replace(/\D/g,'') + ' (punto della sezione)', percorso: p, hash: pos.hash});
+      if (pos && pos.id === l.id && /^#(?:slide-)?\d+$/.test(pos.hash)) scelte.push({etichetta: 'Presentazione dalla slide ' + numSlide(l.id, +pos.hash.replace(/\D/g,'')) + ' (punto della sezione)', percorso: p, hash: pos.hash});
     } catch {}
     scelte.push({etichetta: 'Presentazione dall’inizio', percorso: p, hash: ''},
       {etichetta: 'Lettura guidata', percorso: '/studio/', hash: '#leggi/' + l.id + '/1'},

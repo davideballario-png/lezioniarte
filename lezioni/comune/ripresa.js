@@ -48,13 +48,14 @@
     box.prepend(nav);
   }
   function condividi(n){
+    const mostra=window.numSlide?window.numSlide(match[1],n):n;
     const percorso='/lezioni/'+match[1]+'/';
     const hash=/^#\d/.test(location.hash)?'#':'#slide-';
     const titolo=(document.title.split(' · ')[0]||match[1]).trim();
     const apri=()=>window.Condividi.apri({titolo, gruppo, scelte:[
-      {etichetta:'Presentazione dalla slide '+n, percorso, hash:hash+n},
+      {etichetta:'Presentazione dalla slide '+mostra, percorso, hash:hash+n},
       {etichetta:'Presentazione dall’inizio', percorso, hash:''},
-      {etichetta:'Lettura guidata dalla slide '+n, percorso:'/studio/', hash:'#leggi/'+match[1]+'/'+n}]});
+      {etichetta:'Lettura guidata dalla slide '+mostra, percorso:'/studio/', hash:'#leggi/'+match[1]+'/'+n}]});
     if(window.Condividi)return apri();
     const s=document.createElement('script');s.src='/condividi.js';s.onload=apri;document.head.append(s);
   }

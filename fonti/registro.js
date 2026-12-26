@@ -16,7 +16,7 @@
       $('riepilogo').textContent = `${voci.length} voci su ${tutte.length} · ${tutte.filter(v => v.origine === 'scritta').length} scritte, ${tutte.filter(v => v.priorita === 'alta').length} con priorità alta`;
       $('voci').innerHTML = voci.map(v => {
         const u = slideUrl(v.lezione, v.slide);
-        const dove = v.lezione ? `${esc(lezione(v.lezione)?.titolo || v.lezione)}${v.slide ? ` · ${u ? `<a href="${esc(u)}">slide ${v.slide}</a>` : 'slide ' + v.slide}` : ''}` : 'Tutto il sito';
+        const dove = v.lezione ? `${esc(lezione(v.lezione)?.titolo || v.lezione)}${v.slide ? ` · ${u ? `<a href="${esc(u)}">slide ${numSlide(v.lezione, v.slide)}</a>` : 'slide ' + numSlide(v.lezione, v.slide)}` : ''}` : 'Tutto il sito';
         const opera = v.opera ? `<small><a href="/fonti/#${esc(v.opera)}">scheda delle fonti</a></small>` : '';
         const fonti = (v.fonti || []).map(id => db.fonti[id]).filter(Boolean).map(f => f.url ? `<a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.ente)}</a>` : esc(f.ente)).join(', ');
         return `<tr><td><span class="fn-pri fn-pri-${esc(v.priorita)}">${esc(v.priorita)}</span><small>${v.origine === 'scritta' ? 'scritta' + (v.aperto ? ' il ' + F.data(v.aperto) : '') : 'automatica'}</small></td>

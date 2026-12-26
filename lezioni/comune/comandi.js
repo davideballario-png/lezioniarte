@@ -136,6 +136,17 @@
        che le frecce altrimenti saltano, e dentro la deviazione riporta alla lezione */
     var DEV = /[?&]percorso=/.test(location.search) ? [] : L.deviazioni || [];
     var devia = null, uscita = 0;
+    /* numero da mostrare: 6.1, 6.2… dentro la deviazione, poi si riprende da 7 (come numSlide in dati/lezioni.js) */
+    var TUTTE = L.deviazioni || [];
+    var num = function (n) {
+      var v = TUTTE.filter(function (x) { return n >= x.dal && n <= x.al; })[0];
+      var base = function (k) { return k - TUTTE.reduce(function (t, x) { return t + (x.al < k ? x.al - x.dal + 1 : 0); }, 0); };
+      return v ? base(v.da) + '.' + (n - v.dal + 1) : String(base(n));
+    };
+    A.numero = num;
+    /* quota sulla barra di avanzamento: la deviazione resta ferma sulla slide da cui parte */
+    A.quota = function (i) { var m = +num(S.length); return m > 1 ? (parseInt(num(i + 1), 10) - 1) / (m - 1) * 100 : 0; };
+    if (!window.numSlide) window.numSlide = function (id, n) { return id === L.id ? num(+n) : String(n); };
     if (DEV.length) {
       devia = d.createElement('button'); devia.id = 'devia'; devia.type = 'button'; devia.hidden = true;
       devia.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21V3M4 5h12l4 3.5-4 3.5H4z"/></svg>';
@@ -146,8 +157,8 @@
       if (!devia) return;
       var bivio = DEV.filter(function (v) { return c === v.da - 1; })[0], dentro = DEV.filter(function (v) { return c >= v.dal - 1 && c < v.al; })[0];
       devia.hidden = !bivio && !dentro;
-      if (bivio) { uscita = bivio.dal - 1; devia.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + bivio.dal + '–' + bivio.al; }
-      if (dentro) { uscita = dentro.al; devia.title = 'Torna alla lezione: slide ' + (dentro.al + 1); }
+      if (bivio) { uscita = bivio.dal - 1; devia.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + num(bivio.dal) + '–' + num(bivio.al); }
+      if (dentro) { uscita = dentro.al; devia.title = 'Torna alla lezione: slide ' + num(dentro.al + 1); }
       devia.setAttribute('aria-label', devia.title);
       var barra = $('limViews');
       if (barra && !devia.parentNode) barra.appendChild(devia);
@@ -159,8 +170,9 @@
     var sync = function () {
       var c = A.cur(), n = S.length;
       if (c === last) return; last = c;
-      $('ucnt').textContent = (c + 1) + ' / ' + n;
-      $('uprog').style.width = n > 1 ? (c / (n - 1) * 100) + '%' : '0';
+      var sosta = TUTTE.filter(function (v) { return c >= v.dal - 1 && c < v.al; })[0];
+      $('ucnt').textContent = num(c + 1) + ' / ' + num(sosta ? sosta.al : n);
+      $('uprog').style.width = A.quota(c) + '%';
       $('uprev').disabled = c <= 0;
       $('unext').disabled = c >= n - 1;
       $('unextlab').textContent = c === n - 1 ? 'Fine' : c === 0 ? 'Inizia' : 'Avanti';
@@ -208,11 +220,11 @@
           if (inizio) { dv.prima = cards; cards = ''; }
           var im = thumb(s);
           var tm = /^img\/[^\/?#'"]+\.\w+$/.test(im) ? 'img/th/' + im.slice(4).replace(/\.\w+$/, '.webp') : '';
-          cards += '<button data-go="' + i + '">' + (im ? '<img class="im" src="' + esc(tm || im) + '"' + (tm ? ' data-o="' + esc(im) + '" onerror="this.onerror=null;this.src=this.dataset.o"' : '') + ' alt="" loading="lazy">' : '<i class="im"></i>') + '<em class="ixn">' + (i + 1) + '</em><span>' + esc(nome(s, visti)) + '</span></button>';
+          cards += '<button data-go="' + i + '">' + (im ? '<img class="im" src="' + esc(tm || im) + '"' + (tm ? ' data-o="' + esc(im) + '" onerror="this.onerror=null;this.src=this.dataset.o"' : '') + ' alt="" loading="lazy">' : '<i class="im"></i>') + '<em class="ixn">' + num(i + 1) + '</em><span>' + esc(nome(s, visti)) + '</span></button>';
           if (dv && i === dv.al - 1) {
             var n = DEV.indexOf(dv);
             blocchi += '<div class="ig dev" id="ixdev' + n + '" hidden>' + cards + '</div>';
-            cards = dv.prima + '<button type="button" class="ixdev" data-dev="' + n + '" aria-expanded="false" aria-controls="ixdev' + n + '"><span>' + esc(dv.t) + '<small>slide ' + dv.dal + '–' + dv.al + '</small></span></button>';
+            cards = dv.prima + '<button type="button" class="ixdev" data-dev="' + n + '" aria-expanded="false" aria-controls="ixdev' + n + '"><span>' + esc(dv.t) + '<small>slide ' + num(dv.dal) + '–' + num(dv.al) + '</small></span></button>';
           }
         });
         if (cards) h += '<h3>' + esc((ch.t && (ch.t.it || ch.t)) || '') + '</h3><div class="ig">' + cards + '</div>' + blocchi;

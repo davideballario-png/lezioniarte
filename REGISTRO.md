@@ -8,6 +8,14 @@ Pubblicata: Mesopotamia, slide 6 senza titolo e con il tasto giallo della deviaz
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: numeri 6.1–6.22 per la deviazione
+
+- **Obiettivo:** richiesta del docente: slide principali numerate in ordine, quelle della storia di Gilgamesh 6.1, 6.2 ecc.
+- **Risultato:** la lezione va da 1 a 53, la deviazione da 6.1 a 6.22. Cambia solo il numero mostrato: indirizzi (`#29`), segnalibri e dati usano ancora la posizione da 1 a 75. Regola in `numSlide` (`dati/lezioni.js`, campo `deviazioni`) e, per la presentazione, in `comandi.js`; `verifiche/lezioni.mjs` controlla che le due dichiarazioni coincidano. Usata in contatore, indice, barra, avvisi e tastiera della presentazione, e in home, Studio, Confronta, Atlante, Operazioni, Domande, Laboratori, Prepara, Fonti e Ricerca.
+- **Attenzione:** le voci precedenti di questo registro usano le posizioni (la «slide 27» ora si legge 6.21, la 48 si legge 26).
+- **Prove:** 13 verifiche `.mjs`; numeri controllati nel browser nella presentazione e nelle altre pagine. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: tasto giallo al posto del cartello
 
 - **Obiettivo:** richiesta del docente: dalla slide 6 togliere titolo e cartello e mettere lo stesso tasto giallo delle slide 7–28.

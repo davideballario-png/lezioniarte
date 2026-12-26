@@ -425,8 +425,8 @@ function modifica(L) {
     g.innerHTML = (bib.ch ? `<button type="button" class="pp-tutto" data-b="capitolo">Aggiungi tutto il capitolo (${lista.length})</button>` : '') +
       (lista.length ? lista.map(x => {
         const im = x.pics && x.pics[0] ? miniatura(bib.lez, x.pics[0][0]) : '';
-        return `<button type="button" class="pp-slide" data-k="${esc(bib.lez + '/' + x.n)}" data-n="${x.n}" data-t="${esc('slide ' + x.n + ', ' + x.h)}">
-          ${im ? `<img src="${esc(im)}" alt="" loading="lazy" decoding="async">` : '<span class="pp-noimg pp-solotesto">senza immagine</span>'}<span><small>${x.n} · ${esc(x.ch)}</small>${esc(x.h)}</span></button>`;
+        return `<button type="button" class="pp-slide" data-k="${esc(bib.lez + '/' + x.n)}" data-n="${x.n}" data-t="${esc('slide ' + numSlide(bib.lez, x.n) + ', ' + x.h)}">
+          ${im ? `<img src="${esc(im)}" alt="" loading="lazy" decoding="async">` : '<span class="pp-noimg pp-solotesto">senza immagine</span>'}<span><small>${numSlide(bib.lez, x.n)} · ${esc(x.ch)}</small>${esc(x.h)}</span></button>`;
       }).join('') : '<p class="pp-vuoto">Nessuna slide trovata.</p>');
     const labs = LAB.filter(l => l.lezione === bib.lez || (q && l.titolo.toLowerCase().includes(q)));
     $('.pp-labs').innerHTML = labs.length ? labs.map(l => `<button type="button" class="pp-lab" data-k="lab:${esc(l.id)}" data-id="${esc(l.id)}" data-t="${esc('laboratorio ' + l.titolo)}">
@@ -449,8 +449,8 @@ function modifica(L) {
   function riga(s, i) {
     const x = s.t === 'slide' ? slideDi(s) : null, l = s.t === 'lab' ? LAB.find(y => y.id === s.id) : null, ok = valida(s);
     const im = x && x.pics && x.pics[0] ? miniatura(s.lez, x.pics[0][0]) : l && l.anteprima ? '/' + String(l.anteprima).replace(/^\//, '') : '';
-    const tit = s.t === 'lab' ? (l ? l.titolo : s.titolo || s.id) : (x ? x.h : s.h || 'Slide ' + s.n);
-    const sopra = s.t === 'lab' ? 'Laboratorio' + (l && l.tempo ? ' · ' + l.tempo + ' min' : '') : ((lez(s.lez) || {}).titolo || s.lez) + ' · slide ' + s.n + (x ? ' · ' + x.ch : '');
+    const tit = s.t === 'lab' ? (l ? l.titolo : s.titolo || s.id) : (x ? x.h : s.h || 'Slide ' + numSlide(s.lez, s.n));
+    const sopra = s.t === 'lab' ? 'Laboratorio' + (l && l.tempo ? ' · ' + l.tempo + ' min' : '') : ((lez(s.lez) || {}).titolo || s.lez) + ' · slide ' + numSlide(s.lez, s.n) + (x ? ' · ' + x.ch : '');
     const vis = L.passi.filter(y => !y.nascosta && valida(y)), pv = vis.indexOf(s);
     const nota = noteAperte.has(s) || (s.nota && s.nota.trim());
     return `<li class="pp-passo${s.nascosta ? ' nascosta' : ''}${s.t === 'lab' ? ' lab' : ''}${ok ? '' : ' manca'}" data-i="${i}">
