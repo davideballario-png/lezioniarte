@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `e1f7796`) · deploy `6b2f91f71afec5a460fc645b` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `559cd7f`) · deploy `6b2f93c4da82eda1e8b2f292` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: Mesopotamia con deviazione su Gilgamesh (slide 6) e indice rivisto. Controllato online: 6 file uguali al repository; cartello, rientro, avanti e indietro, indice a 1366 × 768.
+Pubblicata: Mesopotamia, slide 6 senza titolo e con il tasto giallo della deviazione. Controllato online: 4 file uguali al repository; tasto giallo, avanti e indietro, indice a 1366 × 768.
 
 ## Cronologia
 
