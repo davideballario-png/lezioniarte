@@ -60,8 +60,8 @@ window.GRANDI_DOMANDE = [
     id: "potere", domanda: "Come si rappresenta il potere?", stato: "completo",
     soglia: "Re, faraoni, imperatori, papi, duchi. E poi il denaro, e un artista che disegna una corona. Guarda le immagini prima di leggere.",
     tappe: [
-      {lez: "sumeri", n: 43, frase: "il re si riconosce perché è la figura più grande"},
-      {lez: "sumeri", n: 66, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
+      {lez: "sumeri", n: 41, frase: "il re si riconosce perché è la figura più grande"},
+      {lez: "sumeri", n: 64, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
       {lez: "egitto", n: 90, frase: "La facciata del grande tempio con i quattro colossi di Ramses II."},
       {lez: "etruschi-e-romani", n: 70, frase: "con le braccia incrociate tiene lo scettro e il flagello ed è raffigurato come il dio Osiride"},
       {lez: "etruschi-e-romani", n: 48, frase: "E due statue celebri mostrano come gli imperatori volevano essere visti"},
@@ -74,7 +74,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 24, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
     ],
     confronti: [
-      {a: {lez: "sumeri", n: 43, j: 0}, b: {lez: "etruschi-e-romani", n: 75, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
+      {a: {lez: "sumeri", n: 41, j: 0}, b: {lez: "etruschi-e-romani", n: 75, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
       {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "etruschi-e-romani", n: 77, j: 2}, guida: "Augusto e Costantino: quale volto sembra una persona, quale un simbolo?"},
       {a: {lez: "arte-paleocristiana", n: 55, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
     ],

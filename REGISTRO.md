@@ -8,6 +8,23 @@ Pubblicata: nuova immagine degli dei nella slide 14 della Mesopotamia. Controlla
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: tolto lo sfondo bianco tra le statue di oranti
+
+- **Obiettivo:** richiesta del docente: a pagina 15 (slide 37) togliere il bianco dello sfondo sotto le ascelle delle statue.
+- **Risultato:** trasparenti i vuoti tra braccia e busto, e anche quelli tra le gambe e sulle basi, dove restava lo stesso bianco. Nuovo file `s6006_d84f1e.webp` al posto di `s6006_48f932.webp`; statue, misure e didascalia invariate.
+- **Prove:** ritagli ingranditi su fondo chiaro e scuro; slide nei due temi; 13 verifiche `.mjs`.
+- **Stato:** pubblicato.
+
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: i volti degli oranti in una sola slide
+
+- **Obiettivo:** richiesta del docente: unire le pagine 17, 18 e 19 e separare ogni immagine.
+- **Risultato:** le slide 39, 40 e 41 sono diventate la 39 (numero mostrato: 17). Gli «Occhi di un orante» stanno al centro, con due volti grandi ai lati e diciotto piccoli sotto. Le foto dei due collage (`s6008`, `s6009`) sono state ritagliate una per una in `orante01`–`orante20`; ogni immagine si apre da sola. Le statue ripetute compaiono una volta sola, nella foto migliore. Tolta anche la testa di profilo: è la stessa a destra degli occhi e aveva una filigrana.
+- **Lettore della Mesopotamia:** `alt` nella slide indica disposizioni alternative (righe da sei o da nove volti secondo lo spazio); `did` sceglie quali didascalie mostrare sotto una foto.
+- **Numerazione:** la lezione passa da 75 a 73 slide. Dalla 42 in poi i numeri scendono di due; la deviazione di Babele parte dalla 57 (mostrata 35) e occupa 58–63 (35.1–35.6). Aggiornati Atlante, operazioni, domande, fonti, percorsi, unità, indice e segnalibri (`RINUMERATE`, `VERSIONE_SLIDE` 3).
+- **Prove:** 1366 × 768, 1920 × 1080 e telefono, tema chiaro e scuro, con e senza testo; navigazione e deviazioni; apertura di un volto; 13 verifiche `.mjs`. Non provati il pannello vero e `lim.py`.
+- **Da completare:** provenienza e autori delle foto. Molte sono piccole all'origine: ingrandite restano poco nitide.
+- **Stato:** pubblicato.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuova immagine degli dei
 
 - **Obiettivo:** richiesta del docente: sostituire l'immagine della slide 14 («Gli dei della Mesopotamia») con quella allegata.
