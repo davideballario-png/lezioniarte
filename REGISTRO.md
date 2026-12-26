@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `b1128a4`) · deploy `6b2fd26ac38f8cf136259eb2` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `0646433`) · deploy `6b2fd751578f4a5ab624bee7` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: volti degli oranti riuniti nella slide 39 della Mesopotamia (numero mostrato 17; la lezione ha ora 73 slide) e bianco tolto tra le statue della slide 37. Controllato online: 74 file uguali al repository; 13 pagine differiscono, e nella pagina esaminata riga per riga (Atlante) la differenza sono i collegamenti che Netlify riscrive senza «.html»; vecchie immagini non più presenti; navigazione e deviazioni funzionanti.
+Pubblicati: Lamassu riuniti in una slide con due modelli 3D, tolta la foto doppia, cartello dalla 5 alla nuova 5.1 vuota (72 slide, 43 mostrate). Controllato online: 44 file uguali al repository; 13 pagine differiscono, le stesse della pubblicazione precedente (collegamenti che Netlify riscrive senza «.html»); cambio dei modelli e numeri delle slide funzionanti.
 
 ## Cronologia
 
