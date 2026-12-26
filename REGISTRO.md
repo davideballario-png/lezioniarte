@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `8cc5b91`) · deploy `6b2f9aa81b0b9be3295a4161` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `908a736`) · deploy `6b2fb9ae39df240e483f4832` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: Mesopotamia numerata da 1 a 53, storia di Gilgamesh da 6.1 a 6.22. Controllato online: 18 file uguali al repository; contatore, tasto giallo e salto con la tastiera nella presentazione; elenco delle slide in Prepara lezione.
+Pubblicati: modelli Blender nella Mesopotamia (slide 11, 28, 32, 34, 37.6) e deviazione sulla Torre di Babele (37.1–37.6). Controllato online: 53 file corrispondenti al repository (in 13 pagine Netlify accorcia solo gli indirizzi dei link); i due modelli delle ziqqurat e il riquadro della Porta di Ishtar aperti nella presentazione; i file `.blend` non sono online.
 
 ## Cronologia
 

@@ -66,7 +66,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
   - in `widgets-lezione.js`, propri di ciascuna lezione: compare, timeline, glossary, quiz, summary e altri.
 - Le app autonome si aprono dalle lezioni:
   - Preistoria: `app-pareti.html`, `app-sasso.html`, `mappa.html`;
-  - Sumeri: `app-ishtar.html`, `app-mattone.html`, `app-sigillo.html`;
+  - Sumeri: `app-ishtar.html`, `app-mattone.html`, `app-sigillo.html` (filmati da Blender in `video/`), `app-ziqqurat-ur.html`, `app-ziqqurat-babilonia.html` (modelli in `modelli/`, three.js di Preistoria); parti comuni `riquadro*.js` e `riquadro.css`;
   - Arte greca: `vaso-francois.html`.
 - Media pesanti:
   - modelli GLB nella Preistoria (6, 20 MB) e nell'Egitto (1);
