@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-24 dicembre 2026 · Netlify (push su GitHub, commit `bf23945`) · deploy `6b2c641bd2fe42b364b2761d` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `525ae07`) · deploy `6b2f7c95948beb8cc40a1f3b` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: home con il volto della Venere degli stracci sull'ultima fascia. Controllato online: 3 file uguali al repository; home a 6 formati; 6 fasce aperte al tocco sulla lezione giusta.
+Pubblicata: tendina Strumenti nella home e mano come tasto Home. Controllato online: 6 file uguali al repository; tendina a 3 formati; mano in Gotico, Sumeri e Neoclassicismo, con ritorno alla home al tocco.
 
 ## Cronologia
 
