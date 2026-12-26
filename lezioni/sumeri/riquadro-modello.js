@@ -1,0 +1,96 @@
+/* Ziqqurat in 3D dai modelli Blender: geometria compatta (modelli/<nome>.json e .bin), quattro viste, spaccato.
+   Si disegna solo quando qualcosa cambia, per non affaticare il pannello. */
+import * as THREE from 'three';
+import {OrbitControls} from '/lezioni/preistoria/vendor/jsm/controls/OrbitControls.js';
+
+const M = window.MODELLO, $ = id => document.getElementById(id), canvas = $('c'), R = window.Riquadro;
+const CIELO = 0xd9d3c5, piano = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.01);
+let renderer, scene, camera, controlli, sole, pezzi = [], sporco = true, vista = -1;
+const errore = () => { $('avviso').hidden = false; $('avviso').textContent = 'Il modello 3D non si è caricato.'; };
+
+function materiale(m, tex, liscio, taglia) {
+  const mat = new THREE.MeshStandardMaterial({color: new THREE.Color().setRGB(...m.c), roughness: Math.max(m.r, .35), flatShading: !liscio, side: THREE.DoubleSide, clippingPlanes: taglia ? [piano] : null, clipShadows: true});
+  if (!m.t) return mat;
+  // stessa proiezione «a scatola» di Blender: la trama segue le coordinate dell'oggetto
+  mat.onBeforeCompile = s => {
+    s.uniforms.tMuro = {value: tex[m.t]}; s.uniforms.uScala = {value: m.s};
+    s.vertexShader = 'varying vec3 vLoc;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLoc = position;');
+    s.fragmentShader = 'uniform sampler2D tMuro; uniform float uScala; varying vec3 vLoc;\n' + s.fragmentShader.replace('#include <map_fragment>', `
+      vec3 pL = vLoc * uScala, nL = abs(normalize(cross(dFdx(vLoc), dFdy(vLoc))));
+      nL = pow(nL, vec3(8.)); nL /= nL.x + nL.y + nL.z;
+      diffuseColor.rgb *= texture2D(tMuro, pL.yz).rgb * nL.x + texture2D(tMuro, pL.xz).rgb * nL.y + texture2D(tMuro, pL.xy).rgb * nL.z;`);
+  };
+  mat.customProgramCacheKey = () => 'muro';
+  return mat;
+}
+function cielo() {
+  const g = new THREE.SphereGeometry(3000, 24, 12);
+  return new THREE.Mesh(g, new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {a: {value: new THREE.Color(CIELO)}, b: {value: new THREE.Color(0x7f9fc4)}},
+    vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'varying vec3 p; uniform vec3 a, b; void main(){ gl_FragColor = vec4(mix(a, b, smoothstep(0., .55, p.y)), 1.); \n#include <colorspace_fragment>\n }'}));
+}
+function misura() {
+  const w = innerWidth, h = innerHeight; if (!w || !h) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w * h > 1500000 ? 1.25 : 2));
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.2 ? 46 : 34; camera.updateProjectionMatrix(); sporco = true;
+}
+function inquadra(dove, mira = M.mira) {
+  const [x, y, z] = dove, [a, b, c] = mira; controlli.target.set(a, c, -b); camera.position.set(x, z, -y); controlli.update(); sporco = true;
+}
+function mostra(i, muovi) {
+  const v = M.viste[i]; if (!v) return;
+  const prima = M.viste[vista]; vista = i;
+  for (const p of pezzi) {
+    const sez = p.g.o.startsWith('Sezione');
+    p.mesh.visible = v[1].includes(p.g.c) && (!sez || !!v[2]);
+  }
+  piano.constant = v[2] ? 0.01 : 1e5;
+  $('capT').textContent = v[3]; $('capD').textContent = v[4];
+  [...$('viste').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  const suoOggi = M.miraOggi && (i === 0) !== (prima === M.viste[0]);
+  if (muovi || (prima && (prima[2] !== v[2] || suoOggi))) inquadra(v[2] ? M.camDentro : i === 0 ? M.camOggi : M.cam, i === 0 ? M.miraOggi : undefined);
+  renderer.shadowMap.needsUpdate = true; sporco = true;
+}
+async function avvia() {
+  R.icona($('rest'), 'dacapo', 'Da capo'); R.schermo($('fs'));
+  M.viste.forEach((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = () => mostra(i); $('viste').appendChild(b); });
+  renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'low-power'});
+  renderer.localClippingEnabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+  scene = new THREE.Scene(); scene.add(cielo());
+  const grande = M.lim[1]; scene.fog = new THREE.Fog(CIELO, grande * .55, grande * 2);
+  camera = new THREE.PerspectiveCamera(34, 1.6, 1, 6000);
+  scene.add(new THREE.HemisphereLight(0xdfe9f7, 0x9c7f58, 1.15));
+  sole = new THREE.DirectionalLight(0xfff0d8, 3.4); const q = grande * .42; sole.position.set(q * 1.05, q * .95, q * .22); sole.castShadow = true; sole.shadow.mapSize.set(2048, 2048);
+  Object.assign(sole.shadow.camera, {left: -q * .8, right: q * .8, top: q * .8, bottom: -q * .8, near: 1, far: q * 4}); sole.shadow.bias = -.0004; sole.shadow.normalBias = q * .0012; scene.add(sole);
+  controlli = new OrbitControls(camera, canvas); controlli.enablePan = false; controlli.minDistance = M.lim[0]; controlli.maxDistance = M.lim[1]; controlli.maxPolarAngle = 1.53; controlli.addEventListener('change', () => { sporco = true; });
+  $('rest').onclick = () => mostra(vista, true);
+
+  const [dati, bin] = await Promise.all([fetch(`modelli/${M.file}.json`).then(r => r.ok ? r.json() : Promise.reject()), fetch(`modelli/${M.file}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject())]);
+  const tex = {}, L = new THREE.TextureLoader();
+  await Promise.all([...new Set(Object.values(dati.mat).map(m => m.t).filter(Boolean))].map(async n => {
+    const t = await L.loadAsync('modelli/' + n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); tex[n] = t;
+  }));
+  const mondo = new THREE.Group(); mondo.rotation.x = -Math.PI / 2; scene.add(mondo); // Blender ha l'asse Z in alto
+  const mats = {};
+  for (const g of dati.g) {
+    const q16 = new Uint16Array(bin, g.p, g.nv * 3), pos = new Float32Array(g.nv * 3);
+    for (let i = 0; i < pos.length; i++) pos[i] = g.lo[i % 3] + q16[i] / 65535 * g.sz[i % 3];
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setIndex(new THREE.BufferAttribute(g.u4 ? new Uint32Array(bin, g.i, g.nt) : new Uint16Array(bin, g.i, g.nt), 1)); geo.computeVertexNormals();
+    const suolo = /^(Terreno|Suolo|Piazza|Lastricato|Recinto|Tetti del recinto|Muri di recinto|Acqua)/.test(g.o), taglia = !suolo && !g.o.startsWith('Sezione');
+    const k = g.m + g.smooth + taglia, mesh = new THREE.Mesh(geo, mats[k] = mats[k] || materiale(dati.mat[g.m], tex, g.smooth, taglia));
+    mesh.castShadow = !/^(Terreno|Suolo|Piazza|Lastricato|Acqua)/.test(g.o); mesh.receiveShadow = true; mondo.add(mesh); pezzi.push({g, mesh});
+    if (/^(Terreno|Suolo)/.test(g.o)) { // la pianura continua fino all'orizzonte
+      const p = new THREE.Mesh(new THREE.CircleGeometry(2900, 48), mesh.material); p.position.z = g.o === 'Terreno attuale' ? -1 : -.4; p.receiveShadow = false; mondo.add(p); pezzi.push({g, mesh: p});
+    }
+  }
+  misura(); addEventListener('resize', misura);
+  mostra(1, true); $('avviso').hidden = true;
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); errore(); });
+  canvas.addEventListener('webglcontextrestored', () => { $('avviso').hidden = true; renderer.shadowMap.needsUpdate = true; sporco = true; });
+  (function giro() { requestAnimationFrame(giro); if (sporco && R.visibile()) { sporco = false; renderer.render(scene, camera); } })();
+  window.__modello = {mostra, inquadra, pronto: true};
+}
+avvia().catch(e => { console.warn(e); errore(); });

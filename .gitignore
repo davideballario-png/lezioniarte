@@ -3,3 +3,6 @@ node_modules/
 *.zip
 
 *.pptx
+
+# modelli Blender originali: pesanti, non servono al sito
+*.blend

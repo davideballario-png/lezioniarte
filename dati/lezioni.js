@@ -43,7 +43,7 @@ window.LEZIONI = [
     info: ["107 slide", "Modelli 3D", "Testi in 7 lingue"],
   },
   {
-    id: "sumeri", classe: "prima", indirizzo: "#", deviazioni: [{ da: 6, dal: 7, al: 28 }],
+    id: "sumeri", classe: "prima", indirizzo: "#", deviazioni: [{ da: 6, dal: 7, al: 28 }, { da: 59, dal: 60, al: 65 }],
     titolo: "Mesopotamia",
     sottotitolo: "Sumeri, Babilonesi, Assiri",
     domanda: "Come si racconta una battaglia sullo Stendardo di Ur?",

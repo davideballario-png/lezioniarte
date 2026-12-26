@@ -8,6 +8,22 @@ Pubblicata: Mesopotamia numerata da 1 a 53, storia di Gilgamesh da 6.1 a 6.22. C
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: modelli Blender al posto delle vecchie animazioni
+
+- **Obiettivo:** richiesta del docente: inserire i modelli Blender messi in `lezioni/sumeri/`, al loro posto, sostituendo i vecchi.
+- **Risultato:** sigillo (28), Porta di Ishtar (32) e mattone invetriato (34): `app-sigillo`, `app-ishtar` e `app-mattone.html` ora mostrano i filmati calcolati da Blender (`video/*.mp4`, ricompressi, 15,7 MB in tutto) con pausa, da capo, linea del tempo, schermo intero e spiegazione dei passaggi. Ziqqurat di Ur (11) e di Babilonia (37.6): nuovi modelli da ruotare (`app-ziqqurat-ur` e `app-ziqqurat-babilonia.html`, dati in `modelli/`) con «Oggi», «Com’era», «Altra ipotesi» e «Dentro»; le immagini che c'erano restano accanto. File comuni: `riquadro.css`, `riquadro.js`, `riquadro-video.js`, `riquadro-modello.js`.
+- **Testi:** 45 frasi nuove tradotte in otto lingue; quelle dentro i riquadri sono elencate in `verifiche/traduzioni-composte.json`. Le ipotesi (Woolley, Heinrich, tavoletta dell'Esagil, stele) vengono dai nomi dei gruppi nei file Blender: non sono state verificate su altre fonti.
+- **Attenzione:** i `.blend` restano solo sul PC (`*.blend` in `.gitignore`). `ziggurat-di-ur (1).blend` è una copia identica. I filmati si vedono solo con la connessione, i modelli anche nella lezione salvata.
+- **Prove:** 13 verifiche `.mjs`; le cinque slide nel browser a 1366 × 768, tema scuro, telefono, arabo e francese; i tre mp4 riprodotti in Firefox. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: deviazione sulla Torre di Babele
+
+- **Obiettivo:** richiesta del docente: tasto giallo sulla slide 37 e deviazione per le slide 38–43.
+- **Risultato:** seconda voce in `deviazioni` (posizioni 60–65, dalla 59): ora 37.1–37.6. La lezione principale va da 1 a 47; il Lamassu comincia dalla 38. Titolo della deviazione tradotto nelle nove lingue.
+- **Prove:** 13 verifiche `.mjs`; tasto, frecce, rientro, numeri e indice nel browser. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: numeri 6.1–6.22 per la deviazione
 
 - **Obiettivo:** richiesta del docente: slide principali numerate in ordine, quelle della storia di Gilgamesh 6.1, 6.2 ecc.
