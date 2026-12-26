@@ -8,6 +8,14 @@ Pubblicata: tendina Strumenti nella home e mano come tasto Home. Controllato onl
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: immagini nuove e slide riordinate
+
+- **Obiettivo:** richiesta del docente, solo per `lezioni/sumeri/`: sostituire alcune immagini, unire, togliere e spostare slide.
+- **Risultato:** da 85 a 75 slide. Tolte le vecchie 7 e 53; unite 26–27, 49–52, 65–66, 67–68, 76–77, 82–83; 32–36 dopo la 43; 80 dopo la 75. Immagini nuove nelle slide 1 (foto del docente), 2 (Eufrate, NASA, pubblico dominio), 5 (tavolette: BabelStone CC BY-SA 3.0 e Zunkir CC BY-SA 4.0), 49 (Met Museum, CC0). Slide 2 con mappa, foto e linea del tempo ricomposte; slide 28 (ex 30) su fondo chiaro fisso, sempre visibile; tolta la casa dalla 48 (ex 54). Corretta la didascalia del corteo funebre di Ur: è un'illustrazione, non una foto. Aggiornati testi e didascalie in tutte le lingue, domande, fonti, percorsi, indici e segnalibri vecchi (`RINUMERATE`).
+- **Prove:** 13 verifiche `.mjs`; slide modificate a 1366 × 768 con e senza testo, alcune a 1920 × 1080 nel tema scuro e tre sul telefono. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Problemi aperti:** le slide 4 e 27 (ex 4 e 29) aspettano le foto del docente; l'immagine attuale della 4 ha la filigrana Getty Images. Autore e licenza della foto della slide 1 non indicati. Sul telefono le scritte della linea del tempo sono fitte.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Tendina Strumenti allineata e mano come tasto Home
 
 - **Obiettivo:** richiesta del docente con schizzo: lente, linea, «Strumenti» allineato alla tendina, tendina del colore dello sfondo, tasto Home sempre con la mano.

@@ -754,7 +754,7 @@ window.stringiFonti = function(section) {
     'quattrocento':['i011.webp','i124.webp']
   };
   const full = {
-    sumeri:['s095_1','s029_1','s074_1','s105_1','s126_1'],
+    sumeri:['n01','s095_1','s029_1','s074_1','s105_1','s126_1'],
     etruschi:['copertina','e15','e29'],
     cinquecento:['s001_1']
   };
