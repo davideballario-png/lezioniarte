@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `fe91eec`) · deploy `6b2fcc47e6a6b733c607e915` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `b1128a4`) · deploy `6b2fd26ac38f8cf136259eb2` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: nuova immagine degli dei nella slide 14 della Mesopotamia. Controllato online: 7 file uguali al repository, vecchia immagine non più presente.
+Pubblicati: volti degli oranti riuniti nella slide 39 della Mesopotamia (numero mostrato 17; la lezione ha ora 73 slide) e bianco tolto tra le statue della slide 37. Controllato online: 74 file uguali al repository; 13 pagine differiscono, e nella pagina esaminata riga per riga (Atlante) la differenza sono i collegamenti che Netlify riscrive senza «.html»; vecchie immagini non più presenti; navigazione e deviazioni funzionanti.
 
 ## Cronologia
 
