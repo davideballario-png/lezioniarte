@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `4943fe1`) · deploy `6b2fc9bb69ef322dba6dc682` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `fe91eec`) · deploy `6b2fcc47e6a6b733c607e915` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: ziqqurat di Ur (slide 11) con il solo modello, scritte sulle parti, vista «Ritrovata» e linee verticali di confronto; linea verticale anche in Babilonia (37.6). Controllato online: 52 file uguali al repository, disegno `s6041` non più presente; linee, scritte e lingue provate in Chrome 158.
+Pubblicata: nuova immagine degli dei nella slide 14 della Mesopotamia. Controllato online: 7 file uguali al repository, vecchia immagine non più presente.
 
 ## Cronologia
 
