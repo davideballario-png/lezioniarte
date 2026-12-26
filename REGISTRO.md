@@ -8,6 +8,14 @@ Pubblicati: modelli Blender nella Mesopotamia (slide 11, 28, 32, 34, 37.6) e dev
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: ziqqurat 3D che si riprendono da sole
+
+- **Obiettivo:** il docente ha visto «Il modello 3D non si è caricato» sulla slide 37.6 alle 14:02, poco dopo una pubblicazione.
+- **Causa:** non accertata. Con lo stesso Chrome 158 e la stessa scheda grafica (Intel HD 520), in un profilo pulito, il modello si è sempre aperto; possibili rete o scheda grafica occupata.
+- **Risultato:** file richiesti fino a quattro volte; scheda grafica riprovata con impostazioni più leggere; se non basta, le quattro viste compaiono in immagine (`modelli/<nome>-1…4.webp`) con «Riprova» (tradotto nelle otto lingue). Il motivo del guasto è scritto nella console.
+- **Prove:** in Chrome 158, guasti simulati di rete, codice e grafica, temporanei e definitivi; 13 verifiche `.mjs`. Non provati: pannello reale, Chrome 108/109.
+- **Stato:** pubblicato (il docente ha chiesto di pubblicare sempre a lavoro finito).
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: modelli Blender al posto delle vecchie animazioni
 
 - **Obiettivo:** richiesta del docente: inserire i modelli Blender messi in `lezioni/sumeri/`, al loro posto, sostituendo i vecchi.

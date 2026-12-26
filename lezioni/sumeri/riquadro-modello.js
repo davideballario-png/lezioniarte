@@ -3,10 +3,25 @@
 import * as THREE from 'three';
 import {OrbitControls} from '/lezioni/preistoria/vendor/jsm/controls/OrbitControls.js';
 
-const M = window.MODELLO, $ = id => document.getElementById(id), canvas = $('c'), R = window.Riquadro;
+const M = window.MODELLO, $ = id => document.getElementById(id), R = window.Riquadro;
+let canvas = $('c');
 const CIELO = 0xd9d3c5, piano = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.01);
 let renderer, scene, camera, controlli, sole, pezzi = [], sporco = true, vista = -1;
-const errore = () => { $('avviso').hidden = false; $('avviso').textContent = 'Il modello 3D non si è caricato.'; };
+const attendi = ms => new Promise(r => setTimeout(r, ms));
+// un file che non arriva si richiede altre tre volte, prima di arrendersi
+async function insisti(fn) {
+  for (const ms of [600, 1500, 3000]) { try { return await fn(); } catch (e) { await attendi(ms); } }
+  return fn();
+}
+const file = (n, tipo) => insisti(() => fetch('modelli/' + n).then(r => r.ok ? r[tipo]() : Promise.reject(new Error(n + ' ' + r.status))));
+// scheda grafica occupata: si riprova con una tela nuova e impostazioni più leggere
+async function disegnatore() {
+  for (const [ms, opz] of [[0, {antialias: true, powerPreference: 'low-power'}], [500, {antialias: true}], [1500, {antialias: false}], [2500, {antialias: false}]]) {
+    if (ms) { await attendi(ms); const n = canvas.cloneNode(false); canvas.replaceWith(n); canvas = n; }
+    try { return new THREE.WebGLRenderer({canvas, ...opz}); } catch (e) { /* si riprova */ }
+  }
+  throw new Error('la scheda grafica non risponde');
+}
 
 function materiale(m, tex, liscio, taglia) {
   const mat = new THREE.MeshStandardMaterial({color: new THREE.Color().setRGB(...m.c), roughness: Math.max(m.r, .35), flatShading: !liscio, side: THREE.DoubleSide, clippingPlanes: taglia ? [piano] : null, clipShadows: true});
@@ -46,16 +61,14 @@ function mostra(i, muovi) {
     p.mesh.visible = v[1].includes(p.g.c) && (!sez || !!v[2]);
   }
   piano.constant = v[2] ? 0.01 : 1e5;
-  $('capT').textContent = v[3]; $('capD').textContent = v[4];
-  [...$('viste').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  R.scritta(i);
   const suoOggi = M.miraOggi && (i === 0) !== (prima === M.viste[0]);
   if (muovi || (prima && (prima[2] !== v[2] || suoOggi))) inquadra(v[2] ? M.camDentro : i === 0 ? M.camOggi : M.cam, i === 0 ? M.miraOggi : undefined);
   renderer.shadowMap.needsUpdate = true; sporco = true;
 }
 async function avvia() {
   R.icona($('rest'), 'dacapo', 'Da capo'); R.schermo($('fs'));
-  M.viste.forEach((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = () => mostra(i); $('viste').appendChild(b); });
-  renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'low-power'});
+  renderer = await disegnatore();
   renderer.localClippingEnabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   scene = new THREE.Scene(); scene.add(cielo());
@@ -67,10 +80,10 @@ async function avvia() {
   controlli = new OrbitControls(camera, canvas); controlli.enablePan = false; controlli.minDistance = M.lim[0]; controlli.maxDistance = M.lim[1]; controlli.maxPolarAngle = 1.53; controlli.addEventListener('change', () => { sporco = true; });
   $('rest').onclick = () => mostra(vista, true);
 
-  const [dati, bin] = await Promise.all([fetch(`modelli/${M.file}.json`).then(r => r.ok ? r.json() : Promise.reject()), fetch(`modelli/${M.file}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject())]);
+  const [dati, bin] = await Promise.all([file(M.file + '.json', 'json'), file(M.file + '.bin', 'arrayBuffer')]);
   const tex = {}, L = new THREE.TextureLoader();
   await Promise.all([...new Set(Object.values(dati.mat).map(m => m.t).filter(Boolean))].map(async n => {
-    const t = await L.loadAsync('modelli/' + n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); tex[n] = t;
+    const t = await insisti(() => L.loadAsync('modelli/' + n)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); tex[n] = t;
   }));
   const mondo = new THREE.Group(); mondo.rotation.x = -Math.PI / 2; scene.add(mondo); // Blender ha l'asse Z in alto
   const mats = {};
@@ -86,11 +99,11 @@ async function avvia() {
       const p = new THREE.Mesh(new THREE.CircleGeometry(2900, 48), mesh.material); p.position.z = g.o === 'Terreno attuale' ? -1 : -.4; p.receiveShadow = false; mondo.add(p); pezzi.push({g, mesh: p});
     }
   }
-  misura(); addEventListener('resize', misura);
+  misura(); addEventListener('resize', misura); R.viste(i => mostra(i));
   mostra(1, true); $('avviso').hidden = true;
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); errore(); });
-  canvas.addEventListener('webglcontextrestored', () => { $('avviso').hidden = true; renderer.shadowMap.needsUpdate = true; sporco = true; });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); R.ripiego('scheda grafica interrotta'); });
+  canvas.addEventListener('webglcontextrestored', () => location.reload());
   (function giro() { requestAnimationFrame(giro); if (sporco && R.visibile()) { sporco = false; renderer.render(scene, camera); } })();
   window.__modello = {mostra, inquadra, pronto: true};
 }
-avvia().catch(e => { console.warn(e); errore(); });
+avvia().catch(e => R.ripiego(e.message));

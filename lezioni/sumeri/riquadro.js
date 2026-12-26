@@ -16,5 +16,25 @@
   function visibile() { return !d.hidden; }
   try { if (window.parent !== window) window.parent.document.addEventListener('lingue', function lingua(e) { if (!window.Lingue) { e.target.removeEventListener('lingue', lingua); return; } window.Lingue.scegli(window.parent.Lingue.lingua); }); } catch (e) {}
   d.addEventListener('lingue', function (e) { d.getElementById('cap').dir = window.Lingue.RTL[e.detail] ? 'rtl' : 'ltr'; });
-  window.Riquadro = {icona: icona, schermo: schermo, visibile: visibile};
+  /* tasti delle viste (solo modelli): chi li usa dice che cosa mostrare */
+  var $ = function (id) { return d.getElementById(id); };
+  function viste(mostra) {
+    var box = $('viste'); box.textContent = '';
+    window.MODELLO.viste.forEach(function (v, i) { var b = d.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { mostra(i); }; box.appendChild(b); });
+  }
+  function scritta(i) {
+    var v = window.MODELLO.viste[i]; $('capT').textContent = v[3]; $('capD').textContent = v[4];
+    [].forEach.call($('viste').children, function (b, k) { b.setAttribute('aria-pressed', k === i); });
+  }
+  /* il modello non parte (rete o scheda grafica): restano le quattro viste in immagine e il tasto Riprova */
+  function ripiego(motivo) {
+    if (motivo) console.warn('Modello 3D: ' + motivo);
+    var im = $('foto'); if (!im) { im = d.createElement('img'); im.id = 'foto'; im.alt = ''; $('stage').insertBefore(im, $('stage').firstChild); }
+    var foto = function (i) { im.src = 'modelli/' + window.MODELLO.file + '-' + (i + 1) + '.webp'; scritta(i); };
+    viste(foto); foto(1); $('c').style.visibility = 'hidden';
+    var a = $('avviso'); a.hidden = false; a.className = 'riprova'; a.textContent = '';
+    var b = d.createElement('button'); b.type = 'button'; b.textContent = 'Riprova'; b.onclick = function () { location.reload(); }; a.appendChild(b);
+    icona($('rest'), 'dacapo', 'Riprova'); $('rest').onclick = b.onclick; schermo($('fs'));
+  }
+  window.Riquadro = {viste: viste, scritta: scritta, ripiego: ripiego, icona: icona, schermo: schermo, visibile: visibile};
 })();
