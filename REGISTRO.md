@@ -8,6 +8,14 @@ Pubblicati: ziqqurat di Ur (slide 11) con il solo modello, scritte sulle parti, 
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuova immagine degli dei
+
+- **Obiettivo:** richiesta del docente: sostituire l'immagine della slide 14 («Gli dei della Mesopotamia») con quella allegata.
+- **Risultato:** stesse otto figure in alta definizione (`s6047_6524d5.webp`, 1361 × 1001, sfondo trasparente) al posto di `s6047_ad27be` (421 × 307). Didascalia e testo invariati. Rifilati i margini vuoti e tolto il velo quasi trasparente attorno alle figure.
+- **Prove:** tema chiaro e scuro, con e senza testo; 13 verifiche `.mjs`.
+- **Da completare:** autore o provenienza del disegno.
+- **Stato:** pubblicato.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Ziqqurat di Ur: solo il modello, con tre momenti a confronto
 
 - **Obiettivo:** richiesta del docente per la slide della ziqqurat di Ur (11): togliere il disegno e lasciare il modello con le sue indicazioni, eliminare la barra orizzontale tenendo la linea verticale, aggiungere un terzo modello con la ziqqurat come fu ritrovata (foto allegata).
