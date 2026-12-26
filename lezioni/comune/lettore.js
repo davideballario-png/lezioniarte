@@ -66,7 +66,18 @@ window.Lettore = (() => {
     const muovi = verso => { const i = pending ?? failed ?? current(); go(passo ? passo(i, verso) : i + verso); };
     const next = () => muovi(1);
     const prev = () => muovi(-1);
+    /* Un riquadro (iframe) che va da solo a schermo intero cambia le misure della finestra: ridisegnare la slide
+       lo toglierebbe dalla pagina e lo richiuderebbe. All'uscita si ricompone solo se la finestra è davvero cambiata. */
+    let riquadro = '', misure = '', uscita = 0;
+    const finestra = () => innerWidth + 'x' + innerHeight;
     function schedule() {
+      if (document.fullscreenElement?.tagName === 'IFRAME') { riquadro = riquadro || misure || '-'; return; }
+      if (riquadro) {
+        clearTimeout(uscita);
+        uscita = setTimeout(() => { const uguale = riquadro === finestra(); riquadro = ''; if (!uguale) schedule(); }, 400);
+        return;
+      }
+      misure = finestra();
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;

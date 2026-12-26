@@ -8,6 +8,15 @@ Pubblicati: ziqqurat 3D che riprovano da sole, con immagini di riserva e tasto �
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Schermo intero dei riquadri e barra «Oggi – Com'era»
+
+- **Obiettivo:** il docente segnala che il modello non va a schermo intero e che «nella versione originale» c'era una barra da scorrere.
+- **Causa dello schermo intero:** ingrandendo un riquadro (iframe) la finestra cambia misura, `lettore.js` ridisegnava la slide e toglieva il riquadro. Ora non ridisegna mentre un iframe è a schermo intero, né all'uscita se la finestra è rimasta uguale. Vale per tutte le lezioni con questo lettore. Dentro il riquadro il tasto diventa «Chiudi».
+- **Barra:** nei file `.blend` e sul PC non c'è traccia della versione originale. Aggiunta nelle due ziqqurat una barra che divide la vista: a sinistra la ricostruzione, a destra i resti di oggi. Funziona anche con «Altra ipotesi»; non compare in «Dentro». Due frasi nuove tradotte in otto lingue.
+- **Prove:** Chrome 158 a schermo intero e ritorno (slide 11, 32, 37.6); barra trascinata col tocco; 13 verifiche `.mjs`. Non provati: pannello reale, Chrome 108/109.
+- **Da chiarire:** se la barra originale faceva altro.
+- **Stato:** pubblicato.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: ziqqurat 3D che si riprendono da sole
 
 - **Obiettivo:** il docente ha visto «Il modello 3D non si è caricato» sulla slide 37.6 alle 14:02, poco dopo una pubblicazione.

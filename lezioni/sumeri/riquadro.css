@@ -18,9 +18,19 @@
 #avviso.riprova button{pointer-events:auto;min-height:40px;padding:0 18px;border-radius:20px;border:0;background:#e0a63a;color:#17120d;font:600 15px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
 #avviso.riprova{align-items:flex-end;padding-bottom:58px}
 #avviso[hidden]{display:none}
+/* barra «Oggi – Com'era» dei modelli: il cursore sta sulla linea che divide le due viste */
+#tempo{position:absolute;left:0;right:0;bottom:50px;height:40px;margin:0;width:100%;-webkit-appearance:none;appearance:none;background:none;cursor:ew-resize;touch-action:none}
+#tempo[hidden]{display:none}
+#tempo::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(23,18,13,.55)}
+#tempo::-moz-range-track{height:6px;border-radius:3px;background:rgba(23,18,13,.55)}
+#tempo::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;border:3px solid #fff;background:#e0a63a;box-shadow:0 1px 6px rgba(0,0,0,.45)}
+#tempo::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:3px solid #fff;background:#e0a63a;box-shadow:0 1px 6px rgba(0,0,0,.45)}
+#tempo:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#linea{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 5px rgba(0,0,0,.4);pointer-events:none}
+#linea[hidden]{display:none}
 /* riquadro piccolo accanto al testo: comandi stretti, la spiegazione resta leggibile */
 @media (max-width:420px){#cap{font-size:12px;padding:5px 8px}#bar{gap:5px}#bar button{font-size:12px;padding:0 6px}
   .viste #rest,.viste #fs{position:fixed;top:8px;right:8px}.viste #rest{right:49px}#stage:has(.viste) #cap{max-width:calc(100% - 100px)}}
 /* riquadro molto basso: resta il titolo del passaggio, la frase intera si legge a schermo intero */
 @media (max-height:210px){#capD{display:none}}
-@media (min-width:1000px){#cap{font-size:20px;max-width:760px;padding:10px 16px}#bar button{height:46px;min-width:46px;font-size:17px;padding:0 16px}#tl{height:46px}}
+@media (min-width:1000px){#cap{font-size:20px;max-width:760px;padding:10px 16px}#bar button{height:46px;min-width:46px;font-size:17px;padding:0 16px}#tl{height:46px}#tempo{bottom:64px}}

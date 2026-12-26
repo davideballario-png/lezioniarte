@@ -14,13 +14,15 @@ for (const name of lessons) {
 }
 const handlers = {}, frames = [], timers = [], window = {}, classes = new Set();
 const on = (name, fn) => { handlers[name] = fn; };
-runInNewContext(read('comune/lettore.js'), {
+const ambiente = {
+  innerWidth:1366, innerHeight:768, clearTimeout(){},
   window, addEventListener:on, setTimeout:fn=>timers.push(fn), console:{error(){}},
   location:{href:'https://lezioniarte.netlify.app/lezioni/x/', origin:'https://lezioniarte.netlify.app'},
   navigator:{onLine:true}, URL,
   document:{addEventListener:on, documentElement:{classList:{add:c=>classes.add(c)}}, fonts:{addEventListener:on}},
   matchMedia:()=>({matches:true}), requestAnimationFrame:fn=>frames.push(fn)
-});
+};
+runInNewContext(read('comune/lettore.js'), ambiente);
 assert.ok(classes.has('lim'), 'la vista LIM vale dal primo disegno');
 const surface = {addEventListener:on, contains:()=>true};
 let current = 0, layouts = 0;
@@ -62,6 +64,19 @@ assert.equal(layouts,1);
 handlers.loadingdone();
 assert.equal(frames.length,1,'nuova composizione quando arrivano i caratteri');
 frames.shift()();
+
+// Un riquadro (iframe) a schermo intero non fa ridisegnare la slide: verrebbe tolto dalla pagina e si richiuderebbe.
+const prima = layouts, inAttesa = timers.length, scatta = () => { const ultimo = timers.pop(); timers.length = inAttesa; ultimo(); };
+const intero = (w, h) => { ambiente.document.fullscreenElement = {tagName:'IFRAME', closest:()=>null, classList:{contains:()=>false}}; ambiente.innerWidth = w; ambiente.innerHeight = h; handlers.fullscreenchange(); handlers.resize(); };
+const esci = (w, h) => { ambiente.document.fullscreenElement = null; handlers.fullscreenchange(); ambiente.innerWidth = w; ambiente.innerHeight = h; handlers.resize(); scatta(); };
+intero(1920, 1080);
+assert.equal(frames.length,0,'nessuna composizione con il riquadro a schermo intero');
+esci(1366, 768);
+assert.equal(frames.length,0,'finestra uguale a prima: il riquadro resta com’era');
+intero(1920, 1080); esci(1000, 700);
+assert.equal(frames.length,1,'finestra cambiata: nuova composizione');
+frames.shift()();
+assert.equal(layouts, prima + 1);
 
 // Un errore in una slide non blocca la navigazione.
 let k = 0;

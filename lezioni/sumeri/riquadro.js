@@ -5,7 +5,11 @@
   var ICONE = {pausa: '<path d="M8 5v14M16 5v14"/>', avvia: '<path d="M7 4.5v15l12-7.5z"/>', dacapo: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>', schermo: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'};
   function icona(b, n, nome) { b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[n] + '</svg>'; b.setAttribute('aria-label', nome); }
   function schermo(b) {
-    icona(b, 'schermo', 'Schermo intero');
+    var segno = function () {
+      icona(b, 'schermo', 'Schermo intero');
+      if (d.fullscreenElement || d.webkitFullscreenElement) { b.textContent = 'Chiudi'; b.setAttribute('aria-label', 'Chiudi'); }
+    };
+    segno(); d.addEventListener('fullscreenchange', segno); d.addEventListener('webkitfullscreenchange', segno);
     b.onclick = function () {
       var el = d.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
       if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
@@ -33,7 +37,7 @@
     var foto = function (i) { im.src = 'modelli/' + window.MODELLO.file + '-' + (i + 1) + '.webp'; scritta(i); };
     viste(foto); foto(1); $('c').style.visibility = 'hidden';
     var a = $('avviso'); a.hidden = false; a.className = 'riprova'; a.textContent = '';
-    var b = d.createElement('button'); b.type = 'button'; b.textContent = 'Riprova'; b.onclick = function () { location.reload(); }; a.appendChild(b);
+    var b = d.createElement('button'); b.type = 'button'; b.textContent = 'Riprova'; b.onclick = function () { location.reload(); }; a.appendChild(b); $('tempo').hidden = true;
     icona($('rest'), 'dacapo', 'Riprova'); $('rest').onclick = b.onclick; schermo($('fs'));
   }
   window.Riquadro = {viste: viste, scritta: scritta, ripiego: ripiego, icona: icona, schermo: schermo, visibile: visibile};
