@@ -8,6 +8,20 @@ Pubblicata: home con il volto della Venere degli stracci sull'ultima fascia. Con
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Tendina Strumenti allineata e mano come tasto Home
+
+- **Obiettivo:** richiesta del docente con schizzo: lente, linea, «Strumenti» allineato alla tendina, tendina del colore dello sfondo, tasto Home sempre con la mano.
+- **Risultato:** nella barra della home (`index.html`, `editoriale.css`) Cerca è solo la lente e «Strumenti» fa da titolo alla tendina, allineato alle voci; si chiude ritoccandolo. La mano del sito è ora anche nella home e nelle presentazioni al posto della casetta (`lim.js`, `lim.css`). Sotto 1000 px o in verticale la tendina scorre sopra e conserva titolo e X.
+- **Prove:** 13 verifiche `.mjs`; home a 5 formati e nei due temi; mano in Gotico, Sumeri e Barocco. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Home: pannello Strumenti a destra
+
+- **Obiettivo:** richiesta del docente: il menu Strumenti apre un pannello bianco da destra che stringe le fasce e contiene le voci.
+- **Risultato:** pannello dentro `main` (`sito.js`, `editoriale.css`): 12 voci e Modalità in una colonna; le sedici fasce si stringono tutte allo stesso modo, nessuna aperta (richiesta del docente); toccandone una il pannello si chiude e la fascia si apre, alla chiusura torna quella di prima. Si chiude con la X, con «Strumenti» o con Esc. Sotto 1000 px o in verticale il pannello scorre sopra le fasce e si chiude anche toccando fuori. Nel tema scuro il pannello è scuro.
+- **Prove:** 13 verifiche `.mjs`; pannello a 6 formati, tocco e tastiera, nessun titolo tagliato. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 24 dicembre 2026 · Claude Code (Opus 5.6) · Home: volto della Venere degli stracci
 
 - **Obiettivo:** richiesta del docente: sostituire l'ultima immagine con una foto in cui si vede il volto.

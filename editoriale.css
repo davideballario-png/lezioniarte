@@ -28,24 +28,51 @@ body .cl .go{color:white}
 .home .top{position:relative;z-index:9;border:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .home .top .wrap{max-width:none;min-height:var(--fascia);padding-inline:clamp(12px,1.1vw,22px)}
 .home .logo{margin-right:auto;min-height:38px;gap:0}
+.home .logo svg{width:clamp(28px,2.2vw,40px);height:clamp(28px,2.2vw,40px);margin:0 8px 0 -5px}
 .home .logo b{font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
 .home .logo .firma{width:clamp(88px,7vw,128px);height:clamp(34px,3.6vh,46px);margin-left:14px;border:0;opacity:.62}
 .home .top .thb{width:38px;height:38px;min-width:38px;min-height:38px}
 .home .azioni{margin-left:0;display:flex;gap:4px}
 .home .azioni :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:0;border-radius:19px;background:none;color:var(--ink);font:500 clamp(15px,1.1vw,20px)/1 var(--fut);text-decoration:none;cursor:pointer;touch-action:manipulation}
-.home .azioni :is(a,button):hover,.home .azioni [aria-expanded=true]{background:var(--card)}
+.home .azioni :is(a,button):hover,.home .azioni [aria-expanded=true]{color:var(--och)}
 .home .azioni :focus-visible{outline:2px solid var(--och);outline-offset:-2px}
 .home .azioni svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.home .strumenti{position:absolute;top:100%;right:clamp(14px,2vw,34px);width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 80px);overflow:auto;box-sizing:border-box;
- display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin:0;padding:14px 22px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 14px 40px rgba(20,12,6,.28)}
-.home .strumenti[hidden]{display:none}
-.home .strumenti a{min-height:44px;display:flex;align-items:center;padding:0;color:var(--ink);text-decoration:none;font-size:17px;border-bottom:1px solid var(--line)}
+.home .azioni a svg{width:clamp(20px,1.6vw,28px);height:clamp(20px,1.6vw,28px)}
+.home .azioni .chiude,.home .azioni [aria-expanded=true] .apre{display:none}
+.home .azioni [aria-expanded=true] .chiude{display:inline}
+/* Strumenti: tendina del colore dello sfondo che entra da destra; le fasce le fanno posto.
+   La scritta «Strumenti» della barra fa da titolo: parte dove partono le voci. */
+.home{--pan:clamp(236px,20vw,400px);--pp:clamp(16px,1.5vw,30px)}
+@media(min-width:1001px) and (orientation:landscape){
+ .home .top .wrap{gap:0;padding-right:calc(var(--pp) - 9px)}
+ .home .azioni{gap:8px}
+ .home #strumentiTasto{position:relative;box-sizing:border-box;width:calc(var(--pan) - var(--pp) - 29px);min-height:var(--fascia);padding:0 0 0 calc(var(--pp) + 1px);border-radius:0;font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
+ .home #strumentiTasto:before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:1px;background:var(--mut);transition:top .3s,bottom .3s}
+ .con-strumenti #strumentiTasto:before{top:0;bottom:0;background:var(--line)}
+ .home .top .thb{margin-left:0}
+ .pn{border-left:1px solid var(--line)}
+ .pannello .pt{display:none}
+}
+.home main{position:relative}
+.pannello{flex:none;width:0;overflow:hidden;visibility:hidden;background:var(--bg);color:var(--ink);transition:width .38s cubic-bezier(.22,.65,.3,1),visibility 0s .38s}
+.con-strumenti .pannello{width:var(--pan);visibility:visible;transition:width .38s cubic-bezier(.22,.65,.3,1),visibility 0s}
+.pn{width:var(--pan);height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:0 var(--pp) clamp(8px,1.4vh,18px)}
+.pt{flex:none;display:flex;align-items:center;justify-content:space-between;padding:clamp(6px,1.2vh,16px) 0 clamp(2px,.6vh,8px)}
+.pt h2{margin:0;font:500 clamp(21px,1.75vw,34px)/1.1 var(--serif);letter-spacing:-.025em}
+.pt button{width:40px;height:40px;margin-right:-10px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+.pt button:hover{background:var(--card)}
+.pt button:focus-visible{outline:2px solid var(--och);outline-offset:-2px}
+.pt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.home .strumenti{flex:1 0 auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;margin:0;padding:0;border:0}
+.home .strumenti a{flex:1 0 38px;max-height:62px;display:flex;align-items:center;padding:0;color:var(--ink);text-decoration:none;font-size:clamp(17px,1.3vw,26px);border-bottom:1px solid var(--line)}
 .home .strumenti a[hidden]{display:none}
 .home .strumenti a:hover{color:var(--och)}
-.home .strumenti label{grid-column:1/-1;margin:12px 0 0;display:flex;align-items:center;gap:10px}
+.home .strumenti a:focus-visible{outline-offset:-2px}
+.home .strumenti label{flex:none;margin:clamp(8px,1.4vh,18px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(16px,1.15vw,22px)}
+.con-strumenti footer{display:none}
 .home select{padding:8px 12px}
-.home body>main{flex:1;min-height:0;display:flex;flex-direction:column}
-.volti{flex:1;min-height:0;display:flex}
+.home body>main{flex:1;min-height:0;display:flex}
+.volti{flex:1;min-width:0;min-height:0;display:flex}
 .vg{flex:var(--n) 1 0;min-width:0;display:flex;flex-direction:column}
 .vg.con-aperta{flex-grow:calc(var(--n) + 3)}
 .vs{flex:1;min-height:0;display:flex;gap:2px;padding-right:2px}
@@ -60,7 +87,6 @@ body .cl .go{color:white}
 /* marmo chiaro fino in basso: a fascia chiusa l’ombra sale di più, per leggere il nome */
 @media(orientation:landscape) and (min-width:741px){.volto:not(.aperta)[data-fascia=dopoguerra] .vf:after{height:58%;background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.78) 40%,rgba(11,8,6,.95) 70%,#0b0806)}}
 .volto:not(.aperta):hover .vt{color:#ffc3a3}
-/* il viso di Dafne è in basso nella foto: da aperta si alza un poco, il vuoto resta sotto l'ombra piena */
 .vt{position:absolute;left:0;right:0;bottom:0;max-height:100%;box-sizing:border-box;padding:0 0 clamp(10px,2vh,22px);display:flex;justify-content:center}
 .vt b{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:500 clamp(13px,min(1.7vw,3.05vh),34px)/1.1 var(--fut)}
 .vt b span{display:block}
@@ -87,7 +113,15 @@ body .cl .go{color:white}
 .home footer a{display:flex;align-items:center;height:calc(var(--fascia) - 3px);padding:0 clamp(12px,1.1vw,22px);color:var(--mut);text-decoration:none}
 .home footer a:hover{color:var(--och)}
 @media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.home footer{display:none}}
-@media(prefers-reduced-motion:reduce){.vg,.volto,.vf img{transition:none}.volto.aperta .vt{animation:none}}
+/* schermi stretti o in verticale: il pannello scorre sopra le fasce, a tutta altezza */
+@media(max-width:1000px),(orientation:portrait){
+ .home{--pan:min(340px,84vw)}
+ .home main{position:static}
+ .pannello,.con-strumenti .pannello{position:fixed;z-index:20;top:0;right:0;bottom:0;width:var(--pan);transform:translateX(100%);transition:transform .32s cubic-bezier(.22,.65,.3,1),visibility 0s .32s}
+ .con-strumenti .pannello{transform:none;transition:transform .32s cubic-bezier(.22,.65,.3,1),visibility 0s;box-shadow:0 0 0 100vmax rgba(11,8,6,.45)}
+ .home .strumenti a{flex:0 0 46px}
+}
+@media(prefers-reduced-motion:reduce){.vg,.volto,.vf img,.pannello,.con-strumenti .pannello{transition:none}.volto.aperta .vt{animation:none}}
 /* Telefono: riquadri uguali raggruppati per classe, un tocco apre la lezione. */
 /* telefono e schermi in verticale: fasce orizzontali, nome a sinistra e occhi a destra; una sola aperta */
 @media(max-width:740px),(orientation:portrait){
@@ -108,6 +142,5 @@ body .cl .go{color:white}
  .vt b span{display:inline}
  .volto.aperta .vd{font-size:clamp(17px,2.4vw,24px)}
 }
-@media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.home .azioni a span{display:none}.home .azioni{gap:0}}
+@media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.home .azioni{gap:0}}
 @media(max-height:480px) and (orientation:landscape){.home{--fascia:40px}}
-@media(max-width:380px){.home .azioni a span{display:none}}

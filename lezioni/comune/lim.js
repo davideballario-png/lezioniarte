@@ -281,7 +281,7 @@
     home.href = '/';
     home.title = 'Home';
     home.setAttribute('aria-label','Home');
-    home.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>';
+    home.innerHTML = '<svg aria-hidden="true" viewBox="0 0 26 26"><path d="M7 24c-1-4-2-7-1-10s0-6 2-8c1-1 3 0 3 2v5c1-4 1-8 3-9s3 1 3 3v6c1-3 2-5 4-5s2 2 1 4l-2 7c-1 3-3 5-6 5z"/></svg>';
     d.body.append(home,views);
     html.classList.add('lim');
     if (legacy) html.classList.add('lim-classic');

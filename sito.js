@@ -202,7 +202,7 @@ if (B.dataset.page === 'home') {
   const fasce = [...volti.querySelectorAll('.volto')];
   const apri = a => {
     fasce.forEach(x => x.classList.toggle('aperta', x === a));
-    volti.querySelectorAll('.vg').forEach(g => g.classList.toggle('con-aperta', g.contains(a)));
+    volti.querySelectorAll('.vg').forEach(g => g.classList.toggle('con-aperta', !!a && g.contains(a)));
   };
   // all'inizio è aperta l'ultima lezione usata, altrimenti l'Egitto
   let prima = '';
@@ -210,22 +210,40 @@ if (B.dataset.page === 'home') {
   apri(fasce.find(a => a.dataset.lezione === prima) || fasce.find(a => a.dataset.lezione === 'egitto') || fasce[0]);
   let eraAperta = null;
   volti.addEventListener('pointerdown', e => { const a = e.target.closest('.volto'); eraAperta = a && a.classList.contains('aperta') ? a : null; }, true);
-  volti.addEventListener('focusin', e => { const a = e.target.closest('.volto'); if (a && a.matches(':focus-visible')) apri(a); });
+  volti.addEventListener('focusin', e => { const a = e.target.closest('.volto'); if (a && a.matches(':focus-visible') && !stretto()) apri(a); });
   volti.addEventListener('click', e => {
     const a = e.target.closest('.volto');
     // e.detail è 0 quando si preme Invio: la fascia è già aperta dal focus
     if (!a || !e.detail || a === eraAperta || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); apri(a);
+    e.preventDefault(); if (stretto()) mostra(false); apri(a);   // con gli Strumenti aperti: il pannello si chiude e si apre la fascia toccata
   });
-  // Strumenti: un solo tasto nell'intestazione, il pannello si apre sotto
+  // Strumenti: il pannello entra da destra e le fasce si stringono (editoriale.css); sugli schermi stretti scorre sopra
   barra.remove();   // nella home niente «Riprendi»: si apre già la fascia dell'ultima lezione usata
   const tasto = document.getElementById('strumentiTasto');
-  strumenti.id = 'strumenti'; strumenti.hidden = true;
-  document.querySelector('header.top').append(strumenti);
-  const mostra = si => { strumenti.hidden = !si; tasto.setAttribute('aria-expanded', String(si)); };
-  tasto.onclick = () => mostra(strumenti.hidden);
-  document.addEventListener('click', e => { if (!strumenti.hidden && !e.target.closest('#strumenti,#strumentiTasto')) mostra(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !strumenti.hidden) { mostra(false); tasto.focus(); } });
+  const pannello = document.createElement('aside');
+  pannello.id = 'strumenti'; pannello.className = 'pannello';
+  pannello.innerHTML = '<div class="pn"><div class="pt"><h2>Strumenti</h2><button type="button" aria-label="Chiudi gli strumenti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>';
+  pannello.firstChild.append(strumenti);
+  document.querySelector('main').append(pannello);
+  const aperto = () => document.documentElement.classList.contains('con-strumenti');
+  // con il pannello accanto nessuna fascia è aperta: si stringono tutte allo stesso modo; alla chiusura torna quella di prima
+  let sospesa = null;
+  const accanto = () => getComputedStyle(pannello).position !== 'fixed';
+  const stretto = () => aperto() && accanto();
+  const mostra = si => {
+    if (si === aperto()) return;
+    if (si && accanto()) { sospesa = fasce.find(x => x.classList.contains('aperta')); apri(null); }
+    document.documentElement.classList.toggle('con-strumenti', si); tasto.setAttribute('aria-expanded', String(si));
+    if (!si && sospesa) { apri(sospesa); sospesa = null; }
+  };
+  tasto.onclick = () => mostra(!aperto());
+  pannello.querySelector('button').onclick = () => { mostra(false); tasto.focus(); };
+  // dove il pannello copre le fasce, un tocco fuori lo chiude e basta
+  document.addEventListener('click', e => {
+    if (!aperto() || accanto() || e.target.closest('#strumenti,#strumentiTasto')) return;
+    e.preventDefault(); e.stopPropagation(); mostra(false);
+  }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && aperto()) { mostra(false); tasto.focus(); } });
 }
 
 /* tasto tema chiaro / scuro: /tema.js, comune a tutte le pagine con l'intestazione */
