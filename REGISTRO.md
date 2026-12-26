@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `26b5bcd`) · deploy `6b2fc08304b70d994a62840f` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `4943fe1`) · deploy `6b2fc9bb69ef322dba6dc682` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: barra «Oggi – Com'era» nelle due ziqqurat 3D e schermo intero dei riquadri che resta aperto (`lettore.js`, tutte le lezioni). Controllato online: file uguali al repository, salvo pagine in cui Netlify accorcia gli indirizzi dei link; schermo intero, barra e ritorno alla slide 37.6 in Chrome 158.
+Pubblicati: ziqqurat di Ur (slide 11) con il solo modello, scritte sulle parti, vista «Ritrovata» e linee verticali di confronto; linea verticale anche in Babilonia (37.6). Controllato online: 52 file uguali al repository, disegno `s6041` non più presente; linee, scritte e lingue provate in Chrome 158.
 
 ## Cronologia
 
