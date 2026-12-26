@@ -8,6 +8,13 @@ Pubblicata: Mesopotamia con immagini nuove e 75 slide. Controllato online: 16 fi
 
 ## Cronologia
 
+### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: deviazione su Gilgamesh e indice rivisto
+
+- **Obiettivo:** richiesta del docente: alla slide 6 un cartello a freccia apre le slide 7–28; senza toccarlo si passa alla 29. Rivedere l'indice.
+- **Risultato:** `deviazioni` nei dati di `lezioni/sumeri/index.html`; cartello, tasto giallo di rientro (sotto la barra) e indice in `comandi.js`; `lettore.js` accetta la funzione facoltativa `passo`. Dalla 29 indietro si torna alla 6; la fine della deviazione porta alla 29. Numeri delle slide, collegamenti e lezioni personalizzate invariati. Nell'indice le slide 7–28 stanno in un gruppo apribile e gli argomenti ripetuti mostrano il titolo dell'immagine. Cartello tradotto nelle nove lingue. Le altre lezioni non cambiano.
+- **Prove:** 13 verifiche `.mjs`; tutti i passaggi con tocco e frecce; 1366 × 768, 1920 × 1080 e telefono, chiaro e scuro; avanti/indietro in Etruschi e Gotico. Non provati: `lim.py`, pannello reale, Chrome 108/109.
+- **Stato:** pubblicato dopo l'approvazione del docente.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: immagini nuove e slide riordinate
 
 - **Obiettivo:** richiesta del docente, solo per `lezioni/sumeri/`: sostituire alcune immagini, unire, togliere e spostare slide.

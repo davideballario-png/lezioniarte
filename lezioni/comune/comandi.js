@@ -61,6 +61,18 @@
     '#uidx .ig .im{width:100%;aspect-ratio:16/10;display:block;object-fit:cover;border:0;background:light-dark(#ddd,#2a231d)}' +
     '#uidx .ixn{position:absolute;left:8px;top:8px;min-width:42px;height:42px;padding:0 9px;border-radius:21px;background:var(--u-och);color:#fff;font:700 21px/42px var(--u-fut);font-style:normal;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}' +
     '#uidx .ig span{display:block;padding:10px 12px;font:500 15px/1.25 var(--u-fut)}' +
+    /* deviazione: cartello a freccia sulla slide del bivio e tasto per tornare alla lezione */
+    '#devia{position:fixed;right:max(5vw,62px);top:47%;z-index:40;padding:0;border:0;background:none;color:#221a14;cursor:pointer;touch-action:manipulation;transform:translateY(-50%);filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}' +
+    '#devia[hidden]{display:none}' +
+    '#devia b{position:relative;z-index:1;display:block;box-sizing:border-box;max-width:min(46vw,420px);min-height:60px;padding:.62em 2.1em .62em 1em;background:#efb93a;clip-path:polygon(0 0,calc(100% - 1.5em) 0,100% 50%,calc(100% - 1.5em) 100%,0 100%);font:700 clamp(19px,2vw,38px)/1.15 var(--u-fut);text-align:start;direction:ltr}' +
+    '#devia i{display:block;width:.55em;height:4em;margin:-.4em 0 0 28%;background:#8a7a68;font-size:clamp(14px,1.5vw,28px)}' +
+    '#devia:hover b,#devia:active b{background:#ffcd55}#devia:focus-visible{outline:3px solid #fff;outline-offset:6px}' +
+    'html #limViews #rientra{position:absolute;top:calc(100% + 8px);right:0;width:38px;height:38px;min-height:0;border-radius:50%;background:#efb93a;background-clip:padding-box;border:3px solid transparent;color:#221a14!important;opacity:1}' +
+    'html #limViews #rientra[hidden]{display:none}html #limViews #rientra svg{width:18px;height:18px}' +
+    '.museo-solo #devia{visibility:hidden}' +
+    '#uidx .ig .ixdev{background:#efb93a;color:#221a14;min-height:120px;border-color:#efb93a}#uidx .ig .ixdev span{padding:16px;font:700 18px/1.25 var(--u-fut)}#uidx .ixdev small{display:block;margin-top:8px;font:500 14px/1.3 var(--u-fut)}' +
+    '#uidx .ig.dev{margin-top:12px;padding:12px;border-radius:12px;border:2px solid #efb93a}#uidx .ig.dev[hidden]{display:none}' +
+    '@media(max-width:600px){#devia{top:50%}#devia b{min-height:48px}#devia i{height:1.6em}}' +
     '@media(max-width:600px){.u-bar small{display:none}.homel span{display:none}#lib{left:72px;top:5px;gap:4px}#lib .lt{display:none}#lib button,#lib .pp{height:34px;padding:2px 6px 2px 2px;font-size:11px}#lib img{height:28px}#lib .no{max-width:58px;font-size:10px;line-height:1.15}}' +
     '@media(max-width:380px){.u-top .lab{font-size:0;gap:0}}';
   var st = d.createElement('style'); st.id = 'comandi'; st.textContent = css;
@@ -127,6 +139,31 @@
     };
     $('lib').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b && A.zoom) A.zoom(b.dataset.k); });
 
+    /* deviazioni (LESSON.deviazioni): dalla slide «da» un cartello apre le slide «dal»–«al», che le frecce altrimenti saltano */
+    var DEV = /[?&]percorso=/.test(location.search) ? [] : L.deviazioni || [];
+    var cartello = null, rientra = null, uscita = 0;
+    if (DEV.length) {
+      cartello = d.createElement('button'); cartello.id = 'devia'; cartello.type = 'button'; cartello.hidden = true;
+      cartello.innerHTML = '<b></b><i></i>';
+      rientra = d.createElement('button'); rientra.id = 'rientra'; rientra.type = 'button'; rientra.hidden = true;
+      rientra.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21V3M4 5h12l4 3.5-4 3.5H4z"/></svg>';
+      [cartello, rientra].forEach(function (b) {
+        ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(function (t) { b.addEventListener(t, stop, {passive: true}); });
+        b.addEventListener('click', function (e) { e.stopPropagation(); b.blur(); A.go(uscita); });
+      });
+      host.appendChild(cartello);
+    }
+    var segnaDevia = function (c) {
+      if (!cartello) return;
+      var bivio = DEV.filter(function (v) { return c === v.da - 1; })[0], dentro = DEV.filter(function (v) { return c >= v.dal - 1 && c < v.al; })[0];
+      cartello.hidden = !bivio; rientra.hidden = !dentro;
+      if (bivio) { uscita = bivio.dal - 1; cartello.firstChild.textContent = bivio.t; cartello.title = 'Deviazione: ' + bivio.t + ', slide ' + bivio.dal + '–' + bivio.al; }
+      if (dentro) { uscita = dentro.al; rientra.title = 'Torna alla lezione: slide ' + (dentro.al + 1); rientra.setAttribute('aria-label', rientra.title); }
+      var barra = $('limViews');
+      if (barra && !rientra.parentNode) barra.appendChild(rientra);
+      else if (!barra) setTimeout(function () { segnaDevia(A.cur()); }, 200);
+    };
+
     /* stato: contatore, avanzamento, barre, copertina scura */
     var last = -1;
     var sync = function () {
@@ -139,6 +176,7 @@
       $('unextlab').textContent = c === n - 1 ? 'Fine' : c === 0 ? 'Inizia' : 'Avanti';
       d.body.classList.toggle('dk', !!S[c].cover);
       renderLib(L.groups[S[c].g] || {});
+      segnaDevia(c);
     };
     var cnt = $('cnt');
     if (cnt) new MutationObserver(sync).observe(cnt, { childList: true, characterData: true, subtree: true });
@@ -158,18 +196,36 @@
       if (s.cover && s.big) return s.big + (s.small ? ' ' + s.small : '');
       var g = L.groups[s.g] || {}; return (g.it || [''])[0];
     };
+    /* più slide con lo stesso argomento: dalla seconda in poi l'indice mostra il titolo dell'immagine */
+    var nome = function (s, visti) {
+      var t = title(s), k = null; if (!L.deviazioni || s.cover) return t;
+      if (!visti[s.g]) { visti[s.g] = 1; if (!DEV.some(function (v) { return v.t === t; })) return t; }
+      (s.leaves || []).forEach(function (lf) { if (!k && lf.t === 'img') k = lf.cl.m[0].k; });
+      return k && IMG[k] && IMG[k].t || t;
+    };
+    var apriDev = function (n, on) {
+      var b = d.querySelector('#uidxin [data-dev="' + n + '"]'); if (!b) return;
+      b.setAttribute('aria-expanded', String(on)); $('ixdev' + n).hidden = !on;
+    };
     var built = false;
     var build = function () {
       var h = '';
       L.chapters.forEach(function (ch, ci) {
-        var cards = '';
+        var cards = '', visti = {}, blocchi = '';
         S.forEach(function (s, i) {
           if (s.ch !== ci) return;
+          var dv = DEV.filter(function (v) { return i >= v.dal - 1 && i < v.al; })[0], inizio = dv && i === dv.dal - 1;
+          if (inizio) { dv.prima = cards; cards = ''; }
           var im = thumb(s);
           var tm = /^img\/[^\/?#'"]+\.\w+$/.test(im) ? 'img/th/' + im.slice(4).replace(/\.\w+$/, '.webp') : '';
-          cards += '<button data-go="' + i + '">' + (im ? '<img class="im" src="' + esc(tm || im) + '"' + (tm ? ' data-o="' + esc(im) + '" onerror="this.onerror=null;this.src=this.dataset.o"' : '') + ' alt="" loading="lazy">' : '<i class="im"></i>') + '<em class="ixn">' + (i + 1) + '</em><span>' + esc(title(s)) + '</span></button>';
+          cards += '<button data-go="' + i + '">' + (im ? '<img class="im" src="' + esc(tm || im) + '"' + (tm ? ' data-o="' + esc(im) + '" onerror="this.onerror=null;this.src=this.dataset.o"' : '') + ' alt="" loading="lazy">' : '<i class="im"></i>') + '<em class="ixn">' + (i + 1) + '</em><span>' + esc(nome(s, visti)) + '</span></button>';
+          if (dv && i === dv.al - 1) {
+            var n = DEV.indexOf(dv);
+            blocchi += '<div class="ig dev" id="ixdev' + n + '" hidden>' + cards + '</div>';
+            cards = dv.prima + '<button type="button" class="ixdev" data-dev="' + n + '" aria-expanded="false" aria-controls="ixdev' + n + '"><span>' + esc(dv.t) + '<small>slide ' + dv.dal + '–' + dv.al + '</small></span></button>';
+          }
         });
-        if (cards) h += '<h3>' + esc((ch.t && (ch.t.it || ch.t)) || '') + '</h3><div class="ig">' + cards + '</div>';
+        if (cards) h += '<h3>' + esc((ch.t && (ch.t.it || ch.t)) || '') + '</h3><div class="ig">' + cards + '</div>' + blocchi;
       });
       $('uidxin').innerHTML = h; built = true;
     };
@@ -181,6 +237,7 @@
       if (!built) build();
       var c = A.cur();
       [].forEach.call(d.querySelectorAll('#uidxin [data-go]'), function (b) { b.classList.toggle('on', +b.dataset.go === c); });
+      DEV.forEach(function (v, n) { apriDev(n, c >= v.dal - 1 && c < v.al); });
       marks(); $('uidx').hidden = false; $('idxb').textContent = 'Chiudi';
       var on = d.querySelector('#uidxin .on'); if (on) on.scrollIntoView({ block: 'center' });
     };
@@ -188,6 +245,7 @@
     $('idxb').onclick = function () { if ($('uidx').hidden) openIdx(); else closeIdx(); };
     $('uidx').addEventListener('click', function (e) {
       var b = e.target.closest('[data-go]'); if (b) { closeIdx(); A.go(+b.dataset.go); return; }
+      var v0 = e.target.closest('[data-dev]'); if (v0) { apriDev(v0.dataset.dev, v0.getAttribute('aria-expanded') !== 'true'); return; }
       var t = e.target.closest('#themes [data-t]');
       if (t) {
         var v = t.dataset.t; if (v) el.dataset.theme = v; else delete el.dataset.theme;

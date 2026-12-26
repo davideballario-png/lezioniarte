@@ -6,7 +6,7 @@ window.Lettore = (() => {
   // La vista LIM (lim.css) vale fin dal primo disegno: senza questa classe l'area delle slide
   // compariva in alto e poi scendeva sotto la barra quando lim.js finiva di caricarsi.
   document.documentElement.classList.add('lim');
-  function create({surface, fade, count, current, show, resize}) {
+  function create({surface, fade, count, current, show, resize, passo}) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let frame, failed, pending, timer;
     let effects = [];
@@ -62,8 +62,10 @@ window.Lettore = (() => {
         if (surface.append) avviso(surface, 'Slide ' + (n + 1) + ' non disponibile. Puoi proseguire con le frecce.');
       }
     }
-    const next = () => go((pending ?? failed ?? current()) + 1);
-    const prev = () => go((pending ?? failed ?? current()) - 1);
+    // «passo» (facoltativo) permette a una lezione di saltare le sue deviazioni: slide di partenza e verso → slide di arrivo.
+    const muovi = verso => { const i = pending ?? failed ?? current(); go(passo ? passo(i, verso) : i + verso); };
+    const next = () => muovi(1);
+    const prev = () => muovi(-1);
     function schedule() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
@@ -242,12 +244,12 @@ window.Lettore = (() => {
      in memoria centinaia di fotografie. Si toccano solo le immagini fisse delle slide,
      mai quelle dei widget, che possono cambiare da sole. */
   let attesa;
-  function vicine(slides, n, src) {
+  function vicine(slides, n, src, altre = []) {
     clearTimeout(attesa);
     if (navigator.connection?.saveData) return;
     attesa = setTimeout(() => {
       const urls = new Set();
-      for (const page of [slides[n+1], slides[n-1]]) {
+      for (const page of [slides[n+1], slides[n-1], ...altre.map(i => slides[i])]) {
         if (page?.cover) urls.add(src(page.cover));
         for (const leaf of page?.leaves || []) {
           if (leaf.t === 'img') for (const item of leaf.cl.m) urls.add(src(item.k));
