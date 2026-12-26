@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `80239c1`) · deploy `6b2fbbf51c61bd941f3334a2` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `26b5bcd`) · deploy `6b2fc08304b70d994a62840f` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: ziqqurat 3D che riprovano da sole, con immagini di riserva e tasto «Riprova». Controllato online: 25 file uguali al repository; modelli delle slide 11 e 37.6 aperti più volte in Chrome 158 sul PC del docente.
+Pubblicati: barra «Oggi – Com'era» nelle due ziqqurat 3D e schermo intero dei riquadri che resta aperto (`lettore.js`, tutte le lezioni). Controllato online: file uguali al repository, salvo pagine in cui Netlify accorcia gli indirizzi dei link; schermo intero, barra e ritorno alla slide 37.6 in Chrome 158.
 
 ## Cronologia
 
