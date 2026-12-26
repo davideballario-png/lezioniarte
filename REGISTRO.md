@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `525ae07`) · deploy `6b2f7c95948beb8cc40a1f3b` · [Sito pubblico](https://lezioniarte.netlify.app)
+26 dicembre 2026 · Netlify (push su GitHub, commit `e57ede0`) · deploy `6b2f8a64608eaecd4fc7d3b7` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata: tendina Strumenti nella home e mano come tasto Home. Controllato online: 6 file uguali al repository; tendina a 3 formati; mano in Gotico, Sumeri e Neoclassicismo, con ritorno alla home al tocco.
+Pubblicata: Mesopotamia con immagini nuove e 75 slide. Controllato online: 16 file uguali al repository; slide 1, 2, 5, 28 e 47 visibili a 1366 × 768. La slide 60 non si è caricata tutta entro 9 s: rete del PC lenta durante la prova (129 KB in 60 s); la slide è completa in locale e i suoi file rispondono online.
 
 ## Cronologia
 
