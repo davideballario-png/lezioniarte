@@ -186,6 +186,7 @@
 
     /* indice nello stile della Preistoria */
     var thumb = function (s) {
+      if (s.th) return s.th;
       var k = s.cover || null;
       if (!k && s.leaves) s.leaves.forEach(function (lf) { if (!k && lf.t === 'img') k = lf.cl.m[0].k; });
       if (k && IMG[k]) return IMG[k].s;
