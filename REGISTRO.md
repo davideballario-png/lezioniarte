@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (da GitHub, commit `830cf4c`) · deploy `6b314869c1768b958d74c4e2` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (da GitHub, commit `69431bb`) · deploy `6b314a0a9e055903e9dd22f8` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata la slide 6 della Mesopotamia con le tavolette senza sfondo. Controllata online a 1366 × 768: l'immagine si carica, nessun errore.
+Pubblicati nella Mesopotamia lo spostamento degli scavi, la slide con l'animazione della Porta di Ishtar e le foto delle miniere. Controllate online a 1366 × 768 le slide 11, 23, 24, 28–32 e 36: si caricano, nessun errore.
 
 ## Cronologia
 
@@ -16,7 +16,7 @@ Pubblicata la slide 6 della Mesopotamia con le tavolette senza sfondo. Controlla
 - **Foto della porta:** `s6140` sostituisce `s6065`, che era una schermata con pulsanti e un avviso visibili: ritagliata e ripulita, punti toccabili riposizionati.
 - **Prove:** slide cambiate a 1366 × 768 (Chromium 108), 1920 × 1080 con tema scuro e testo, telefono; tutte le 78 slide senza errori; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
 - **Da completare:** la foto del minatore porta la scritta «Copyright © Philip Poupin»: chiarire i diritti. La slide 32 non ha domande «?».
-- **Stato:** in pubblicazione.
+- **Stato:** pubblicato.
 
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: tavolette senza sfondo nella slide 6
 
