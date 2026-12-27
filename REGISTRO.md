@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (da GitHub, commit `853d2df`) · deploy `6b316071643d7a9a35b2debe` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (da GitHub, commit `69f907f`) · deploy `6b318e4429f186eb8301cf73` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicato il nuovo indice a fasce orizzontali in tutte le presentazioni. Controllato online a 1366 × 768 in Mesopotamia, Gotico, Cinquecento e Avanguardie: righe, slide corrente e immagini corrette, nessun errore.
+Pubblicate le pagine delle classi a fasce alte con il tasto Home. Controllate online a 1366 × 768: tre classi, home e apertura di una lezione, nessun errore.
 
 ## Cronologia
 
@@ -15,7 +15,8 @@ Pubblicato il nuovo indice a fasce orizzontali in tutte le presentazioni. Contro
 - **Laboratori:** il sito dei laboratori non è più mostrato in una finestra dentro la pagina; si apre in una nuova scheda dalla fascia «Laboratori».
 - **File:** `sito.js` (`FASCE`, `creaPannello()` e `riprendi()` comuni), `editoriale.css`, le tre pagine; in `sito.css` la firma ha anche `-webkit-mask` (su Chrome 108 era un rettangolo grigio).
 - **Prove:** tutte le fasce delle tre classi a 1366 × 768 (Chromium 108), 1920 × 1080 scuro, 911 × 467 e telefono, senza testo tagliato; sezioni e segnalibri, Condividi, modalità Studente, tastiera, home; 13 verifiche `.mjs` e `lim.py`. Non provato il pannello vero.
-- **Stato:** modifiche pronte per la pubblicazione.
+- **Stato:** pubblicato.
+- **Prossimo passo:** il docente ha chiesto dieci proposte per i siti dei laboratori (prime e seconde). Sono pronte, fuori dal repository; quei siti sono progetti Netlify separati e non sono stati modificati.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Indice delle lezioni a fasce orizzontali, come la home
 
 - **Obiettivo:** richiesta del docente: indice coerente con la home. Viste dieci prove (fuori dal repository), scelta la numero 3.
