@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (pubblicazione avviata a mano, commit `2b7da36`) · deploy `6b311e80568d2631b4c8a462` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (da GitHub, commit `befb06c`) · deploy `6b313e24d8de4a1e26b7b0d1` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata la slide 2 della Mesopotamia con la linea del tempo sotto la mappa. Controllato online a 1366 × 768: nessuna foto, mappa e linea larghe uguali, nessun errore.
+Pubblicate le slide 5.1–5.4 della Mesopotamia. Controllate online a 1366 × 768: le quattro pagine si aprono e rispondono al tocco, dalla 5.4 si passa alla 6, nessun errore.
 
 ## Cronologia
 
@@ -17,7 +17,7 @@ Pubblicata la slide 2 della Mesopotamia con la linea del tempo sotto la mappa. C
 - **Chrome 108/109:** in `app-forme.html` il colore delle sillabe lette è calcolato senza `color-mix()`, che quei browser non conoscono.
 - **Prove:** tocchi, passi, palette, tema e passaggi 5 → 5.1 → 5.4 → 6 a 1366 × 768 anche con Chromium 108; telefono; 1920 × 1080 (5.1–5.3); tutte le 75 slide senza errori; `lim.py` su Mesopotamia e Arte greca; 13 verifiche `.mjs`. Non provati il pannello vero e Chrome 109.
 - **Da sapere:** il cambio di tema ricarica la pagina interna, che riparte dall'inizio. Le quattro slide non hanno domande «?».
-- **Stato:** in pubblicazione.
+- **Stato:** pubblicato.
 
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: linea del tempo sotto la mappa nella slide 2
 
