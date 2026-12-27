@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (da GitHub, commit `d1f8761`) · deploy `6b31469229a9d3d6bf3a579c` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (da GitHub, commit `830cf4c`) · deploy `6b314869c1768b958d74c4e2` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicate le pagine 5.2 e 5.5 sulla scrittura e la nuova immagine della slide 6 della Mesopotamia. Controllate online a 1366 × 768 le slide 5.2, 5.5, 5.6 e 6: si caricano, nessun errore.
+Pubblicata la slide 6 della Mesopotamia con le tavolette senza sfondo. Controllata online a 1366 × 768: l'immagine si carica, nessun errore.
 
 ## Cronologia
 
@@ -14,7 +14,7 @@ Pubblicate le pagine 5.2 e 5.5 sulla scrittura e la nuova immagine della slide 6
 - **Risultato:** ritagliate tutte le tavolette; il file `s6134` ha lo sfondo trasparente e sostituisce `s6133`. La slide non è più una copertina scura a tutta finestra (`cover`) ma una slide normale: prende il colore del tema e con T mostra didascalia e testo sotto. `chap` conserva il segno del capitolo nella barra di avanzamento.
 - **Prove:** 1366 × 768 (Chromium 108) e 1920 × 1080 con tema scuro, con e senza testo; telefono; ingrandimento; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
 - **Da completare:** provenienza dell'immagine.
-- **Stato:** in pubblicazione.
+- **Stato:** pubblicato.
 
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: altre due pagine sulla scrittura e nuova immagine nella slide 6
 
