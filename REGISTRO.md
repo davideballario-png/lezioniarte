@@ -8,6 +8,14 @@ Pubblicate le pagine delle classi a fasce alte con il tasto Home. Controllate on
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Menu delle classi corretto e passaggio animato con la home
+
+- **Obiettivo:** richieste del docente: un solo tasto Home nel menu delle classi; una transizione tra la home e le classi; pubblicare.
+- **Menu:** tolto «Lezioni di arte» con la firma, che portava anch'esso alla home. Ora, da sinistra: Home, le tre classi, la sezione; a destra Cerca, Strumenti e tema, nella stessa posizione della home.
+- **Transizione:** passaggi tra pagine del browser (`@view-transition` nelle quattro pagine, regole in fondo a `editoriale.css`). Ogni foto si chiama `v-<lezione>` e il suo testo `t-<lezione>`: le foto in comune scorrono e si allargano, i testi sfumano. Vale anche tra una classe e l'altra. Serve Chrome 126 o successivo; sui browser più vecchi (pannello, LIM) c'è una breve dissolvenza. Con il movimento ridotto non c'è animazione.
+- **Caricamento:** `#pronto` fa attendere le fasce prima del primo disegno; in `_headers` i volti restano in memoria 30 giorni (se cambia una foto, aumentare `?v=` in `sito.js`).
+- **Prove:** fotogrammi del passaggio in tutte le direzioni a 1366 × 768; tre classi con Chromium 108, 911 × 467, 1920 × 1080 e telefono; sezioni, Condividi, Studente e tastiera; 13 verifiche `.mjs` e `lim.py`. Non provato il pannello vero.
+- **Stato:** modifiche pronte per la pubblicazione.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Pagine delle classi a fasce alte, come la home
 
 - **Obiettivo:** richieste del docente: tra le dieci prove, la numero 1 per Prima, Seconda e Terza; tasto Home in alto a sinistra.

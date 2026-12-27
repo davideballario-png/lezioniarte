@@ -147,18 +147,18 @@ body .cl .go{color:white}
 
 /* ---------- Pagine delle classi: fasce alte come nella home, una per lezione più i laboratori ---------- */
 .classe .nascosto{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.classe .logo{margin-right:auto}
 .classe .casa{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:var(--fascia);margin-left:calc(clamp(12px,1.1vw,22px)*-1);padding:0 clamp(12px,1.1vw,22px);color:var(--ink);font:500 clamp(18px,1.4vw,26px)/1 var(--serif);text-decoration:none;touch-action:manipulation}
 .classe .casa svg{width:clamp(22px,1.7vw,32px);height:clamp(22px,1.7vw,32px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .classe .casa:hover{color:var(--och)}.classe .casa:focus-visible{outline:2px solid var(--och);outline-offset:-2px}
-.classe .logo{padding-left:clamp(12px,1.1vw,22px);border-left:1px solid var(--line)}
-.classe .tabs{gap:2px;margin-inline:clamp(6px,1vw,20px)}
+.classe .top .wrap>nav.tabs{gap:2px;margin:0;padding-left:clamp(8px,.8vw,16px);border-left:1px solid var(--line)}
 .classe .tabs a{min-height:var(--fascia);padding:0 clamp(8px,.9vw,18px);border-radius:0;font:500 clamp(18px,1.4vw,26px)/1 var(--serif);color:var(--ink)}
 .classe .tabs a i{font-weight:500}
 .classe .tabs a:hover{background:none;color:var(--och)}
 .classe .tabs a[aria-current=page]{background:var(--c);color:#fff}
 .classe [data-classe=prima]{--c:#b0401d}.classe [data-classe=seconda]{--c:#2a5597}.classe [data-classe=terza]{--c:#1f7264}
-.classe .ripresa{margin:0;flex-wrap:nowrap;white-space:nowrap;font-size:clamp(15px,1.1vw,20px)}
+.classe .top .wrap{justify-content:flex-start}
+.classe .azioni{margin-left:auto}
+.classe .ripresa{margin:0 0 0 clamp(14px,2vw,40px);flex-wrap:nowrap;white-space:nowrap;font-size:clamp(15px,1.1vw,20px)}
 .classe .ripresa select{min-height:38px;padding:0 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg)}
 .classe .vg{flex:1;border-bottom:3px solid var(--c)}
 .classe .vs{padding:0}
@@ -193,14 +193,13 @@ body .cl .go{color:white}
 .classe .labc:after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(#0b080600,#0b0806cc 60%,#0b0806)}
 .classe .labc b{position:absolute;z-index:1;left:14px;right:10px;bottom:10px;font:500 clamp(18px,min(1.6vw,3.2vh),32px)/1.08 var(--serif);letter-spacing:-.02em}
 @media(min-width:741px) and (orientation:landscape){.classe footer{display:none}}
-@media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.classe .logo,.classe .tabs a span{display:none}.classe .casa{margin-right:auto}}
+@media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.classe .tabs a span{display:none}}
 @media(max-height:560px) and (orientation:landscape){.classe .f-de{display:none}.classe .labc{max-height:24vh}}
 @media(max-width:740px),(orientation:portrait){
  .classe .top .wrap{flex-wrap:wrap;gap:0 6px}
- .classe .wrap .tabs{order:5;margin:0;padding:0}
+ .classe .top .wrap>nav.tabs{order:5;margin:0;padding:0;border:0}
  .classe .ripresa{order:6;margin-left:auto}
- .classe .azioni{margin-left:auto}.classe .logo{display:none}
- .classe .vg{display:block}
+ .classe .azioni{margin-left:auto} .classe .vg{display:block}
  .classe .fascia .f-tasto{align-items:flex-end;justify-content:flex-start;padding:0 12px 8px}
  .classe .fascia .f-tasto b{writing-mode:horizontal-tb;transform:none;font-size:clamp(19px,2.8vw,28px)}.classe .f-tasto b span{display:inline}
  .classe .fascia.aperta{height:auto;min-height:clamp(430px,60vh,820px);display:flex;flex-direction:column;justify-content:flex-end}
@@ -209,3 +208,18 @@ body .cl .go{color:white}
  .classe .f-de{display:none}
 }
 @media(prefers-reduced-motion:reduce){.classe .f-testo{animation:none}}
+
+/* ---------- Passaggio tra la home e le classi ----------
+   In sito.js ogni foto si chiama v-<lezione> e il suo testo t-<lezione>: le foto in comune scorrono e si allargano
+   dalla vecchia alla nuova posizione, i testi sfumano senza ingrandirsi. Si attiva con @view-transition nelle quattro pagine. */
+.home .vf{view-transition-class:foto}
+.home :is(.vt,.f-tasto,.f-testo){view-transition-class:testo}
+::view-transition-group(.foto),::view-transition-group(.testo){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.65,.3,1)}
+::view-transition-image-pair(.foto),::view-transition-image-pair(.testo){overflow:hidden}
+::view-transition-old(.foto),::view-transition-new(.foto){width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation-duration:.4s}
+::view-transition-old(.testo),::view-transition-new(.testo){width:100%;height:100%;object-fit:none;object-position:0 100%}
+::view-transition-old(.testo){animation-duration:.14s}
+::view-transition-new(.testo){animation-duration:.25s;animation-delay:.3s;animation-fill-mode:both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+/* browser senza passaggi tra pagine (il pannello): una dissolvenza breve */
+@supports not (view-transition-name:none){@media(prefers-reduced-motion:no-preference){.home .volti{animation:volto .35s ease-out}}}

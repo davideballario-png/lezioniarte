@@ -10,6 +10,10 @@
 /lezioni/etruschi-e-romani/vendor/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
 
+# Volti della home e delle classi: hanno ?v= nell'indirizzo; in memoria restano pronti per il passaggio tra le pagine
+/img/home/volti/*
+  Cache-Control: public, max-age=2592000
+
 # Immagini, modelli 3D e video: il browser controlla sempre se sono cambiati (risposta 304 se uguali)
 /lezioni/preistoria/img/*
   Cache-Control: public, max-age=0, must-revalidate

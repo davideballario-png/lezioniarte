@@ -234,7 +234,7 @@ if (B.dataset.page === 'home') {
     const fs = FASCE.filter(f => f[0] === t);
     return `<section class="vg" data-classe="${c.id}" style="--n:${fs.length}"><div class="vs">${fs.map(([, foto, id, slide, titolo, domanda, x, y]) => {
       const l = LZ.find(k => k.id === id);
-      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf"><img src="img/home/volti/${foto}.webp?v=13" alt="" width="816" height="1200" decoding="async"></span><span class="vt"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
+      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf" style="view-transition-name:v-${id}"><img src="img/home/volti/${foto}.webp?v=13" alt="" width="816" height="1200" decoding="sync"></span><span class="vt" style="view-transition-name:t-${id}"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
       <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
   }).join('');
   const fasce = [...volti.querySelectorAll('.volto')];
@@ -268,21 +268,21 @@ if (B.dataset.page === 'classe') {
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.c === c.id) a.setAttribute('aria-current', 'page'); });
   /* una fascia per lezione, più quella dei laboratori: una sola aperta, con la domanda e i comandi */
   document.querySelector('main').prepend(document.querySelector('.volti'));
-  document.querySelector('.tabs').before(barra);   // la sezione si sceglie nella barra in alto
+  document.querySelector('.tabs').after(barra);   // la sezione si sceglie nella barra in alto
   barra.querySelector('label').title = 'Scegli la sezione prima di aprire la lezione. Il punto resta in questo browser.';
   const lz = lezOf(c.id), lb = labsOf(c.id);
   const tutti = (window.LABORATORI || []).filter(x => x && x.classe === c.id).length;
-  const chiusa = t => `<button type="button" class="f-tasto" aria-expanded="false"><b>${esc(t).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b></button>`;
+  const chiusa = (t, id) => `<button type="button" class="f-tasto" aria-expanded="false" style="view-transition-name:t-${id}"><b>${esc(t).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b></button>`;
   const volti = document.getElementById('volti');
   volti.innerHTML = `<div class="vg" data-classe="${c.id}"><div class="vs">${lz.map(l => {
     const [, foto, , , , , x, y] = FASCE.find(f => f[2] === l.id) || [];
     return `<section class="volto fascia" data-id="${l.id}" data-fascia="${foto || ''}" style="--x:${x || 50}%;--y:${y || 40}%" aria-label="${esc(l.titolo)}">
-      <span class="vf"><img src="${foto ? `/img/home/volti/${foto}.webp?v=13` : ROOT + esc(l.copertina)}" alt="" width="816" height="1200" decoding="async"></span>${chiusa(l.titolo)}
-      <div class="f-testo">${ruolo(l, c.id) ? `<small>${esc(ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento')} · dalla ${esc(nomeClasse(l.classe))}</small>` : ''}
+      <span class="vf" style="view-transition-name:v-${l.id}"><img src="${foto ? `/img/home/volti/${foto}.webp?v=13` : ROOT + esc(l.copertina)}" alt="" width="816" height="1200" decoding="sync"></span>${chiusa(l.titolo, l.id)}
+      <div class="f-testo" style="view-transition-name:t-${l.id}">${ruolo(l, c.id) ? `<small>${esc(ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento')} · dalla ${esc(nomeClasse(l.classe))}</small>` : ''}
         <h2>${esc(l.titolo)}</h2><p class="f-dom">${esc(l.domanda)}</p><p class="f-de">${esc(l.testo)}</p>
         <div class="f-az"><a class="f-go f-riprendi" data-riprendi="${l.id}" hidden></a><a class="f-go" data-lezione="${l.id}" href="${ROOT + esc(l.cartella)}index.html">Apri la lezione</a>
         <a href="/studio/#ripasso/${l.id}">Ripasso</a><a href="/studio/#laboratorio/${l.id}">Laboratorio</a>${labLez(l.id) ? `<a href="/laboratori/?lezione=${l.id}">Prova tu · ${labLez(l.id)}</a>` : ''}<a href="/studio/#confronto/${l.id}">Confronta</a>${l.unita ? `<a href="/approfondimenti/#${l.id}">Approfondimento</a>` : ''}<button type="button" class="condividi" data-lezione="${l.id}">Condividi con la classe</button></div></div></section>`; }).join('')}
-    <section class="volto fascia f-lab" data-id="laboratori" aria-label="Laboratori">${chiusa('Laboratori')}
+    <section class="volto fascia f-lab" data-id="laboratori" aria-label="Laboratori">${chiusa('Laboratori', 'laboratori')}
       <div class="f-testo"><h2>Laboratori</h2>
         ${lb.length ? `<div class="f-att">${lb.map(x => { const i = LB.indexOf(x), dentro = `<img src="${ROOT}laboratori/img/${esc(x.foto[0])}" alt="" loading="lazy"><b>${esc(x.titolo)}</b>`;
           return `<div>${x.pagina ? `<a class="labc" href="${ROOT + esc(x.pagina)}">${dentro}</a><button type="button" class="condividi" data-lab="${i}">Condividi con la classe</button>` : `<button type="button" class="labc" data-i="${i}">${dentro}</button>`}</div>`; }).join('')}</div>` : ''}
