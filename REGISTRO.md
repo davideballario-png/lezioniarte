@@ -8,6 +8,14 @@ Pubblicate le pagine 5.2 e 5.5 sulla scrittura e la nuova immagine della slide 6
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: tavolette senza sfondo nella slide 6
+
+- **Obiettivo:** richiesta del docente: tavolette di Gilgamesh al centro della slide 6, senza sfondo e con un po' di margine intorno.
+- **Risultato:** ritagliate tutte le tavolette; il file `s6134` ha lo sfondo trasparente e sostituisce `s6133`. La slide non è più una copertina scura a tutta finestra (`cover`) ma una slide normale: prende il colore del tema e con T mostra didascalia e testo sotto. `chap` conserva il segno del capitolo nella barra di avanzamento.
+- **Prove:** 1366 × 768 (Chromium 108) e 1920 × 1080 con tema scuro, con e senza testo; telefono; ingrandimento; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
+- **Da completare:** provenienza dell'immagine.
+- **Stato:** in pubblicazione.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: altre due pagine sulla scrittura e nuova immagine nella slide 6
 
 - **Obiettivo:** richieste del docente: aggiungere «Attaccate o staccate?» e «Che fine hanno fatto?» al discorso sulla scrittura, prima di kiki e bouba; cambiare l'immagine della slide 6.
