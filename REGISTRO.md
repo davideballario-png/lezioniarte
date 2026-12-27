@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (da GitHub, commit `d30ca91`) · deploy `6b31433277d48776a14f008d` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (da GitHub, commit `d1f8761`) · deploy `6b31469229a9d3d6bf3a579c` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicate le nuove immagini delle slide 4 e 5 della Mesopotamia. Controllate online a 1366 × 768: tutte le foto si caricano, nessun errore.
+Pubblicate le pagine 5.2 e 5.5 sulla scrittura e la nuova immagine della slide 6 della Mesopotamia. Controllate online a 1366 × 768 le slide 5.2, 5.5, 5.6 e 6: si caricano, nessun errore.
 
 ## Cronologia
 
@@ -17,7 +17,7 @@ Pubblicate le nuove immagini delle slide 4 e 5 della Mesopotamia. Controllate on
 - **Slide 6:** la copertina usa `s6133`, fornita dal docente (1344 × 756), al posto di `s6013`, tolta perché non usata altrove. Didascalia e traduzioni invariate. Lo sfondo sembra rielaborato; provenienza non indicata.
 - **Testi:** quelli del tasto T sono scritti da Claude e tradotti in otto lingue. Le scritte dentro le pagine restano in italiano.
 - **Prove:** due pagine e passaggi 5 → 5.1 → 5.6 → 6 a 1366 × 768 anche con Chromium 108; telefono; 1920 × 1080 con tema scuro; tutte le 77 slide senza errori; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provati il pannello vero e Chrome 109.
-- **Stato:** in pubblicazione.
+- **Stato:** pubblicato.
 
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuove immagini nelle slide 4 e 5
 
