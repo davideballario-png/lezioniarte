@@ -8,6 +8,14 @@ Pubblicati nella Mesopotamia lo spostamento degli scavi, la slide con l'animazio
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuova copertina del Lamassu e due modelli 3D insieme
+
+- **Obiettivo:** richiesta del docente: una delle sue due immagini come copertina a pagina 37; ripristinare il modello 3D del secondo Lamassu.
+- **Copertina (slide 71, pagina 37):** `s6141`, sala del trono di Nimrud ricostruita da Layard (*The Monuments of Nineveh*, 1849, tav. 2; scheda del V&A in «Fonti»). Scartata l'altra stampa (ricostruzione di Fergusson con visitatori dell'Ottocento). Didascalia in otto lingue. La foto del Louvre resta a pagina 38.
+- **Modelli (slide 72, pagina 38):** il secondo c'era ancora, ma solo dietro il pulsante «Di fronte». Ora i due modelli si vedono insieme e si girano separatamente: `coppia` nei dati, funzione `coppia3D`. Ognuno ha la sua parte di finestra (`--taglio`); a schermo intero si spostano se il testo è visibile. `models` (uno alla volta) resta disponibile nel codice.
+- **Prove:** 1366 × 768 e telefono anche con Chromium 108, 1920 × 1080 con tema scuro; rotazione, schermo intero (solo browser nuovo: il 108 di prova non lo attiva neppure per lo Stendardo), passaggi ripetuti tra slide; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero: due modelli insieme pesano di più.
+- **Stato:** in pubblicazione.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: scavi dopo la Porta di Ishtar, animazione in una slide sua, foto delle miniere
 
 - **Obiettivo:** richieste del docente: spostare la slide 8 («Gli scavi») dopo la 29; togliere l'animazione dalla 30 e metterla in una slide nuova dopo la 31; rimettere le immagini delle miniere di lapislazzuli.
