@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (push su GitHub, commit `a3344ba`) · deploy `6b31017e2bf414e16112de35` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (push su GitHub, commit `c739348`) · deploy `6b310f4854b2bbf9de247a30` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata la correzione degli errori in tutto il sito. Controllato online: ritorno all'italiano in Mesopotamia, Etruschi e Cinquecento; scheda della linea del tempo del Barocco; Preistoria 87 e Dopoguerra 20 sul telefono; miniatura del Gotico. Il punto di lettura dello Studio è provato solo in locale.
+Pubblicata la slide 3 della Mesopotamia con Nilo, Tigri ed Eufrate visti dal satellite. Controllato online: le tre vedute, i nomi dei fiumi e le due foto si caricano senza errori.
 
 ## Cronologia
 
