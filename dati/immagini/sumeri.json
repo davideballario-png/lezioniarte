@@ -1,6 +1,9 @@
-{"lezione": "sumeri", "aggiornato": "2026-12-26", "immagini": {
+{"lezione": "sumeri", "aggiornato": "2026-12-27", "immagini": {
 "img/s6110_1b1a3a.webp": {"slide":[1],"stato":"non-documentata"},
 "img/s6111_434fc6.webp": {"slide":[2],"stato":"documentata","titolo":"ISS067-E-153363 - View of Earth","url":"https://commons.wikimedia.org/wiki/File:ISS067-E-153363_-_View_of_Earth.jpg","autore":"Earth Science and Remote Sensing Unit, NASA Johnson Space Center","licenza":"Pubblico dominio","nota":"Valle dell’Eufrate, 24 giugno 2022.","verificata":"2026-12-26"},
+"img/s6120_db438f.webp": {"slide":[3],"didascalia":"Nilo visto dal satellite","stato":"documentata","titolo":"EOxCloudless, Sentinel-2 cloudless 2016","url":"https://cloudless.eox.at","autore":"EOX IT Services GmbH (contiene dati Copernicus Sentinel modificati, 2016)","licenza":"CC BY 4.0","licenzaUrl":"https://creativecommons.org/licenses/by/4.0/","nota":"Ritaglio; colori ravvivati per far risaltare la vegetazione.","verificata":"2026-12-27"},
+"img/s6121_769180.webp": {"slide":[3],"didascalia":"Tigri visto dal satellite","stato":"documentata","titolo":"EOxCloudless, Sentinel-2 cloudless 2017","url":"https://cloudless.eox.at","autore":"EOX IT Services GmbH (contiene dati Copernicus Sentinel modificati, 2017)","licenza":"CC BY 4.0","licenzaUrl":"https://creativecommons.org/licenses/by/4.0/","nota":"Ritaglio; colori ravvivati per far risaltare la vegetazione.","verificata":"2026-12-27"},
+"img/s6122_8bc7fc.webp": {"slide":[3],"didascalia":"Eufrate visto dal satellite","stato":"documentata","titolo":"EOxCloudless, Sentinel-2 cloudless 2017","url":"https://cloudless.eox.at","autore":"EOX IT Services GmbH (contiene dati Copernicus Sentinel modificati, 2017)","licenza":"CC BY 4.0","licenzaUrl":"https://creativecommons.org/licenses/by/4.0/","nota":"Ritaglio; colori ravvivati per far risaltare la vegetazione.","verificata":"2026-12-27"},
 "img/s6001_d0bb99.webp": {"slide":[3],"stato":"non-documentata"},
 "img/s6002_c29fed.webp": {"slide":[3],"stato":"non-documentata"},
 "img/s6004_5fe257.webp": {"slide":[4],"stato":"non-documentata"},

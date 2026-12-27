@@ -8,6 +8,15 @@ Pubblicata la correzione degli errori in tutto il sito. Controllato online: rito
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Nilo, Tigri ed Eufrate dal satellite
+
+- **Obiettivo:** richiesta del docente: nella slide 3 tre grandi rettangoli con i fiumi visti dal satellite, per mostrare il verde lungo l'acqua; le due foto di oggi più piccole, vicino al Nilo.
+- **Risultato:** tre vedute alte (`s6120`, `s6121`, `s6122`) con il nome del fiume sull'immagine (`nome` nella voce dell'immagine); sotto il Nilo le foto `s6001` e `s6002`. Didascalie nuove tradotte in otto lingue. Sul telefono, senza testo, il Nilo sta sopra e gli altri due sotto (`alt`).
+- **Fonte:** non Google Maps, le cui schermate non si possono ripubblicare, ma Sentinel-2 cloudless di EOX (CC BY 4.0; Nilo 2016, Tigri ed Eufrate 2017). I colori sono ravvivati per far risaltare la vegetazione: lo dicono didascalia e «Fonti». Le scale sono diverse: il Nilo mostra quasi tutto l'Egitto, gli altri due un tratto di circa 100 km (Tigri a nord di Baghdad, Eufrate in Siria).
+- **Prove:** 1366 × 768 con e senza testo, arabo, telefono con tema scuro; ingrandimento e frecce con Chromium 108; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
+- **Da completare:** provenienza delle foto `s6001` e `s6002`.
+- **Stato:** pubblicato.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Ricerca e correzione degli errori in tutto il sito
 
 - **Obiettivo:** richiesta del docente: risolvere ogni errore del sito.
