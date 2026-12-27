@@ -8,6 +8,17 @@ Pubblicate le nuove immagini delle slide 4 e 5 della Mesopotamia. Controllate on
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: altre due pagine sulla scrittura e nuova immagine nella slide 6
+
+- **Obiettivo:** richieste del docente: aggiungere «Attaccate o staccate?» e «Che fine hanno fatto?» al discorso sulla scrittura, prima di kiki e bouba; cambiare l'immagine della slide 6.
+- **Ordine della deviazione:** 5.1 planisfero, **5.2 Che fine hanno fatto?** (`app-fine.html`), 5.3 alfabeto che cambia, 5.4 lettere in viaggio, **5.5 Attaccate o staccate?** (`app-attaccate.html`), 5.6 frase fatta di forme (kiki e bouba).
+- **Numeri:** la lezione ha 77 slide. I numeri mostrati fuori dalla deviazione non cambiano; `RINUMERATE` converte i vecchi segnalibri. Aggiornati anche domande, operazioni, percorsi, unità, catalogo, fonti, laboratori e `dati/indice.json`.
+- **Adattamenti:** le due pagine seguono il tema della lezione; colori senza `color-mix()`. Sul telefono, in «Che fine hanno fatto?», la vista segue gli anni e il riquadro informativo resta in basso.
+- **Slide 6:** la copertina usa `s6133`, fornita dal docente (1344 × 756), al posto di `s6013`, tolta perché non usata altrove. Didascalia e traduzioni invariate. Lo sfondo sembra rielaborato; provenienza non indicata.
+- **Testi:** quelli del tasto T sono scritti da Claude e tradotti in otto lingue. Le scritte dentro le pagine restano in italiano.
+- **Prove:** due pagine e passaggi 5 → 5.1 → 5.6 → 6 a 1366 × 768 anche con Chromium 108; telefono; 1920 × 1080 con tema scuro; tutte le 77 slide senza errori; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provati il pannello vero e Chrome 109.
+- **Stato:** in pubblicazione.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuove immagini nelle slide 4 e 5
 
 - **Obiettivo:** richiesta del docente: nella slide 5 le immagini di due pagine web (Università di Magonza e di Amburgo), soprattutto le tavolette; nella slide 4 sei immagini fornite da lui.

@@ -247,7 +247,7 @@ window.LABORATORI = [
     titolo: "Scrivere nell’argilla",
     classe: "prima",
     lezione: "sumeri",
-    slide: 12,
+    slide: 14,
     opera: "La storia di Gilgamesh",
     operazione: "Segno e scrittura",
     consegna: "Inventa tre segni per altrettanti oggetti. Imprimili su una tavoletta. Scambia la legenda con un compagno e decifra il messaggio.",
