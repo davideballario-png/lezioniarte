@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (push su GitHub, commit `c739348`) · deploy `6b310f4854b2bbf9de247a30` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (pubblicazione avviata a mano, commit `2b7da36`) · deploy `6b311e80568d2631b4c8a462` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata la slide 3 della Mesopotamia con Nilo, Tigri ed Eufrate visti dal satellite. Controllato online: le tre vedute, i nomi dei fiumi e le due foto si caricano senza errori.
+Pubblicata la slide 2 della Mesopotamia con la linea del tempo sotto la mappa. Controllato online a 1366 × 768: nessuna foto, mappa e linea larghe uguali, nessun errore.
 
 ## Cronologia
 
@@ -15,7 +15,7 @@ Pubblicata la slide 3 della Mesopotamia con Nilo, Tigri ed Eufrate visti dal sat
 - **Altri ritocchi:** «Mar Rosso» spostato lungo il mare per restare intero; sul telefono le date della linea non si accavallano più. La stessa mappa è usata nella slide 32 (Ziqqurat di Ur).
 - **Copia senza rete:** aggiunte le tre vedute dal satellite della slide 3, che mancavano dall'elenco: `offline.mjs --aggiorna` conta solo i file già aggiunti a Git, quindi va eseguito dopo `git add`.
 - **Prove:** 1366 × 768 con e senza testo, 1920 × 1080 in arabo con tema scuro, telefono; punti della linea, tocco su una città e «Tutta la mappa», anche con Chromium 108; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
-- **Stato:** su GitHub (commit `afcabec`), NON ancora pubblicato: Netlify ha saltato la pubblicazione perché i crediti dell'account sono esauriti («account credit usage exceeded»). Online resta la versione precedente. Quando i crediti tornano, serve un nuovo push o «Trigger deploy» su Netlify, poi il controllo online.
+- **Stato:** pubblicato, dopo che il docente ha ricaricato i crediti Netlify (il primo tentativo era stato saltato per crediti esauriti).
 - **Per risparmiare crediti:** ogni push su `main` è una pubblicazione. Unire più modifiche in un solo push; per i soli aggiornamenti del registro scrivere `[skip netlify]` nel messaggio del commit.
 
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Nilo, Tigri ed Eufrate dal satellite
