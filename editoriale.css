@@ -144,3 +144,68 @@ body .cl .go{color:white}
 }
 @media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.home .azioni{gap:0}}
 @media(max-height:480px) and (orientation:landscape){.home{--fascia:40px}}
+
+/* ---------- Pagine delle classi: fasce alte come nella home, una per lezione più i laboratori ---------- */
+.classe .nascosto{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.classe .logo{margin-right:auto}
+.classe .casa{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:var(--fascia);margin-left:calc(clamp(12px,1.1vw,22px)*-1);padding:0 clamp(12px,1.1vw,22px);color:var(--ink);font:500 clamp(18px,1.4vw,26px)/1 var(--serif);text-decoration:none;touch-action:manipulation}
+.classe .casa svg{width:clamp(22px,1.7vw,32px);height:clamp(22px,1.7vw,32px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.classe .casa:hover{color:var(--och)}.classe .casa:focus-visible{outline:2px solid var(--och);outline-offset:-2px}
+.classe .logo{padding-left:clamp(12px,1.1vw,22px);border-left:1px solid var(--line)}
+.classe .tabs{gap:2px;margin-inline:clamp(6px,1vw,20px)}
+.classe .tabs a{min-height:var(--fascia);padding:0 clamp(8px,.9vw,18px);border-radius:0;font:500 clamp(18px,1.4vw,26px)/1 var(--serif);color:var(--ink)}
+.classe .tabs a i{font-weight:500}
+.classe .tabs a:hover{background:none;color:var(--och)}
+.classe .tabs a[aria-current=page]{background:var(--c);color:#fff}
+.classe [data-classe=prima]{--c:#b0401d}.classe [data-classe=seconda]{--c:#2a5597}.classe [data-classe=terza]{--c:#1f7264}
+.classe .ripresa{margin:0;flex-wrap:nowrap;white-space:nowrap;font-size:clamp(15px,1.1vw,20px)}
+.classe .ripresa select{min-height:38px;padding:0 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg)}
+.classe .vg{flex:1;border-bottom:3px solid var(--c)}
+.classe .vs{padding:0}
+.classe .fascia.aperta{flex-grow:6}
+.classe .fascia.aperta .vf:after{height:78%}
+.classe .f-tasto{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:0;padding:0 0 clamp(10px,2vh,22px);border:0;background:none;color:#fff;cursor:pointer;touch-action:manipulation}
+.classe .f-tasto b{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;font:500 clamp(16px,min(2vw,3.7vh),40px)/1.08 var(--fut)}
+.classe .f-tasto b span{display:block}
+.classe .f-tasto:hover{color:#ffc3a3}
+.classe .f-tasto:focus-visible{outline:3px solid #ffc3a3;outline-offset:-3px}
+.classe .aperta .f-tasto,.classe .fascia:not(.aperta) .f-testo{display:none}
+.classe .f-testo{position:absolute;z-index:1;inset:auto 0 0;max-height:100%;overflow:auto;box-sizing:border-box;padding:clamp(10px,2vh,24px) clamp(14px,1.8vw,36px) clamp(8px,1.6vh,20px);animation:volto .4s .08s backwards}
+.classe .f-testo small{display:block;font:500 clamp(15px,2.1vh,22px)/1.2 var(--fut);color:#ffc3a3}
+.classe .f-testo h2{margin:0;font:500 clamp(26px,min(3.4vw,6.4vh),70px)/1.03 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.classe .f-dom{margin:.35em 0 0;font:400 clamp(18px,min(1.75vw,3.3vh),36px)/1.16 var(--serif);text-wrap:pretty}
+.classe .f-de{margin:.55em 0 0;max-width:68ch;font:400 clamp(15px,min(1.15vw,2.1vh),23px)/1.28 var(--fut);opacity:.92}
+.classe .f-az{display:flex;flex-wrap:wrap;align-items:center;gap:2px clamp(12px,1.3vw,26px);margin-top:clamp(6px,1.2vh,14px)}
+.classe .f-az>:is(a,button),.classe .f-att .condividi{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#fff;font:500 clamp(16px,min(1.25vw,2.4vh),26px)/1.15 var(--fut);text-decoration:none;cursor:pointer;touch-action:manipulation}
+.classe .f-az>:is(a,button):hover,.classe .f-att .condividi:hover{color:#ffc3a3}
+.classe .f-az>[hidden],.classe .f-att .condividi[hidden]{display:none}
+.classe .f-az>.f-go{padding:0 clamp(12px,1.1vw,22px);background:#ffc3a3;color:#221a14}
+.classe .f-az>.f-go:hover{background:#fff;color:#221a14}
+.classe .f-az>.f-riprendi:not([hidden])+.f-go{padding:0;background:none;color:#ffc3a3}
+.classe .fascia :is(a,button):focus-visible{outline:3px solid #ffc3a3;outline-offset:2px}
+.classe .f-lab{background:var(--c)}
+.classe .f-lab .f-testo{inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.classe .f-lab .f-testo>*{flex:none}
+.classe .f-att{order:-1;flex:0 1 auto!important;min-height:0;display:flex;gap:2px;margin:0 0 clamp(8px,2vh,24px)}
+.classe .f-att>div{flex:1 1 0;min-width:0;max-width:420px}
+.classe .labc{position:relative;display:block;width:100%;aspect-ratio:4/3;max-height:44vh;padding:0;border:0;border-radius:0;overflow:hidden;background:#0b0806;color:#fff;text-align:left;cursor:pointer}
+.classe .labc img{width:100%;height:100%;object-fit:cover}
+.classe .labc:after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(#0b080600,#0b0806cc 60%,#0b0806)}
+.classe .labc b{position:absolute;z-index:1;left:14px;right:10px;bottom:10px;font:500 clamp(18px,min(1.6vw,3.2vh),32px)/1.08 var(--serif);letter-spacing:-.02em}
+@media(min-width:741px) and (orientation:landscape){.classe footer{display:none}}
+@media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.classe .logo,.classe .tabs a span{display:none}.classe .casa{margin-right:auto}}
+@media(max-height:560px) and (orientation:landscape){.classe .f-de{display:none}.classe .labc{max-height:24vh}}
+@media(max-width:740px),(orientation:portrait){
+ .classe .top .wrap{flex-wrap:wrap;gap:0 6px}
+ .classe .wrap .tabs{order:5;margin:0;padding:0}
+ .classe .ripresa{order:6;margin-left:auto}
+ .classe .azioni{margin-left:auto}.classe .logo{display:none}
+ .classe .vg{display:block}
+ .classe .fascia .f-tasto{align-items:flex-end;justify-content:flex-start;padding:0 12px 8px}
+ .classe .fascia .f-tasto b{writing-mode:horizontal-tb;transform:none;font-size:clamp(19px,2.8vw,28px)}.classe .f-tasto b span{display:inline}
+ .classe .fascia.aperta{height:auto;min-height:clamp(430px,60vh,820px);display:flex;flex-direction:column;justify-content:flex-end}
+ .classe .fascia.aperta .f-testo{position:relative;inset:auto}
+ .classe .f-lab.aperta{min-height:0}
+ .classe .f-de{display:none}
+}
+@media(prefers-reduced-motion:reduce){.classe .f-testo{animation:none}}

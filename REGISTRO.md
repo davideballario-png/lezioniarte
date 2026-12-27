@@ -8,6 +8,14 @@ Pubblicato il nuovo indice a fasce orizzontali in tutte le presentazioni. Contro
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Pagine delle classi a fasce alte, come la home
+
+- **Obiettivo:** richieste del docente: tra le dieci prove, la numero 1 per Prima, Seconda e Terza; tasto Home in alto a sinistra.
+- **Risultato:** una fascia per lezione, con le stesse foto della home, più quella dei laboratori. La fascia aperta mostra domanda, testo, «Riprendi» (solo sull'ultima lezione usata dalla sezione), «Apri la lezione» o «Dall'inizio», Ripasso, Laboratorio, Prova tu, Confronta, Approfondimento e Condividi. In alto: Home, sezione, classi, Cerca, «Strumenti» e tema.
+- **Laboratori:** il sito dei laboratori non è più mostrato in una finestra dentro la pagina; si apre in una nuova scheda dalla fascia «Laboratori».
+- **File:** `sito.js` (`FASCE`, `creaPannello()` e `riprendi()` comuni), `editoriale.css`, le tre pagine; in `sito.css` la firma ha anche `-webkit-mask` (su Chrome 108 era un rettangolo grigio).
+- **Prove:** tutte le fasce delle tre classi a 1366 × 768 (Chromium 108), 1920 × 1080 scuro, 911 × 467 e telefono, senza testo tagliato; sezioni e segnalibri, Condividi, modalità Studente, tastiera, home; 13 verifiche `.mjs` e `lim.py`. Non provato il pannello vero.
+- **Stato:** modifiche pronte per la pubblicazione.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Indice delle lezioni a fasce orizzontali, come la home
 
 - **Obiettivo:** richiesta del docente: indice coerente con la home. Viste dieci prove (fuori dal repository), scelta la numero 3.

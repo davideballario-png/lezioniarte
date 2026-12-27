@@ -178,7 +178,7 @@ a.labc{text-decoration:none;cursor:pointer}
 [data-classe=seconda]{--pig:#315486;--chiaro:#accfff}
 [data-classe=terza]{--pig:#25675e;--chiaro:#93dfd0}
 [data-classe]{--och:light-dark(var(--pig),var(--chiaro))}
-.logo .firma{width:128px;height:53px;background:var(--ink);mask:url(/firma.png) center/contain no-repeat;opacity:.8}
+.logo .firma{width:128px;height:53px;background:var(--ink);-webkit-mask:url(/firma.png) center/contain no-repeat;mask:url(/firma.png) center/contain no-repeat;opacity:.8}
 .intro h1,.head h1,.cl h2{font-family:Georgia,serif;font-weight:400}
 .cl{min-height:clamp(390px,52vh,640px);border-radius:8px}
 .cl .num sup,.cl .per{color:var(--chiaro)}

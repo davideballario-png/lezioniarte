@@ -92,23 +92,25 @@ function aggiorna() {
     const da = CL.find(x => x.id === a.dataset.da), n = a.dataset.slide;   // fasce della home: classe e slide di partenza
     a.href = studente ? '/studio/#leggi/'+l.id+'/'+(n || 1) : indirizzo(l, classe ? g : gruppoDi(da || (inClass(l,base.id) ? base : CL.find(x=>x.id===l.classe)))) + (n ? '#slide-'+n : '');
   });
+  if (classe) document.querySelectorAll('.f-riprendi').forEach(a => { a.hidden = true; a.nextElementSibling.textContent = 'Apri la lezione'; });
   if(studente){
     // avanzamento dello studente, separato per sezione; mai i segnalibri del docente
     const k = x => A ? A.chiave(x) : x, vg = visitaG();
     const ult=leggi(k('studio-ultimo')), punto=LZ.some(x=>x.id===ult) ? window.PUNTO_STUDIO(ult, k) : null;
     const l=punto && LZ.find(x=>x.id===punto.id), n=punto && punto.n;
-    let pres = '';
+    let pres = null;
     if (vg) try {
       const p = JSON.parse(leggi('arte-studente-' + vg)), lp = LZ.find(x => x.id === p?.id);
       if (rinumera(p)) try { localStorage.setItem('arte-studente-' + vg, JSON.stringify(p)); } catch {}
-      if (lp && /^#(?:slide-)?\d+$/.test(p.hash) && (!classe || inClass(lp,classe.id))) pres = `<a href="${A.linkStudente('/'+lp.cartella, vg, p.hash)}">Riprendi la presentazione · ${esc(lp.titolo)} · slide ${numSlide(lp.id, p.hash.replace(/\D/g,''))}</a>`;
+      if (lp && /^#(?:slide-)?\d+$/.test(p.hash) && (!classe || inClass(lp,classe.id))) pres = [lp.id, A.linkStudente('/'+lp.cartella, vg, p.hash), 'Riprendi la presentazione · slide ' + numSlide(lp.id, p.hash.replace(/\D/g,''))];
     } catch {}
-    stato.innerHTML=(vg ? `<strong>${vg.length === 2 ? 'Sezione ' + esc(vg) : esc(A.etichetta(vg))}</strong>` : '') + pres + (l && n && (!classe || inClass(l,classe.id)) ?
-      `<a href="/studio/#leggi/${l.id}/${n}">Riprendi la lettura · ${esc(l.titolo)} · slide ${numSlide(l.id, n)}</a>` :
-      (pres ? '' : 'Apri una lettura con immagini, domande e glossario.'));
+    if (!classe) return;
+    stato.innerHTML = vg ? `<strong>${vg.length === 2 ? 'Sezione ' + esc(vg) : esc(A.etichetta(vg))}</strong>` : '';
+    if (l && n) riprendi(l.id, `/studio/#leggi/${l.id}/${n}`, 'Riprendi la lettura · slide ' + numSlide(l.id, n));
+    if (pres) riprendi(...pres);
     return;
   }
-  stato.textContent = classe ? 'Scegli la sezione prima di aprire la lezione. Il punto resta in questo browser.' : '';
+  stato.textContent = '';
   if (!c || !/^[123][A-Z]?$/.test(g)) return;
   let pos;
   try { pos = JSON.parse(leggi('arte-pos-' + g)); } catch { return; }
@@ -116,8 +118,12 @@ function aggiorna() {
   const l = lezOf(c.id).find(x => x.id === pos?.id);
   const m = /^#(?:slide-)?([1-9]\d*)$/.exec(pos?.hash);
   if (!l || !m) return;
-  const totale = parseInt(l.info[0],10);
-  stato.innerHTML = `<a href="${indirizzo(l,g)+pos.hash}"><strong>Riprendi${classe ? ' · ' + (g.length===1 ? c.nome : g) : g.length===2 ? ' · ' + g : ''}</strong> <b>${esc(l.titolo)}</b> <span>Slide ${numSlide(l.id, +m[1])} di ${numSlide(l.id, totale)}</span><progress aria-label="Punto raggiunto" max="${totale}" value="${m[1]}"></progress> →</a>`;
+  if (classe) riprendi(l.id, indirizzo(l,g) + pos.hash, `Riprendi · slide ${numSlide(l.id, +m[1])} di ${numSlide(l.id, parseInt(l.info[0],10))}`);
+}
+/* tasto «Riprendi» dentro la fascia della lezione */
+function riprendi(id, href, testo) {
+  const a = document.querySelector(`.f-riprendi[data-riprendi="${id}"]`);
+  if (a) { a.href = href; a.textContent = testo; a.hidden = false; a.nextElementSibling.textContent = 'Dall’inizio'; }
 }
 /* Slide rinumerate (dati/lezioni.js): applica a un segnalibro le tabelle che non ha ancora applicato. */
 function rinumera(pos) {
@@ -167,31 +173,63 @@ document.addEventListener('click', e => {
 });
 addEventListener('storage', aggiorna);
 
+/* Strumenti: il pannello entra da destra e le fasce si stringono (editoriale.css); sugli schermi stretti scorre sopra.
+   Comune alla home e alle pagine delle classi: apri(fascia o null) e corrente() dicono quale fascia è aperta. */
+function creaPannello(apri, corrente) {
+  const tasto = document.getElementById('strumentiTasto');
+  const pannello = document.createElement('aside');
+  pannello.id = 'strumenti'; pannello.className = 'pannello';
+  pannello.innerHTML = '<div class="pn"><div class="pt"><h2>Strumenti</h2><button type="button" aria-label="Chiudi gli strumenti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>';
+  pannello.firstChild.append(strumenti);
+  document.querySelector('main').append(pannello);
+  const aperto = () => document.documentElement.classList.contains('con-strumenti');
+  // con il pannello accanto nessuna fascia è aperta: si stringono tutte allo stesso modo; alla chiusura torna quella di prima
+  let sospesa = null;
+  const accanto = () => getComputedStyle(pannello).position !== 'fixed';
+  const stretto = () => aperto() && accanto();
+  const mostra = si => {
+    if (si === aperto()) return;
+    if (si && accanto()) { sospesa = corrente(); apri(null); }
+    document.documentElement.classList.toggle('con-strumenti', si); tasto.setAttribute('aria-expanded', String(si));
+    if (!si && sospesa) { apri(sospesa); sospesa = null; }
+  };
+  tasto.onclick = () => mostra(!aperto());
+  pannello.querySelector('button').onclick = () => { mostra(false); tasto.focus(); };
+  // dove il pannello copre le fasce, un tocco fuori lo chiude e basta
+  document.addEventListener('click', e => {
+    if (!aperto() || accanto() || e.target.closest('#strumenti,#strumentiTasto')) return;
+    e.preventDefault(); e.stopPropagation(); mostra(false);
+  }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && aperto()) { mostra(false); tasto.focus(); } });
+  return {stretto, mostra};
+}
+
+// Le sedici fasce della home; le pagine delle classi usano le stesse foto: [classe, foto, lezione, slide di partenza (0 = inizio), titolo, domanda ('' = quella della lezione),
+// punto della foto (% da sinistra, % dall'alto) dove cade l'occhio che resta visibile a fascia chiusa]
+const FASCE = [
+  [0,'preistoria','preistoria',0,'Preistoria','',34,28],
+  [0,'sumeri','sumeri',0,'Mesopotamia','',33,50],
+  [0,'egitto','egitto',0,'Egitto','',26,45],
+  [0,'arte-greca','arte-greca',0,'Greci','',39,28],
+  [0,'etruschi','etruschi',0,'Etruschi','',45,35],
+  [0,'etruschi-e-romani','etruschi-e-romani',0,'Romani','',48,30],
+  [0,'arte-paleocristiana','arte-paleocristiana',0,'Arte paleocristiana','',47,36],
+  [1,'gotico','gotico',0,'Romanico e Gotico','',31,35],
+  [1,'quattrocento','quattrocento',0,'Primo Rinascimento','',32,48],
+  [1,'cinquecento','cinquecento',0,'Tardo Rinascimento','',39,37],
+  [2,'barocco','barocco',0,'Barocco e Settecento','',41,45],
+  [2,'neoclassicismo','neoclassicismo',0,'Neoclassicismo e Romanticismo','',42,48],
+  [2,'realismo','ottocento',0,'Realismo e Impressionismo','',53,38],
+  [2,'ottocento','postimpressionismo',0,'Postimpressionismo e Decadentismo','',49,45],
+  [2,'novecento','novecento',0,'Avanguardie','',36,31],
+  [2,'dopoguerra','dopoguerra',0,'Dopoguerra e\u00a0oggi','',57,46]
+];
+
 /* ---------- HOME ----------
    «Volti nel tempo»: un volto per lezione (img/home/volti/). Il primo tocco apre la fascia e mostra la domanda,
    il secondo apre la lezione. Sul telefono le fasce sono riquadri e si aprono subito. */
 if (B.dataset.page === 'home') {
   const volti = document.getElementById('volti');
-  // Le sedici fasce: [classe, foto, lezione, slide di partenza (0 = inizio), titolo, domanda ('' = quella della lezione),
-  // punto della foto (% da sinistra, % dall'alto) dove cade l'occhio che resta visibile a fascia chiusa]
-  const FASCE = [
-    [0,'preistoria','preistoria',0,'Preistoria','',34,28],
-    [0,'sumeri','sumeri',0,'Mesopotamia','',33,50],
-    [0,'egitto','egitto',0,'Egitto','',26,45],
-    [0,'arte-greca','arte-greca',0,'Greci','',39,28],
-    [0,'etruschi','etruschi',0,'Etruschi','',45,35],
-    [0,'etruschi-e-romani','etruschi-e-romani',0,'Romani','',48,30],
-    [0,'arte-paleocristiana','arte-paleocristiana',0,'Arte paleocristiana','',47,36],
-    [1,'gotico','gotico',0,'Romanico e Gotico','',31,35],
-    [1,'quattrocento','quattrocento',0,'Primo Rinascimento','',32,48],
-    [1,'cinquecento','cinquecento',0,'Tardo Rinascimento','',39,37],
-    [2,'barocco','barocco',0,'Barocco e Settecento','',41,45],
-    [2,'neoclassicismo','neoclassicismo',0,'Neoclassicismo e Romanticismo','',42,48],
-    [2,'realismo','ottocento',0,'Realismo e Impressionismo','',53,38],
-    [2,'ottocento','postimpressionismo',0,'Postimpressionismo e Decadentismo','',49,45],
-    [2,'novecento','novecento',0,'Avanguardie','',36,31],
-    [2,'dopoguerra','dopoguerra',0,'Dopoguerra e\u00a0oggi','',57,46]
-  ];
   volti.innerHTML = CL.map((c, t) => {
     const fs = FASCE.filter(f => f[0] === t);
     return `<section class="vg" data-classe="${c.id}" style="--n:${fs.length}"><div class="vs">${fs.map(([, foto, id, slide, titolo, domanda, x, y]) => {
@@ -217,33 +255,8 @@ if (B.dataset.page === 'home') {
     if (!a || !e.detail || a === eraAperta || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); if (stretto()) mostra(false); apri(a);   // con gli Strumenti aperti: il pannello si chiude e si apre la fascia toccata
   });
-  // Strumenti: il pannello entra da destra e le fasce si stringono (editoriale.css); sugli schermi stretti scorre sopra
   barra.remove();   // nella home niente «Riprendi»: si apre già la fascia dell'ultima lezione usata
-  const tasto = document.getElementById('strumentiTasto');
-  const pannello = document.createElement('aside');
-  pannello.id = 'strumenti'; pannello.className = 'pannello';
-  pannello.innerHTML = '<div class="pn"><div class="pt"><h2>Strumenti</h2><button type="button" aria-label="Chiudi gli strumenti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>';
-  pannello.firstChild.append(strumenti);
-  document.querySelector('main').append(pannello);
-  const aperto = () => document.documentElement.classList.contains('con-strumenti');
-  // con il pannello accanto nessuna fascia è aperta: si stringono tutte allo stesso modo; alla chiusura torna quella di prima
-  let sospesa = null;
-  const accanto = () => getComputedStyle(pannello).position !== 'fixed';
-  const stretto = () => aperto() && accanto();
-  const mostra = si => {
-    if (si === aperto()) return;
-    if (si && accanto()) { sospesa = fasce.find(x => x.classList.contains('aperta')); apri(null); }
-    document.documentElement.classList.toggle('con-strumenti', si); tasto.setAttribute('aria-expanded', String(si));
-    if (!si && sospesa) { apri(sospesa); sospesa = null; }
-  };
-  tasto.onclick = () => mostra(!aperto());
-  pannello.querySelector('button').onclick = () => { mostra(false); tasto.focus(); };
-  // dove il pannello copre le fasce, un tocco fuori lo chiude e basta
-  document.addEventListener('click', e => {
-    if (!aperto() || accanto() || e.target.closest('#strumenti,#strumentiTasto')) return;
-    e.preventDefault(); e.stopPropagation(); mostra(false);
-  }, true);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && aperto()) { mostra(false); tasto.focus(); } });
+  const {stretto, mostra} = creaPannello(apri, () => fasce.find(x => x.classList.contains('aperta')));
 }
 
 /* tasto tema chiaro / scuro: /tema.js, comune a tutte le pagine con l'intestazione */
@@ -253,67 +266,50 @@ if (B.dataset.page === 'classe') {
   const c = CL.find(x => x.id === B.dataset.classe) || CL[0];
   document.title = `${c.nome} · Lezioni di arte`;
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.c === c.id) a.setAttribute('aria-current', 'page'); });
-  document.getElementById('head').innerHTML = `<div class="num" aria-hidden="true">${num(c)}</div><div><h1>Classe ${esc(c.nome.toLowerCase())}</h1><p>${esc(c.periodo)}</p></div>`;
-
+  /* una fascia per lezione, più quella dei laboratori: una sola aperta, con la domanda e i comandi */
+  document.querySelector('main').prepend(document.querySelector('.volti'));
+  document.querySelector('.tabs').before(barra);   // la sezione si sceglie nella barra in alto
+  barra.querySelector('label').title = 'Scegli la sezione prima di aprire la lezione. Il punto resta in questo browser.';
   const lz = lezOf(c.id), lb = labsOf(c.id);
-  document.getElementById('les').innerHTML = `<div class="ch">${ICON_LEZ}<h2>Lezioni</h2><small>${lz.length ? conta(lz, c.id) : ''}</small></div>
-    <div class="cards">${lz.map(l => `<article class="scheda"><a class="lez" data-lezione="${l.id}" href="${ROOT + esc(l.cartella)}index.html">
-      <div class="pic"><img decoding="async" src="${ROOT + esc(l.copertina)}" alt="" loading="lazy">${ruolo(l, c.id) ? `<span class="ruolo">${esc(ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento')} · dalla ${esc(nomeClasse(l.classe))}</span>` : ''}</div>
-      <div class="bd"><b>${esc(l.titolo)}${l.sottotitolo ? `<em>${esc(l.sottotitolo)}</em>` : ''}</b><strong>${esc(l.domanda)}</strong><p>${esc(l.testo)}</p>
-      <div class="facts">${[...l.info, "Domande in 7 lingue"].map(f => `<span>${esc(f)}</span>`).join('')}</div><span class="open">Apri dall’inizio →</span></div></a>
-      <div class="extra">${l.unita?`<a href="/approfondimenti/#${l.id}">Approfondimento</a>`:''}<a href="/studio/#ripasso/${l.id}">Ripasso</a><a href="/studio/#laboratorio/${l.id}">Laboratorio</a>${labLez(l.id) ? `<a href="/laboratori/?lezione=${l.id}">Prova tu · ${labLez(l.id)}</a>` : ''}<a href="/studio/#confronto/${l.id}">Confronta</a><button type="button" class="condividi" data-lezione="${l.id}">Condividi con la classe</button></div></article>`).join('')}
-      ${lz.length ? '' : `<div class="soon">${ICON_LEZ}<b>Lezioni in arrivo</b></div>`}</div>`;
-
   const tutti = (window.LABORATORI || []).filter(x => x && x.classe === c.id).length;
-  document.getElementById('lab').innerHTML = `<div class="ch">${ICON_LAB}<h2>Laboratori</h2><small>${lb.length ? N(lb.length, 'attività sul sito', 'attività sul sito') : ''}</small></div>
-    ${tutti ? `<p class="labtutti"><a href="/laboratori/?classe=${c.id}">Cerca tra i ${tutti} laboratori della ${esc(c.nome.toLowerCase())}: classe, durata, materiali, operazione artistica →</a></p>` : ''}
-    ${c.sitoLab ? `<div class="labsite"><a class="labsite-a" href="${esc(c.sitoLab)}" target="_blank" rel="noopener">${esc(c.sitoLabNome)} <span>Apri in una nuova scheda ↗</span></a><iframe src="${esc(c.sitoLabFinestra || c.sitoLab)}" class="${c.sitoLabAltezza === 'tutto' ? 'auto' : 'scr'}" title="${esc(c.sitoLabNome || 'Sito dei laboratori')}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe></div>` : ''}
-    <div class="cards">${lb.map(x => `${x.pagina ? '<article class="scheda">' : ''}<${x.pagina ? `a href="${ROOT + esc(x.pagina)}"` : 'button'} class="labc" data-i="${LB.indexOf(x)}">
-      <div class="pic"><img src="${ROOT}laboratori/img/${esc(x.foto[0])}" alt="" loading="lazy">${x.foto.length > 1 ? `<span>${x.foto.length} foto</span>` : ''}</div>
-      ${x.tecnica ? `<span class="tec">${esc(x.tecnica)}</span>` : ''}<b>${esc(x.titolo)}</b>${x.descrizione ? `<p>${esc(x.descrizione)}</p>` : ''}${x.pagina ? '<span class="open">Apri →</span>' : ''}</${x.pagina ? 'a' : 'button'}>${x.pagina ? `<div class="extra"><button type="button" class="condividi" data-lab="${LB.indexOf(x)}">Condividi con la classe</button></div></article>` : ''}`).join('')}
-      ${lb.length || c.sitoLab ? '' : '<p>Laboratori in preparazione</p>'}</div>`;
-
-  /* finestra del sito dei laboratori: si allunga fino a mostrare tutte le app;
-     quando dentro si apre un'app, torna alta come lo schermo */
-  const lf = document.querySelector('.labsite iframe.auto');
-  if (lf) {
-    let main = null;
-    const pick = d => {
-      let best = null, bh = 0;
-      d.querySelectorAll('body > *, body > * > *').forEach(e => {
-        const oy = getComputedStyle(e).overflowY;
-        if ((oy === 'auto' || oy === 'scroll') && e.clientHeight > bh && e.offsetParent !== null) { best = e; bh = e.clientHeight; }
-      });
-      return best;
-    };
-    const fit = () => {
-      let d; try { d = lf.contentDocument; } catch (e) { return; }
-      if (!d || !d.body) return;
-      if (!d.getElementById('nobar')) { const st = d.createElement('style'); st.id = 'nobar';
-        st.textContent = 'html,body,*{scrollbar-width:none}::-webkit-scrollbar{width:0!important;height:0!important;display:none}';
-        (d.head || d.documentElement).appendChild(st); }
-      const play = d.getElementById('play'), H = lf.clientHeight;
-      let want;
-      if (play && !play.classList.contains('hidden') && play.offsetHeight > 0) {
-        if (!lf.dataset.app) { lf.dataset.app = '1'; lf.parentNode.style.height = lf.offsetHeight + 'px'; lf.classList.add('big'); }
-        return;
-      } else {
-        if (lf.dataset.app) { delete lf.dataset.app; lf.classList.remove('big'); lf.parentNode.style.height = ''; }
-        if (!main || !main.isConnected || main.offsetParent === null) main = pick(d);
-        const el = main || d.body, r = el.getBoundingClientRect();
-        let bottom = 0;
-        [].forEach.call(el.children, ch => { const b = ch.getBoundingClientRect(); if (b.height) bottom = Math.max(bottom, b.bottom); });
-        const pad = parseFloat(getComputedStyle(el).paddingBottom) || 0;
-        const content = bottom - r.top + (el.scrollTop || 0) + pad;
-        want = Math.max(480, Math.ceil(H - el.clientHeight + content + 4));
-      }
-      if (Math.abs(want - H) > 2) lf.style.height = want + 'px';
-    };
-    lf.addEventListener('load', fit);
-    setInterval(() => {
-      if (!document.hidden && lf.getBoundingClientRect().top < innerHeight + 300) fit();
-    }, 900);
-  }
+  const chiusa = t => `<button type="button" class="f-tasto" aria-expanded="false"><b>${esc(t).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b></button>`;
+  const volti = document.getElementById('volti');
+  volti.innerHTML = `<div class="vg" data-classe="${c.id}"><div class="vs">${lz.map(l => {
+    const [, foto, , , , , x, y] = FASCE.find(f => f[2] === l.id) || [];
+    return `<section class="volto fascia" data-id="${l.id}" data-fascia="${foto || ''}" style="--x:${x || 50}%;--y:${y || 40}%" aria-label="${esc(l.titolo)}">
+      <span class="vf"><img src="${foto ? `/img/home/volti/${foto}.webp?v=13` : ROOT + esc(l.copertina)}" alt="" width="816" height="1200" decoding="async"></span>${chiusa(l.titolo)}
+      <div class="f-testo">${ruolo(l, c.id) ? `<small>${esc(ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento')} · dalla ${esc(nomeClasse(l.classe))}</small>` : ''}
+        <h2>${esc(l.titolo)}</h2><p class="f-dom">${esc(l.domanda)}</p><p class="f-de">${esc(l.testo)}</p>
+        <div class="f-az"><a class="f-go f-riprendi" data-riprendi="${l.id}" hidden></a><a class="f-go" data-lezione="${l.id}" href="${ROOT + esc(l.cartella)}index.html">Apri la lezione</a>
+        <a href="/studio/#ripasso/${l.id}">Ripasso</a><a href="/studio/#laboratorio/${l.id}">Laboratorio</a>${labLez(l.id) ? `<a href="/laboratori/?lezione=${l.id}">Prova tu · ${labLez(l.id)}</a>` : ''}<a href="/studio/#confronto/${l.id}">Confronta</a>${l.unita ? `<a href="/approfondimenti/#${l.id}">Approfondimento</a>` : ''}<button type="button" class="condividi" data-lezione="${l.id}">Condividi con la classe</button></div></div></section>`; }).join('')}
+    <section class="volto fascia f-lab" data-id="laboratori" aria-label="Laboratori">${chiusa('Laboratori')}
+      <div class="f-testo"><h2>Laboratori</h2>
+        ${lb.length ? `<div class="f-att">${lb.map(x => { const i = LB.indexOf(x), dentro = `<img src="${ROOT}laboratori/img/${esc(x.foto[0])}" alt="" loading="lazy"><b>${esc(x.titolo)}</b>`;
+          return `<div>${x.pagina ? `<a class="labc" href="${ROOT + esc(x.pagina)}">${dentro}</a><button type="button" class="condividi" data-lab="${i}">Condividi con la classe</button>` : `<button type="button" class="labc" data-i="${i}">${dentro}</button>`}</div>`; }).join('')}</div>` : ''}
+        ${tutti ? `<p class="f-dom">${N(tutti, 'laboratorio', 'laboratori')} da scegliere per durata, materiali e operazione artistica</p>` : ''}
+        <div class="f-az">${tutti ? `<a class="f-go" href="/laboratori/?classe=${c.id}">Cerca un laboratorio</a>` : ''}${c.sitoLab ? `<a class="f-go" href="${esc(c.sitoLab)}" target="_blank" rel="noopener">${esc(c.sitoLabNome)} ↗</a>` : ''}</div></div></section>
+  </div></div>`;
+  const fasce = [...volti.querySelectorAll('.volto')], gruppo = volti.querySelector('.vg');
+  gruppo.style.setProperty('--n', fasce.length);
+  const apri = f => fasce.forEach(x => { x.classList.toggle('aperta', x === f); x.querySelector('.f-tasto').setAttribute('aria-expanded', String(x === f)); });
+  const {stretto, mostra} = creaPannello(apri, () => fasce.find(x => x.classList.contains('aperta')));
+  /* all'inizio è aperta l'ultima lezione usata dalla sezione, altrimenti la prima della classe */
+  const iniziale = () => {
+    let id = '';
+    try { const g = isStudente() ? visitaG() : gruppoDi(c); id = JSON.parse(leggi((isStudente() ? 'arte-studente-' : 'arte-pos-') + g))?.id; } catch {}
+    return fasce.find(f => f.dataset.id === id) || fasce.find(f => lz.some(l => l.id === f.dataset.id && l.classe === c.id)) || fasce[0];
+  };
+  apri(iniziale());
+  barra.querySelector('select').addEventListener('change', () => { if (!stretto()) apri(iniziale()); });
+  volti.addEventListener('click', e => {
+    const t = e.target.closest('.f-tasto'); if (!t) return;
+    const f = t.parentNode;
+    if (stretto()) mostra(false);
+    apri(f);
+    // da tastiera il tasto della fascia aperta sparisce: si passa al primo comando
+    if (!e.detail) f.querySelector('.f-go:not([hidden])')?.focus();
+    if (matchMedia('(max-width:740px),(orientation:portrait)').matches) f.scrollIntoView({block: 'nearest'});
+  });
 
   /* galleria */
   const box = document.getElementById('lb'), im = box.querySelector('img'), cap = box.querySelector('.cap'),
@@ -329,7 +325,7 @@ if (B.dataset.page === 'classe') {
   const open = (x, btn) => { cur = x; k = 0; last = btn; show(); box.hidden = false; box.querySelector('.x').focus(); };
   const close = () => { box.hidden = true; im.removeAttribute('src'); if (last) last.focus(); };
   const step = d => { if (!cur) return; k = (k + d + cur.foto.length) % cur.foto.length; show(); };
-  document.getElementById('lab').addEventListener('click', e => { const b = e.target.closest('button.labc'); if (b) open(LB[+b.dataset.i], b); });
+  volti.addEventListener('click', e => { const b = e.target.closest('button.labc'); if (b) open(LB[+b.dataset.i], b); });
   box.querySelector('.x').onclick = close; pv.onclick = () => step(-1); nx.onclick = () => step(1);
   box.addEventListener('click', e => { if (e.target === box || e.target.classList.contains('st')) close(); });
   addEventListener('keydown', e => { if (box.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
