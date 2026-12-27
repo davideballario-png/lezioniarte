@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-26 dicembre 2026 · Netlify (push su GitHub, commit `0646433`) · deploy `6b2fd751578f4a5ab624bee7` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (push su GitHub, commit `a3344ba`) · deploy `6b31017e2bf414e16112de35` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati: Lamassu riuniti in una slide con due modelli 3D, tolta la foto doppia, cartello dalla 5 alla nuova 5.1 vuota (72 slide, 43 mostrate). Controllato online: 44 file uguali al repository; 13 pagine differiscono, le stesse della pubblicazione precedente (collegamenti che Netlify riscrive senza «.html»); cambio dei modelli e numeri delle slide funzionanti.
+Pubblicata la correzione degli errori in tutto il sito. Controllato online: ritorno all'italiano in Mesopotamia, Etruschi e Cinquecento; scheda della linea del tempo del Barocco; Preistoria 87 e Dopoguerra 20 sul telefono; miniatura del Gotico. Il punto di lettura dello Studio è provato solo in locale.
 
 ## Cronologia
 
@@ -20,7 +20,7 @@ Pubblicati: Lamassu riuniti in una slide con due modelli 3D, tolta la foto doppi
 - **`lim.py`:** per la Mesopotamia contava le slide mostrate (43) e non tutte (72).
 - **Prove:** tutte le slide a 1366 × 768, su telefono, in arabo con tema scuro e con Chromium 108; tutti i comandi dei riquadri; comandi principali delle 16 lezioni; pagine del sito su PC e telefono; schede di Studio, Atlante e laboratori; miniature; San Pietro e Santa Sofia nel Chrome installato; `lim.py` (eseguito a parti); 13 verifiche `.mjs`. Non provati: pannello reale, Chrome 109, siti esterni dei laboratori, video YouTube e Sketchfab.
 - **Da decidere (docente):** alcuni laboratori si aprono da slide poco vicine al tema: «Lo sfumato» da «La volta» (Cinquecento 104), «Mosaico di carta» da «La cupola del Pantheon» (Romani 39), «Scrivere nell'argilla» da «La storia di Gilgamesh» (Mesopotamia 9).
-- **Stato:** in pubblicazione con questo commit.
+- **Stato:** pubblicato.
 
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Lamassu in una slide, tolta la 41, nuova 5.1
 
