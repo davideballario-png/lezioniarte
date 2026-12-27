@@ -57,7 +57,7 @@ with sync_playwright() as pw:
    go(key,1)
    assert t.locator('#limHome').get_attribute('href')=='/'
    # totale delle slide: lezione = indice di ricerca = scheda in dati/lezioni.js (node verifiche/lezioni.mjs --aggiorna)
-   tot=t.evaluate(r'''()=>{const m=document.body.innerText.match(/\b\d+\s*\/\s*(\d+)\b/);return m?+m[1]:(window.LESSON?LESSON.slides.length:S.length)}''')
+   tot=t.evaluate(r'''()=>{if(window.LESSON)return LESSON.slides.length;const m=document.body.innerText.match(/\b\d+\s*\/\s*(\d+)\b/);return m?+m[1]:S.length}''')
    assert tot==len(INDICE[key]),(key,'slide',tot,len(INDICE[key]))
    assert t.locator('[data-command=theme]').count()==1
    assert not t.locator('[data-command=dark],[data-command=light]').count()

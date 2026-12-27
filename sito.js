@@ -95,8 +95,8 @@ function aggiorna() {
   if(studente){
     // avanzamento dello studente, separato per sezione; mai i segnalibri del docente
     const k = x => A ? A.chiave(x) : x, vg = visitaG();
-    const l=LZ.find(x=>x.id===leggi(k('studio-ultimo')));
-    const n=l && Number(leggi(k('studio-'+l.id)));
+    const ult=leggi(k('studio-ultimo')), punto=LZ.some(x=>x.id===ult) ? window.PUNTO_STUDIO(ult, k) : null;
+    const l=punto && LZ.find(x=>x.id===punto.id), n=punto && punto.n;
     let pres = '';
     if (vg) try {
       const p = JSON.parse(leggi('arte-studente-' + vg)), lp = LZ.find(x => x.id === p?.id);
@@ -104,7 +104,7 @@ function aggiorna() {
       if (lp && /^#(?:slide-)?\d+$/.test(p.hash) && (!classe || inClass(lp,classe.id))) pres = `<a href="${A.linkStudente('/'+lp.cartella, vg, p.hash)}">Riprendi la presentazione · ${esc(lp.titolo)} · slide ${numSlide(lp.id, p.hash.replace(/\D/g,''))}</a>`;
     } catch {}
     stato.innerHTML=(vg ? `<strong>${vg.length === 2 ? 'Sezione ' + esc(vg) : esc(A.etichetta(vg))}</strong>` : '') + pres + (l && n && (!classe || inClass(l,classe.id)) ?
-      `<a href="/studio/#leggi/${l.id}">Riprendi la lettura · ${esc(l.titolo)} · slide ${numSlide(l.id, n)}</a>` :
+      `<a href="/studio/#leggi/${l.id}/${n}">Riprendi la lettura · ${esc(l.titolo)} · slide ${numSlide(l.id, n)}</a>` :
       (pres ? '' : 'Apri una lettura con immagini, domande e glossario.'));
     return;
   }

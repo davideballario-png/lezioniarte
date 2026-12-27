@@ -156,6 +156,11 @@ function disponiMedia(i) {
       const im = rs.map((_, j) => j).filter(j => !wi.includes(j));
       const ih = im.length ? Math.min((Wd - g * (im.length - 1)) / im.reduce((t, j) => t + rs[j], 0), (Ht - g) * (s.col ? .2 : .32)) : 0;
       rows = im.length ? [im, wi] : [wi]; hs = im.length ? [ih, Ht - ih - g - 2 * ch] : [Ht - ch];
+      /* più riquadri sul telefono: uno sotto l'altro, perché ognuno occupa tutta la larghezza */
+      if (wi.length > 1) {
+        const tot = hs.pop() - g * (wi.length - 1), peso = wi.map(j => tot < 400 && s.m[idx[j]].w === 'worldmap' ? .45 : 1), somma = peso.reduce((t, x) => t + x, 0);
+        rows.pop(); wi.forEach((j, q) => { const h = tot * peso[q] / somma; rows.push([j]); hs.push(h); figs[j].classList.toggle('basso', h < 230); });
+      }
     }
     else { const b = fit(rs, Wd, Ht, g, idx.map(k => s.m[k].w ? 2.5 : 1), ch); rows = b.rows; hs = b.h; }
     caps(i, rows, bgk >= 0);
@@ -183,7 +188,7 @@ function disponiMedia(i) {
 function caps(i, rows, bg) {
   const s = S[i], sec = secs[i], ul = sec.querySelector('.caps');
   const k = s.m.findIndex(m => m.bg), others = s.m.filter(m => !m.bg);
-  const html = sec.classList.contains('listcaps') ? others.map((m, j) => `<li><i>${j + 1}</i><span>${capHTML(m.c)}</span></li>`).join('') + (bg && s.m[k].c ? `<li>${capHTML(s.m[k].c)}</li>` : '')
+  const html = sec.classList.contains('listcaps') ? others.map((m, j) => m.c ? `<li><i>${j + 1}</i><span>${capHTML(m.c)}</span></li>` : '').join('') + (bg && s.m[k].c ? `<li>${capHTML(s.m[k].c)}</li>` : '')
     : bg && s.m[k].c ? `<li>${capHTML(s.m[k].c)}</li>` : '';
   if (ul.innerHTML !== html) ul.innerHTML = html;
 }

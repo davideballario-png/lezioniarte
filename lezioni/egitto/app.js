@@ -144,7 +144,7 @@ function disponiMedia(i) {
 function caps(i, rows, bg) {
   const s = S[i], sec = secs[i], ul = sec.querySelector('.caps');
   const k = s.m.findIndex(m => m.bg), others = s.m.filter(m => !m.bg);
-  const html = sec.classList.contains('listcaps') ? others.map((m, j) => `<li><i>${j + 1}</i><span>${capHTML(m.c)}</span></li>`).join('') + (bg ? `<li>${capHTML(s.m[k].c)}</li>` : '')
+  const html = sec.classList.contains('listcaps') ? others.map((m, j) => m.c ? `<li><i>${j + 1}</i><span>${capHTML(m.c)}</span></li>` : '').join('') + (bg ? `<li>${capHTML(s.m[k].c)}</li>` : '')
     : bg ? `<li>${capHTML(s.m[k].c)}</li>` : '';
   if (ul.innerHTML !== html) ul.innerHTML = html;
 }

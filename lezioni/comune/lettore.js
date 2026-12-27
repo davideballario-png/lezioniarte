@@ -288,7 +288,7 @@ window.Lettore = (() => {
     button.className = 'lt-espandi';
     button.title = 'Ingrandisci la mappa';
     button.setAttribute('aria-label', button.title);
-    button.textContent = '?';
+    button.textContent = '⤢';
     button.onclick = event => {
       event.stopPropagation();
       window.apriMedia(box);

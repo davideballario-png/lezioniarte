@@ -144,7 +144,9 @@
   }
   function applica() {
     var l = lang; pagina();
-    carica(l).then(function () { if (l !== lang) return; pagina(); d.dispatchEvent(new CustomEvent('lingue', {detail: l})); });
+    /* setTimeout: se la lingua è già caricata, l'avviso arriverebbe a metà del tocco, prima che lezione e domande abbiano letto
+       la scelta; il pannello T si ridisegnava e tornava la lingua precedente (Sumeri, Etruschi, Cinquecento). */
+    carica(l).then(function () { setTimeout(function () { if (l !== lang) return; pagina(); d.dispatchEvent(new CustomEvent('lingue', {detail: l})); }, 0); });
   }
   function scegli(l) { if (!ok(l) || l === lang) return; lang = l; salva(); applica(); }
 

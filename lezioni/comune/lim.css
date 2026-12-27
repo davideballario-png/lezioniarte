@@ -167,6 +167,14 @@ html.lim{--bg:light-dark(#ebe3d5,#17120f);--paper:light-dark(#f8f3ea,#241d18);
  .lim body #tp :is(.langs,#tl){margin-bottom:6px;padding-bottom:5px}
  .lim body #tp h2{font-size:22px}
 }
+/* Telefono con il testo aperto e più riquadri: in quelli bassi restano figure e tasti, senza la nota che si accavallerebbe. */
+@media(max-width:599px){
+ .lim #deck .m.basso .wnote{display:none}
+ .lim #deck .m.basso .wb{padding:8px 8px 8px 34px;gap:6px}
+ .lim #deck .m.basso .wbtns{gap:4px}
+ .lim #deck .m.basso .wbtns .btn{min-height:34px;padding:4px 9px;font-size:12px}
+ .lim #deck .m.basso .rosa figcaption{font-size:11px;line-height:1.1}
+}
 @media(max-height:400px){
  .lim #limViews{top:56%;gap:0}
  .lim #limViews button{width:36px;height:clamp(26px,9vh,36px);height:clamp(26px,9dvh,36px)}

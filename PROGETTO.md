@@ -123,7 +123,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
    - `.claude/CLAUDE.md` dice di pubblicare solo con `git push`, mai con `netlify deploy --prod`.
    - `CLAUDE.md` e `REGISTRO.md` descrivono pubblicazioni Netlify dirette (l'ultima confermata è del 20/12 e ha un ID di deploy).
    - Ci sono molte modifiche locali non salvate in un commit, quindi il sito online può differire dal repository. Va chiarito con il docente prima di pubblicare.
-2. **Barocco:** la linea del tempo usa `byTitle`, che non è definito. Toccando un punto compare un errore e la scheda non si apre. Nel Gotico la funzione è già definita.
+2. **Barocco:** errore `byTitle` della linea del tempo risolto il 27/12/2026.
 3. **Due formati di indirizzo** (`#N` per la famiglia C, `#slide-N` per le altre). Dal 21/12/2026 la regola è solo in `dati/lezioni.js` (campo «indirizzo», funzione `INDIRIZZO_SLIDE`); `ripresa.js` e `verifiche/lim.py` accettano ancora i due formati.
 4. **Chiavi della lingua** (risolto il 23/12/2026: `lezioni/comune/lingue.js` le tiene uguali) tra le lezioni (§ 6) e due chiavi per il tema: la lingua scelta non sempre passa da una lezione all'altra.
 5. **Codice duplicato:**

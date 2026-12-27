@@ -59,7 +59,7 @@ function search(id){
 }
 function lesson(id,n){
  const a=db[id],x=a[n-1]||a[0]; n=x.n;
- save(K('studio-'+id),n);save(K('studio-ultimo'),id);
+ save(K('studio-'+id),n);save(K('studio-r-'+id),window.VERSIONE_STUDIO(id));save(K('studio-ultimo'),id);
  const note=notes[id]||{steps:[],terms:[]};   // lezioni senza tappe in percorsi.json (es. Gotico)
  const step=note.steps.indexOf(n);
  const guide=step<0?'':`<aside><b>Tappa ${step+1} di 5 · ${esc(note.terms[step][0])}</b>
@@ -125,14 +125,14 @@ function render(){
  if(!db||!notes){datiStudio();return}
  if(id&&!notes[id]&&page==='ripasso')main.innerHTML=`${picker(id,page)}<h1>${title(id)}</h1><p>Per questa lezione il ripasso non è ancora pronto.</p>${tabs(id)}`;
  else if(page==='confronto')compare(id||'arte-greca',id?+num:85,+idx);
- else if(id&&page==='leggi')lesson(id,+num||Number(read(K('studio-'+id)))||1);
+ else if(id&&page==='leggi'){const p=+num?{id,n:+num}:window.PUNTO_STUDIO(id,K);lesson(p.id,p.n||1)}
  else if(id&&page==='ripasso')review(id);
  else if(id&&page==='laboratorio')lab(id);
  else {
-  const last=read(K('studio-ultimo')), g=A?A.gruppoVisita():'';
+  const last=read(K('studio-ultimo')), punto=byId[last]?window.PUNTO_STUDIO(last,K):null, g=A?A.gruppoVisita():'';
   main.innerHTML=`<h1>${mode.value==='studente'?'Studia al tuo ritmo':'Prepara la lezione'}</h1>
    ${g?`<p><strong>${g.length===2?'Sezione '+esc(g):esc(A.etichetta(g))}</strong> · i tuoi progressi restano in questo browser, separati per sezione.</p>`:''}
-   ${byId[last]?link('#leggi/'+last,'Riprendi la lettura · '+title(last)+' · slide '+numSlide(last,read(K('studio-'+last)))):''}
+   ${punto?.n?link('#leggi/'+punto.id+'/'+punto.n,'Riprendi la lettura · '+title(punto.id)+' · slide '+numSlide(punto.id,punto.n)):''}
    <p>${mode.value==='studente'?'Scegli una lettura, rispondi alle domande e rivedi i concetti chiave.':'Cerca una slide da proiettare, confronta le opere o stampa le schede. Per registrare il punto della classe entra dalla sua pagina.'}</p>
    ${(window.CLASSI||[]).map(c=>`<h2 class="classe-studio" id="classe-${c.id}">${esc(c.nome)} · ${esc(c.periodo)}</h2>
    <div class="grid">${lessons.filter(l=>l.classe===c.id).map(l=>`<article>${image(l.id,[l.copertina.slice(l.cartella.length)],l.titolo)}<h2>${title(l.id)}</h2>${tabs(l.id)}</article>`).join('')}</div>`).join('')}`;

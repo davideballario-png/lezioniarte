@@ -240,3 +240,20 @@ window.RINUMERATE = {
   { 21: 22, 22: 23, 23: 24, 24: 25, 25: 26, 26: 27, 27: 28, 28: 29, 29: 30, 30: 31, 31: 32, 32: 33, 33: 34, 34: 35, 35: 36, 36: 37, 37: 38, 38: 39, 39: 40, 40: 41, 41: 42, 42: 43, 43: 44, 44: 45, 45: 46, 46: 47, 47: 21 },
   { 22: 24, 23: 25, 24: 26, 25: 27, 26: 28, 27: 29, 28: 30, 29: 31, 30: 32, 31: 33, 32: 34, 33: 35, 34: 36, 35: 37, 36: 38, 37: 39, 38: 40, 39: 41, 40: 42, 41: 43, 42: 44, 43: 45, 44: 46, 45: 47, 46: 48, 47: 49, 48: 83, 49: 84, 50: 85, 51: 86, 52: 87, 53: 88, 54: 89, 55: 90, 56: 91, 57: 92, 58: 93, 59: 94, 60: 95, 61: 50, 62: 51, 63: 52, 64: 53, 65: 54, 66: 55, 67: 56, 68: 57, 69: 58, 70: 59, 71: 61, 72: 62, 73: 63, 74: 64, 75: 65, 76: 66, 77: 67, 78: 68, 79: 69, 80: 70, 81: 71, 82: 72, 83: 73, 84: 74, 85: 75, 86: 76, 87: 77, 88: 78, 89: 79, 90: 80, 91: 81, 92: 82, 93: 96, 94: 97, 95: 98, 96: 99, 97: 100, 98: 101, 99: 102, 100: 103, 101: 104, 102: 105, 103: 106, 104: 107, 105: 108 }
 ] };
+
+/* Punto di lettura di Studio («studio-<lezione>» = numero di slide, «studio-r-<lezione>» = tabelle di RINUMERATE già applicate).
+   Se nel frattempo la lezione è stata rinumerata, il punto si aggiorna una volta sola. Senza «r» (salvataggi prima del 27/12/2026)
+   non si sa quale numerazione valesse: il numero resta com’è. K = chiave della sezione (ARTE.chiave). Restituisce {id, n}. */
+window.VERSIONE_STUDIO = id => { const t = window.RINUMERATE[id]; return !t ? 1 : Array.isArray(t) ? t.length : 1; };
+window.PUNTO_STUDIO = (id, K) => {
+  let n = 0, r = null;
+  try { n = Number(localStorage.getItem(K('studio-' + id))) || 0; r = localStorage.getItem(K('studio-r-' + id)); } catch {}
+  const t = window.RINUMERATE[id];
+  if (!n || r === null || !Array.isArray(t)) return {id, n};
+  for (const tab of t.slice(+r)) {
+    const v = tab[n];
+    if (typeof v === 'string') { const [altra, k] = v.split('/'); return {id: altra, n: +k}; }   // la slide è passata a un'altra lezione
+    if (v) n = v;
+  }
+  return {id, n};
+};

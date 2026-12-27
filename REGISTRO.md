@@ -8,6 +8,20 @@ Pubblicati: Lamassu riuniti in una slide con due modelli 3D, tolta la foto doppi
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Ricerca e correzione degli errori in tutto il sito
+
+- **Obiettivo:** richiesta del docente: risolvere ogni errore del sito.
+- **Lingue (Mesopotamia, Etruschi, Cinquecento):** dopo un'altra lingua, «Italiano» non riportava il testo in italiano. L'avviso di `lingue.js` arrivava a metà del tocco e il pannello delle domande rimetteva la lingua di prima.
+- **Barocco:** toccando un punto della linea del tempo non si apriva la scheda (`byTitle` mancante).
+- **Telefono:** nelle slide con due riquadri interattivi (Preistoria 87 e 89, Dopoguerra 20) riquadri e testo uscivano dallo schermo; ora stanno uno sotto l'altro. Tolti i numeri vuoti sotto i video di Arte greca 89.
+- **Mappe:** il tasto «Ingrandisci la mappa» mostrava «?»; ora ha la freccia doppia delle altre mappe.
+- **Studio:** il punto di lettura segue le rinumerazioni (`PUNTO_STUDIO` in `dati/lezioni.js`, chiave `studio-r-<lezione>`). I punti salvati prima di oggi restano com'erano: non si sa quale numerazione usassero.
+- **Gotico:** creata la miniatura mancante dell'indice (`g016`).
+- **`lim.py`:** per la Mesopotamia contava le slide mostrate (43) e non tutte (72).
+- **Prove:** tutte le slide a 1366 × 768, su telefono, in arabo con tema scuro e con Chromium 108; tutti i comandi dei riquadri; comandi principali delle 16 lezioni; pagine del sito su PC e telefono; schede di Studio, Atlante e laboratori; miniature; San Pietro e Santa Sofia nel Chrome installato; `lim.py` (eseguito a parti); 13 verifiche `.mjs`. Non provati: pannello reale, Chrome 109, siti esterni dei laboratori, video YouTube e Sketchfab.
+- **Da decidere (docente):** alcuni laboratori si aprono da slide poco vicine al tema: «Lo sfumato» da «La volta» (Cinquecento 104), «Mosaico di carta» da «La cupola del Pantheon» (Romani 39), «Scrivere nell'argilla» da «La storia di Gilgamesh» (Mesopotamia 9).
+- **Stato:** in pubblicazione con questo commit.
+
 ### 26 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Lamassu in una slide, tolta la 41, nuova 5.1
 
 - **Obiettivo:** richiesta del docente (numeri mostrati): unire le pagine 37 e 38, eliminare la 41, mettere alla 5 il cartello verso una 5.1 ancora vuota.
