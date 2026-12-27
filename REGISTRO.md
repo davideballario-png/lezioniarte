@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (da GitHub, commit `69f907f`) · deploy `6b318e4429f186eb8301cf73` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (da GitHub, commit `ff21b61`) · deploy `6b3190b820eb6bdbb961dfc6` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicate le pagine delle classi a fasce alte con il tasto Home. Controllate online a 1366 × 768: tre classi, home e apertura di una lezione, nessun errore.
+Pubblicati il menu delle classi con un solo tasto Home e il passaggio animato con la home. Controllati online a 1366 × 768 in tutte le direzioni, nessun errore.
 
 ## Cronologia
 
@@ -15,7 +15,7 @@ Pubblicate le pagine delle classi a fasce alte con il tasto Home. Controllate on
 - **Transizione:** passaggi tra pagine del browser (`@view-transition` nelle quattro pagine, regole in fondo a `editoriale.css`). Ogni foto si chiama `v-<lezione>` e il suo testo `t-<lezione>`: le foto in comune scorrono e si allargano, i testi sfumano. Vale anche tra una classe e l'altra. Serve Chrome 126 o successivo; sui browser più vecchi (pannello, LIM) c'è una breve dissolvenza. Con il movimento ridotto non c'è animazione.
 - **Caricamento:** `#pronto` fa attendere le fasce prima del primo disegno; in `_headers` i volti restano in memoria 30 giorni (se cambia una foto, aumentare `?v=` in `sito.js`).
 - **Prove:** fotogrammi del passaggio in tutte le direzioni a 1366 × 768; tre classi con Chromium 108, 911 × 467, 1920 × 1080 e telefono; sezioni, Condividi, Studente e tastiera; 13 verifiche `.mjs` e `lim.py`. Non provato il pannello vero.
-- **Stato:** modifiche pronte per la pubblicazione.
+- **Stato:** pubblicato.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Pagine delle classi a fasce alte, come la home
 
 - **Obiettivo:** richieste del docente: tra le dieci prove, la numero 1 per Prima, Seconda e Terza; tasto Home in alto a sinistra.
