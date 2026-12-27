@@ -8,6 +8,16 @@ Pubblicata la slide 6 della Mesopotamia con le tavolette senza sfondo. Controlla
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: scavi dopo la Porta di Ishtar, animazione in una slide sua, foto delle miniere
+
+- **Obiettivo:** richieste del docente: spostare la slide 8 («Gli scavi») dopo la 29; togliere l'animazione dalla 30 e metterla in una slide nuova dopo la 31; rimettere le immagini delle miniere di lapislazzuli.
+- **Risultato (numeri mostrati nuovi):** 28 Babilonia, 29 Gli scavi (ora nel capitolo della Porta di Ishtar), 30 la porta, 31 le due foto del museo, 32 l'animazione. La lezione ha 78 slide, 44 fuori dalle deviazioni. `RINUMERATE` converte i vecchi segnalibri; aggiornati domande, operazioni, percorsi, unità, catalogo, fonti e `dati/indice.json`.
+- **Lapislazzuli (23 e 24):** il collage `s6059`, tolto il 26 dicembre, è tornato diviso in cinque foto (`s6135`–`s6139`), con didascalie nuove in otto lingue. Le pietre lucidate sono nella 23, le altre quattro nella 24 con la miniera e l'ornamento.
+- **Foto della porta:** `s6140` sostituisce `s6065`, che era una schermata con pulsanti e un avviso visibili: ritagliata e ripulita, punti toccabili riposizionati.
+- **Prove:** slide cambiate a 1366 × 768 (Chromium 108), 1920 × 1080 con tema scuro e testo, telefono; tutte le 78 slide senza errori; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
+- **Da completare:** la foto del minatore porta la scritta «Copyright © Philip Poupin»: chiarire i diritti. La slide 32 non ha domande «?».
+- **Stato:** in pubblicazione.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: tavolette senza sfondo nella slide 6
 
 - **Obiettivo:** richiesta del docente: tavolette di Gilgamesh al centro della slide 6, senza sfondo e con un po' di margine intorno.
