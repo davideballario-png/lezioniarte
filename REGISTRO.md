@@ -8,6 +8,17 @@ Pubblicata la slide 2 della Mesopotamia con la linea del tempo sotto la mappa. C
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: quattro slide sulla scrittura (5.1–5.4)
+
+- **Obiettivo:** richiesta del docente: inserire le sue quattro pagine nella deviazione dalla slide 5: 5.1 planisfero, 5.2 alfabeto che cambia, 5.3 lettere in viaggio, 5.4 frase fatta di forme.
+- **Risultato:** al posto della slide vuota ci sono `app-planisfero.html`, `app-alfabeto.html`, `app-lettere.html` e `app-forme.html`, a tutta slide (`intera` nei dati). `riquadro-pagina.js` passa alle pagine il tema della lezione e restituisce alla lezione PagSu, PagGiù e T. Le frecce della tastiera cambiano slide solo nel planisfero: le altre pagine le usano per i propri passi.
+- **Numeri:** la lezione ha 75 slide. Le posizioni interne dalla 7 in poi salgono di 3 (`RINUMERATE` converte i vecchi segnalibri); i numeri mostrati non cambiano. Aggiornati anche domande, operazioni, percorsi, unità, catalogo, fonti, laboratori e `dati/indice.json`.
+- **Testi:** titoli e brevi testi del tasto T scritti da Claude e tradotti in otto lingue. Le scritte dentro le pagine restano in italiano.
+- **Chrome 108/109:** in `app-forme.html` il colore delle sillabe lette è calcolato senza `color-mix()`, che quei browser non conoscono.
+- **Prove:** tocchi, passi, palette, tema e passaggi 5 → 5.1 → 5.4 → 6 a 1366 × 768 anche con Chromium 108; telefono; 1920 × 1080 (5.1–5.3); tutte le 75 slide senza errori; `lim.py` su Mesopotamia e Arte greca; 13 verifiche `.mjs`. Non provati il pannello vero e Chrome 109.
+- **Da sapere:** il cambio di tema ricarica la pagina interna, che riparte dall'inizio. Le quattro slide non hanno domande «?».
+- **Stato:** in pubblicazione.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: linea del tempo sotto la mappa nella slide 2
 
 - **Obiettivo:** richiesta del docente: nella slide 2 togliere l'immagine del fiume e mettere la linea del tempo sotto la mappa della Mezzaluna fertile.
