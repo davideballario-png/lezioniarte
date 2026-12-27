@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (da GitHub, commit `bbc1479`) · deploy `6b31559a034b3a648249d9c8` · [Sito pubblico](https://lezioniarte.netlify.app)
+27 dicembre 2026 · Netlify (da GitHub, commit `853d2df`) · deploy `6b316071643d7a9a35b2debe` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicate la nuova copertina del Lamassu (pagina 37) e la pagina 38 con i due modelli 3D insieme. Controllate online a 1366 × 768: immagine e modelli si caricano, nessun errore.
+Pubblicato il nuovo indice a fasce orizzontali in tutte le presentazioni. Controllato online a 1366 × 768 in Mesopotamia, Gotico, Cinquecento e Avanguardie: righe, slide corrente e immagini corrette, nessun errore.
 
 ## Cronologia
 
@@ -16,7 +16,8 @@ Pubblicate la nuova copertina del Lamassu (pagina 37) e la pagina 38 con i due m
 - **File:** nuovo `lezioni/comune/indice.js`, stile in fondo a `lim.css`; ritocchi a `ripresa.js` e `comandi.js` (`th` = miniatura scelta a mano, usata per la mappa nella slide 2 di Mesopotamia).
 - **Prove:** tocchi, deviazioni, pannello, Esc e ritorno alla slide a 1366 × 768 (anche Chromium 108), 1920 × 1080 e telefono, nei due temi; `lim.py` su tutte le lezioni; 13 verifiche `.mjs`. Non provato il pannello vero.
 - **Da sapere:** nelle lezioni con molti capitoli (Gotico, Quattrocento) o con capitoli lunghi (Michelangelo, 97 slide) l'indice scorre. Le slide senza immagine sono riquadri blu.
-- **Stato:** modifiche pronte per la pubblicazione.
+- **Stato:** pubblicato.
+- **Prossimo passo:** il docente ha chiesto dieci prove anche per la pagina della classe. Sono pronte, fuori dal repository; si attende la scelta prima di modificare `prima/`, `seconda/` e `terza/`.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuova copertina del Lamassu e due modelli 3D insieme
 
 - **Obiettivo:** richiesta del docente: una delle sue due immagini come copertina a pagina 37; ripristinare il modello 3D del secondo Lamassu.
