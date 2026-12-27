@@ -8,6 +8,15 @@ Pubblicata la slide 3 della Mesopotamia con Nilo, Tigri ed Eufrate visti dal sat
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: linea del tempo sotto la mappa nella slide 2
+
+- **Obiettivo:** richiesta del docente: nella slide 2 togliere l'immagine del fiume e mettere la linea del tempo sotto la mappa della Mezzaluna fertile.
+- **Risultato:** mappa e linea del tempo una sopra l'altra, larghe uguali, con e senza testo. Tolta la foto dell'Eufrate (`s6111`) con miniatura e traduzioni. La mappa era quasi quadrata: ora continua a ovest e a est, con i confini di Natural Earth 1:50m (pubblico dominio) nella stessa proiezione; città, fiumi e mezzaluna sono invariati. `vista` nei dati della mappa sceglie l'inquadratura iniziale. I fatti della linea stanno in colonne e si leggono tutti anche nel periodo più affollato.
+- **Altri ritocchi:** «Mar Rosso» spostato lungo il mare per restare intero; sul telefono le date della linea non si accavallano più. La stessa mappa è usata nella slide 32 (Ziqqurat di Ur).
+- **Copia senza rete:** aggiunte le tre vedute dal satellite della slide 3, che mancavano dall'elenco: `offline.mjs --aggiorna` conta solo i file già aggiunti a Git, quindi va eseguito dopo `git add`.
+- **Prove:** 1366 × 768 con e senza testo, 1920 × 1080 in arabo con tema scuro, telefono; punti della linea, tocco su una città e «Tutta la mappa», anche con Chromium 108; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
+- **Stato:** pubblicato.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Nilo, Tigri ed Eufrate dal satellite
 
 - **Obiettivo:** richiesta del docente: nella slide 3 tre grandi rettangoli con i fiumi visti dal satellite, per mostrare il verde lungo l'acqua; le due foto di oggi più piccole, vicino al Nilo.
