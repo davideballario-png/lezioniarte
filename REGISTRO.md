@@ -8,6 +8,17 @@ Pubblicate le slide 5.1–5.4 della Mesopotamia. Controllate online a 1366 × 76
 
 ## Cronologia
 
+### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuove immagini nelle slide 4 e 5
+
+- **Obiettivo:** richiesta del docente: nella slide 5 le immagini di due pagine web (Università di Magonza e di Amburgo), soprattutto le tavolette; nella slide 4 sei immagini fornite da lui.
+- **Slide 5:** aggiunte due foto di tavolette nello scavo di Haft Tappeh, la biblioteca a nicchie di Dur-Sharrukin e l'archivio di Ebla (`s6123`–`s6126`). Non inserite le altre foto dello scavo (tombe, spada, vasi, paesaggi) e la striscia in testa alla pagina di Amburgo, senza didascalia.
+- **Slide 4:** aggiunte cinque ricostruzioni moderne e una foto aerea di scavo (`s6127`–`s6132`), con la mappa e l'incisione che c'erano già. Le didascalie dicono che le ricostruzioni hanno particolari di fantasia.
+- **Impaginazione:** `dentro` nei dati della slide mette il video o la mappa nella griglia, come un riquadro tra le immagini.
+- **Chrome 108:** ogni tanto una foto già caricata non veniva disegnata. In tutta la lezione le immagini delle slide ora usano `decoding="sync"`.
+- **Prove:** 1366 × 768, 1920 × 1080 in arabo, telefono, due temi, anche con Chromium 108; tocco sulla mappa e ingrandimenti; tutte le 75 slide; `lim.py` sulla Mesopotamia; 13 verifiche `.mjs`. Non provato il pannello vero.
+- **Diritti da chiarire:** le immagini della slide 5 non hanno una licenza aperta (autori e pagine sono in «Fonti»). Di quelle della slide 4 non si conosce la provenienza, né la città della foto aerea.
+- **Stato:** in pubblicazione.
+
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: quattro slide sulla scrittura (5.1–5.4)
 
 - **Obiettivo:** richiesta del docente: inserire le sue quattro pagine nella deviazione dalla slide 5: 5.1 planisfero, 5.2 alfabeto che cambia, 5.3 lettere in viaggio, 5.4 frase fatta di forme.
