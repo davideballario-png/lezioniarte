@@ -251,7 +251,7 @@ if (B.dataset.page === 'home') {
         ${lb.length ? `<div class="f-att">${lb.map(x => { const i = LB.indexOf(x), dentro = `<img src="${ROOT}laboratori/img/${esc(x.foto[0])}" alt="" loading="lazy"><b>${esc(x.titolo)}</b>`;
           return `<div>${x.pagina ? `<a class="labc" href="${ROOT + esc(x.pagina)}">${dentro}</a><button type="button" class="condividi" data-lab="${i}">Condividi con la classe</button>` : `<button type="button" class="labc" data-i="${i}">${dentro}</button>`}</div>`; }).join('')}</div>` : ''}
         ${tutti ? `<p class="f-dom">${N(tutti, 'laboratorio', 'laboratori')} da scegliere per durata, materiali e operazione artistica</p>` : ''}
-        <div class="f-az">${tutti ? `<a class="f-go" href="/laboratori/?classe=${c.id}">Cerca un laboratorio</a>` : ''}${c.sitoLab ? `<a class="f-go" href="${esc(c.sitoLab)}" target="_blank" rel="noopener">${esc(c.sitoLabNome)} ↗</a>` : ''}</div></div></section>`;
+        <div class="f-az">${tutti ? `<a class="f-go" href="/laboratori/?classe=${c.id}">Cerca un laboratorio</a>` : ''}<a class="f-go" href="/laboratori/fasce/?classe=${c.id}">Laboratori interattivi</a></div></div></section>`;
   };
   volti.innerHTML = `<div class="vs">${CL.map((c, t) => FASCE.filter(f => f[0] === t).map(lezione).join('') + laboratori(c)).join('')}</div>
     <div class="sotto"><nav class="cls" aria-label="Classi">${CL.map(c => `<a class="cl" data-classe="${c.id}" href="/${c.id}/"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p><svg viewBox="0 0 20 20" aria-hidden="true"><path class="va" d="M4 10h11M11 5l5 5-5 5"/><path class="vx" d="M5 5l10 10M15 5L5 15"/></svg></a>`).join('')}</nav></div>`;
@@ -367,6 +367,96 @@ if (B.dataset.page === 'home') {
   let sx = null;
   box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+}
+
+/* ---------- LABORATORI A FASCE (/laboratori/fasce/?classe=seconda) ----------
+   Ogni laboratorio è una fascia (dati/fasce-laboratori.js): il primo tocco la apre, il secondo avvia il laboratorio qui dentro (#app/<id>).
+   La barra in basso cambia classe facendo scorrere le fasce di lato. */
+if (B.dataset.page === 'laboratori-fasce') {
+  const volti = document.getElementById('volti'), tutti = window.LABORATORI || [];
+  const elenco = id => (window.FASCE_LAB[id] || '').split(',').map(r => { const [k, x] = r.trim().split(/\s+/); return {l: tutti.find(t => t.id === k), x}; }).filter(o => o.l);
+  const daUrl = () => { const c = new URLSearchParams(location.search).get('classe'); return Math.max(0, CL.findIndex(x => x.id === c)); };
+  let qui = daUrl();
+  volti.innerHTML = `<div class="vs">${CL.map(c => `<div class="lp" data-classe="${c.id}"></div>`).join('')}</div><div class="sotto"><nav class="cls" aria-label="Classi">${CL.map((c, i) =>
+    `<a class="cl" data-classe="${c.id}" href="/laboratori/fasce/?classe=${c.id}" style="--w:${[7, 3, 6][i] / .16}"><h2>${esc(c.nome)}</h2><svg viewBox="0 0 20 20" aria-hidden="true"><path class="va" d="M4 10h11M11 5l5 5-5 5"/></svg></a>`).join('')}</nav></div>`;
+  const pagine = [...volti.querySelectorAll('.lp')], schede = [...volti.querySelectorAll('.cl')];
+  const fascia = ({l, x}) => `<section class="volto" data-id="${l.id}" style="--x:${x}%;--o:${Math.min(100, 30 + l.titolo.length * 3)}%" aria-label="${esc(l.titolo)}"><span class="vf"><img src="/${esc(l.anteprima)}" alt="" width="160" height="100"></span>
+    <button type="button" class="f-tasto" aria-expanded="false"><b>${esc(l.titolo)}</b></button>
+    <div class="f-testo"><h2>${esc(l.titolo)}</h2>${l.consegna || l.operazione ? `<p class="f-dom">${esc(l.consegna || l.operazione)}</p>` : ''}<div class="f-az"><a class="f-go" href="#app/${l.id}">Apri il laboratorio</a></div></div></section>`;
+  /* le fasce stanno su una riga, o su due quando sono tante; in ogni riga una è aperta */
+  const riempi = i => {
+    if (pagine[i].firstChild) return;
+    const e = elenco(CL[i].id), m = e.length > 16 ? Math.ceil(e.length / 2) : e.length;
+    pagine[i].innerHTML = [e.slice(0, m), e.slice(m)].filter(r => r.length).map(r => `<div class="lr">${r.map(fascia).join('')}</div>`).join('');
+    pagine[i].querySelectorAll('.lr').forEach((r, k) => apri(r.children[Math.min(k ? r.children.length - 4 : 3, r.children.length - 1)]));
+  };
+  const apri = (f, riga = f.parentNode) => [...riga.children].forEach(x => { x.classList.toggle('aperta', x === f); x.querySelector('.f-tasto').setAttribute('aria-expanded', String(x === f)); });
+  const mettiti = () => {
+    riempi(qui); volti.offsetWidth;
+    pagine.forEach((p, i) => { p.style.setProperty('--p', i - qui); p.classList.toggle('fuori', i !== qui); });
+    schede.forEach((k, i) => { if (i === qui) k.setAttribute('aria-current', 'page'); else k.removeAttribute('aria-current'); });
+    document.title = 'Laboratori di ' + CL[qui].nome.toLowerCase() + ' · Lezioni di arte';
+    document.querySelector('.intro h1').textContent = 'Laboratori di ' + CL[qui].nome.toLowerCase();
+  };
+  const {stretto, mostra} = creaPannello(() => {}, () => null);
+  mettiti(); volti.offsetWidth; document.documentElement.classList.add('pronte');
+  schede.forEach((k, i) => k.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); if (i === qui) return;
+    if (stretto()) mostra(false);
+    qui = i; history.pushState(null, '', k.href); mettiti(); scrollTo(0, 0);
+  }));
+  volti.addEventListener('click', e => {
+    const f = e.target.closest('.volto'); if (!f) return;
+    if (e.target.closest('.f-tasto')) { apri(f); if (!e.detail) f.querySelector('.f-go').focus(); }
+    else if (!e.target.closest('a')) f.querySelector('.f-go').click();
+  });
+
+  /* Il laboratorio si apre qui sopra. Per i due siti si passa da /lab/… (_redirects), che è sul nostro indirizzo: così si preme da soli
+     il suo riquadro e restano «Invia», la guida e i laboratori senza una pagina propria. Se non riesce, si apre la pagina del laboratorio. */
+  const box = document.getElementById('appLab'), posto = box.querySelector('.al-app'), nuova = box.querySelector('a');
+  const SITI = {prime: ['/lab/prime/', 'https://prime111.netlify.app/'], seconde: ['/lab/seconde/', 'https://seconde2.netlify.app/']};
+  const pulito = t => t.replace(/[’']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  let dentro = false, chiamante = null;
+  function avvia(l) {
+    const sito = SITI[l.id.split('-')[0]], f = document.createElement('iframe');
+    box.querySelector('b').textContent = l.titolo; nuova.href = l.app || sito[1];
+    f.title = l.titolo; f.allow = 'fullscreen; clipboard-write; autoplay; camera; microphone';
+    const pronta = () => f.classList.add('pronta');
+    if (!sito) { f.onload = pronta; f.src = l.app; }
+    else {
+      let volte = 0;
+      const premi = () => {
+        if (!f.isConnected) return;
+        try {
+          const d = f.contentDocument, r = [...d.querySelectorAll('#home .card[data-i]')].find(x => pulito((x.querySelector('b') || x).textContent.replace(/^\s*\d+\.\s*/, '')) === pulito(l.titolo));
+          if (r) {
+            const s = d.createElement('style'); s.textContent = '#back{display:none!important}#tt{visibility:hidden}'; d.head.append(s);
+            r.click();
+            if (d.querySelector('#stage iframe')) return pronta();
+          }
+        } catch {}
+        if (++volte < 25) return setTimeout(premi, 200);
+        f.onload = pronta; f.src = l.app || sito[1];
+      };
+      f.onload = premi; f.onerror = premi; f.src = sito[0];
+    }
+    posto.replaceChildren(f); box.hidden = false; document.documentElement.classList.add('app-aperta');
+  }
+  function segui() {
+    const l = tutti.find(x => '#app/' + x.id === location.hash && x.sito);
+    if (l) { avvia(l); box.querySelector('.al-esci').focus({preventScroll: true}); return; }
+    if (box.hidden) return;
+    box.hidden = true; posto.replaceChildren(); document.documentElement.classList.remove('app-aperta');
+    if (chiamante) chiamante.focus({preventScroll: true});
+  }
+  volti.addEventListener('click', e => { const a = e.target.closest('.f-go'); if (a) { dentro = true; chiamante = a; } });
+  const esci = () => { if (dentro) { dentro = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search); segui(); } };
+  box.querySelector('.al-esci').onclick = esci;
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) esci(); });
+  addEventListener('hashchange', segui);
+  addEventListener('popstate', () => { if (daUrl() !== qui) { qui = daUrl(); mettiti(); } });
+  segui();
 }
 aggiorna();
 }

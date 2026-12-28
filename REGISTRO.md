@@ -16,6 +16,15 @@ Pubblicate home e classi in una sola striscia di fasce. Controllati online a 136
 - **Cambiato:** i nomi delle fasce sono quelli della home anche nelle classi («Romanico e Gotico» invece di «Il Gotico»). Tolti i passaggi tra pagine del browser del 27 dicembre: lo scorrimento ora vale anche sui browser vecchi.
 - **Prove:** Chromium 108 a 1366 × 768 e 911 × 467, Chromium recente a 1920 × 1080 scuro e 390 × 780; fotogrammi dello scorrimento; sezioni, segnalibro, Condividi, Studente, Strumenti, tastiera, Indietro, tocchi rapidi e movimento ridotto; 13 verifiche `.mjs` e `lim.py`. Non provato il pannello vero.
 - **Stato:** pubblicato.
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Laboratori interattivi a fasce
+
+- **Obiettivo:** il docente ha scelto la prova 5 per i laboratori: ogni laboratorio è una fascia, nello stile della home.
+- **Pagina nuova:** `/laboratori/fasce/?classe=prima|seconda|terza`, dal tasto «Laboratori interattivi» nella fascia Laboratori di ogni classe (prima portava ai siti esterni). Prima 28, seconda 28 (tutto il sito delle seconde), terza 8 (Humument di Pinocchio e i sette che il catalogo assegna alla terza). Primo tocco: si apre la fascia; secondo: parte il laboratorio, con «← Laboratori» per tornare.
+- **Apertura:** i due siti d'origine non sono cambiati. Si passa da `/lab/…` e il riquadro giusto si preme da solo; se non riesce entro 5 secondi si apre la pagina propria del laboratorio, o il sito.
+- **Catalogo:** aggiunta la scheda «Sondaggio» (prima) e un'anteprima disegnata per l'Humument di Pinocchio.
+- **Prove:** Chromium 108 a 1366 × 768 e 911 × 467, recente a 1920 × 1080 e 390 × 780, due temi; apertura e chiusura di quattro laboratori; titoli di tutti confrontati con i siti; 13 verifiche `.mjs` e `lim.py`. «Invia» non provato, per non spedire lavori finti. Non provato il pannello vero.
+- **Da sapere:** il nome inserito in «Chi sei?» va scritto di nuovo la prima volta, perché qui l'indirizzo è diverso.
+- **Stato:** modifiche pronte per la pubblicazione.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Menu delle classi corretto e passaggio animato con la home
 
 - **Obiettivo:** richieste del docente: un solo tasto Home nel menu delle classi; una transizione tra la home e le classi; pubblicare.

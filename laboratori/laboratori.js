@@ -110,6 +110,18 @@ window.LABORATORI = [
     anteprima: "laboratori/anteprime/prime-pareti.svg",
   },
   {
+    id: "prime-sondaggio",
+    titolo: "Sondaggio",
+    classe: "prima",
+    consegna: "Tocca la faccina che ti rappresenta.",
+    modalita: "digitale",
+    lavoro: "individuale",
+    app: "https://prime111.netlify.app/sondaggio.html",
+    sito: "Laboratori delle prime",
+    sezioneSito: "Per finire",
+    anteprima: "laboratori/anteprime/prime-sondaggio.svg",
+  },
+  {
     id: "prime-raup",
     titolo: "Conchiglie e copricapo",
     classe: "prima",
@@ -900,6 +912,7 @@ window.LABORATORI = [
     lavoro: "individuale",
     app: "https://pinocchiohm.netlify.app/",
     sito: "Humument di Pinocchio",
+    anteprima: "laboratori/anteprime/pinocchio-humument.svg",
   },
   {
     id: "seconde-cancellature",
