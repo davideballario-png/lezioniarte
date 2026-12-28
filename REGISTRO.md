@@ -8,6 +8,18 @@ Pubblicato il nuovo Barocco. Controllati online copertina, deviazione su Torino,
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Barocco: commedia dell'arte, parrucche, mappe delle chiese, animazioni; mano Home ferma
+
+- **Obiettivo:** richieste del docente: copertine a tutto schermo; mappe quando si parla di una chiesa; due deviazioni (commedia dell'arte, parrucche del Settecento); più immagini e animazioni, sostituendo quella della camera oscura; tasto Home sempre fermo in alto a sinistra con la manina.
+- **Deviazioni:** dopo Canaletto (46) tasto giallo per «La commedia dell'arte», 13 slide (46.1-46.13); dopo Bellotto (48) «Parrucche del Settecento», 7 slide (48.1-48.7). In tutto 109 slide, 55 sul percorso. Gli otto personaggi sono disegni forniti dal docente, solo scontornati.
+- **Mappe:** dieci slide di chiese hanno la mappa apribile, fino alle strade di Torino e Roma (`piante.js`, dati OpenStreetMap). `worldmap.js` accetta `citta`; corretta anche la mappa fuori centro sul telefono alla prima apertura.
+- **Animazioni** (`widgets-scena.js`): compagnia in scena, stella di San Lorenzo, colonnato di San Pietro, camera ottica (nuova), acconciatura che cresce.
+- **Home:** la stessa mano nello stesso punto in tutte le pagine; resta visibile anche quando i comandi si ritirano.
+- **Fonti:** 39 immagini nuove con autore e licenza in `dati/immagini/barocco.json` (Commons, Met).
+- **Rimandi:** terza tabella in RINUMERATE, operazioni, indice, ricerca e offline. `verifiche/traduzioni.mjs` legge anche `widgets-scena.js`.
+- **Prove:** 13 verifiche `.mjs`; controlli LIM su barocco, preistoria, sumeri, neoclassicismo, ottocento, gotico; Chromium 108 a 1366 × 768, recente, telefono, due temi, inglese, arabo e wolof. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
+- **Da confermare dal docente:** il personaggio con fascia rossa e fiasco è stato chiamato Rugantino (potrebbe essere Meo Patacca).
+- **Stato:** pubblicato.
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Barocco: Torino come deviazione, nuovo ordine, mappa animata, testi sul libro
 
 - **Obiettivo:** richiesta del docente, con l'unità 10 del libro: slide 1 a tutta pagina; 2-38 come deviazione al modo di Gilgamesh; 39-44 in fondo; soffitti subito dopo il primo capitolo; San Pietro più avanti; mappe di Torino in un'unica animazione.

@@ -81,8 +81,11 @@ ol li::before{content:counter(n);color:var(--red);min-width:40px}
 .bar.top{top:0}.bar.bot{bottom:0}
 .bar:hover{color:var(--red)}.bar svg{width:16px;height:16px}.bar small{opacity:.7}
 .bar:disabled{opacity:.3;cursor:default}
-.homel{position:fixed;top:12px;left:max(4vw,16px);z-index:30;font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;line-height:30px;padding:0 12px;margin-left:-12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.homel{position:fixed;top:12px;left:calc(clamp(6px,1vw,18px) + 54px);z-index:30;font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;line-height:30px;padding:0 12px;margin-left:-12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
 .homel:hover{color:var(--red)}
+/* la mano del sito, nello stesso punto di tutte le pagine */
+.mano{position:fixed;top:7px;left:clamp(6px,1vw,18px);z-index:42;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;touch-action:manipulation}
+.mano svg{width:26px;height:26px;fill:#d9582b}.mano:hover,.mano:focus-visible{background:var(--bg)}
 .right{}
 .topr{position:fixed;top:8px;right:max(3vw,16px);z-index:30;display:flex;align-items:center;gap:12px;font:500 14px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--mut)}
 .idxb{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);font:600 14px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
@@ -102,6 +105,7 @@ ol li::before{content:counter(n);color:var(--red);min-width:40px}
 </head>
 <body>
 <div id="wrap"><div id="stage"></div></div>
+<a class='mano' id='mano' href='/' title='Home' aria-label='Home'><svg aria-hidden='true' viewBox='0 0 26 26'><path d='M7 24c-1-4-2-7-1-10s0-6 2-8c1-1 3 0 3 2v5c1-4 1-8 3-9s3 1 3 3v6c1-3 2-5 4-5s2 2 1 4l-2 7c-1 3-3 5-6 5z'/></svg></a>
 <a class='homel' aria-label='Torna alla classe prima' href='/prima/'>← <span id='homet'>Prima</span></a>
 <div class="prog" id="prog"></div>
 <button class="bar top" id="prev" aria-label="Indietro"><svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="prevt">Indietro</span> <small id="prevs">(tocca in alto)</small></button>
@@ -321,7 +325,7 @@ idx.querySelectorAll('.th .s').forEach(s => { s.classList.add('shown'); s.queryS
 buildIdx();
 const openIdx = () => { idx.hidden = false; idx.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('cur', +b.dataset.go === k)); thumbs(); const c = idx.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' }); };
 const stop = e => e.stopPropagation();
-['#prev', '#next', '#idxb', '#idx', '.homel'].forEach(s => ['pointerdown', 'pointerup', 'click'].forEach(t => $(s).addEventListener(t, stop)));
+['#prev', '#next', '#idxb', '#idx', '.homel', '.mano'].forEach(s => ['pointerdown', 'pointerup', 'click'].forEach(t => $(s).addEventListener(t, stop)));
 $('#prev').onclick = prev; $('#next').onclick = next;
 $('#idxb').onclick = openIdx; $('#idxx').onclick = () => { idx.hidden = true; };
 idx.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { idx.hidden = true; go(+b.dataset.go); } });

@@ -145,7 +145,7 @@ W.worldmap = (f, m = {}) => {
   const host = f.firstChild; let map = null, tm = 0;
   if (m.points) { f.classList.add('wsm'); f.insertAdjacentHTML('beforeend', '<button class="wmx" aria-label="Ingrandisci la mappa" title="Ingrandisci">⤢</button>'); f.querySelector('.wmx').onclick = e => { e.stopPropagation(); openMapZoom(m); };
     f.addEventListener('click', e => { if (e.target.closest('.wm-ctl,.wm-pt,.wm-fig,.wm-card,.wm-clu,.wmx')) return; openMapZoom(m); }); }
-  const mk = () => { if (!map) map = WorldMap(host, { points: m.points || MAP.points, views: m.views || MAP.views, start: m.start || 'w', onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) goSlide(i); } }); };
+  const mk = () => { if (!map) map = WorldMap(host, { points: m.points || MAP.points, views: m.views || MAP.views, start: m.start || 'w', pianta: m.citta && typeof PIANTE === 'object' ? PIANTE[m.citta] : null, onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) goSlide(i); } }); };
   return { enter: () => { mk(); clearTimeout(tm); if (m.points) { map.view(m.start || 'e', 0); return; } map.view('w', 0); tm = setTimeout(() => map.view('e', 2600), 1700); }, leave: () => clearTimeout(tm), resize: () => map && map.place() };
 };
 
@@ -688,7 +688,7 @@ function openMapZoom(m) {
   }
   const h = MZ.querySelector('.mzh'), host = document.createElement('div'); host.style.cssText = 'position:absolute;inset:0'; h.replaceChildren(host);
   MZ.querySelector('.mzc').textContent = m.c || ''; MZ.hidden = false;
-  requestAnimationFrame(() => { const mp = WorldMap(host, { points: m.points, views: m.views, start: m.start || 'z', onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) { closeMapZoom(); goSlide(i); } } }); mp.view(m.start || 'z', 0); });
+  requestAnimationFrame(() => { const mp = WorldMap(host, { points: m.points, views: m.views, start: m.start || 'z', pianta: m.citta && typeof PIANTE === 'object' ? PIANTE[m.citta] : null, onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) { closeMapZoom(); goSlide(i); } } }); mp.view(m.start || 'z', 0); });
 }
 
 /* ---------- Mappa della Preistoria: una scheda per slide ---------- */

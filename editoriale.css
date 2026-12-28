@@ -26,12 +26,14 @@ body .cl .go{color:white}
 .home{--fascia:clamp(46px,5.4vh,60px)}
 .home body{height:100vh;height:100dvh;display:flex;flex-direction:column;margin:0}
 .home .top{position:relative;z-index:9;border:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
-.home .top .wrap{max-width:none;min-height:var(--fascia);padding-inline:clamp(12px,1.1vw,22px)}
-.home .logo{margin-right:auto;min-height:38px;gap:0}
-.home .logo svg{width:clamp(24px,1.9vw,34px);height:clamp(24px,1.9vw,34px);margin:0 10px 0 0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.home .logo:hover svg{color:var(--och)}
-.home .logo b{font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
-.home .logo .firma{width:clamp(88px,7vw,128px);height:clamp(34px,3.6vh,46px);margin-left:14px;border:0;opacity:.62}
+body .top .wrap{max-width:none;padding-inline:clamp(6px,1vw,18px) clamp(12px,1.1vw,22px)}
+.home .top .wrap{min-height:var(--fascia)}
+/* tasto Home: la manina, ferma nello stesso punto di #limHome nelle lezioni (lim.css) in ogni pagina */
+body .top .logo{align-self:flex-start;height:38px;margin:7px auto 0 0;gap:0}
+body .top .logo svg{width:26px;height:26px;margin:0 10px 0 6px}
+body .top .logo svg path{fill:#d9582b}
+.top .logo b{font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
+.top .logo .firma{width:clamp(88px,7vw,128px);height:clamp(34px,3.6vh,46px);margin-left:14px;border:0;opacity:.62}
 .home .top .thb{width:38px;height:38px;min-width:38px;min-height:38px}
 .home .azioni{margin-left:0;display:flex;gap:4px}
 .home .azioni :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:0;border-radius:19px;background:none;color:var(--ink);font:500 clamp(15px,1.1vw,20px)/1 var(--fut);text-decoration:none;cursor:pointer;touch-action:manipulation}

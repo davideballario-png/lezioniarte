@@ -120,7 +120,7 @@ window.OPERAZIONI = [
     domanda: "Che cosa cambia se giri un’immagine sottosopra? Prova con un disegno della classe.",
     esempi: [
       {lez: "cinquecento", n: 224, frase: "Alcuni sono reversibili: girati sottosopra, il cesto di frutta diventa un volto."},
-      {lez: "barocco", n: 81, frase: "La luce entra dal foro e proietta l'immagine del paesaggio, capovolta."},
+      {lez: "barocco", n: 94, frase: "La luce entra dal foro e proietta l'immagine del paesaggio, capovolta."},
       {lez: "quattrocento", n: 84, frase: "Nello specchio vediamo la stanza al contrario"},
       {lez: "gotico", n: 78, frase: "Sembra quasi capovolto: il pieno sopra, il vuoto sotto."},
       {lez: "quattrocento", n: 26, frase: "Guardando dal buco, in uno specchio, il dipinto coincideva con il Battistero vero.", verifica: "Lo specchio rovescia l’immagine, ma la slide non lo dice: associazione interpretativa."}

@@ -2,7 +2,9 @@
 /* Mappa del mondo interattiva, riutilizzabile.
    WorldMap(host, { points, views, start, pick, img, onGo })
    points: [{ n, lon, lat, img, t, lvl: 'w'|'e', o: [dx, dy], go }]
-   views:  [{ id, label, b: [lonMin, latMin, lonMax, latMax] }] */
+   views:  [{ id, label, b: [lonMin, latMin, lonMax, latMax] }]
+   pianta: { o, k, s: { verde, acqua, v4, v3, v2, v1 } } strade di una città, visibili solo da vicino
+   points con min/max: si vedono solo tra quegli ingrandimenti */
 function WorldMap(host, opt = {}) {
   const G = GEO, DEG = Math.PI / 180;
   const raw = (l, p) => { const p2 = p * p, p4 = p2 * p2;
@@ -21,10 +23,10 @@ function WorldMap(host, opt = {}) {
   const pts = opt.points || [], views = opt.views || [{ id: 'w', label: 'Mondo', b: [-180, -58, 180, 80] }];
   host.classList.add('wm');
   host.innerHTML = `<svg class="wm-svg" viewBox="0 0 ${G.W} ${G.H}" preserveAspectRatio="xMidYMid meet">
-      <path class="wm-sea" d="${G.sphere}"/><path class="wm-grat" d="${G.grat}"/><path class="wm-land" d="${G.land}"/><path class="wm-bord" d="${G.borders}"/></svg>
+      <path class="wm-sea" d="${G.sphere}"/><path class="wm-grat" d="${G.grat}"/><path class="wm-land" d="${G.land}"/><path class="wm-bord" d="${G.borders}"/>${opt.pianta ? `<g class="wm-cit" transform="translate(${opt.pianta.o.join(' ')}) scale(${1 / opt.pianta.k})">${Object.entries(opt.pianta.s).map(([k, d]) => `<path class="wm-${k}" d="${d}"/>`).join('')}</g>` : ''}</svg>
     <svg class="wm-lines"></svg><div class="wm-ov"></div>
     <div class="wm-ctl">${views.map(v => `<button data-v="${v.id}">${v.label}</button>`).join('')}<span class="wm-z"><button data-z="1.6" aria-label="Avvicina">+</button><button data-z=".625" aria-label="Allontana">−</button></span></div>
-    <div class="wm-card" hidden></div><div class="wm-pick" hidden></div>`;
+    <div class="wm-card" hidden></div><div class="wm-pick" hidden></div>${opt.pianta ? '<small class="wm-osm" translate="no">© OpenStreetMap</small>' : ''}`;
   const svg = host.querySelector('.wm-svg'), ov = host.querySelector('.wm-ov'), lines = host.querySelector('.wm-lines'), card = host.querySelector('.wm-card');
   let vb = [0, 0, G.W, G.H], anim = 0, cur = null;
   /* riquadro di una vista in coordinate della carta */
@@ -48,10 +50,11 @@ function WorldMap(host, opt = {}) {
     const w = host.clientWidth, h = host.clientHeight, s = w / vb[2], zoomed = scale() > 2.4;
     const sc = (x, y) => [(x - vb[0]) * s, (y - vb[1]) * s];
     lines.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    if (opt.pianta) host.classList.toggle('citta', scale() > 700);
     let ln = '';
     const fs = Math.max(50, Math.min(92, Math.min(w, h) * .2)), ok = Math.max(.42, Math.min(1, w / 1000));
     pts.forEach((p, i) => {
-      const show = p.lvl !== 'e' || zoomed, [x, y] = sc(...P[i]);
+      const show = (p.lvl !== 'e' || zoomed) && !(scale() < p.min) && !(scale() > p.max), [x, y] = sc(...P[i]);
       const el = ov.querySelector(`.wm-pt[data-i="${i}"]`); el.style.transform = `translate(${x}px,${y}px)`; el.classList.toggle('on', show && x > -40 && x < w + 40 && y > -40 && y < h + 40);
       el.classList.toggle('up', p.lp === 'u'); el.classList.toggle('lf', p.lp === 'u' ? false : p.lf !== undefined ? !!p.lf : (p.o || [0, -1])[0] > 0 && !p.img ? false : (p.o || [0, -1])[0] > 0);
       const fg = ov.querySelector(`.wm-fig[data-i="${i}"]`); if (!fg) return;
@@ -71,12 +74,12 @@ function WorldMap(host, opt = {}) {
       /* zoom in scala logaritmica: più naturale */
       const zw = Math.exp(Math.log(a[2]) + (Math.log(t[2]) - Math.log(a[2])) * e), f = (a[2] - zw) / ((a[2] - t[2]) || 1);
       const ff = Math.abs(a[2] - t[2]) < 1e-6 ? e : f;
-      vb = [a[0] + (t[0] - a[0]) * ff, a[1] + (t[1] - a[1]) * ff, zw, a[3] * zw / a[2]]; place(); if (k < 1) anim = requestAnimationFrame(st); };
+      vb = [a[0] + (t[0] - a[0]) * ff, a[1] + (t[1] - a[1]) * ff, zw, a[3] * zw / a[2]]; if (k === 1) vb = t.slice(); place(); if (k < 1) anim = requestAnimationFrame(st); };
     anim = requestAnimationFrame(st);
   }
   function view(id, dur) { const v = views.find(v => v.id === id); if (!v) return; cur = id; card.hidden = true; goTo(fitBox(box(v.b)), dur); }
   function zoomAt(f, cx, cy) { const w = host.clientWidth, s = vb[2] / w; const px = vb[0] + cx * s, py = vb[1] + cy * (vb[3] / host.clientHeight);
-    let nw = Math.min(G.W * 1.05, Math.max(G.W / 40, vb[2] / f)); const r = nw / vb[2];
+    let nw = Math.min(G.W * 1.05, Math.max(opt.pianta ? .12 : G.W / 40, vb[2] / f)); const r = nw / vb[2];
     vb = [px - (px - vb[0]) * r, py - (py - vb[1]) * r, nw, vb[3] * r]; cur = null; place(); }
   function open(i) {
     const p = pts[i];
@@ -122,6 +125,10 @@ const WM_CSS = `
 .wm-lines{pointer-events:none}.wm-lines line{stroke:var(--och,#b23f1c);stroke-width:1.5}
 .wm-sea{fill:var(--sea)}.wm-land{fill:var(--land);stroke:color-mix(in srgb,var(--land) 70%,#000);stroke-width:.6;vector-effect:non-scaling-stroke}
 .wm-bord{fill:none;stroke:var(--bord);stroke-width:.7;vector-effect:non-scaling-stroke}.wm-grat{fill:none;stroke:var(--grat);stroke-width:.8;vector-effect:non-scaling-stroke}
+.wm-cit{display:none}.citta .wm-cit{display:inline}.wm-cit path{fill:none;stroke:light-dark(#cbb693,#6a5746);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.wm-cit .wm-verde{fill:light-dark(#dde0c4,#343a2a);stroke:none}.wm-cit .wm-acqua{fill:var(--sea);stroke:none}
+.wm-cit .wm-v4{stroke-width:.6;opacity:.75}.wm-cit .wm-v3{stroke-width:.9}.wm-cit .wm-v2{stroke-width:1.5}.wm-cit .wm-v1{stroke-width:2.4}
+.wm-osm{position:absolute;right:6px;bottom:4px;font:500 10px/1 var(--fut,sans-serif);color:var(--mut,#6c5d4f);opacity:0;pointer-events:none}.citta>.wm-osm{opacity:1}
 .wm-ov{position:absolute;inset:0;pointer-events:none}
 .wm-pt,.wm-fig,.wm-clu{position:absolute;left:0;top:0;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
 .wm-pt.on,.wm-fig.on,.wm-clu.on{opacity:1;visibility:inherit}
