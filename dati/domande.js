@@ -34,8 +34,8 @@ window.GRANDI_DOMANDE = [
       {lez: "preistoria", n: 99, j: 2, frase: "A Göbekli Tepe grandi pilastri a forma di T, alti fino a 5 metri, sono disposti in cerchio"},
       {lez: "preistoria", n: 89, frase: "Non erano case, ma luoghi per il culto, per le sepolture e per osservare il cielo."},
       {lez: "sumeri", n: 36, frase: "Per dare agli dei una casa nelle città realizzano quindi delle montagne artificiali."},
-      {lez: "egitto", n: 155, frase: "Le piramidi di Giza nel deserto."},
-      {lez: "egitto", n: 65, j: 2, frase: "Le piramidi di Meroe, in Sudan."},
+      {lez: "egitto", n: 24, frase: "Le piramidi di Giza nel deserto."},
+      {lez: "egitto", n: 190, j: 2, frase: "Le piramidi di Meroe, in Sudan."},
       {lez: "etruschi-e-romani", n: 39, frase: "Rimase la più grande del mondo per 1300 anni, finché Brunelleschi non costruì quella del Duomo di Firenze."},
       {lez: "arte-paleocristiana", n: 85, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
       {lez: "gotico", n: 8, frase: "Nel Gotico le chiese diventano altissime: torri, guglie e pinnacoli puntano verso il cielo."},
@@ -45,7 +45,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "preistoria", n: 99, j: 2}, b: {lez: "preistoria", n: 97, j: 0}, guida: "Undicimila anni separano queste pietre. Che cosa hanno in comune? Che cosa no?"},
-      {a: {lez: "egitto", n: 155, j: 0}, b: {lez: "egitto", n: 65, j: 2}, guida: "Due paesi lungo lo stesso fiume, due modi di costruire piramidi: che cosa cambia?"},
+      {a: {lez: "egitto", n: 24, j: 0}, b: {lez: "egitto", n: 190, j: 2}, guida: "Due paesi lungo lo stesso fiume, due modi di costruire piramidi: che cosa cambia?"},
       {a: {lez: "etruschi-e-romani", n: 39, j: 0}, b: {lez: "quattrocento", n: 24, j: 1}, guida: "Due cupole viste da sotto: dove porta lo sguardo?"}
     ],
     laboratori: [{id: "studio-etruschi-e-romani", verifica: "È collegato alla slide della cupola del Pantheon, ma lavora sul mosaico, non sul monumento."}],
@@ -62,7 +62,7 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "sumeri", n: 46, frase: "il re si riconosce perché è la figura più grande"},
       {lez: "sumeri", n: 72, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
-      {lez: "egitto", n: 90, frase: "La facciata del grande tempio con i quattro colossi di Ramses II."},
+      {lez: "egitto", n: 80, frase: "La facciata del grande tempio con i quattro colossi di Ramses II."},
       {lez: "etruschi-e-romani", n: 70, frase: "con le braccia incrociate tiene lo scettro e il flagello ed è raffigurato come il dio Osiride"},
       {lez: "etruschi-e-romani", n: 48, frase: "E due statue celebri mostrano come gli imperatori volevano essere visti"},
       {lez: "etruschi-e-romani", n: 12, frase: "l’arco di trionfo, che celebrava le vittorie di generali e imperatori"},
@@ -94,7 +94,7 @@ window.GRANDI_DOMANDE = [
     soglia: "Una pietra, un volto d’oro, un vaso con la testa, un ritratto dipinto su legno. In ogni epoca le persone hanno cercato un modo per tenere presente chi non c’era più.",
     tappe: [
       {lez: "preistoria", n: 86, frase: "Forse segnavano una tomba o ricordavano gli antenati."},
-      {lez: "egitto", n: 70, j: 1, frase: "La maschera d’oro di Tutankhamon."},
+      {lez: "egitto", n: 195, j: 1, frase: "La maschera d’oro di Tutankhamon."},
       {lez: "arte-greca", n: 46, frase: "Erano monumenti funebri che ricordavano giovani morti."},
       {lez: "etruschi", n: 25, frase: "Così il vaso diventa un ritratto del morto."},
       {lez: "etruschi", n: 26, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
@@ -107,7 +107,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 38, frase: "Col tempo uno dei due rimarrà indietro."}
     ],
     confronti: [
-      {a: {lez: "egitto", n: 70, j: 1}, b: {lez: "etruschi-e-romani", n: 69, j: 0}, guida: "Una maschera d’oro e un volto dipinto, lontani più di mille anni: quale sembra più vicino a una persona vera?"},
+      {a: {lez: "egitto", n: 195, j: 1}, b: {lez: "etruschi-e-romani", n: 69, j: 0}, guida: "Una maschera d’oro e un volto dipinto, lontani più di mille anni: quale sembra più vicino a una persona vera?"},
       {a: {lez: "etruschi", n: 25, j: 0}, b: {lez: "etruschi-e-romani", n: 44, j: 0}, guida: "Un volto semplificato e un volto pieno di rughe: che cosa vuole conservare ciascuno?"},
       {a: {lez: "ottocento", n: 15, j: 0}, b: {lez: "dopoguerra", n: 38, j: 0}, guida: "Una folla dipinta e due orologi: in quale opera si vede la persona che manca?"}
     ],

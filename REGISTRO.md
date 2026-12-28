@@ -8,6 +8,21 @@ Pubblicata Arte paleocristiana nel nuovo ordine, con Santa Sofia come deviazione
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: ordine del libro, sei deviazioni, animazioni e mappe
+
+- **Obiettivo:** richiesta del docente, con l'unità 2 del libro: testi e ordine del libro, approfondimenti come deviazioni, più immagini, mappe e animazioni, senza eliminare nulla.
+- **Ordine (233 slide, 113 sul percorso):** Dono del Nilo 1-15, piramidi di Giza 16-30, Tempio di Amon 31-50, statua di Micerino 51-60, volti dei faraoni 61-77, tomba di Nefertari 78-109, riconosco e confronto 110-113. Le 199 slide di prima ci sono tutte.
+- **Deviazioni (tasto giallo):** riscoperta dell'Egitto 14.1-14.5, piramidi e stelle 30.1-30.10, obelischi 45.1-45.3, Abu Simbel 50.1-50.35, scoperta della tomba di Tutankhamon 76.1-76.45, volto di Tutankhamon e colori 77.1-77.22.
+- **Nuovo (34 slide):** animazioni e attività in `lezioni/egitto/widgets-lezione.js` (linea del tempo, piena del Nilo, pesatura del cuore, rilievo, dalla mastaba alla piramide, interno di Cheope, altezze, visita a Karnak, Micerino e Nefertari da toccare, dei, sarcofagi, nome nel cartiglio, spostamento di Abu Simbel, carte e quiz). Mappa in `mappa.js` e `geo-luoghi.js`.
+- **Testi lunghi:** divisi su più slide; tolti i numeri delle figure del libro rimasti nel testo.
+- **Immagini:** foto libere con autore e licenza nel registro delle immagini e in `img/crediti.txt`. Quattordici schermate con la finestra del browser sostituite dal ritaglio della sola immagine (nomi con `_r`).
+- **Lettore comune:** le illustrazioni delle slide di solo testo dell'Egitto stanno in `art` nei dati (`window.ILLUSTRAZIONI`), non più in `lim.js`.
+- **Arte paleocristiana, slide 54:** foto con filigrana sostituita con una libera (CC0).
+- **Rimandi:** RINUMERATE, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline.
+- **Prove:** 13 verifiche `.mjs`, controllo LIM su Egitto e Arte greca; 1366 × 768 nei due temi, Chromium 108, telefono, arabo e francese; deviazioni avanti e indietro. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
+- **Aperto:** il libro parla di 3500 m² di pitture nella tomba di Nefertari; altre fonti indicano circa 520 m². Testo lasciato com'è: decide il docente.
+- **Stato:** pubblicato.
+
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Arte paleocristiana: ordine del libro, Santa Sofia deviazione, due modelli 3D nuovi
 
 - **Obiettivo:** richiesta del docente, con l'unità 5 del libro: integrare ciò che manca, riordinare gli argomenti, Santa Sofia come deviazione, modelli nuovi di Santa Costanza e Galla Placidia, più immagini, mappe aggiornate.

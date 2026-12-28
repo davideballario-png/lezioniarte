@@ -1,0 +1,21 @@
+Crediti delle immagini usate nelle animazioni della lezione Egitto (le altre sono in dati/immagini/egitto.json)
+
+d_ra.webp — Re-Horakhty — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Re-Horakhty.svg
+d_osiride.webp — Standing Osiris — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Standing_Osiris.svg
+d_iside.webp — Isis — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Isis.svg
+d_amon.webp — Amun — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Amun.svg
+d_anubi.webp — Anubis standing — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Anubis_standing.svg
+d_horus.webp — Horus standing — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Horus_standing.svg
+d_set.webp — Set — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Set.svg
+d_thot.webp — Thoth — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Thoth.svg
+d_bastet.webp — Bastet — Gunawan Kartapranata — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Bastet.svg
+d_hathor.webp — Hathor — Jeff Dahl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Hathor.svg
+cheope.webp — Kheops-Pyramid — Nina — CC BY 2.5 — https://commons.wikimedia.org/wiki/File:Kheops-Pyramid.jpg
+guida.webp — Tomb of Nefertari (52785472724) — Martin Doudoroff — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Tomb_of_Nefertari_(52785472724).jpg
+cleo.webp — Bust of Cleopatra VII - Altes Museum - Berlin - Germany 2017 (3) — José Luiz — pubblico dominio — https://commons.wikimedia.org/wiki/File:Bust_of_Cleopatra_VII_-_Altes_Museum_-_Berlin_-_Germany_2017_(3).jpg
+camera.webp — Tomb of Nefertari 2022 26 — Onceinawhile — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Tomb_of_Nefertari_2022_26.jpg
+q_senet.webp — Queen Nefertari Playing Senet MET DT11770 — Nina M. Davies — CC0 — https://commons.wikimedia.org/wiki/File:Queen_Nefertari_Playing_Senet_MET_DT11770.jpg
+q_campi.webp — Maler der Grabkammer des Sennudem 001 — Painter of the burial chamber of Sennedjem — pubblico dominio — https://commons.wikimedia.org/wiki/File:Maler_der_Grabkammer_des_Sennudem_001.jpg
+
+q_guerra, q_leoni, q_lamassu, q_oranti: copie ridotte di immagini della lezione Mesopotamia; q_rahotep e q_sfinge: di questa lezione.
+Contorni della mappa (geo-luoghi.js): Natural Earth, pubblico dominio. Segni del cartiglio: Noto Sans Egyptian Hieroglyphs, licenza OFL.

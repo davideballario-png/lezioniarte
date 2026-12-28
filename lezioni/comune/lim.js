@@ -178,68 +178,6 @@
     });
     // Illustrazioni per le pagine di passaggio, tratte dalla stessa lezione.
     const extras = {
-      "egitto": {
-        "68": [
-          "img/s069_1.webp",
-          "«Gli antichi Egizi erano bianchi?»: statue e pitture."
-        ],
-        "79": [
-          "img/s090_1.webp",
-          "La facciata del grande tempio con i quattro colossi di Ramses II."
-        ],
-        "113": [
-          "img/s115_1.webp",
-          "Il complesso di Karnak visto dall’alto."
-        ],
-        "114": [
-          "img/s126_1.webp",
-          "Le grandi colonne della sala ipostila."
-        ],
-        "127": [
-          "img/s145_1.webp",
-          "Nefertari e la dea Iside."
-        ],
-        "152": [
-          "img/s155_1.webp",
-          "Le piramidi di Giza nel deserto."
-        ],
-        "189": [
-          "img/s001_1.webp",
-          "Maschera d’oro di Tutankhamon, particolare del volto."
-        ],
-        "191": [
-          "img/s193_1.webp",
-          "Ritratto di faraone di profilo, acquerello."
-        ],
-        "193": [
-          "img/s153_1.webp",
-          "La Sfinge e la piramide di Chefren."
-        ],
-        "194": [
-          "img/s178_1.webp",
-          "Le triadi di Micerino al momento della scoperta."
-        ],
-        "195": [
-          "img/s190_1.webp",
-          "La pesatura del cuore davanti a Osiride, papiro."
-        ],
-        "196": [
-          "img/s171_1.webp",
-          "Il busto di Nefertiti."
-        ],
-        "197": [
-          "img/s032_1.webp",
-          "La maschera d’oro di Tutankhamon di lato."
-        ],
-        "198": [
-          "img/s145_1.webp",
-          "Nefertari e la dea Iside."
-        ],
-        "199": [
-          "img/s148_1.webp",
-          "Le mani di Nefertari, particolare."
-        ]
-      },
       "arte-greca": {
         "11": [
           "img/s195_1.webp",
@@ -258,7 +196,7 @@
       }
     };
     const unit = location.pathname.split('/')[2];
-    for (const [page, [src, alt]] of Object.entries(extras[unit] || {})) {
+    for (const [page, [src, alt]] of Object.entries(window.ILLUSTRAZIONI || extras[unit] || {})) {
       const section = id('s' + (page - 1));
       if (!section) continue;
       const img = new Image();
@@ -747,7 +685,7 @@ window.stringiFonti = function(section) {
   const unit = location.pathname.split('/')[2];
   const photo = {
     'arte-greca':['s195_1.webp','s282_1.webp'],
-    'egitto':['s001_1.webp','s090_1.webp','s115_1.webp','s155_1.webp'],
+    'egitto':['s001_1.webp','s090_1.webp','s115_1.webp','s155_1.webp','s153_1.webp','s145_1.webp','micerino.webp','s171_2.webp','egizio.webp'],
     'preistoria':['cover_venere.webp','p136.webp'],
     'barocco':['s1_0.webp','s10_0.webp','s120_0.webp','s87_0.webp','s64_0.webp','s122_0.webp','s13_0.webp','s20_0.webp','s60_0.webp','s77_0.webp','s127_0.webp','s143_0.webp'],
     'etruschi-e-romani':['s059_1.webp','s015_1.webp','s049_1.webp','s084_1.webp','s094_1.webp','s105_1.webp','s122_1.webp','s129_1.webp','s154_1.webp'],

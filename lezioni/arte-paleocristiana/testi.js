@@ -372,7 +372,7 @@ window.TESTI = [
 "ep": "High up, in pairs, the apostles raise their arms towards the centre. Below them, two doves drink from a basin: they are souls drinking from the fountain of life."
 },
 {
-"k": "img/s293_2.webp",
+"k": "img/pastore_lunetta.webp",
 "h": "Sopra la porta",
 "p": "Entrando e girandosi verso la porta si vede, nella lunetta sopra l’ingresso, il mosaico del Buon Pastore.",
 "eh": "Above the door",
