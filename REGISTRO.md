@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `b5a2e8d`) · deploy `6b3294707ae038e511477701` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `572a57d`) · deploy `6b329835065fe84cf54714a2` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicato l'Egitto con le pagine unite (85 sul percorso), la linea del tempo unica e il modello Blender del Tempio di Amon. Controllate online otto slide con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
+Pubblicato l'Egitto con la tomba di Nefertari in meno pagine (67 sul percorso) e il restauro come deviazione. Controllate online otto slide con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
 
 ## Cronologia
 
@@ -16,7 +16,7 @@ Pubblicato l'Egitto con le pagine unite (85 sul percorso), la linea del tempo un
 - **Rimandi:** quarta tabella in RINUMERATE, `VERSIONE_SLIDE` 4, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
 - **Prove:** 13 verifiche `.mjs`, controllo LIM sull'Egitto; 1366 × 768 nei due temi, telefono, arabo; sette deviazioni avanti e indietro. Non provato il pannello vero.
 - **Aperto:** 3500 m² di pitture nella tomba di Nefertari: decide il docente.
-- **Stato:** pubblicazione in corso.
+- **Stato:** pubblicato.
 
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: pagine unite e modello Blender del Tempio di Amon
 
