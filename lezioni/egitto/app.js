@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s);
 const deck = $('#deck'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ratio = m => m.r || R[m.f] || 1.5;
+const ratio = m => (m.rn && innerWidth < 600 ? m.rn : m.r) || R[m.f] || 1.5;
 const paras = t => String(t || '').split(/\n+/).filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('');
 const capHTML = c => { if (!c || !c.trim()) return ''; const m = /(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
 
@@ -120,6 +120,28 @@ function disponiMedia(i) {
       else media.replaceChildren(...rows.map(row => { const d = document.createElement('div'); d.className = 'mrow'; d.append(...row.map(j => cells[j])); return d; }));
     }
   };
+  /* fianco: l'animazione da un lato, grande, e le immagini in una colonna accanto (righe = indici di m) */
+  if (s.fianco && !narrow) {
+    const w = wi[0]; let ca = s.fianco.map(() => 0);
+    for (let pass = 0; pass < 3; pass++) {
+      const Wd = media.clientWidth, Ht = media.clientHeight, inv = s.fianco.map(r => 1 / r.reduce((t, j) => t + rs[j], 0));
+      const fissi = g * (s.fianco.length - 1) + ca.reduce((t, x) => t + x, 0) - s.fianco.reduce((t, r, q) => t + g * (r.length - 1) * inv[q], 0);
+      const CW = Math.min(Wd * .52, (Ht - 2 - fissi) / inv.reduce((t, x) => t + x, 0)), W1 = Wd - CW - g * 1.5;
+      let tot = fissi + s.fianco.reduce((t, r, q) => t + CW * inv[q], 0);
+      s.fianco.forEach((r, q) => { const h = (CW - g * (r.length - 1)) * inv[q]; r.forEach(j => { figs[j].style.height = h + 'px'; figs[j].style.width = cells[j].style.width = h * rs[j] + 'px'; }); });
+      figs[w].style.width = cells[w].style.width = W1 + 'px'; figs[w].style.height = Math.min(Ht - 2, Math.max(tot, W1 / 1.5)) + 'px';
+      if (media.dataset.key !== 'fianco') {
+        media.dataset.key = 'fianco';
+        const d = document.createElement('div'), c = document.createElement('div'); d.className = 'mrow'; c.className = 'mcol'; c.style.gap = d.style.gap = g + 'px';
+        c.append(...s.fianco.map(r => { const x = document.createElement('div'); x.className = 'mrow'; x.style.gap = g + 'px'; x.append(...r.map(j => cells[j])); return x; }));
+        d.style.alignItems = 'center'; d.append(cells[w], c); media.replaceChildren(d);
+      }
+      caps(i, [], false);
+      const m = s.fianco.map(r => Math.max(...r.map(j => cells[j].querySelector('.fc').offsetHeight)) + 2);
+      if (m.every((x, q) => Math.abs(x - ca[q]) < 2)) break; ca = m;
+    }
+    wcall(i, 'resize'); return;
+  }
   /* Venere al centro: immagini in due colonne ai lati, il modello 3D in mezzo */
   if (s.mid && !narrow && bgk >= 0) {
     for (let pass = 0; pass < 2; pass++) {

@@ -49,7 +49,7 @@ window.OPERAZIONI = [
     domanda: "Quando una cosa è molto più grande di noi, che cosa proviamo? E chi decide che cosa merita di essere grande?",
     esempi: [
       {lez: "cinquecento", n: 72, frase: "Michelangelo scolpisce il David, una statua colossale alta più di 5 metri"},
-      {lez: "egitto", n: 84, frase: "Davanti a ciascuno c’è una statua gigantesca di Ramses II nelle vesti del dio Osiride."},
+      {lez: "egitto", n: 58, frase: "Davanti a ciascuno c’è una statua gigantesca di Ramses II nelle vesti del dio Osiride."},
       {lez: "sumeri", n: 46, frase: "il re si riconosce perché è la figura più grande"},
       {lez: "sumeri", n: 42, frase: "Gli occhi sono enormi, fatti di conchiglia e lapislazzuli."},
       {lez: "etruschi-e-romani", n: 77, j: 2, frase: "Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
@@ -220,7 +220,7 @@ window.OPERAZIONI = [
     domanda: "Che differenza c’è tra dipingere un’immagine e costruirla con i fili?",
     esempi: [
       {lez: "quattrocento", n: 108, j: 2, frase: "La dama e l’unicorno, arazzo, fine del Quattrocento.", verifica: "L’arazzo è tessuto, non cucito: «cucire» va inteso in senso largo."},
-      {lez: "egitto", n: 169, j: 3, frase: "Tessuto con fiori di loto e geroglifici.", verifica: "La slide parla di moda egizia, non di cucito: associazione da valutare."},
+      {lez: "egitto", n: 141, j: 3, frase: "Tessuto con fiori di loto e geroglifici.", verifica: "La slide parla di moda egizia, non di cucito: associazione da valutare."},
       {lez: "preistoria", n: 76, frase: "sarebbe una delle più antiche prove dell’arte di intrecciare e tessere", verifica: "La slide presenta un’ipotesi («se fosse un berretto»)."}
     ],
     laboratori: []

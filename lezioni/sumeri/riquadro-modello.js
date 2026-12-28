@@ -53,8 +53,9 @@ function misura() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w * h > 1500000 ? 1.25 : 2));
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.2 ? 46 : 34; camera.updateProjectionMatrix(); sporco = true; if (vista >= 0) segna();
 }
-function inquadra(dove, mira) {
-  const [x, y, z] = dove, [a, b, c] = mira; controlli.target.set(a, c, -b); camera.position.set(x, z, -y); controlli.update(); sporco = true;
+// lontano: di quanto allontanarsi se il riquadro è più alto che largo (telefono)
+function inquadra(dove, mira, lontano) {
+  const [a, b, c] = mira, k = lontano && innerWidth < innerHeight ? lontano : 1, [x, y, z] = dove.map((v, i) => mira[i] + (v - mira[i]) * k); controlli.target.set(a, c, -b); camera.position.set(x, z, -y); controlli.update(); sporco = true;
 }
 function prepara(i) {
   const v = M.viste[i];
@@ -103,7 +104,7 @@ function creaManiglie() {
     $('stage').insertBefore(m, $('cap')); return m;
   });
 }
-/* scritte sulla ricostruzione: [nome, spiegazione, punto x y z, da quale lato si vede (x, y)] */
+/* scritte sulla ricostruzione: [nome, spiegazione, punto x y z, da quale lato si vede (x, y), in quali viste (facoltativo)] */
 function creaEtichette() {
   etichette = (M.etichette || []).map(e => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'etichetta'; b.textContent = e[0]; b.hidden = true;
@@ -117,7 +118,7 @@ function posaEtichette() {
   for (const {b, e, v: p} of etichette) {
     const s = p.clone().project(camera), x = (s.x + 1) / 2 * innerWidth, y = (1 - s.y) / 2 * innerHeight, [lx, ly] = e[3];
     const davanti = !(lx || ly) || lx * (camera.position.x - p.x) + ly * (-camera.position.z + p.z) > 0;
-    b.hidden = !fine || s.z > 1 || !davanti || x > fine - 8 || x < 0 || y < 40 || y > innerHeight;
+    b.hidden = !fine || e[4] && !e[4].includes(vista) || s.z > 1 || !davanti || x > fine - 8 || x < 0 || y < 40 || y > innerHeight;
     if (!b.hidden) { b.style.left = x + 'px'; b.style.top = y + 'px'; }
   }
 }

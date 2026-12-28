@@ -8,6 +8,18 @@ Pubblicata la lezione Egitto nell'ordine del libro, con sei deviazioni, animazio
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: pagine unite e modello Blender del Tempio di Amon
+
+- **Obiettivo:** elenco del docente: unire molte pagine, toglierne alcune, sfondi bianchi via da 13-15, pagina 34 in un modellino Blender, niente immagini doppie. I numeri di questa riga sono quelli vecchi (113 pagine).
+- **Risultato:** da 233 a 205 slide, da 113 a 85 sul percorso. Pagine nuove: 3 piena e campi, 4 linea del tempo unica (11 date con immagine, tre regni, Egizi, Sumeri, Babilonesi, Assiri), 5 aldilà e pesatura, 9-15 piramidi, 18 modello del tempio, 20 viale, 21 cortile e sala ipostila, 26 Micerino, 37-38 Akhenaton e Nefertiti.
+- **Tolte:** pagine 2, 40 e 50. Il testo della 32 sta nella nuova 21. Tolte le copie di spaccato, rilievo di Akhenaton e busto di Nefertiti (anche `s171_3`, stessa foto quasi nera). I file restano nella cartella.
+- **Sfondi:** `narmer`, `s180_2_r`, `s193_1`, `s193_2` ora trasparenti. Nei due acquerelli resta il foglio color crema, che fa parte dell'opera.
+- **Modello:** `lezioni/egitto/karnak-3d.html` con `modelli/karnak.json` e `.bin`, costruiti in Blender 4.5; stesso visore delle ziqqurat (`riquadro-modello.js`, con due opzioni nuove: etichette per vista e distanza sul telefono). È una ricostruzione semplificata dal disegno del libro.
+- **Rimandi:** terza tabella in RINUMERATE; `VERSIONE_SLIDE` ora è in `data.js` (mancava); deviazioni, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
+- **Prove:** 13 verifiche `.mjs`, controllo LIM sull'Egitto; 1366 × 768 nei due temi, Chromium 108, telefono, arabo; sei deviazioni avanti e indietro; ziqqurat di Ur ancora a posto. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
+- **Aperto:** 3500 m² di pitture nella tomba di Nefertari: decide il docente.
+- **Stato:** pubblicazione in corso.
+
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: ordine del libro, sei deviazioni, animazioni e mappe
 
 - **Obiettivo:** richiesta del docente, con l'unità 2 del libro: testi e ordine del libro, approfondimenti come deviazioni, più immagini, mappe e animazioni, senza eliminare nulla.

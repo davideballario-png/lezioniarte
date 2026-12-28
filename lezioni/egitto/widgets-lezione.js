@@ -1,5 +1,5 @@
 /* Animazioni e attività dell’Egitto. Ogni widget riceve il <figure> e restituisce { enter, leave, resize }.
-   I testi stanno in data.js (TEMPO, PIENA, CUORE, RILIEVO, PIRAMIDI, ALTEZZE, CHEOPE, KARNAK, PUNTI, DEI, SARCOFAGI, SPOSTA, QUALE, CARTE). */
+   I testi stanno in data.js (TEMPO, REGNI, POPOLI, PIENA, CUORE, RILIEVO, PIRAMIDI, ALTEZZE, CHEOPE, KARNAK, PUNTI, DEI, SARCOFAGI, SPOSTA, QUALE, CARTE). */
 {
 const st = document.createElement('style');
 st.textContent = `
@@ -15,17 +15,15 @@ st.textContent = `
 .eg .riga+.dice,.eg.v>.dice{text-align:center;max-width:56em;margin-inline:auto;min-height:2.7em}
 .eg svg text{font-family:var(--fut);fill:var(--ink)}
 .eg .t{transition:transform 1.1s cubic-bezier(.5,0,.2,1),opacity .8s,fill .8s,height 1s}
-.tmp{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(4px,1%,14px);gap:clamp(8px,1.6%,18px);color:var(--ink);font-family:var(--fut)}
-.tmp-s{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4%,56px)}
-.tmp-s img{height:100%;max-width:46%;object-fit:contain;border-radius:4px}.tmp-s div{flex:0 1 26em;min-width:0}
-.tmp-s b{display:block;font:700 clamp(36px,5.4vw,84px)/1 var(--fut);color:var(--och);white-space:nowrap}
-.tmp-s h3{font:600 clamp(20px,2.3vw,36px)/1.15 var(--fut);margin:.15em 0 .3em;text-wrap:balance}.tmp-s p{font-size:clamp(16px,1.45vw,24px);line-height:1.35;margin:0}
-.tmp-a{flex:none;display:block;width:100%;height:clamp(58px,11vh,94px);overflow:visible}
-.tmp-a .as{stroke:var(--ink);stroke-width:2}.tmp-a .me{fill:var(--och);opacity:.22}.tmp-a .fi{fill:none;stroke:var(--mut);stroke-width:1.2;opacity:.55}.tmp-a .fi.on{stroke:var(--och);stroke-width:2.5;opacity:1}
-.tmp-a circle{fill:var(--ink)}.tmp-a circle.on{fill:var(--och)}.tmp-a text{font:500 14px var(--fut);fill:var(--mut)}
-.tmp-b{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
-.tmp-b button{min-height:46px;padding:0;border:0;border-radius:6px;background:none;color:var(--ink);font:600 clamp(15px,1.5vw,23px)/1 var(--fut);cursor:pointer}
-.tmp-b button[aria-pressed=true]{background:var(--och);color:#fff}
+.tmp{position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(4px,1%,10px);color:var(--ink);font-family:var(--fut)}
+.tmp-c{flex:none;display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(4px,.7vw,12px)}
+.tmp-c button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:0 0 4px;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink);font:500 clamp(13px,1.05vw,20px)/1.12 var(--fut);text-align:center;cursor:pointer;touch-action:manipulation}
+.tmp-c img{width:100%;height:clamp(64px,17vh,190px);object-fit:contain;border-radius:3px}.tmp-c b{font:700 clamp(17px,1.65vw,32px)/1.1 var(--fut);color:var(--och)}.tmp-c span{text-wrap:balance;hyphens:auto}
+.tmp-c button[aria-pressed=true]{border-color:var(--och)}.tmp-c button:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.tmp-a{flex:1;min-height:0;display:block;width:100%;overflow:visible}.tmp-a .gr{stroke:var(--line);stroke-width:1}.tmp-a .re{fill:var(--och)}.tmp-a .eg-b{fill:#b9813b}.tmp-a .al{fill:#7d6f60}
+.tmp-a .fi{fill:none;stroke:var(--mut);stroke-width:1.2;opacity:.6}.tmp-a .fi.on{stroke:var(--och);stroke-width:2.5;opacity:1}.tmp-a circle{fill:var(--ink)}.tmp-a circle.on{fill:var(--och);stroke:var(--bg);stroke-width:2}
+.tmp-a text{font:500 clamp(12px,1.05vw,19px) var(--fut);fill:var(--mut)}.tmp-a text.su{fill:#fff;font-weight:600}
+.tmp-d{flex:none;margin:0;text-align:center;font-size:clamp(16px,1.5vw,27px);line-height:1.3;min-height:1.3em}.tmp-d strong{display:none;font-weight:600;margin-inline-end:.4em}.tmp.medio .tmp-c span{display:none}.tmp.medio .tmp-c img{height:clamp(44px,8vh,90px)}.tmp.medio .tmp-c b{font-size:clamp(14px,1.15vw,22px)}.tmp.medio .tmp-d strong{display:inline}.tmp-d b{color:var(--och);white-space:nowrap;margin-inline-end:.4em}
 .pun{position:relative;flex:1;min-width:0;min-height:0}.pun>div{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.pun img{display:block;width:100%;height:100%;border-radius:4px}
 .pun button.n,.eg button.n{position:absolute;width:44px;height:44px;min-height:0;margin:-22px;padding:0;border:0;background:none;display:grid;place-items:center}
 .pun button.n i{width:32px;height:32px;border-radius:50%;background:var(--och);border:2px solid #fff;color:#fff;font:700 17px/28px var(--fut);text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.4);transition:transform .25s}
@@ -49,7 +47,7 @@ st.textContent = `
 .muri{fill:light-dark(#efe2c8,#3a2f26)}.z{fill:light-dark(#e2cfa8,#54442f)}.z:nth-of-type(8){fill:#6fa9bf}.z.qui{fill:#e58a4f}
 @media(max-width:640px){.eg{flex-direction:column}.eg .lato{flex:0 0 auto;max-height:52%;overflow:auto;justify-content:flex-start}.eg .lato .riga2{display:flex;flex-wrap:wrap;gap:6px}
 .dei{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}.car{grid-template-columns:repeat(2,1fr)!important}.eg .tasti{grid-template-columns:repeat(7,1fr)}
-.tmp-s{flex-direction:column;gap:8px;text-align:center}.tmp-s img{height:auto;max-height:42%;max-width:90%}.tmp-s div{flex:none}.tmp-s b{font-size:34px}.tmp-a{display:none}.tmp-b{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}}
+.tmp-c{grid-template-columns:repeat(4,1fr)}.tmp-c button{font-size:12px}.tmp-c img{height:52px}.tmp-c b{font-size:16px}.tmp-d{font-size:15px;min-height:3.9em}.tmp-a text{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.eg .t,.car img,.car em,.pun button.n i{transition:none}}`;
 document.head.append(st);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,23 +66,40 @@ const passi = (f, D, disegno, cambia, cls = 'v') => {
 
 /* ---------- linea del tempo dell’Egitto ---------- */
 W.tempo = f => {
-  const D = TEMPO; let sc = 0; nudo(f);
-  f.innerHTML = `<div class="tmp"><div class="tmp-s" aria-live="polite"></div><svg class="tmp-a" aria-hidden="true"></svg><div class="tmp-b">${D.map((d, i) => `<button data-i="${i}">${-d.a}</button>`).join('')}</div></div>`;
-  const s = f.querySelector('.tmp-s'), a = f.querySelector('.tmp-a');
+  /* una sola linea: le date con la loro immagine, i tre regni, i popoli negli stessi secoli */
+  const D = TEMPO, n = D.length; let sc = 0; nudo(f);
+  f.innerHTML = `<div class="tmp"><div class="tmp-c">${D.map((d, i) => `<button data-i="${i}"><img src="${d.f}" alt=""><b>${-d.a}</b><span>${d.n}</span></button>`).join('')}</div><svg class="tmp-a" role="img" aria-label="Linea del tempo"></svg><p class="tmp-d" aria-live="polite"></p></div>`;
+  const a = f.querySelector('.tmp-a'), p = f.querySelector('.tmp-d'), carte = [...f.querySelectorAll('.tmp-c button')];
   const asse = () => {
-    const w = a.clientWidth, h = a.clientHeight; if (!w) return;
-    const X = y => 10 + (y + 3100) / 3100 * (w - 20), y0 = 32, n = D.length;
+    const w = f.clientWidth; if (!w) return;
+    f.firstChild.classList.toggle('medio', w >= 600 && w < 860);
+    const h = Math.max(110, a.clientHeight);
+    const stretto = w < 600, X = y => 8 + (4000 - y) / 4000 * (w - 16), cima = stretto ? 6 : h * .27, alt = (h - cima - 24) / 5, box = a.getBoundingClientRect(), k = box.width / w || 1;
     a.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    a.innerHTML = REGNI.map(r => `<rect class="me" x="${X(-r.a)}" y="${y0 - 7}" width="${X(-r.b) - X(-r.a)}" height="14"/><text x="${(X(-r.a) + X(-r.b)) / 2}" y="${y0 - 14}" text-anchor="middle">${r.n}</text>`).join('') +
-      `<line class="as" x1="${X(-3100)}" x2="${X(0)}" y1="${y0}" y2="${y0}"/>` +
-      D.map((d, i) => `<path class="fi${i === sc ? ' on' : ''}" d="M${X(d.a)} ${y0}V${y0 + 9}L${(i + .5) / n * w} ${h - 5}V${h}"/><circle class="${i === sc ? 'on' : ''}" cx="${X(d.a)}" cy="${y0}" r="${i === sc ? 7 : 5}"/>`).join('');
+    const barra = (r, c, y) => { const lw = X(r.b) - X(r.a), fs = Math.min(19, Math.max(12, innerWidth * .0105), (lw - 6) / r.n.length / .53); return `<rect class="${c}" x="${X(r.a)}" y="${y}" width="${lw}" height="${alt - 5}" rx="3"/>${fs < 9 ? '' : `<text class="su" style="font-size:${fs}px" x="${(X(r.a) + X(r.b)) / 2}" y="${y + (alt - 5) / 2 + 5}" text-anchor="middle">${r.n}</text>`}`; };
+    let anni = ''; for (let y = 4000; y >= 0; y -= stretto ? 1000 : 500) anni += `<path class="gr" d="M${X(y)} ${cima}V${h - 18}"/><text x="${X(y)}" y="${h - 3}" text-anchor="${y === 4000 ? 'start' : y ? 'middle' : 'end'}">${y}${y ? '' : ' a.C.'}</text>`;
+    a.innerHTML = anni + REGNI.map(r => barra(r, 're', cima)).join('') + POPOLI.map((r, i) => barra(r, r.n === 'Egizi' ? 'eg-b' : 'al', cima + alt * [2, 3, 4, 1][i])).join('') +
+      D.map((d, i) => { const x = X(-d.a), r = carte[i].getBoundingClientRect(), da = (r.left + r.width / 2 - box.left) / k;
+        return (stretto ? '' : `<path class="fi${i === sc ? ' on' : ''}" d="M${da} 0V6L${x} ${cima - 10}V${cima}"/>`) + `<circle class="${i === sc ? 'on' : ''}" cx="${x}" cy="${cima}" r="${i === sc ? 7 : 4}"/>`; }).join('');
   };
-  const vai = i => { sc = i; const d = D[i];
-    s.innerHTML = `${d.f ? `<img src="${d.f}" alt="">` : ''}<div><b>${-d.a} a.C.</b><h3>${d.n}</h3><p>${d.d}</p></div>`;
-    f.querySelectorAll('.tmp-b button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); asse(); };
+  const vai = i => { sc = i; const d = D[i]; p.innerHTML = `<b>${-d.a} a.C.</b> <strong>${d.n}</strong> <span>${d.d}</span>`; carte.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); asse(); };
   f.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) vai(+b.dataset.i); });
   vai(0);
   return {enter: asse, leave() {}, resize: asse};
+};
+
+/* ---------- il Tempio di Amon a Karnak: modello Blender (karnak-3d.html, stesso visore delle ziqqurat) ---------- */
+W.karnak3d = f => {
+  f.style.cssText += ';background:none;border:0;box-shadow:none';
+  let fr = null;
+  return {
+    enter() {
+      if (fr) return;
+      fr = document.createElement('iframe'); fr.title = 'Il Tempio di Amon a Karnak'; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
+      fr.style.cssText = 'display:block;width:100%;height:100%;border:0;border-radius:4px'; fr.src = 'karnak-3d.html'; f.append(fr);
+    },
+    leave() { fr?.remove(); fr = null; }, resize() {}
+  };
 };
 
 /* ---------- la piena del Nilo ---------- */
