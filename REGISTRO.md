@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `e553ad7`) · deploy `6b329f425d9c46b6b668236f` · [Sito pubblico](https://lezioniarte.netlify.app)
-
-Pubblicati i quattro modellini Blender e le pagine unite dell’Egitto (66 sul percorso), la deviazione su Tutankhamon più breve e le modifiche alle pagine 37, 38, 40 e 41 della Mesopotamia. Controllate online dieci slide con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
+- **28 dicembre 2026**, commit `5026484`, deploy Netlify `6b32a4c0897305873cd3b46a`, https://lezioniarte.netlify.app
+- Contenuto: nove percorsi delle «Grandi domande» completati; due rubriche in «Crediti e fonti».
+- Controlli online (Chromium 108): dodici domande, nove percorsi nuovi con tutte le immagini, rubriche visibili, nessun errore né file mancante. In locale: 13 controlli superati, temi chiaro e scuro, telefono. Non provato sul pannello vero.
 
 ## Cronologia
 
