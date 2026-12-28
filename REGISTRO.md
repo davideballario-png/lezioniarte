@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `c1c3b06`) · deploy `6b3285db21a9ae126b8a1003` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `b5a2e8d`) · deploy `6b3294707ae038e511477701` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata la lezione Egitto nell'ordine del libro, con sei deviazioni, animazioni e mappe. In Arte paleocristiana, slide 54, foto con filigrana sostituita. Controllate online sette slide dell'Egitto e la 54 di Arte paleocristiana con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
+Pubblicato l'Egitto con le pagine unite (85 sul percorso), la linea del tempo unica e il modello Blender del Tempio di Amon. Controllate online otto slide con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
 
 ## Cronologia
 
@@ -18,7 +18,7 @@ Pubblicata la lezione Egitto nell'ordine del libro, con sei deviazioni, animazio
 - **Rimandi:** terza tabella in RINUMERATE; `VERSIONE_SLIDE` ora è in `data.js` (mancava); deviazioni, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
 - **Prove:** 13 verifiche `.mjs`, controllo LIM sull'Egitto; 1366 × 768 nei due temi, Chromium 108, telefono, arabo; sei deviazioni avanti e indietro; ziqqurat di Ur ancora a posto. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
 - **Aperto:** 3500 m² di pitture nella tomba di Nefertari: decide il docente.
-- **Stato:** pubblicazione in corso.
+- **Stato:** pubblicato.
 
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: ordine del libro, sei deviazioni, animazioni e mappe
 
