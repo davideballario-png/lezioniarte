@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `1a4f225`) · deploy `6b322d0531941ab271714bbc` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `bef4784`) · deploy `6b3232af065fe84cf5157e15` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicate home e classi in una sola striscia di fasce. Controllati online a 1366 × 768 il passaggio tra le tre classi, il ritorno alla home e l'apertura diretta di `/terza/`, nessun errore.
+Pubblicata la pagina `/laboratori/fasce/`. Controllati online il tasto dalla classe seconda e l'apertura di cinque laboratori delle tre classi, nessun errore.
 
 ## Cronologia
 
@@ -24,7 +24,7 @@ Pubblicate home e classi in una sola striscia di fasce. Controllati online a 136
 - **Catalogo:** aggiunta la scheda «Sondaggio» (prima) e un'anteprima disegnata per l'Humument di Pinocchio.
 - **Prove:** Chromium 108 a 1366 × 768 e 911 × 467, recente a 1920 × 1080 e 390 × 780, due temi; apertura e chiusura di quattro laboratori; titoli di tutti confrontati con i siti; 13 verifiche `.mjs` e `lim.py`. «Invia» non provato, per non spedire lavori finti. Non provato il pannello vero.
 - **Da sapere:** il nome inserito in «Chi sei?» va scritto di nuovo la prima volta, perché qui l'indirizzo è diverso.
-- **Stato:** modifiche pronte per la pubblicazione.
+- **Stato:** pubblicato.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Menu delle classi corretto e passaggio animato con la home
 
 - **Obiettivo:** richieste del docente: un solo tasto Home nel menu delle classi; una transizione tra la home e le classi; pubblicare.
