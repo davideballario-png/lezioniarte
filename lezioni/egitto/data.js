@@ -3,9 +3,9 @@
    "src" = numero della slide nella presentazione originale. */
 const CH = ["Dono del Nilo", "Le piramidi di Giza", "Tempio di Amon", "La statua di Micerino", "I volti dei faraoni", "Tomba di Nefertari", "Riconosco e confronto"];
 /* versione della numerazione delle slide (segnalibri: vedi RINUMERATE in dati/lezioni.js) */
-window.VERSIONE_SLIDE = 4;
+window.VERSIONE_SLIDE = 5;
 /* deviazioni: dalla slide «da» il tasto giallo apre «dal»–«al»; le stesse in dati/lezioni.js */
-window.DEVIAZIONI = [{"da": 7, "dal": 8, "al": 12, "t": "La riscoperta dell’Egitto"}, {"da": 20, "dal": 21, "al": 30, "t": "Le piramidi, la città e le stelle"}, {"da": 36, "dal": 37, "al": 39, "t": "Obelischi nel mondo"}, {"da": 42, "dal": 43, "al": 77, "t": "Abu Simbel"}, {"da": 101, "dal": 102, "al": 146, "t": "La scoperta della tomba di Tutankhamon"}, {"da": 147, "dal": 148, "al": 169, "t": "Il volto di Tutankhamon e i colori"}, {"da": 183, "dal": 184, "al": 186, "t": "Il restauro della tomba"}];
+window.DEVIAZIONI = [{"da": 7, "dal": 8, "al": 12, "t": "La riscoperta dell’Egitto"}, {"da": 20, "dal": 21, "al": 30, "t": "Le piramidi, la città e le stelle"}, {"da": 36, "dal": 37, "al": 39, "t": "Obelischi nel mondo"}, {"da": 42, "dal": 43, "al": 77, "t": "Abu Simbel"}, {"da": 101, "dal": 102, "al": 140, "t": "La scoperta della tomba di Tutankhamon"}, {"da": 141, "dal": 142, "al": 163, "t": "Il volto di Tutankhamon e i colori"}, {"da": 177, "dal": 178, "al": 180, "t": "Il restauro della tomba"}];
 /* luoghi della mappa */
 window.PL = [
 {"id": "giza", "t": "mon", "n": "Giza", "c": "Vicino al Cairo, riva ovest", "lat": 29.9773, "lon": 31.1325, "pg": "s157", "img": "img/cheope.webp", "d": "Le tre grandi piramidi e la Sfinge."},
@@ -60,6 +60,11 @@ const CUORE = [
 {"n": "Pesa", "d": "Il cuore contiene tutte le azioni della vita. Peserà più della piuma?"},
 {"n": "Cuore leggero", "d": "È in equilibrio con la piuma: il defunto ha vissuto in modo giusto e può incontrare Osiride."},
 {"n": "Cuore pesante", "d": "Le colpe lo fanno scendere. Lo divora Ammit, un mostro un po’ coccodrillo, un po’ leone e un po’ ippopotamo."}
+];
+/* i due cartigli di Tutankhamon: n = nome, b = significato breve, d = spiegazione */
+const CARTIGLI = [
+{"n": "Neb-kheperu-Ra", "d": "È il nome da re: «Signore delle trasformazioni di Ra».", "s": [{"n": "Ra", "b": "il Sole", "d": "Il disco è il dio Sole, Ra. Si scrive in alto, al primo posto, anche se si legge per ultimo."}, {"n": "Kheper", "b": "trasformarsi", "d": "Lo scarabeo vuol dire trasformarsi e rinascere."}, {"n": "U", "b": "il plurale", "d": "I tre trattini indicano il plurale: le trasformazioni."}, {"n": "Neb", "b": "signore", "d": "Il cesto vuol dire signore."}]},
+{"n": "Tut-ankh-Amon", "d": "È il nome di nascita: «Immagine vivente di Amon».", "s": [{"n": "Amon", "b": "il dio di Tebe", "d": "La canna, la scacchiera e l’acqua scrivono il nome di Amon. Il nome del dio va al primo posto."}, {"n": "Tut", "b": "immagine", "d": "I due pani e il pulcino di quaglia valgono t, u, t: la parola immagine."}, {"n": "Ankh", "b": "vivente", "d": "La croce con l’anello è il segno della vita."}, {"n": "Heqa-iunu-shemai", "b": "re di Tebe", "d": "Il bastone, il pilastro e la pianta vogliono dire sovrano di Eliopoli del Sud, cioè di Tebe."}]}
 ];
 const RILIEVO = [
 {"n": "Bassorilievo", "d": "La figura sporge solo di poco dalla superficie."},
@@ -441,10 +446,9 @@ const S = [
 {"ch": 4, "h": "Howard Carter", "p": "", "m": [{"f": "img/s007_1.webp", "c": "Howard Carter, l’archeologo che scoprì la tomba di Tutankhamon."}], "src": 7},
 {"ch": 4, "h": "Valle dei Re", "p": "", "m": [{"f": "img/s008_1.webp", "c": "Carta dell’Egitto con il Nilo, Luxor, Assuan e Abu Simbel."}, {"w": "luoghi", "on": ["vre", "karnak", "tebe", "vregine"], "v": ["tebe", "egitto"], "r": 1.1, "c": ""}], "src": 8},
 {"ch": 4, "h": "Valle dei Re", "p": "", "m": [{"f": "img/s009_1.webp", "c": "La Valle dei Re."}, {"f": "img/s009_2.webp", "c": "Visitatori nella Valle dei Re."}, {"f": "img/s009_3.webp", "c": "La Valle dei Re e i campi coltivati lungo il Nilo."}], "src": 9, "pg": "s9"},
-{"ch": 4, "h": "Cartiglio di Tutankhamon", "p": "", "m": [{"f": "img/s010_1.webp", "c": "I due cartigli di Tutankhamon: Neb-kheper(u)-ra e Tut-ankh-amon.", "pa": 1}, {"f": "img/s010_2.webp", "c": "I cartigli di Tutankhamon.", "pa": 1}, {"f": "img/s010_2.webp", "c": "I cartigli di Tutankhamon.", "pa": 1}], "src": 10},
+{"ch": 4, "h": "Cartiglio di Tutankhamon", "p": "", "m": [{"w": "cartigli", "r": 1.9, "rn": 0.95, "c": ""}], "pg": "cartigli", "th": "img/th/s144_1.webp", "tt": "Il cartiglio è un ovale di corda che racchiude il nome del re e lo protegge. Tutankhamon ne ha due: il nome da re e il nome di nascita. Tocca i segni per scoprire che cosa vogliono dire."},
 {"ch": 4, "h": "La tomba di Tutankhamon", "p": "", "m": [{"f": "img/s011_1.webp", "c": "La Valle dei Re al tempo degli scavi."}, {"f": "img/s011_2.webp", "c": "L’ingresso della tomba di Tutankhamon."}, {"f": "img/s011_3.webp", "c": "L’ingresso della tomba nella Valle dei Re."}], "src": 11},
-{"ch": 4, "h": "Valle dei Re", "p": "", "m": [{"f": "img/s012_1.webp", "c": "Gli scavi nella Valle dei Re."}, {"f": "img/s012_2.webp", "c": "Visitatori all’ingresso della tomba."}], "src": 12},
-{"ch": 4, "h": "Carter nella Valle dei Re", "p": "", "m": [{"f": "img/s013_1.webp", "c": "Howard Carter e Lord Carnarvon nella Valle dei Re."}], "src": 13},
+{"ch": 4, "h": "Carter nella Valle dei Re", "p": "", "m": [{"f": "img/s012_1.webp", "c": "Gli scavi nella Valle dei Re."}, {"f": "img/s012_2.webp", "c": "Visitatori all’ingresso della tomba."}, {"f": "img/s013_1.webp", "c": "Howard Carter e Lord Carnarvon nella Valle dei Re."}], "src": 12},
 {"ch": 4, "h": "Howard Carter", "p": "", "m": [{"f": "img/s014_1.webp", "c": "Howard Carter, ritratto."}, {"f": "img/s014_2.webp", "c": "Howard Carter, foto a colori."}, {"f": "img/s014_3.webp", "c": "Howard Carter con il cappello a cilindro."}], "src": 14},
 {"ch": 4, "h": "Le scale della tomba", "p": "", "m": [{"f": "img/s015_1.webp", "c": "La scala che scende verso la tomba."}], "src": 15},
 {"ch": 4, "h": "La porta sigillata", "p": "", "m": [{"f": "img/s016_1.webp", "c": "Il sigillo di corda sulla porta della camera funeraria."}], "src": 16},
@@ -452,25 +456,20 @@ const S = [
 {"ch": 4, "h": "L’anticamera", "p": "", "m": [{"f": "img/s018_1.webp", "c": "L’anticamera piena di carri e letti funerari."}, {"f": "img/s018_2.webp", "c": "Uno degli oggetti dell’anticamera."}], "src": 18},
 {"ch": 4, "h": "Gli oggetti dell’anticamera", "p": "", "m": [{"f": "img/s019_1.webp", "c": "Letti funerari e casse nell’anticamera."}, {"f": "img/s019_2.webp", "c": "Casse e cesti ammassati."}, {"f": "img/s019_3.webp", "c": "Letti, sgabelli e contenitori per il cibo."}, {"f": "img/s019_4.webp", "c": "Casse numerate e la statua di Anubi."}, {"f": "img/s019_5.webp", "c": "Vasi canopi in alabastro."}], "src": 19},
 {"ch": 4, "h": "L’anticamera", "p": "", "m": [{"f": "img/s020_1.webp", "c": "L’anticamera con letti funerari e casse."}], "src": 20},
-{"ch": 4, "h": "Si apre il muro", "p": "", "m": [{"f": "img/s021_1.webp", "c": "Carter apre il muro della camera funeraria."}, {"f": "img/s021_2.webp", "c": "Carter e i suoi collaboratori davanti al muro aperto."}], "src": 21},
-{"ch": 4, "h": "I guardiani della camera funeraria", "p": "", "m": [{"f": "img/s022_1.webp", "c": "Le due statue di guardiani ai lati dell’ingresso della camera funeraria."}], "src": 22},
+{"ch": 4, "h": "Si apre il muro", "p": "", "m": [{"f": "img/s021_1.webp", "c": "Carter apre il muro della camera funeraria."}, {"f": "img/s021_2.webp", "c": "Carter e i suoi collaboratori davanti al muro aperto."}, {"f": "img/s022_1.webp", "c": "Le due statue di guardiani ai lati dell’ingresso della camera funeraria."}], "src": 21},
 {"ch": 4, "h": "La pianta della tomba", "p": "", "m": [{"f": "img/s023_1.webp", "c": "Plastico della tomba di Tutankhamon."}], "src": 23},
 {"ch": 4, "h": "La camera funeraria", "p": "", "m": [{"f": "img/s024_1.webp", "c": "La camera funeraria dipinta con il sarcofago."}], "src": 24},
-{"ch": 4, "h": "Le cappelle dorate", "p": "", "m": [{"f": "img/s025_1.webp", "c": "Lo smontaggio delle cappelle dorate."}, {"f": "img/s025_2.webp", "c": "Il lavoro sulle cappelle dorate."}], "src": 25},
-{"ch": 4, "h": "Il sarcofago di pietra", "p": "", "m": [{"f": "img/s026_1.webp", "c": "L’apertura del sarcofago di pietra."}], "src": 26},
-{"ch": 4, "h": "Il sarcofago", "p": "", "m": [{"f": "img/s027_1.webp", "c": "Il sarcofago di pietra aperto."}], "src": 27},
-{"ch": 4, "h": "Il sarcofago", "p": "", "m": [{"f": "img/s028_1.webp", "c": "Il coperchio del sarcofago sollevato."}], "src": 28},
-{"ch": 4, "h": "Il sarcofago d’oro", "p": "", "m": [{"f": "img/s029_1.webp", "c": "Carter esamina il sarcofago d’oro."}], "src": 29},
+{"ch": 4, "h": "Le cappelle dorate", "p": "", "m": [{"f": "img/s025_1.webp", "c": "Lo smontaggio delle cappelle dorate."}, {"f": "img/s025_2.webp", "c": "Il lavoro sulle cappelle dorate."}, {"f": "img/s026_1.webp", "c": "L’apertura del sarcofago di pietra."}], "src": 25},
+{"ch": 4, "h": "Il sarcofago d’oro", "p": "", "m": [{"f": "img/s027_1.webp", "c": "Gli studiosi esaminano la mummia."}, {"f": "img/s027_2.webp", "c": "Carter esamina il sarcofago d’oro."}, {"f": "img/s028_1.webp", "c": "Il coperchio del sarcofago sollevato."}, {"f": "img/s028_2.webp", "c": "Carter esamina il sarcofago d’oro."}, {"f": "img/s029_1.webp", "c": "Carter esamina il sarcofago d’oro."}], "src": 27},
 {"ch": 4, "h": "Il sarcofago d’oro", "p": "", "m": [{"f": "img/s030_1.webp", "c": "Carter esamina il sarcofago d’oro, foto a colori."}], "src": 30},
-{"ch": 4, "h": "La mummia", "p": "", "m": [{"f": "img/s031_1.webp", "c": "La mummia e la maschera d’oro di Tutankhamon."}], "src": 31},
+{"ch": 4, "h": "La mummia", "p": "", "m": [{"f": "img/s031_1.webp", "c": "La mummia nel sarcofago."}, {"f": "img/s031_2.webp", "c": "La mummia e la maschera d’oro di Tutankhamon."}, {"f": "img/s031_3.webp", "c": "La mummia e la maschera d’oro di Tutankhamon."}], "src": 31},
 {"ch": 4, "h": "La maschera d’oro", "p": "", "m": [{"f": "img/s032_1.webp", "c": "La maschera d’oro di Tutankhamon di lato."}], "src": 32},
 {"ch": 4, "h": "La maschera d’oro", "p": "", "m": [{"f": "img/s033_1.webp", "c": "La maschera d’oro di Tutankhamon."}], "src": 33},
-{"ch": 4, "h": "Valle dei Re", "p": "", "m": [{"f": "img/s035_1.webp", "c": "La maschera d’oro vista da dietro, di lato e di fronte."}, {"f": "img/s035_1.webp", "c": "La maschera d’oro vista da dietro, di lato e di fronte."}], "src": 35},
+{"ch": 4, "h": "La maschera d’oro", "p": "", "m": [{"f": "img/s035_1.webp", "c": "La maschera d’oro vista da dietro, di lato e di fronte."}], "src": 35},
 {"ch": 4, "h": "Il sollevamento del coperchio", "p": "", "m": [{"f": "img/s037_1.webp", "c": "Il coperchio del sarcofago sollevato con le carrucole."}], "src": 37},
 {"ch": 4, "h": "Il lavoro nella tomba", "p": "", "m": [{"f": "img/s038_1.webp", "c": "Lavori nell’anticamera."}, {"f": "img/s038_2.webp", "c": "Lavori nell’anticamera, foto a colori."}], "src": 38},
 {"ch": 4, "h": "Il restauro degli oggetti", "p": "", "m": [{"f": "img/s039_1.webp", "c": "Il restauro di una statua di guardiano."}, {"f": "img/s039_2.webp", "c": "Il restauro di un oggetto fuori dalla tomba."}], "src": 39},
-{"ch": 4, "h": "Il trasporto degli oggetti", "p": "", "m": [{"f": "img/s040_1.webp", "c": "Gli oggetti imballati nelle casse."}], "src": 40},
-{"ch": 4, "h": "Fuori dalla tomba", "p": "", "m": [{"f": "img/s041_1.webp", "c": "Un oggetto portato fuori dalla tomba."}, {"f": "img/s041_2.webp", "c": "Visitatori all’ingresso della tomba."}, {"f": "img/s041_3.webp", "c": "Il trasporto di un oggetto sotto scorta."}, {"f": "img/s041_4.webp", "c": "Visitatori nella tomba."}, {"f": "img/s041_5.webp", "c": "L’uscita degli oggetti dalla tomba."}, {"f": "img/s041_6.webp", "c": "Il trasporto degli oggetti nella Valle dei Re."}], "src": 41},
+{"ch": 4, "h": "Il trasporto degli oggetti", "p": "", "m": [{"f": "img/s040_1.webp", "c": "Gli oggetti imballati nelle casse."}, {"f": "img/s041_1.webp", "c": "Un oggetto portato fuori dalla tomba."}, {"f": "img/s041_2.webp", "c": "Visitatori all’ingresso della tomba."}, {"f": "img/s041_3.webp", "c": "Il trasporto di un oggetto sotto scorta."}, {"f": "img/s041_4.webp", "c": "Visitatori nella tomba."}, {"f": "img/s041_5.webp", "c": "L’uscita degli oggetti dalla tomba."}, {"f": "img/s041_6.webp", "c": "Il trasporto degli oggetti nella Valle dei Re."}], "src": 40},
 {"ch": 4, "h": "Verso il Nilo", "p": "", "m": [{"f": "img/s042_1.webp", "c": "Il convoglio che porta gli oggetti verso il Nilo."}], "src": 42},
 {"ch": 4, "h": "La maschera al museo", "p": "", "m": [{"f": "img/s043_1.webp", "c": "Visitatori fotografano la maschera d’oro al museo."}], "src": 43},
 {"ch": 4, "h": "La maschera al museo", "p": "", "m": [{"f": "img/s044_1.webp", "c": "La maschera d’oro nella vetrina del museo."}, {"f": "img/s044_2.webp", "c": "Una visitatrice davanti alla maschera d’oro."}, {"f": "img/s044_3.webp", "c": "Visitatori intorno alla vetrina della maschera."}], "src": 44},

@@ -8,6 +8,16 @@ Pubblicato l'Egitto con la tomba di Nefertari in meno pagine (67 sul percorso) e
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: scoperta di Tutankhamon più breve, cartigli disegnati
+
+- **Obiettivo:** elenco del docente sulla deviazione 48 (numeri vecchi): 48.4 grafica al posto delle immagini; 48.5 e 48.24 senza cornice; 48.6-7, 48.15-16, 48.19-20, 48.21-23, 48.32-33 unite; 48.25-27 senza bordo e testo; 48.28 una sola immagine.
+- **Risultato:** da 190 a 184 slide; la deviazione passa da 45 a 39. La 48.4 è `W.cartigli` (`CARTIGLI` in `data.js`): segni da toccare con nome e significato; sul telefono un cartiglio alla volta.
+- **Immagini:** ritagliate sul posto `s011_1`, `s027_1`, `s028_1`, `s030_1`, `s031_1`, `s032_1`, `s033_1`; le tavole con più foto sono divise (`s027_2`, `s028_2`, `s031_2`, `s031_3`). Rifatta la miniatura di Tutankhamon nell'Atlante.
+- **Rimandi:** quinta tabella in RINUMERATE, `VERSIONE_SLIDE` 5, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
+- **Prove:** 13 verifiche `.mjs`, controllo LIM sull'Egitto; 1366 × 768 nei due temi, telefono, arabo; sette deviazioni avanti e indietro. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
+- **Aperto:** `s037_1` (48.23) ha una scritta gialla in basso e `s039_1` (48.25) un bordo bianco: non richiesti, da chiedere. 3500 m² nella tomba di Nefertari: decide il docente.
+- **Stato:** pubblicazione in corso.
+
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: tomba di Nefertari in meno pagine, restauro come deviazione
 
 - **Obiettivo:** elenco del docente (numeri vecchi, 85 pagine): 51 dopo la 56; 54-56 unite; 57-58 unite; dalla 59 alla 72 due sole pagine; 79-81 deviazione.
