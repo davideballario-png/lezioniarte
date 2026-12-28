@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `bef4784`) · deploy `6b3232af065fe84cf5157e15` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `a27629f`) · deploy `6b3248b683be640f4cf6c932` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata la pagina `/laboratori/fasce/`. Controllati online il tasto dalla classe seconda e l'apertura di cinque laboratori delle tre classi, nessun errore.
+Pubblicato il nuovo Barocco. Controllati online copertina, deviazione su Torino, mappa animata e inizio di tutti i capitoli, con Chromium 108.
 
 ## Cronologia
 
