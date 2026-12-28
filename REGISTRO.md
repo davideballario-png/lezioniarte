@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `572a57d`) · deploy `6b329835065fe84cf54714a2` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `e553ad7`) · deploy `6b329f425d9c46b6b668236f` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicato l'Egitto con la tomba di Nefertari in meno pagine (67 sul percorso) e il restauro come deviazione. Controllate online otto slide con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
+Pubblicati i quattro modellini Blender e le pagine unite dell’Egitto (66 sul percorso), la deviazione su Tutankhamon più breve e le modifiche alle pagine 37, 38, 40 e 41 della Mesopotamia. Controllate online dieci slide con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
 
 ## Cronologia
 
@@ -17,7 +17,7 @@ Pubblicato l'Egitto con la tomba di Nefertari in meno pagine (67 sul percorso) e
 - **Rimandi:** sesta tabella in RINUMERATE, `VERSIONE_SLIDE` 6, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
 - **Prove:** 13 verifiche `.mjs`, controllo LIM su Egitto e Mesopotamia; 1366 × 768 nei due temi, telefono, arabo, Chromium 108; sette deviazioni avanti e indietro. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
 - **Aperto:** confermare che la «44» fosse la 41. 3500 m² nella tomba di Nefertari (52): decide il docente. `s037_1` (47.24) ha una scritta gialla e `s039_1` (47.26) un bordo bianco.
-- **Stato:** pubblicazione in corso.
+- **Stato:** pubblicato.
 
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: scoperta di Tutankhamon più breve, cartigli disegnati
 
@@ -27,7 +27,7 @@ Pubblicato l'Egitto con la tomba di Nefertari in meno pagine (67 sul percorso) e
 - **Rimandi:** quinta tabella in RINUMERATE, `VERSIONE_SLIDE` 5, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
 - **Prove:** 13 verifiche `.mjs`, controllo LIM sull'Egitto; 1366 × 768 nei due temi, telefono, arabo; sette deviazioni avanti e indietro. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
 - **Aperto:** `s037_1` (48.23) ha una scritta gialla in basso e `s039_1` (48.25) un bordo bianco: non richiesti, da chiedere. 3500 m² nella tomba di Nefertari: decide il docente.
-- **Stato:** pubblicazione in corso.
+- **Stato:** pubblicato.
 
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: tomba di Nefertari in meno pagine, restauro come deviazione
 
