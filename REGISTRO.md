@@ -8,6 +8,16 @@ Pubblicato l'Egitto con le pagine unite (85 sul percorso), la linea del tempo un
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: tomba di Nefertari in meno pagine, restauro come deviazione
+
+- **Obiettivo:** elenco del docente (numeri vecchi, 85 pagine): 51 dopo la 56; 54-56 unite; 57-58 unite; dalla 59 alla 72 due sole pagine; 79-81 deviazione.
+- **Risultato:** da 205 a 190 slide, 67 sul percorso. Nuove: 53 scoperta della tomba, 54 scheda, 55 pianta e plastico, 56 «Dentro la tomba» (ambienti e geroglifici), 57 «Il viaggio di Nefertari» (figure). Il restauro è 63.1-63.3. Conservati tutti i testi e le foto; tolta solo una copia della stessa foto d'ingresso.
+- **Corretto:** nel catalogo due rimandi (Abu Simbel e Tutankhamon) erano rimasti alla numerazione di prima del riordino.
+- **Rimandi:** quarta tabella in RINUMERATE, `VERSIONE_SLIDE` 4, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
+- **Prove:** 13 verifiche `.mjs`, controllo LIM sull'Egitto; 1366 × 768 nei due temi, telefono, arabo; sette deviazioni avanti e indietro. Non provato il pannello vero.
+- **Aperto:** 3500 m² di pitture nella tomba di Nefertari: decide il docente.
+- **Stato:** pubblicazione in corso.
+
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: pagine unite e modello Blender del Tempio di Amon
 
 - **Obiettivo:** elenco del docente: unire molte pagine, toglierne alcune, sfondi bianchi via da 13-15, pagina 34 in un modellino Blender, niente immagini doppie. I numeri di questa riga sono quelli vecchi (113 pagine).
