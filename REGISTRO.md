@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `58f804b`) · deploy `6b325785ffac2d85d6dc066d` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `ba4f9f8`) · deploy `6b3275ff37ae3caf8363f41f` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati nel Barocco commedia dell'arte, parrucche, mappe delle chiese e nuove animazioni; mano Home ferma. Controllate online sei slide e la posizione della mano su quattro pagine, con Chromium 108, senza errori.
+Pubblicata Arte paleocristiana nel nuovo ordine, con Santa Sofia come deviazione e i nuovi modelli 3D di Santa Costanza e Galla Placidia. Controllate online otto slide con Chromium 108, senza errori né file mancanti. Controllate online anche le due pubblicazioni precedenti: caccia ai leoni (`f0c1516`) e Gioco reale di Ur (`5624f71`). Non provato sul pannello vero. Aperto: filigrana Alamy su un'immagine della slide 54.
 
 ## Cronologia
 
