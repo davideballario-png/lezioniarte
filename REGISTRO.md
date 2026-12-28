@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `a27629f`) · deploy `6b3248b683be640f4cf6c932` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `58f804b`) · deploy `6b325785ffac2d85d6dc066d` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicato il nuovo Barocco. Controllati online copertina, deviazione su Torino, mappa animata e inizio di tutti i capitoli, con Chromium 108.
+Pubblicati nel Barocco commedia dell'arte, parrucche, mappe delle chiese e nuove animazioni; mano Home ferma. Controllate online sei slide e la posizione della mano su quattro pagine, con Chromium 108, senza errori.
 
 ## Cronologia
 
