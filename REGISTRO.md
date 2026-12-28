@@ -8,6 +8,14 @@ Pubblicati nel Barocco commedia dell'arte, parrucche, mappe delle chiese e nuove
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Gioco reale di Ur come deviazione
+
+- **Obiettivo:** richiesta del docente: inserire il gioco fornito da lui come deviazione nella Mesopotamia.
+- **Risultato:** slide 53, mostrata come 24.1, dopo le due pagine sul lapislazzuli: stessi materiali e stesso cimitero dello Stendardo. Si gioca contro il computer (tre livelli) o in due. La pagina è `lezioni/sumeri/app-gioco-ur.html`; aggiunti solo i tasti della lezione e un ingrandimento di menu e regole sulle LIM grandi. In tutto 79 slide, 44 sul percorso.
+- **Lingue:** titolo e testo tradotti, non riletti da madrelingua. Il gioco resta in italiano.
+- **Rimandi:** le slide da 53 in poi avanzano di uno: RINUMERATE, catalogo, domande, operazioni, percorsi, unità, fonti, indice, ricerca, offline.
+- **Prove:** partite avviate contro il computer e in due, col tocco; 1366 × 768 nei due temi, Chromium 108 a 1920 × 1080, telefono; 13 verifiche `.mjs` e controllo LIM su sumeri. Non provato il pannello vero.
+- **Stato:** pubblicato.
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuove immagini della caccia ai leoni
 
 - **Obiettivo:** richiesta del docente: quattro foto fornite da lui alle pagine 40-42, sei immagini nella caccia al leone.

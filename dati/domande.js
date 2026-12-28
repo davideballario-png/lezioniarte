@@ -61,7 +61,7 @@ window.GRANDI_DOMANDE = [
     soglia: "Re, faraoni, imperatori, papi, duchi. E poi il denaro, e un artista che disegna una corona. Guarda le immagini prima di leggere.",
     tappe: [
       {lez: "sumeri", n: 46, frase: "il re si riconosce perché è la figura più grande"},
-      {lez: "sumeri", n: 71, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
+      {lez: "sumeri", n: 72, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
       {lez: "egitto", n: 90, frase: "La facciata del grande tempio con i quattro colossi di Ramses II."},
       {lez: "etruschi-e-romani", n: 70, frase: "con le braccia incrociate tiene lo scettro e il flagello ed è raffigurato come il dio Osiride"},
       {lez: "etruschi-e-romani", n: 48, frase: "E due statue celebri mostrano come gli imperatori volevano essere visti"},

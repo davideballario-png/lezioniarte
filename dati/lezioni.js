@@ -43,7 +43,7 @@ window.LEZIONI = [
     info: ["107 slide", "Modelli 3D", "Testi in 7 lingue"],
   },
   {
-    id: "sumeri", classe: "prima", indirizzo: "#", deviazioni: [{ da: 5, dal: 6, al: 11 }, { da: 12, dal: 13, al: 34 }, { da: 64, dal: 65, al: 70 }],
+    id: "sumeri", classe: "prima", indirizzo: "#", deviazioni: [{ da: 5, dal: 6, al: 11 }, { da: 12, dal: 13, al: 34 }, { da: 52, dal: 53, al: 53 }, { da: 65, dal: 66, al: 71 }],
     titolo: "Mesopotamia",
     sottotitolo: "Sumeri, Babilonesi, Assiri",
     domanda: "Come si racconta una battaglia sullo Stendardo di Ur?",
@@ -51,7 +51,7 @@ window.LEZIONI = [
     linea: [0, 0.17],
     cartella: "lezioni/sumeri/",
     copertina: "lezioni/sumeri/img/s6000_8d2781.webp",
-    info: ["78 slide", "Modelli 3D"],
+    info: ["79 slide", "Modelli 3D"],
   },
   {
     id: "egitto", unita: true, classe: "prima",
@@ -239,7 +239,9 @@ window.RINUMERATE = {
   /* 27/12/2026: due slide in più sulla scrittura (5.2 che fine hanno fatto, 5.5 attaccate o staccate); la frase di forme diventa 5.6 */
   { 7: 8, 8: 9, 9: 11, 10: 12, 11: 13, 12: 14, 13: 15, 14: 16, 15: 17, 16: 18, 17: 19, 18: 20, 19: 21, 20: 22, 21: 23, 22: 24, 23: 25, 24: 26, 25: 27, 26: 28, 27: 29, 28: 30, 29: 31, 30: 32, 31: 33, 32: 34, 33: 35, 34: 36, 35: 37, 36: 38, 37: 39, 38: 40, 39: 41, 40: 42, 41: 43, 42: 44, 43: 45, 44: 46, 45: 47, 46: 48, 47: 49, 48: 50, 49: 51, 50: 52, 51: 53, 52: 54, 53: 55, 54: 56, 55: 57, 56: 58, 57: 59, 58: 60, 59: 61, 60: 62, 61: 63, 62: 64, 63: 65, 64: 66, 65: 67, 66: 68, 67: 69, 68: 70, 69: 71, 70: 72, 71: 73, 72: 74, 73: 75, 74: 76, 75: 77 },
   /* 27/12/2026: «Gli scavi» dopo la Porta di Ishtar (57); animazione della porta in una slide sua (60) */
-  { 36: 57, 37: 36, 38: 37, 39: 38, 40: 39, 41: 40, 42: 41, 43: 42, 44: 43, 45: 44, 46: 45, 47: 46, 48: 47, 49: 48, 50: 49, 51: 50, 52: 51, 53: 52, 54: 53, 55: 54, 56: 55, 57: 56, 60: 61, 61: 62, 62: 63, 63: 64, 64: 65, 65: 66, 66: 67, 67: 68, 68: 69, 69: 70, 70: 71, 71: 72, 72: 73, 73: 74, 74: 75, 75: 76, 76: 77, 77: 78 } ],
+  { 36: 57, 37: 36, 38: 37, 39: 38, 40: 39, 41: 40, 42: 41, 43: 42, 44: 43, 45: 44, 46: 45, 47: 46, 48: 47, 49: 48, 50: 49, 51: 50, 52: 51, 53: 52, 54: 53, 55: 54, 56: 55, 57: 56, 60: 61, 61: 62, 62: 63, 63: 64, 64: 65, 65: 66, 66: 67, 67: 68, 68: 69, 69: 70, 70: 71, 71: 72, 72: 73, 73: 74, 74: 75, 75: 76, 76: 77, 77: 78 },
+  /* 28/12/2026: Gioco reale di Ur (24.1) dopo il lapislazzuli */
+  { 53: 54, 54: 55, 55: 56, 56: 57, 57: 58, 58: 59, 59: 60, 60: 61, 61: 62, 62: 63, 63: 64, 64: 65, 65: 66, 66: 67, 67: 68, 68: 69, 69: 70, 70: 71, 71: 72, 72: 73, 73: 74, 74: 75, 75: 76, 76: 77, 77: 78, 78: 79 } ],
   /* 28/12/2026: Barocco da 91 a 89 slide. Torino (3-36) è una deviazione, le tre mappe diventano una; soffitti e San Pietro prima di Caravaggio, vedute in fondo */
   "barocco": [ {}, { 4: 3, 5: 4, 6: 3, 7: 5, 8: 6, 9: 7, 10: 8, 11: 9, 12: 10, 13: 11, 14: 12, 15: 13, 16: 14, 17: 15, 18: 16, 19: 17, 20: 18, 21: 19, 22: 20, 23: 21, 24: 22, 25: 23, 26: 24, 27: 25, 28: 26, 29: 27, 30: 28, 31: 29, 32: 30, 33: 31, 34: 32, 35: 33, 36: 34, 37: 35, 38: 36, 39: 79, 40: 80, 41: 81, 42: 82, 43: 83, 44: 84, 45: 37, 46: 38, 47: 39, 48: 40, 49: 41, 50: 42, 51: 43, 52: 58, 53: 59, 54: 60, 55: 61, 56: 62, 57: 63, 58: 64, 59: 65, 60: 66, 61: 67, 62: 68, 63: 69, 64: 70, 65: 44, 66: 45, 67: 46, 68: 71, 69: 72, 70: 73, 71: 74, 72: 75, 73: 76, 74: 77, 75: 78, 76: 47, 77: 48, 78: 49, 79: 50, 80: 51, 81: 52, 82: 53, 83: 54, 84: 55, 85: 56, 86: 57, 87: 85, 88: 86, 89: 87, 90: 88, 91: 89 }, { 81: 94, 82: 95, 83: 103, 84: 104, 85: 105, 86: 106, 87: 107, 88: 108, 89: 109 } ],
   "ottocento": [ {}, { 107: 60, 108: 61, 109: 62, 110: 63, 111: 64, 106: "postimpressionismo/5", 60: "postimpressionismo/6", 61: "postimpressionismo/7", 62: "postimpressionismo/8", 63: "postimpressionismo/9", 64: "postimpressionismo/10", 65: "postimpressionismo/11", 66: "postimpressionismo/12", 67: "postimpressionismo/13", 68: "postimpressionismo/14", 69: "postimpressionismo/15", 70: "postimpressionismo/16", 71: "postimpressionismo/17", 72: "postimpressionismo/18", 73: "postimpressionismo/19", 74: "postimpressionismo/20", 75: "postimpressionismo/21", 76: "postimpressionismo/22", 77: "postimpressionismo/23", 78: "postimpressionismo/24", 79: "postimpressionismo/25", 80: "postimpressionismo/26", 81: "postimpressionismo/27", 82: "postimpressionismo/28", 83: "postimpressionismo/29", 84: "postimpressionismo/30", 85: "postimpressionismo/31", 86: "postimpressionismo/32", 87: "postimpressionismo/33", 88: "postimpressionismo/34", 89: "postimpressionismo/35", 90: "postimpressionismo/36", 91: "postimpressionismo/37", 92: "postimpressionismo/38", 93: "postimpressionismo/39", 94: "postimpressionismo/40", 95: "postimpressionismo/41", 96: "postimpressionismo/42", 97: "postimpressionismo/43", 98: "postimpressionismo/44", 99: "postimpressionismo/45", 100: "postimpressionismo/46", 101: "postimpressionismo/47", 102: "postimpressionismo/48", 103: "postimpressionismo/49", 104: "postimpressionismo/50", 105: "postimpressionismo/51" } ],

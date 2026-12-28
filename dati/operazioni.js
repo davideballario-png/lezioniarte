@@ -181,7 +181,7 @@ window.OPERAZIONI = [
       {lez: "gotico", n: 30, frase: "Le vetrate sono fatte di tanti pezzi di vetro colorato tenuti insieme da strisce di piombo."},
       {lez: "postimpressionismo", n: 36, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
       {lez: "preistoria", n: 83, j: 3, frase: "Ricomposti, formano una statuetta alta circa 30 centimetri", verifica: "A ricomporre sono gli studiosi, non l’artista: distinguere in classe."},
-      {lez: "sumeri", n: 55, frase: "è stata ricomposta con i frammenti ritrovati negli scavi di Babilonia", verifica: "Ricomposizione moderna, in museo: distinguere in classe."},
+      {lez: "sumeri", n: 56, frase: "è stata ricomposta con i frammenti ritrovati negli scavi di Babilonia", verifica: "Ricomposizione moderna, in museo: distinguere in classe."},
       {lez: "cinquecento", n: 65, frase: "I restauratori raccolsero quasi tutti i frammenti e ricomposero la statua.", verifica: "Ricomposizione dei restauratori dopo un danno: distinguere in classe."}
     ],
     laboratori: [{id: "pinocchio-humument"}, {id: "studio-etruschi-e-romani"}]
@@ -260,7 +260,7 @@ window.OPERAZIONI = [
       {lez: "dopoguerra", n: 41, frase: "Scava dentro una trave di legno seguendo gli anelli, e ritrova l'albero giovane che c'era dentro."},
       {lez: "preistoria", n: 59, j: 1, frase: "Gli artisti hanno raschiato la parete per renderla più chiara"},
       {lez: "preistoria", n: 87, frase: "ci sono oltre 140.000 figure incise su più di 2.000 rocce dall’antico popolo dei Camuni"},
-      {lez: "sumeri", n: 53, frase: "Il sigillo è una piccola pietra incisa."},
+      {lez: "sumeri", n: 54, frase: "Il sigillo è una piccola pietra incisa."},
       {lez: "etruschi", n: 10, frase: "Dentro, le stanze sono scavate nel tufo, una pietra tenera, e imitano le case dei vivi"}
     ],
     laboratori: [{id: "seconde-notan", verifica: "Nel Notan si ritaglia una forma dal quadrato e la si ribalta: è anche un’operazione di sottrazione."}]
