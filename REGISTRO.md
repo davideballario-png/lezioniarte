@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-28 dicembre 2026 · Netlify (da GitHub, commit `ba4f9f8`) · deploy `6b3275ff37ae3caf8363f41f` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `c1c3b06`) · deploy `6b3285db21a9ae126b8a1003` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicata Arte paleocristiana nel nuovo ordine, con Santa Sofia come deviazione e i nuovi modelli 3D di Santa Costanza e Galla Placidia. Controllate online otto slide con Chromium 108, senza errori né file mancanti. Controllate online anche le due pubblicazioni precedenti: caccia ai leoni (`f0c1516`) e Gioco reale di Ur (`5624f71`). Non provato sul pannello vero. Aperto: filigrana Alamy su un'immagine della slide 54.
+Pubblicata la lezione Egitto nell'ordine del libro, con sei deviazioni, animazioni e mappe. In Arte paleocristiana, slide 54, foto con filigrana sostituita. Controllate online sette slide dell'Egitto e la 54 di Arte paleocristiana con Chromium 108, senza errori né file mancanti. Non provato sul pannello vero.
 
 ## Cronologia
 
