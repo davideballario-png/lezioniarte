@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-27 dicembre 2026 · Netlify (da GitHub, commit `ff21b61`) · deploy `6b3190b820eb6bdbb961dfc6` · [Sito pubblico](https://lezioniarte.netlify.app)
+28 dicembre 2026 · Netlify (da GitHub, commit `1a4f225`) · deploy `6b322d0531941ab271714bbc` · [Sito pubblico](https://lezioniarte.netlify.app)
 
-Pubblicati il menu delle classi con un solo tasto Home e il passaggio animato con la home. Controllati online a 1366 × 768 in tutte le direzioni, nessun errore.
+Pubblicate home e classi in una sola striscia di fasce. Controllati online a 1366 × 768 il passaggio tra le tre classi, il ritorno alla home e l'apertura diretta di `/terza/`, nessun errore.
 
 ## Cronologia
 
@@ -15,7 +15,7 @@ Pubblicati il menu delle classi con un solo tasto Home e il passaggio animato co
 - **Barre:** in alto sempre casa e «Lezioni di arte» (un solo tasto Home). In basso le tre classi, con quella scelta colorata e una ×; la sezione è in basso a destra.
 - **Cambiato:** i nomi delle fasce sono quelli della home anche nelle classi («Romanico e Gotico» invece di «Il Gotico»). Tolti i passaggi tra pagine del browser del 27 dicembre: lo scorrimento ora vale anche sui browser vecchi.
 - **Prove:** Chromium 108 a 1366 × 768 e 911 × 467, Chromium recente a 1920 × 1080 scuro e 390 × 780; fotogrammi dello scorrimento; sezioni, segnalibro, Condividi, Studente, Strumenti, tastiera, Indietro, tocchi rapidi e movimento ridotto; 13 verifiche `.mjs` e `lim.py`. Non provato il pannello vero.
-- **Stato:** modifiche pronte per la pubblicazione.
+- **Stato:** pubblicato.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Menu delle classi corretto e passaggio animato con la home
 
 - **Obiettivo:** richieste del docente: un solo tasto Home nel menu delle classi; una transizione tra la home e le classi; pubblicare.
