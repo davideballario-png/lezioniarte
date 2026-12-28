@@ -1,4 +1,4 @@
-{"lezione": "sumeri", "aggiornato": "2026-12-27", "immagini": {
+{"lezione": "sumeri", "aggiornato": "2026-12-28", "immagini": {
 "img/s6110_1b1a3a.webp": {"slide":[1],"stato":"non-documentata"},
 "img/s6120_db438f.webp": {"slide":[3],"didascalia":"Nilo visto dal satellite","stato":"documentata","titolo":"EOxCloudless, Sentinel-2 cloudless 2016","url":"https://cloudless.eox.at","autore":"EOX IT Services GmbH (contiene dati Copernicus Sentinel modificati, 2016)","licenza":"CC BY 4.0","licenzaUrl":"https://creativecommons.org/licenses/by/4.0/","nota":"Ritaglio; colori ravvivati per far risaltare la vegetazione.","verificata":"2026-12-27"},
 "img/s6121_769180.webp": {"slide":[3],"didascalia":"Tigri visto dal satellite","stato":"documentata","titolo":"EOxCloudless, Sentinel-2 cloudless 2017","url":"https://cloudless.eox.at","autore":"EOX IT Services GmbH (contiene dati Copernicus Sentinel modificati, 2017)","licenza":"CC BY 4.0","licenzaUrl":"https://creativecommons.org/licenses/by/4.0/","nota":"Ritaglio; colori ravvivati per far risaltare la vegetazione.","verificata":"2026-12-27"},
@@ -134,8 +134,11 @@
 "img/s6092_ff325b.webp": {"slide":[74],"stato":"non-documentata"},
 "img/s6093_3908e7.webp": {"slide":[74],"stato":"non-documentata"},
 "img/s6097_ed4dfe.webp": {"slide":[75],"stato":"non-documentata"},
+"img/s6150_20c31e.webp": {"slide":[75],"stato":"non-documentata"},
+"img/s6151_0648b6.webp": {"slide":[76],"stato":"non-documentata"},
+"img/s6152_68ce07.webp": {"slide":[76],"stato":"non-documentata"},
+"img/s6100_d6a216.webp": {"slide":[76],"stato":"non-documentata"},
 "img/s6098_980b81.webp": {"slide":[76],"stato":"non-documentata"},
 "img/s6099_42961e.webp": {"slide":[76],"stato":"non-documentata"},
-"img/s6100_d6a216.webp": {"slide":[76],"stato":"non-documentata"},
-"img/s6101_92a9c8.webp": {"slide":[76],"stato":"non-documentata"}
+"img/s6153_30cee8.webp": {"slide":[76],"stato":"non-documentata"}
 }}

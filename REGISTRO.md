@@ -8,6 +8,14 @@ Pubblicati nel Barocco commedia dell'arte, parrucche, mappe delle chiese e nuove
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: nuove immagini della caccia ai leoni
+
+- **Obiettivo:** richiesta del docente: quattro foto fornite da lui alle pagine 40-42, sei immagini nella caccia al leone.
+- **Risultato:** pagina 41 (slide 75): alla sala dei rilievi si aggiunge la parete intera. Pagina 42 (slide 76): sei immagini su due file; entrano il re sul carro, il re a cavallo e il leone ucciso, esce il particolare giallo girato di lato (`s6101`, il file resta). La pagina 40 riguarda il trasporto dei Lamassu e non è cambiata.
+- **Didascalie:** tradotte in tutte le lingue, non rilette da madrelingua.
+- **Da sapere:** le foto sono piccole (da 500 a 960 pixel): a schermo intero sono meno nitide. Provenienza da indicare. La «Leonessa ferita» già presente ha la criniera: sembra un leone, da confermare al docente.
+- **Prove:** 13 verifiche `.mjs` e controllo LIM su sumeri; 1366 × 768 nei due temi, Chromium 108 e telefono. Non provato il pannello vero.
+- **Stato:** pubblicato.
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Barocco: commedia dell'arte, parrucche, mappe delle chiese, animazioni; mano Home ferma
 
 - **Obiettivo:** richieste del docente: copertine a tutto schermo; mappe quando si parla di una chiesa; due deviazioni (commedia dell'arte, parrucche del Settecento); più immagini e animazioni, sostituendo quella della camera oscura; tasto Home sempre fermo in alto a sinistra con la manina.
