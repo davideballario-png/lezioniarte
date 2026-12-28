@@ -20,3 +20,4 @@ q_campi.webp — Maler der Grabkammer des Sennudem 001 — Painter of the burial
 q_guerra, q_leoni, q_lamassu, q_oranti: copie ridotte di immagini della lezione Mesopotamia; q_rahotep e q_sfinge: di questa lezione.
 Contorni della mappa (geo-luoghi.js): Natural Earth, pubblico dominio. Segni del cartiglio: Noto Sans Egyptian Hieroglyphs, licenza OFL.
 Modello del Tempio di Amon (modelli/karnak): costruito in Blender per questa lezione, ricostruzione semplificata dal disegno del libro; trame sand e plaster della lezione Mesopotamia.
+Modelli delle piramidi, di Cheope, delle altezze e della tomba di Nefertari (modelli/piramidi, cheope, altezze, nefertari): costruiti in Blender per questa lezione, ricostruzioni semplificate. Pareti della tomba (modelli/pittura.webp): composte con guida.webp (Martin Doudoroff, CC BY 2.0, ritagliata) e senet.webp (Nina M. Davies, The Metropolitan Museum, CC0); geroglifici Noto Sans Egyptian Hieroglyphs (OFL).

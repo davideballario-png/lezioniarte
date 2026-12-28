@@ -29,6 +29,9 @@
 /* nomi delle parti, sulla ricostruzione */
 .etichetta{position:absolute;transform:translate(-50%,calc(-100% - 26px));min-height:34px;padding:0 12px;border:0;border-radius:17px;background:rgba(255,250,240,.93);color:#17120d;font:600 14px "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .etichetta::after{content:"";position:absolute;left:50%;top:100%;height:26px;width:2px;margin-left:-1px;background:#fffaf0;box-shadow:0 0 3px rgba(0,0,0,.5)}
+/* scritta di fianco al punto, quando sopra coprirebbe altro */
+.etichetta.sinistra{transform:translate(calc(-100% - 26px),-50%)}.etichetta.destra{transform:translate(26px,-50%)}
+.etichetta.sinistra::after,.etichetta.destra::after{left:100%;top:50%;width:26px;height:2px;margin:-1px 0 0}.etichetta.destra::after{left:-26px}
 .etichetta:focus-visible{outline:2px solid #e0a63a;outline-offset:2px}
 /* molte viste: se non ci stanno, la fila si scorre col dito */
 #viste{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}

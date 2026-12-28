@@ -104,10 +104,10 @@ function creaManiglie() {
     $('stage').insertBefore(m, $('cap')); return m;
   });
 }
-/* scritte sulla ricostruzione: [nome, spiegazione, punto x y z, da quale lato si vede (x, y), in quali viste (facoltativo)] */
+/* scritte sulla ricostruzione: [nome, spiegazione, punto x y z, da quale lato si vede (x, y), in quali viste (facoltativo), 'sinistra'|'destra' se la scritta sta di fianco al punto (facoltativo)] */
 function creaEtichette() {
   etichette = (M.etichette || []).map(e => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'etichetta'; b.textContent = e[0]; b.hidden = true;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'etichetta' + (e[5] ? ' ' + e[5] : ''); b.textContent = e[0]; b.hidden = true;
     b.onclick = () => { $('capT').textContent = e[0]; $('capD').textContent = e[1]; };
     $('stage').insertBefore(b, $('cap')); return {b, e, v: new THREE.Vector3(e[2][0], e[2][2], -e[2][1])};
   });
@@ -115,11 +115,16 @@ function creaEtichette() {
 function posaEtichette() {
   camera.updateMatrixWorld();
   const v = M.viste[vista], f = affiancate() ? fasce()[0] : null, fine = f && f[0] === prima ? f[1] + f[2] : 0;
+  const poste = [];
   for (const {b, e, v: p} of etichette) {
     const s = p.clone().project(camera), x = (s.x + 1) / 2 * innerWidth, y = (1 - s.y) / 2 * innerHeight, [lx, ly] = e[3];
     const davanti = !(lx || ly) || lx * (camera.position.x - p.x) + ly * (-camera.position.z + p.z) > 0;
     b.hidden = !fine || e[4] && !e[4].includes(vista) || s.z > 1 || !davanti || x > fine - 8 || x < 0 || y < 40 || y > innerHeight;
-    if (!b.hidden) { b.style.left = x + 'px'; b.style.top = y + 'px'; }
+    if (b.hidden) continue;
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    if (innerWidth > 520) continue; // riquadro stretto: si nasconde la scritta che ne coprirebbe un'altra (i nomi restano nei tasti)
+    const q = b.getBoundingClientRect();
+    if (q.left < 0 || q.right > innerWidth || poste.some(o => q.left < o.right + 3 && q.right > o.left - 3 && q.top < o.bottom + 3 && q.bottom > o.top - 3)) b.hidden = true; else poste.push(q);
   }
 }
 function disegna() {
@@ -137,6 +142,7 @@ function mostra(i, muovi) {
     let k = M.tempi.indexOf(i); if (k < 0) { prima = i; k = 0; } else if (!k) prima = i;
     tagli = tagli.map((_, n) => n < k ? 0 : 1); prepara(i);
   } else prepara(i);
+  controlli.maxPolarAngle = v[5] || 1.53; // quinto valore della vista: si può guardare verso l'alto (soffitti)
   R.scritta(i); segna();
   if (muovi || era !== posa(i)) inquadra(...(M.pose[i] || M.pose[0]));
   renderer.shadowMap.needsUpdate = true; sporco = true;

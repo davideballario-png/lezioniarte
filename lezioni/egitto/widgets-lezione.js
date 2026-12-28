@@ -1,5 +1,5 @@
 /* Animazioni e attività dell’Egitto. Ogni widget riceve il <figure> e restituisce { enter, leave, resize }.
-   I testi stanno in data.js (TEMPO, REGNI, POPOLI, PIENA, CUORE, RILIEVO, PIRAMIDI, ALTEZZE, CHEOPE, KARNAK, PUNTI, DEI, SARCOFAGI, SPOSTA, QUALE, CARTE). */
+   I testi stanno in data.js (TEMPO, REGNI, POPOLI, PIENA, CUORE, RILIEVO, KARNAK, PUNTI, DEI, SARCOFAGI, SPOSTA, QUALE, CARTE). */
 {
 const st = document.createElement('style');
 st.textContent = `
@@ -90,19 +90,24 @@ W.tempo = f => {
   return {enter: asse, leave() {}, resize: asse};
 };
 
-/* ---------- il Tempio di Amon a Karnak: modello Blender (karnak-3d.html, stesso visore delle ziqqurat) ---------- */
-W.karnak3d = f => {
+/* ---------- modelli Blender: <nome>-3d.html e modelli/<nome>.*, stesso visore delle ziqqurat ---------- */
+const modello3d = (nome, titolo) => f => {
   f.style.cssText += ';background:none;border:0;box-shadow:none';
   let fr = null;
   return {
     enter() {
       if (fr) return;
-      fr = document.createElement('iframe'); fr.title = 'Il Tempio di Amon a Karnak'; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
-      fr.style.cssText = 'display:block;width:100%;height:100%;border:0;border-radius:4px'; fr.src = 'karnak-3d.html'; f.append(fr);
+      fr = document.createElement('iframe'); fr.title = titolo; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
+      fr.style.cssText = 'display:block;width:100%;height:100%;border:0;border-radius:4px'; fr.src = nome + '-3d.html'; f.append(fr);
     },
     leave() { fr?.remove(); fr = null; }, resize() {}
   };
 };
+W.karnak3d = modello3d('karnak', 'Il Tempio di Amon a Karnak');
+W.piramidi3d = modello3d('piramidi', 'Dalla mastaba alla piramide');
+W.cheope3d = modello3d('cheope', 'Dentro la piramide di Cheope');
+W.altezze3d = modello3d('altezze', 'Altezze a confronto');
+W.nefertari3d = modello3d('nefertari', 'La tomba di Nefertari');
 
 /* ---------- la piena del Nilo ---------- */
 W.piena = f => {
@@ -144,51 +149,6 @@ W.rilievo = f => {
    <g class="t raggi" stroke="#efb93a" stroke-width="4" stroke-linecap="round"><path d="M640 20L560 58M660 60L574 84M610 4L540 34"/></g></svg>`;
   passi(f, RILIEVO, svg, i => { f.querySelector('.figura').style.transform = `scaleX(${[.16, .82, 1][i]})`; f.querySelector('.dietro').style.transform = `scaleX(${i === 2 ? 1 : 0})`; f.querySelector('.lastra').style.opacity = i === 2 ? 0 : 1; f.querySelector('.lastra').style.transform = i === 2 ? 'translateX(-90px)' : 'none'; });
   return niente;
-};
-
-/* ---------- dalla mastaba alla piramide (stessa scala: 1 unità = 1 metro) ---------- */
-W.piramide = f => {
-  const T = 160, X = 200, G = [
-    `<path d="M${X - 27} ${T}L${X - 24} ${T - 9}H${X + 24}L${X + 27} ${T}Z"/>`,
-    Array.from({length: 6}, (_, i) => { const w = 60.5 - i * 8.6, y = T - i * 10.4; return `<path d="M${X - w} ${y}L${X - w + 2.5} ${y - 10.4}H${X + w - 2.5}L${X + w} ${y}Z"/>`; }).join(''),
-    `<path d="M${X - 94} ${T}L${X - 61} ${T - 47}L${X} ${T - 105}L${X + 61} ${T - 47}L${X + 94} ${T}Z"/>`,
-    `<path d="M${X - 115} ${T}L${X} ${T - 147}L${X + 115} ${T}Z"/>`];
-  const svg = `<svg viewBox="40 0 320 172" role="img" aria-label="Le tombe dei faraoni alla stessa scala"><path d="M40 ${T}h320v12h-320z" fill="#cf9f5f"/>
-   ${G.map((g, i) => `<g class="t gr" data-i="${i}" stroke-linejoin="round" style="transform-origin:${X}px ${T}px">${g}</g>`).join('')}<path d="M336 ${T}v-1.8" stroke="var(--ink)" stroke-width="1"/><circle cx="336" cy="${T - 2.2}" r=".55" fill="var(--ink)"/><text class="mis" x="336" y="${T - 8}" font-size="8" text-anchor="middle">1,80 m</text></svg>`;
-  passi(f, PIRAMIDI, svg, i => f.querySelectorAll('.gr').forEach(g => { const k = +g.dataset.i; g.style.transform = k > i ? 'scaleY(0)' : 'none'; g.style.opacity = k > i ? 0 : k < i ? .9 : 1;
-    g.style.fill = k === i ? '#d9a552' : 'none'; g.style.stroke = k === i ? '#8a5a2c' : 'var(--och)'; g.style.strokeWidth = k === i ? .6 : 1; g.style.strokeDasharray = k === i ? 'none' : '3 3'; if (k < i) g.parentNode.append(g); }));
-  return niente;
-};
-
-/* ---------- quanto sono alte ---------- */
-W.altezze = f => {
-  const T = 180, py = (x, h, b) => `M${x - b / 2} ${T}L${x} ${T - h}L${x + b / 2} ${T}Z`;
-  const G = [py(150, 70, 104), py(300, 143.5, 215), py(470, 147, 230), `M${622} ${T}v-54h7v-14h5l14-34 14 34h5v14h7v54zM646 ${T - 78}l2-12h2l1-62 1 62h2l2 12z`, `M716 ${T}v-15h20v15z`], X = [150, 300, 470, 648, 726], H = [70, 143.5, 147, 167.5, 15];
-  const svg = `<svg viewBox="80 -12 680 204" role="img" aria-label="Altezze a confronto"><path d="M80 ${T}h680v12H80z" fill="#cf9f5f"/><g class="lin"></g>${ALTEZZE.map((a, i) => `<path class="t tocca" data-k="${i}" d="${G[i]}" style="cursor:pointer;transform-origin:0 ${T}px"/>`).join('')}</svg>`;
-  const vai = passi(f, ALTEZZE, svg, i => { f.querySelectorAll('path.tocca').forEach((p, k) => p.style.fill = k === i ? 'var(--och)' : k < 3 ? '#c9a067' : '#8f8372');
-    f.querySelector('.lin').innerHTML = `<path d="M80 ${T - H[i]}H760" stroke="var(--och)" stroke-width="1.2" stroke-dasharray="6 5"/>`; });
-  f.querySelectorAll('path.tocca').forEach(p => p.addEventListener('click', () => vai(+p.dataset.k)));
-  return niente;
-};
-
-/* ---------- dentro la piramide di Cheope: sezione da nord a sud, in metri ---------- */
-W.cheope = f => {
-  const P = [[101.7, 17], [8, -30], [0, 21], [21, 33], [-10, 43], [-10, 58]], via = 'M118 -17L101.7 -17L76.7 -4.5L41.8 -21.9L0 -42.7L-10 -44';
-  nudo(f);
-  f.innerHTML = `<div class="eg"><svg viewBox="-122 -156 250 196" role="img" aria-label="Sezione della piramide di Cheope"><path d="M-122 0h250v40h-250z" fill="#b98a4e"/><path d="M-115 0L0 -147L115 0Z" fill="#d9a552"/>
-   <path d="${Array.from({length: 13}, (_, i) => `M${-115 * (1 - (i + 1) * 11 / 147)} ${-(i + 1) * 11}H${115 * (1 - (i + 1) * 11 / 147)}`).join('')}" stroke="#b9813b" stroke-width=".5"/>
-   <g fill="none" stroke="#3a2819" stroke-width="2.4" stroke-linejoin="round"><path d="M101.7 -17L8 30"/><path d="M76.7 -4.5L41.8 -21.9H0"/><path d="M41.8 -21.9L0 -42.7H-8" /></g><path d="M41.8 -24L0 -45.5V-51.5L41.8 -30Z" fill="#3a2819"/>
-   <g fill="#3a2819"><path d="M-1 26h16v6h-16z"/><path d="M-4 -26l4 -4 4 4v5h-8z"/><path d="M-15 -48h10v6h-10z"/></g><path d="${[52, 55, 58, 61].map(y => `M-15.500 ${-y}h11`).join('')}M-16 -64L-10 -69L-4 -64" stroke="#8c2f12" stroke-width="1.6" fill="none"/>
-   <path class="torcia" d="${via}" pathLength="1" fill="none" stroke="#ffd75e" stroke-width="3" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>
-   ${P.map(([x, y], i) => `<g class="tocca" data-k="${i}" style="cursor:pointer"><circle cx="${x + (i === 5 ? -14 : i === 4 ? -20 : i === 3 ? 6 : i === 2 ? -14 : i === 0 ? 9 : 24)}" cy="${-y - (i === 5 ? 10 : i === 3 ? 13 : i === 0 ? 7 : 0)}" r="10" fill="transparent"/><circle class="c" cx="${x + (i === 5 ? -14 : i === 4 ? -20 : i === 3 ? 6 : i === 2 ? -14 : i === 0 ? 9 : 24)}" cy="${-y - (i === 5 ? 10 : i === 3 ? 13 : i === 0 ? 7 : 0)}" r="6"/><text x="${x + (i === 5 ? -14 : i === 4 ? -20 : i === 3 ? 6 : i === 2 ? -14 : i === 0 ? 9 : 24)}" y="${-y - (i === 5 ? 10 : i === 3 ? 13 : i === 0 ? 7 : 0) + 2.7}" text-anchor="middle" font-size="7.5" font-weight="700" style="fill:#fff">${i + 1}</text></g>`).join('')}</svg>
-   <div class="lato"><button class="pieno entra">Entra nella piramide</button><div class="riga2">${CHEOPE.map((d, i) => `<button data-k="${i}"><i>${i + 1}</i><span>${d.n}</span></button>`).join('')}</div><p class="dice" aria-live="polite"></p></div></div>`;
-  const vai = i => { premi(f, '.riga2 button', i); f.querySelectorAll('circle.c').forEach((c, k) => c.setAttribute('fill', k === i ? '#b23f1c' : '#221a14')); f.querySelector('.dice').textContent = CHEOPE[i].d; };
-  let tm = [];
-  const ferm = () => { tm.forEach(clearTimeout); tm = []; };
-  f.addEventListener('click', e => { const b = e.target.closest('button[data-k],g[data-k],path[data-k]'); if (b) { ferm(); vai(+b.dataset.k); return; }
-    if (e.target.closest('.entra')) { ferm(); const t = f.querySelector('.torcia'); t.setAttribute('opacity', 1); if (!quieto) t.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: 9000, fill: 'forwards'}); else t.style.strokeDashoffset = 0; vai(0); [[3, 4600], [4, 8600]].forEach(([i, ms]) => tm.push(setTimeout(() => vai(i), ms))); } });
-  vai(0);
-  return {enter() {}, leave: ferm, resize() {}};
 };
 
 /* ---------- visita al Tempio di Amon: pianta, profilo e foto di ogni passo ---------- */

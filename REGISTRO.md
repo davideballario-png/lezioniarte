@@ -8,6 +8,17 @@ Pubblicato l'Egitto con la tomba di Nefertari in meno pagine (67 sul percorso) e
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: quattro modellini Blender, pagine unite. Mesopotamia: Lamassu
+
+- **Obiettivo:** elenchi del docente (numeri vecchi). Egitto: modellini 3D alle pagine 11, 13, 14 e 55; 21 e 22 unite; 56 senza due foto; 49.6 solo le tre immagini; 49.7 un solo confronto più la seconda immagine della 49.8; tolte 49.14 e 49.18. Mesopotamia: 37 titolo in alto; 38 secondo modello in piccolo tra le foto; 40 incisione ad alta risoluzione; «44» solo la seconda immagine.
+- **Risultato Egitto:** da 184 a 181 slide, 66 sul percorso. Pagine `piramidi-3d.html`, `cheope-3d.html`, `altezze-3d.html`, `nefertari-3d.html` con `modelli/<nome>.*`; in `widgets-lezione.js` li apre `modello3d(nome, titolo)`. Sostituiscono le animazioni `piramide`, `cheope`, `altezze`: i testi sono rimasti nei modelli. Sono ricostruzioni semplificate; nella tomba le figure delle pareti sono foto di pitture vere, ma ripetute e non al loro posto.
+- **Visore (`riquadro-modello.js`):** tre opzioni nuove: scritta di fianco al punto (`sinistra`, `destra`), angolo massimo per vista (soffitti), scritte che non si coprono nei riquadri stretti.
+- **Risultato Mesopotamia:** la 44 è il glossario, senza immagini: modificata la 41, che aveva due foto e la prima sfocata. Foglia `mini` per il secondo Lamassu, con tasto per scambiare i due modelli; `alto` nelle copertine per il titolo in alto.
+- **Rimandi:** sesta tabella in RINUMERATE, `VERSIONE_SLIDE` 6, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, traduzioni.
+- **Prove:** 13 verifiche `.mjs`, controllo LIM su Egitto e Mesopotamia; 1366 × 768 nei due temi, telefono, arabo, Chromium 108; sette deviazioni avanti e indietro. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
+- **Aperto:** confermare che la «44» fosse la 41. 3500 m² nella tomba di Nefertari (52): decide il docente. `s037_1` (47.24) ha una scritta gialla e `s039_1` (47.26) un bordo bianco.
+- **Stato:** pubblicazione in corso.
+
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: scoperta di Tutankhamon più breve, cartigli disegnati
 
 - **Obiettivo:** elenco del docente sulla deviazione 48 (numeri vecchi): 48.4 grafica al posto delle immagini; 48.5 e 48.24 senza cornice; 48.6-7, 48.15-16, 48.19-20, 48.21-23, 48.32-33 unite; 48.25-27 senza bordo e testo; 48.28 una sola immagine.
