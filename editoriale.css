@@ -28,7 +28,8 @@ body .cl .go{color:white}
 .home .top{position:relative;z-index:9;border:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .home .top .wrap{max-width:none;min-height:var(--fascia);padding-inline:clamp(12px,1.1vw,22px)}
 .home .logo{margin-right:auto;min-height:38px;gap:0}
-.home .logo svg{width:clamp(28px,2.2vw,40px);height:clamp(28px,2.2vw,40px);margin:0 8px 0 -5px}
+.home .logo svg{width:clamp(24px,1.9vw,34px);height:clamp(24px,1.9vw,34px);margin:0 10px 0 0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.home .logo:hover svg{color:var(--och)}
 .home .logo b{font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
 .home .logo .firma{width:clamp(88px,7vw,128px);height:clamp(34px,3.6vh,46px);margin-left:14px;border:0;opacity:.62}
 .home .top .thb{width:38px;height:38px;min-width:38px;min-height:38px}
@@ -72,42 +73,64 @@ body .cl .go{color:white}
 .con-strumenti footer{display:none}
 .home select{padding:8px 12px}
 .home body>main{flex:1;min-height:0;display:flex}
-.volti{flex:1;min-width:0;min-height:0;display:flex}
-.vg{flex:var(--n) 1 0;min-width:0;display:flex;flex-direction:column}
-.vg.con-aperta{flex-grow:calc(var(--n) + 3)}
-.vs{flex:1;min-height:0;display:flex;gap:2px;padding-right:2px}
-.volto{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;overflow:hidden;color:#fff;text-decoration:none;touch-action:manipulation}
-.volto.aperta{flex-grow:4}
-.vg,.volto{transition:flex-grow .38s cubic-bezier(.22,.65,.3,1)}
+/* Striscia unica: ogni fascia ha il suo posto (--l) e la sua larghezza (--w), in percentuale, scritti da sito.js.
+   Quelle fuori dalla classe scelta scorrono oltre il bordo. Sotto, la barra delle classi resta sempre. */
+.volti{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;--t:.38s;--e:cubic-bezier(.22,.65,.3,1)}
+.scorre .volti{--t:.65s;--e:cubic-bezier(.45,.05,.2,1)}
+.vs{position:relative;flex:1;min-height:0;overflow:hidden}
+.volto{position:absolute;top:0;bottom:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);box-sizing:border-box;border-right:2px solid var(--bg);overflow:hidden;color:#fff}
+.pronte .volto{transition:left var(--t) var(--e),width var(--t) var(--e)}
+.volto.fuori{visibility:hidden}
+.pronte .volto.fuori{transition:left var(--t) var(--e),width var(--t) var(--e),visibility 0s var(--t)}
 /* la foto riempie la fascia; il nome sta dentro, bianco, su un'ombra sfumata solo alla base. A fascia chiusa si vede sempre un occhio. */
 .vf{position:absolute;inset:0;overflow:hidden;background:#0b0806}
 .vf:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.62) 48%,rgba(11,8,6,.93) 78%,#0b0806)}
+.classe .aperta .vf:after{height:78%}
 .vf img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;object-fit:cover;object-position:50% 30%;transform:translateX(calc(var(--x)*-1));transition:transform .38s cubic-bezier(.22,.65,.3,1)}
 .volto.aperta .vf img{min-width:100%;transform:translateX(-50%)}
 /* marmo chiaro fino in basso: a fascia chiusa l’ombra sale di più, per leggere il nome */
 @media(orientation:landscape) and (min-width:741px){.volto:not(.aperta)[data-fascia=dopoguerra] .vf:after{height:58%;background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.78) 40%,rgba(11,8,6,.95) 70%,#0b0806)}}
-.volto:not(.aperta):hover .vt{color:#ffc3a3}
-.vt{position:absolute;left:0;right:0;bottom:0;max-height:100%;box-sizing:border-box;padding:0 0 clamp(10px,2vh,22px);display:flex;justify-content:center}
-.vt b{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:500 clamp(13px,min(1.7vw,3.05vh),34px)/1.1 var(--fut)}
-.vt b span{display:block}
-.vd{display:none}
-.volto.aperta .vt{display:block;padding:clamp(8px,1.5vh,18px) 6% clamp(8px,1.6vh,20px) clamp(12px,1.1vw,22px);animation:volto .4s .08s backwards}
-.volto.aperta .vt b{writing-mode:horizontal-tb;transform:none;white-space:normal;font:500 clamp(20px,min(2.55vw,5vh),52px)/1.05 var(--serif);letter-spacing:-.025em}
-.volto.aperta.lungo .vt b{font-size:clamp(14px,min(1.8vw,4.2vh),38px)}
-.volto.aperta .vd{display:block;margin-top:.3em;font:400 clamp(14px,min(1.35vw,2.5vh),28px)/1.25 var(--fut)}
-.vd span{display:block;text-wrap:pretty}
-.vd i{display:block;margin-top:.25em;font-style:normal;font-weight:500;color:#ffc3a3}
-.volto:focus-visible{outline:3px solid #ffc3a3;outline-offset:-3px;z-index:3}
+/* fascia chiusa: tutta un tasto, con il nome in verticale */
+.f-tasto{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:0;padding:0 0 clamp(10px,2vh,22px);border:0;background:none;color:#fff;cursor:pointer;touch-action:manipulation}
+.f-tasto b{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;font:500 clamp(13px,min(1.7vw,3.05vh),34px)/1.1 var(--fut)}
+.f-tasto b span{display:block}
+.f-tasto:hover{color:#ffc3a3}
+.f-tasto:focus-visible{outline:3px solid #ffc3a3;outline-offset:-3px}
+.aperta .f-tasto,.volto:not(.aperta) .f-testo{display:none}
+/* fascia aperta: con tutte le lezioni nome, domanda e «Apri la lezione»; con una classe anche il resto */
+.f-testo{position:absolute;z-index:1;inset:auto 0 0;max-height:100%;overflow:auto;box-sizing:border-box;padding:clamp(8px,1.5vh,18px) 6% clamp(8px,1.6vh,20px) clamp(12px,1.1vw,22px);animation:volto .4s .08s backwards}
+.scorre .f-testo{animation:volti .35s .4s backwards}
 @keyframes volto{from{opacity:0}}
-.vg .cl{flex:none;min-height:0;display:flex;flex-direction:row;justify-content:flex-start;gap:10px;align-items:center;overflow:hidden;isolation:auto;
- border-radius:0;background:none;color:var(--ink);border-top:3px solid var(--c);height:var(--fascia);box-sizing:border-box;padding:0 12px 0 clamp(12px,1.1vw,22px)}
-.vg[data-classe=prima]{--c:#b0401d}.vg[data-classe=seconda]{--c:#2a5597}.vg[data-classe=terza]{--c:#1f7264}
-.vg .cl:after{content:none}
-.vg .cl h2{font:500 clamp(18px,min(1.5vw,2.7vh),30px)/1.1 var(--fut);letter-spacing:0;white-space:nowrap}
-.vg .cl svg{width:17px;height:17px;flex:none;transition:translate .2s}
-.vg .cl:hover svg{translate:4px 0}
-.vg .cl .per{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.vg .cl:focus-visible{outline-offset:-3px}
+@keyframes volti{from{opacity:0}}
+.f-testo h2{margin:0;font:500 clamp(20px,min(2.55vw,5vh),52px)/1.05 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.lungo .f-testo h2{font-size:clamp(14px,min(1.8vw,4.2vh),38px)}
+.f-dom{margin:.3em 0 0;font:400 clamp(14px,min(1.35vw,2.5vh),28px)/1.25 var(--fut);text-wrap:pretty}
+.f-az{margin-top:.25em}
+.f-az .f-go{color:#ffc3a3;font:500 clamp(14px,min(1.35vw,2.5vh),28px)/1.25 var(--fut);text-decoration:none;touch-action:manipulation}
+.home:not(.classe) :is(.f-de,.f-az>:not([data-lezione]),.f-az>.condividi){display:none}
+.home:not(.classe) .f-go:after{content:" →"}
+.home:not(.classe) .aperta{cursor:pointer}
+/* barra delle classi, sotto le fasce */
+.sotto{position:relative;flex:none;background:var(--bg)}
+.cls{display:flex}
+.home [data-classe=prima]{--c:#b0401d}.home [data-classe=seconda]{--c:#2a5597}.home [data-classe=terza]{--c:#1f7264}
+.cls .cl{flex:0 0 calc(var(--w)*1%);min-width:0;min-height:0;display:flex;flex-direction:row;justify-content:flex-start;gap:10px;align-items:center;overflow:hidden;isolation:auto;
+ border-radius:0;background:none;color:var(--ink);border-top:3px solid var(--c);height:var(--fascia);box-sizing:border-box;padding:0 12px 0 clamp(12px,1.1vw,22px);touch-action:manipulation}
+.pronte .cls .cl{transition:flex-basis .38s cubic-bezier(.22,.65,.3,1),background-color .3s,color .3s}
+.cls .cl:after{content:none}
+.cls .cl[aria-current]{background:var(--c);color:#fff}
+.cls .cl h2{font:500 clamp(18px,min(1.5vw,2.7vh),30px)/1.1 var(--fut);letter-spacing:0;white-space:nowrap}
+.cls .cl svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;transition:translate .2s}
+.cls .cl:not([aria-current]) .vx,.cls .cl[aria-current] .va{display:none}
+.cls .cl:not([aria-current]):hover svg{translate:4px 0}
+.cls .cl .per{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cls .cl:focus-visible{outline:2px solid var(--och);outline-offset:-4px}
+.cls .cl[aria-current]:focus-visible{outline-color:#fff}
+/* la sezione compare in fondo a destra, al posto dei crediti */
+.home .ripresa{position:absolute;right:0;bottom:0;height:calc(var(--fascia) - 3px);box-sizing:border-box;margin:0;padding:0 clamp(6px,.6vw,14px);background:var(--bg);flex-wrap:nowrap;white-space:nowrap;font-size:clamp(15px,1.1vw,20px);animation:volto .3s .3s backwards}
+.home:not(.classe) .ripresa,.home .ripresa:has(label[hidden]+div:empty){display:none}
+.home .ripresa label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.home .ripresa select{min-height:38px;padding:0 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg)}
 /* i crediti stanno in fondo alla riga delle classi */
 .home footer{position:absolute;right:0;bottom:0;margin:0;border:0;padding:0;font-size:13px}
 .home footer a{display:flex;align-items:center;height:calc(var(--fascia) - 3px);padding:0 clamp(12px,1.1vw,22px);color:var(--mut);text-decoration:none}
@@ -121,7 +144,7 @@ body .cl .go{color:white}
  .con-strumenti .pannello{transform:none;transition:transform .32s cubic-bezier(.22,.65,.3,1),visibility 0s;box-shadow:0 0 0 100vmax rgba(11,8,6,.45)}
  .home .strumenti a{flex:0 0 46px}
 }
-@media(prefers-reduced-motion:reduce){.vg,.volto,.vf img,.pannello,.con-strumenti .pannello{transition:none}.volto.aperta .vt{animation:none}}
+@media(prefers-reduced-motion:reduce){.vf img,.pannello,.con-strumenti .pannello{transition:none}}
 /* Telefono: riquadri uguali raggruppati per classe, un tocco apre la lezione. */
 /* telefono e schermi in verticale: fasce orizzontali, nome a sinistra e occhi a destra; una sola aperta */
 @media(max-width:740px),(orientation:portrait){
@@ -129,51 +152,34 @@ body .cl .go{color:white}
  .home .azioni :is(a,button){padding:0 9px}
  .home footer{position:static}
  .volti{display:block}
- .vg{display:flex;flex-direction:column-reverse}
- .vs{display:block;padding:0}
- .volto{height:clamp(74px,8.6vh,120px);margin-bottom:2px;transition:height .32s cubic-bezier(.22,.65,.3,1)}
+ .vs{overflow:visible}
+ .volto,.pronte .volto,.pronte .volto.fuori{position:relative;left:auto;width:auto;border:0;height:clamp(74px,8.6vh,120px);margin-bottom:2px;transition:height var(--t) var(--e),margin var(--t) var(--e)}
+ .volto.fuori,.pronte .volto.fuori{height:0;margin:0;transition:height var(--t) var(--e),margin var(--t) var(--e),visibility 0s var(--t)}
  .vf img,.volto.aperta .vf img{top:38%;left:0;width:100%;height:auto;transform:translateY(calc(var(--y)*-1));transition:none}
- .vt{padding:0 12px 5px;justify-content:flex-start}
  .volto:not(.aperta) .vf:after{height:70%}
- .vt b{writing-mode:horizontal-tb;transform:none;font:500 clamp(17px,2.5vw,26px)/1.15 var(--fut)}
- .volto.aperta{height:clamp(380px,56vh,780px)}
- .volto.aperta .vt{padding:10px 12px 14px}
- .volto.aperta .vt b,.volto.aperta.lungo .vt b{font-size:clamp(26px,4.4vw,46px)}
- .vt b span{display:inline}
- .volto.aperta .vd{font-size:clamp(17px,2.4vw,24px)}
+ .f-tasto{justify-content:flex-start;padding:0 12px 5px}
+ .f-tasto b{writing-mode:horizontal-tb;transform:none;font:500 clamp(17px,2.5vw,26px)/1.15 var(--fut)}
+ .f-tasto b span{display:inline}
+ .volto{scroll-margin-bottom:calc(var(--fascia) + 54px)}
+ .volto.aperta:not(.fuori){height:clamp(380px,56vh,780px)}
+ .f-testo{padding:10px 12px 14px}
+ .f-testo h2,.lungo .f-testo h2{font-size:clamp(26px,4.4vw,46px)}
+ .f-dom,.f-az .f-go{font-size:clamp(17px,2.4vw,24px)}
+ .sotto{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column-reverse}
+ .cls .cl{flex:1 1 0;justify-content:center;padding:0 6px}
+ .home .ripresa{position:static;height:auto;padding-block:4px;justify-content:flex-end;border-top:1px solid var(--line)}
 }
 @media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.home .azioni{gap:0}}
 @media(max-height:480px) and (orientation:landscape){.home{--fascia:40px}}
 
-/* ---------- Pagine delle classi: fasce alte come nella home, una per lezione più i laboratori ---------- */
-.classe .nascosto{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.classe .casa{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:var(--fascia);margin-left:calc(clamp(12px,1.1vw,22px)*-1);padding:0 clamp(12px,1.1vw,22px);color:var(--ink);font:500 clamp(18px,1.4vw,26px)/1 var(--serif);text-decoration:none;touch-action:manipulation}
-.classe .casa svg{width:clamp(22px,1.7vw,32px);height:clamp(22px,1.7vw,32px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.classe .casa:hover{color:var(--och)}.classe .casa:focus-visible{outline:2px solid var(--och);outline-offset:-2px}
-.classe .top .wrap>nav.tabs{gap:2px;margin:0;padding-left:clamp(8px,.8vw,16px);border-left:1px solid var(--line)}
-.classe .tabs a{min-height:var(--fascia);padding:0 clamp(8px,.9vw,18px);border-radius:0;font:500 clamp(18px,1.4vw,26px)/1 var(--serif);color:var(--ink)}
-.classe .tabs a i{font-weight:500}
-.classe .tabs a:hover{background:none;color:var(--och)}
-.classe .tabs a[aria-current=page]{background:var(--c);color:#fff}
-.classe [data-classe=prima]{--c:#b0401d}.classe [data-classe=seconda]{--c:#2a5597}.classe [data-classe=terza]{--c:#1f7264}
-.classe .top .wrap{justify-content:flex-start}
-.classe .azioni{margin-left:auto}
-.classe .ripresa{margin:0 0 0 clamp(14px,2vw,40px);flex-wrap:nowrap;white-space:nowrap;font-size:clamp(15px,1.1vw,20px)}
-.classe .ripresa select{min-height:38px;padding:0 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg)}
-.classe .vg{flex:1;border-bottom:3px solid var(--c)}
-.classe .vs{padding:0}
-.classe .fascia.aperta{flex-grow:6}
-.classe .fascia.aperta .vf:after{height:78%}
-.classe .f-tasto{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:0;padding:0 0 clamp(10px,2vh,22px);border:0;background:none;color:#fff;cursor:pointer;touch-action:manipulation}
-.classe .f-tasto b{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;font:500 clamp(16px,min(2vw,3.7vh),40px)/1.08 var(--fut)}
-.classe .f-tasto b span{display:block}
-.classe .f-tasto:hover{color:#ffc3a3}
-.classe .f-tasto:focus-visible{outline:3px solid #ffc3a3;outline-offset:-3px}
-.classe .aperta .f-tasto,.classe .fascia:not(.aperta) .f-testo{display:none}
-.classe .f-testo{position:absolute;z-index:1;inset:auto 0 0;max-height:100%;overflow:auto;box-sizing:border-box;padding:clamp(10px,2vh,24px) clamp(14px,1.8vw,36px) clamp(8px,1.6vh,20px);animation:volto .4s .08s backwards}
+/* ---------- Una classe scelta ----------
+   La striscia mostra solo le sue fasce, più i laboratori: quella aperta è larga e ha tutti i comandi. */
+.classe .f-tasto b{font-size:clamp(16px,min(2vw,3.7vh),40px);line-height:1.08}
+.classe .f-testo{padding:clamp(10px,2vh,24px) clamp(14px,1.8vw,36px) clamp(8px,1.6vh,20px)}
 .classe .f-testo small{display:block;font:500 clamp(15px,2.1vh,22px)/1.2 var(--fut);color:#ffc3a3}
-.classe .f-testo h2{margin:0;font:500 clamp(26px,min(3.4vw,6.4vh),70px)/1.03 var(--serif);letter-spacing:-.025em;text-wrap:balance}
-.classe .f-dom{margin:.35em 0 0;font:400 clamp(18px,min(1.75vw,3.3vh),36px)/1.16 var(--serif);text-wrap:pretty}
+.f-testo small[hidden]{display:none}
+.classe .f-testo h2{font:500 clamp(26px,min(3.4vw,6.4vh),70px)/1.03 var(--serif)}
+.classe .f-dom{margin:.35em 0 0;font:400 clamp(18px,min(1.75vw,3.3vh),36px)/1.16 var(--serif)}
 .classe .f-de{margin:.55em 0 0;max-width:68ch;font:400 clamp(15px,min(1.15vw,2.1vh),23px)/1.28 var(--fut);opacity:.92}
 .classe .f-az{display:flex;flex-wrap:wrap;align-items:center;gap:2px clamp(12px,1.3vw,26px);margin-top:clamp(6px,1.2vh,14px)}
 .classe .f-az>:is(a,button),.classe .f-att .condividi{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#fff;font:500 clamp(16px,min(1.25vw,2.4vh),26px)/1.15 var(--fut);text-decoration:none;cursor:pointer;touch-action:manipulation}
@@ -182,44 +188,24 @@ body .cl .go{color:white}
 .classe .f-az>.f-go{padding:0 clamp(12px,1.1vw,22px);background:#ffc3a3;color:#221a14}
 .classe .f-az>.f-go:hover{background:#fff;color:#221a14}
 .classe .f-az>.f-riprendi:not([hidden])+.f-go{padding:0;background:none;color:#ffc3a3}
-.classe .fascia :is(a,button):focus-visible{outline:3px solid #ffc3a3;outline-offset:2px}
-.classe .f-lab{background:var(--c)}
-.classe .f-lab .f-testo{inset:0;display:flex;flex-direction:column;justify-content:flex-end}
-.classe .f-lab .f-testo>*{flex:none}
-.classe .f-att{order:-1;flex:0 1 auto!important;min-height:0;display:flex;gap:2px;margin:0 0 clamp(8px,2vh,24px)}
-.classe .f-att>div{flex:1 1 0;min-width:0;max-width:420px}
-.classe .labc{position:relative;display:block;width:100%;aspect-ratio:4/3;max-height:44vh;padding:0;border:0;border-radius:0;overflow:hidden;background:#0b0806;color:#fff;text-align:left;cursor:pointer}
-.classe .labc img{width:100%;height:100%;object-fit:cover}
-.classe .labc:after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(#0b080600,#0b0806cc 60%,#0b0806)}
-.classe .labc b{position:absolute;z-index:1;left:14px;right:10px;bottom:10px;font:500 clamp(18px,min(1.6vw,3.2vh),32px)/1.08 var(--serif);letter-spacing:-.02em}
+.f-testo :is(a,button):focus-visible{outline:3px solid #ffc3a3;outline-offset:2px}
+.f-lab{background:var(--c)}
+.f-lab .f-testo{inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.f-lab .f-testo>*{flex:none}
+.f-att{order:-1;flex:0 1 auto!important;min-height:0;display:flex;gap:2px;margin:0 0 clamp(8px,2vh,24px)}
+.f-att>div{flex:1 1 0;min-width:0;max-width:420px}
+.labc{position:relative;display:block;width:100%;aspect-ratio:4/3;max-height:44vh;padding:0;border:0;border-radius:0;overflow:hidden;background:#0b0806;color:#fff;text-align:left;cursor:pointer}
+.labc img{width:100%;height:100%;object-fit:cover}
+.labc:after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(#0b080600,#0b0806cc 60%,#0b0806)}
+.labc b{position:absolute;z-index:1;left:14px;right:10px;bottom:10px;font:500 clamp(18px,min(1.6vw,3.2vh),32px)/1.08 var(--serif);letter-spacing:-.02em}
 @media(min-width:741px) and (orientation:landscape){.classe footer{display:none}}
-@media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.classe .tabs a span{display:none}}
-@media(max-height:560px) and (orientation:landscape){.classe .f-de{display:none}.classe .labc{max-height:24vh}}
+@media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.home .ripresa select{max-width:104px}.con-strumenti .ripresa{display:none}}
+@media(max-height:560px) and (orientation:landscape){.classe .f-de{display:none}.labc{max-height:24vh}}
 @media(max-width:740px),(orientation:portrait){
- .classe .top .wrap{flex-wrap:wrap;gap:0 6px}
- .classe .top .wrap>nav.tabs{order:5;margin:0;padding:0;border:0}
- .classe .ripresa{order:6;margin-left:auto}
- .classe .azioni{margin-left:auto} .classe .vg{display:block}
- .classe .fascia .f-tasto{align-items:flex-end;justify-content:flex-start;padding:0 12px 8px}
- .classe .fascia .f-tasto b{writing-mode:horizontal-tb;transform:none;font-size:clamp(19px,2.8vw,28px)}.classe .f-tasto b span{display:inline}
- .classe .fascia.aperta{height:auto;min-height:clamp(430px,60vh,820px);display:flex;flex-direction:column;justify-content:flex-end}
- .classe .fascia.aperta .f-testo{position:relative;inset:auto}
- .classe .f-lab.aperta{min-height:0}
+ .classe .f-tasto b{font-size:clamp(19px,2.8vw,28px)}
+ .classe .volto.aperta:not(.fuori){height:auto;min-height:clamp(430px,60vh,820px);display:flex;flex-direction:column;justify-content:flex-end}
+ .classe .aperta .f-testo{position:relative;inset:auto}
+ .classe .f-lab.aperta:not(.fuori){min-height:0}
  .classe .f-de{display:none}
 }
-@media(prefers-reduced-motion:reduce){.classe .f-testo{animation:none}}
-
-/* ---------- Passaggio tra la home e le classi ----------
-   In sito.js ogni foto si chiama v-<lezione> e il suo testo t-<lezione>: le foto in comune scorrono e si allargano
-   dalla vecchia alla nuova posizione, i testi sfumano senza ingrandirsi. Si attiva con @view-transition nelle quattro pagine. */
-.home .vf{view-transition-class:foto}
-.home :is(.vt,.f-tasto,.f-testo){view-transition-class:testo}
-::view-transition-group(.foto),::view-transition-group(.testo){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.65,.3,1)}
-::view-transition-image-pair(.foto),::view-transition-image-pair(.testo){overflow:hidden}
-::view-transition-old(.foto),::view-transition-new(.foto){width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation-duration:.4s}
-::view-transition-old(.testo),::view-transition-new(.testo){width:100%;height:100%;object-fit:none;object-position:0 100%}
-::view-transition-old(.testo){animation-duration:.14s}
-::view-transition-new(.testo){animation-duration:.25s;animation-delay:.3s;animation-fill-mode:both}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
-/* browser senza passaggi tra pagine (il pannello): una dissolvenza breve */
-@supports not (view-transition-name:none){@media(prefers-reduced-motion:no-preference){.home .volti{animation:volto .35s ease-out}}}
+@media(prefers-reduced-motion:reduce){.pronte .volto,.pronte .volto.fuori,.pronte .cls .cl{transition:none}.f-testo,.scorre .f-testo,.home .ripresa{animation:none}}

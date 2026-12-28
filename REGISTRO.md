@@ -8,6 +8,14 @@ Pubblicati il menu delle classi con un solo tasto Home e il passaggio animato co
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Home e classi in una sola striscia
+
+- **Obiettivo:** richiesta del docente: scegliendo una classe in basso cambia solo il numero di schede; le altre escono solo scorrendo; la barra in alto resta uguale e quella in basso non sparisce.
+- **Come funziona:** home e classi sono ora la stessa pagina (`sito.js`, `editoriale.css`; stesso corpo in `index.html`, `prima/`, `seconda/`, `terza/`). La scelta filtra la striscia senza ricaricare; l'indirizzo diventa `/prima/` ecc. e il tasto Indietro funziona. Un secondo tocco sulla classe, o Home, mostra di nuovo tutte le lezioni.
+- **Barre:** in alto sempre casa e «Lezioni di arte» (un solo tasto Home). In basso le tre classi, con quella scelta colorata e una ×; la sezione è in basso a destra.
+- **Cambiato:** i nomi delle fasce sono quelli della home anche nelle classi («Romanico e Gotico» invece di «Il Gotico»). Tolti i passaggi tra pagine del browser del 27 dicembre: lo scorrimento ora vale anche sui browser vecchi.
+- **Prove:** Chromium 108 a 1366 × 768 e 911 × 467, Chromium recente a 1920 × 1080 scuro e 390 × 780; fotogrammi dello scorrimento; sezioni, segnalibro, Condividi, Studente, Strumenti, tastiera, Indietro, tocchi rapidi e movimento ridotto; 13 verifiche `.mjs` e `lim.py`. Non provato il pannello vero.
+- **Stato:** modifiche pronte per la pubblicazione.
 ### 27 dicembre 2026 · Claude Code (Opus 5.6) · Menu delle classi corretto e passaggio animato con la home
 
 - **Obiettivo:** richieste del docente: un solo tasto Home nel menu delle classi; una transizione tra la home e le classi; pubblicare.

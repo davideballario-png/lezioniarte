@@ -1,7 +1,7 @@
-/* Disegna la home (tre classi) e le pagine delle classi (lezioni | laboratori).
+/* Disegna la home e le pagine delle classi: la stessa striscia di fasce, tutta o filtrata per classe.
    I contenuti stanno in dati/lezioni.js e laboratori/laboratori.js. */
 {
-const B = document.body, ROOT = B.dataset.root || '';
+const B = document.body, ROOT = '/';
 const CL = window.CLASSI || [], LZ = window.LEZIONI || [];
 const LB = (window.LABORATORI || []).filter(x => x && x.titolo && x.foto && x.foto.length);
 /* laboratori del catalogo unico (laboratori/laboratori.js) collegati a una lezione: tasto «Prova tu» */
@@ -26,7 +26,7 @@ const conta = (lz, id) => {
 const labsOf = id => LB.filter(x => inClass(x, id));
 const lezOf = id => LZ.filter(x => inClass(x, id)).sort((a,b) => a.linea[0]-b.linea[0] || a.linea[1]-b.linea[1]);
 
-const classe = CL.find(x => x.id === B.dataset.classe);
+let classe = CL.find(x => x.id === B.dataset.classe);   // null = tutte le lezioni; cambia con la barra in basso
 const anno = c => c.n.charAt(0);
 const leggi = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 /* sezioni e modalità: dati/sezioni.js (window.ARTE). Docente/Studente cambia solo ciò che si vede. */
@@ -51,7 +51,7 @@ strumenti.className = 'strumenti';
 strumenti.setAttribute('aria-label','Strumenti per la lezione');
 strumenti.innerHTML = `<a href="/atlante/">Atlante</a><a href="/atlante/opere.html">Mappa delle opere</a><a href="/atlante/operazioni.html">Operazioni</a><a href="/domande/">Grandi domande</a><a href="/studio/#cerca">Cerca</a><a href="/studio/#percorsi">Ripassi</a><a href="/laboratori/">Laboratori</a><a href="/studio/#confronto">Confronta opere</a><a href="/approfondimenti/">Approfondimenti</a><a href="/offline/">Senza connessione</a><a href="/fonti/">Crediti e fonti</a><a href="/prepara/" class="solo-docente">Prepara lezione</a>
 <label>Modalità <select id="modo"><option value="docente">Docente</option><option value="studente">Studente</option></select></label>`;
-document.querySelector('.intro, .head').after(strumenti);
+document.querySelector('.intro').after(strumenti);
 const modo = strumenti.querySelector('select');
 modo.value = isStudente() ? 'studente' : 'docente';
 modo.onchange = () => {
@@ -60,22 +60,24 @@ modo.onchange = () => {
 };
 const barra = document.createElement('div');
 barra.className = 'ripresa';
-document.querySelector('.intro, .head').after(barra);
-if (classe) {
-  barra.innerHTML = '<label>Sezione <select id="gruppo"></select></label>';
-  const scelta = barra.querySelector('select');
-  scelta.add(new Option('Senza sezione',anno(classe)));
+document.querySelector('.intro').after(barra);
+barra.innerHTML = '<label title="Scegli la sezione prima di aprire la lezione. Il punto resta in questo browser."><span>Sezione </span><select id="gruppo" aria-label="Sezione"></select></label>';
+const scelta = barra.querySelector('select');
+function sezioni() {
+  if (!classe) return;
+  scelta.replaceChildren(new Option('Sezione',anno(classe)));
   // sezioni di dati/sezioni.js; una sezione salvata ma tolta dall'elenco resta selezionabile, per non perdere il segnalibro
-  const elenco = A ? A.sezioniDi(classe.id) : [];
+  const elenco = A ? [...A.sezioniDi(classe.id)] : [];
   const salvata = valido(leggi('arte-gruppo-' + classe.id));
   if (salvata.length === 2 && salvata[0] === anno(classe) && !elenco.includes(salvata)) elenco.push(salvata);
   for (const g of elenco) scelta.add(new Option(g,g));
   scelta.value = gruppoDi(classe);
-  scelta.onchange = () => {
-    try { localStorage.setItem('arte-gruppo-' + classe.id, scelta.value); } catch {}
-    aggiorna();
-  };
 }
+sezioni();
+scelta.onchange = () => {
+  try { localStorage.setItem('arte-gruppo-' + classe.id, scelta.value); } catch {}
+  aggiorna();
+};
 const stato = document.createElement('div');
 stato.setAttribute('aria-live','polite');
 barra.append(stato);
@@ -92,7 +94,7 @@ function aggiorna() {
     const da = CL.find(x => x.id === a.dataset.da), n = a.dataset.slide;   // fasce della home: classe e slide di partenza
     a.href = studente ? '/studio/#leggi/'+l.id+'/'+(n || 1) : indirizzo(l, classe ? g : gruppoDi(da || (inClass(l,base.id) ? base : CL.find(x=>x.id===l.classe)))) + (n ? '#slide-'+n : '');
   });
-  if (classe) document.querySelectorAll('.f-riprendi').forEach(a => { a.hidden = true; a.nextElementSibling.textContent = 'Apri la lezione'; });
+  document.querySelectorAll('.f-riprendi').forEach(a => { a.hidden = true; a.nextElementSibling.textContent = 'Apri la lezione'; });
   if(studente){
     // avanzamento dello studente, separato per sezione; mai i segnalibri del docente
     const k = x => A ? A.chiave(x) : x, vg = visitaG();
@@ -174,7 +176,7 @@ document.addEventListener('click', e => {
 addEventListener('storage', aggiorna);
 
 /* Strumenti: il pannello entra da destra e le fasce si stringono (editoriale.css); sugli schermi stretti scorre sopra.
-   Comune alla home e alle pagine delle classi: apri(fascia o null) e corrente() dicono quale fascia è aperta. */
+   apri(fascia o null) e corrente() dicono quale fascia è aperta. */
 function creaPannello(apri, corrente) {
   const tasto = document.getElementById('strumentiTasto');
   const pannello = document.createElement('aside');
@@ -204,7 +206,7 @@ function creaPannello(apri, corrente) {
   return {stretto, mostra};
 }
 
-// Le sedici fasce della home; le pagine delle classi usano le stesse foto: [classe, foto, lezione, slide di partenza (0 = inizio), titolo, domanda ('' = quella della lezione),
+// Le sedici fasce: [classe, foto, lezione, slide di partenza (0 = inizio), titolo, domanda ('' = quella della lezione),
 // punto della foto (% da sinistra, % dall'alto) dove cade l'occhio che resta visibile a fascia chiusa]
 const FASCE = [
   [0,'preistoria','preistoria',0,'Preistoria','',34,28],
@@ -225,90 +227,123 @@ const FASCE = [
   [2,'dopoguerra','dopoguerra',0,'Dopoguerra e\u00a0oggi','',57,46]
 ];
 
-/* ---------- HOME ----------
-   «Volti nel tempo»: un volto per lezione (img/home/volti/). Il primo tocco apre la fascia e mostra la domanda,
-   il secondo apre la lezione. Sul telefono le fasce sono riquadri e si aprono subito. */
+/* ---------- FASCE ----------
+   «Volti nel tempo»: un volto per lezione (img/home/volti/), più i laboratori di ogni classe, su un'unica striscia.
+   Le classi nella barra in basso filtrano la striscia senza cambiare pagina: le fasce delle altre classi scorrono fuori
+   a sinistra o a destra, quelle della classe si allargano. L'indirizzo diventa /prima/, /seconda/, /terza/, che si aprono anche da soli. */
 if (B.dataset.page === 'home') {
-  const volti = document.getElementById('volti');
-  volti.innerHTML = CL.map((c, t) => {
-    const fs = FASCE.filter(f => f[0] === t);
-    return `<section class="vg" data-classe="${c.id}" style="--n:${fs.length}"><div class="vs">${fs.map(([, foto, id, slide, titolo, domanda, x, y]) => {
-      const l = LZ.find(k => k.id === id);
-      return `<a class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-fascia="${foto}" data-lezione="${id}" data-da="${c.id}"${slide ? ` data-slide="${slide}"` : ''} style="--x:${x}%;--y:${y}%" href="${esc(l.cartella)}index.html${slide ? '#slide-' + slide : ''}"><span class="vf" style="view-transition-name:v-${id}"><img src="img/home/volti/${foto}.webp?v=13" alt="" width="816" height="1200" decoding="sync"></span><span class="vt" style="view-transition-name:t-${id}"><b>${esc(titolo).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b><span class="vd"><span>${esc(domanda || l.domanda)}</span><i>Apri la lezione →</i></span></span></a>`; }).join('')}</div>
-      <a class="cl" data-classe="${c.id}" href="${c.id}/index.html"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p>${arrow.replace('#fff', 'currentColor')}</a></section>`;
-  }).join('');
-  const fasce = [...volti.querySelectorAll('.volto')];
-  const apri = a => {
-    fasce.forEach(x => x.classList.toggle('aperta', x === a));
-    volti.querySelectorAll('.vg').forEach(g => g.classList.toggle('con-aperta', !!a && g.contains(a)));
+  const volti = document.getElementById('volti'), radice = document.documentElement;
+  const LAB_TOT = id => (window.LABORATORI || []).filter(x => x && x.classe === id).length;
+  const tasto = t => `<button type="button" class="f-tasto" aria-expanded="false"><b>${esc(t).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b></button>`;
+  const lezione = ([t, foto, id, slide, titolo, domanda, x, y]) => {
+    const l = LZ.find(k => k.id === id);
+    return `<section class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-id="${id}" data-fascia="${foto}" style="--x:${x}%;--y:${y}%" aria-label="${esc(titolo)}">
+      <span class="vf"><img src="/img/home/volti/${foto}.webp?v=13" alt="" width="816" height="1200" decoding="sync"></span>${tasto(titolo)}
+      <div class="f-testo">${CL.filter(c => inClass(l, c.id) && ruolo(l, c.id)).map(c => `<small data-ruolo="${c.id}" hidden>${ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento'} · dalla ${esc(nomeClasse(l.classe))}</small>`).join('')}
+        <h2>${esc(titolo)}</h2><p class="f-dom">${esc(domanda || l.domanda)}</p><p class="f-de">${esc(l.testo)}</p>
+        <div class="f-az"><a class="f-go f-riprendi" data-riprendi="${id}" hidden></a><a class="f-go" data-lezione="${id}" data-da="${CL[t].id}"${slide ? ` data-slide="${slide}"` : ''} href="${ROOT + esc(l.cartella)}index.html">Apri la lezione</a>
+        <a href="/studio/#ripasso/${id}">Ripasso</a><a href="/studio/#laboratorio/${id}">Laboratorio</a>${labLez(id) ? `<a href="/laboratori/?lezione=${id}">Prova tu · ${labLez(id)}</a>` : ''}<a href="/studio/#confronto/${id}">Confronta</a>${l.unita ? `<a href="/approfondimenti/#${id}">Approfondimento</a>` : ''}<button type="button" class="condividi" data-lezione="${id}">Condividi con la classe</button></div></div></section>`;
   };
-  // all'inizio è aperta l'ultima lezione usata, altrimenti l'Egitto
-  let prima = '';
-  try { prima = JSON.parse(leggi('arte-pos-' + leggi('arte-ultima')))?.id; } catch {}
-  apri(fasce.find(a => a.dataset.lezione === prima) || fasce.find(a => a.dataset.lezione === 'egitto') || fasce[0]);
-  let eraAperta = null;
-  volti.addEventListener('pointerdown', e => { const a = e.target.closest('.volto'); eraAperta = a && a.classList.contains('aperta') ? a : null; }, true);
-  volti.addEventListener('focusin', e => { const a = e.target.closest('.volto'); if (a && a.matches(':focus-visible') && !stretto()) apri(a); });
-  volti.addEventListener('click', e => {
-    const a = e.target.closest('.volto');
-    // e.detail è 0 quando si preme Invio: la fascia è già aperta dal focus
-    if (!a || !e.detail || a === eraAperta || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); if (stretto()) mostra(false); apri(a);   // con gli Strumenti aperti: il pannello si chiude e si apre la fascia toccata
-  });
-  barra.remove();   // nella home niente «Riprendi»: si apre già la fascia dell'ultima lezione usata
-  const {stretto, mostra} = creaPannello(apri, () => fasce.find(x => x.classList.contains('aperta')));
-}
-
-/* tasto tema chiaro / scuro: /tema.js, comune a tutte le pagine con l'intestazione */
-
-/* ---------- CLASSE ---------- */
-if (B.dataset.page === 'classe') {
-  const c = CL.find(x => x.id === B.dataset.classe) || CL[0];
-  document.title = `${c.nome} · Lezioni di arte`;
-  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.c === c.id) a.setAttribute('aria-current', 'page'); });
-  /* una fascia per lezione, più quella dei laboratori: una sola aperta, con la domanda e i comandi */
-  document.querySelector('main').prepend(document.querySelector('.volti'));
-  document.querySelector('.tabs').after(barra);   // la sezione si sceglie nella barra in alto
-  barra.querySelector('label').title = 'Scegli la sezione prima di aprire la lezione. Il punto resta in questo browser.';
-  const lz = lezOf(c.id), lb = labsOf(c.id);
-  const tutti = (window.LABORATORI || []).filter(x => x && x.classe === c.id).length;
-  const chiusa = (t, id) => `<button type="button" class="f-tasto" aria-expanded="false" style="view-transition-name:t-${id}"><b>${esc(t).replace(/ (e [A-Z])/, ' <span>$1').replace(/(<span>.*)$/, '$1</span>')}</b></button>`;
-  const volti = document.getElementById('volti');
-  volti.innerHTML = `<div class="vg" data-classe="${c.id}"><div class="vs">${lz.map(l => {
-    const [, foto, , , , , x, y] = FASCE.find(f => f[2] === l.id) || [];
-    return `<section class="volto fascia" data-id="${l.id}" data-fascia="${foto || ''}" style="--x:${x || 50}%;--y:${y || 40}%" aria-label="${esc(l.titolo)}">
-      <span class="vf" style="view-transition-name:v-${l.id}"><img src="${foto ? `/img/home/volti/${foto}.webp?v=13` : ROOT + esc(l.copertina)}" alt="" width="816" height="1200" decoding="sync"></span>${chiusa(l.titolo, l.id)}
-      <div class="f-testo" style="view-transition-name:t-${l.id}">${ruolo(l, c.id) ? `<small>${esc(ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento')} · dalla ${esc(nomeClasse(l.classe))}</small>` : ''}
-        <h2>${esc(l.titolo)}</h2><p class="f-dom">${esc(l.domanda)}</p><p class="f-de">${esc(l.testo)}</p>
-        <div class="f-az"><a class="f-go f-riprendi" data-riprendi="${l.id}" hidden></a><a class="f-go" data-lezione="${l.id}" href="${ROOT + esc(l.cartella)}index.html">Apri la lezione</a>
-        <a href="/studio/#ripasso/${l.id}">Ripasso</a><a href="/studio/#laboratorio/${l.id}">Laboratorio</a>${labLez(l.id) ? `<a href="/laboratori/?lezione=${l.id}">Prova tu · ${labLez(l.id)}</a>` : ''}<a href="/studio/#confronto/${l.id}">Confronta</a>${l.unita ? `<a href="/approfondimenti/#${l.id}">Approfondimento</a>` : ''}<button type="button" class="condividi" data-lezione="${l.id}">Condividi con la classe</button></div></div></section>`; }).join('')}
-    <section class="volto fascia f-lab" data-id="laboratori" aria-label="Laboratori">${chiusa('Laboratori', 'laboratori')}
+  const laboratori = c => {
+    const lb = labsOf(c.id), tutti = LAB_TOT(c.id);
+    return `<section class="volto f-lab" data-id="laboratori" data-lab="${c.id}" data-classe="${c.id}" aria-label="Laboratori">${tasto('Laboratori')}
       <div class="f-testo"><h2>Laboratori</h2>
         ${lb.length ? `<div class="f-att">${lb.map(x => { const i = LB.indexOf(x), dentro = `<img src="${ROOT}laboratori/img/${esc(x.foto[0])}" alt="" loading="lazy"><b>${esc(x.titolo)}</b>`;
           return `<div>${x.pagina ? `<a class="labc" href="${ROOT + esc(x.pagina)}">${dentro}</a><button type="button" class="condividi" data-lab="${i}">Condividi con la classe</button>` : `<button type="button" class="labc" data-i="${i}">${dentro}</button>`}</div>`; }).join('')}</div>` : ''}
         ${tutti ? `<p class="f-dom">${N(tutti, 'laboratorio', 'laboratori')} da scegliere per durata, materiali e operazione artistica</p>` : ''}
-        <div class="f-az">${tutti ? `<a class="f-go" href="/laboratori/?classe=${c.id}">Cerca un laboratorio</a>` : ''}${c.sitoLab ? `<a class="f-go" href="${esc(c.sitoLab)}" target="_blank" rel="noopener">${esc(c.sitoLabNome)} ↗</a>` : ''}</div></div></section>
-  </div></div>`;
-  const fasce = [...volti.querySelectorAll('.volto')], gruppo = volti.querySelector('.vg');
-  gruppo.style.setProperty('--n', fasce.length);
-  const apri = f => fasce.forEach(x => { x.classList.toggle('aperta', x === f); x.querySelector('.f-tasto').setAttribute('aria-expanded', String(x === f)); });
-  const {stretto, mostra} = creaPannello(apri, () => fasce.find(x => x.classList.contains('aperta')));
-  /* all'inizio è aperta l'ultima lezione usata dalla sezione, altrimenti la prima della classe */
+        <div class="f-az">${tutti ? `<a class="f-go" href="/laboratori/?classe=${c.id}">Cerca un laboratorio</a>` : ''}${c.sitoLab ? `<a class="f-go" href="${esc(c.sitoLab)}" target="_blank" rel="noopener">${esc(c.sitoLabNome)} ↗</a>` : ''}</div></div></section>`;
+  };
+  volti.innerHTML = `<div class="vs">${CL.map((c, t) => FASCE.filter(f => f[0] === t).map(lezione).join('') + laboratori(c)).join('')}</div>
+    <div class="sotto"><nav class="cls" aria-label="Classi">${CL.map(c => `<a class="cl" data-classe="${c.id}" href="/${c.id}/"><h2>${esc(c.nome)}</h2><p class="per">${esc(c.periodo)}</p><svg viewBox="0 0 20 20" aria-hidden="true"><path class="va" d="M4 10h11M11 5l5 5-5 5"/><path class="vx" d="M5 5l10 10M15 5L5 15"/></svg></a>`).join('')}</nav></div>`;
+  volti.querySelector('.sotto').append(barra);
+  const fasce = [...volti.querySelectorAll('.volto')], schede = [...volti.querySelectorAll('.cl')];
+  const lez = f => LZ.find(l => l.id === f.dataset.id);
+  const dentro = f => f.dataset.lab ? !!classe && f.dataset.lab === classe.id : !classe || inClass(lez(f), classe.id);
+  const larga = new Map();   // larghezza di ogni fascia, in percentuale della striscia
+  const metti = (f, da, w) => { larga.set(f, w); f.style.setProperty('--l', da.toFixed(4)); f.style.setProperty('--w', w.toFixed(4)); };
+  /* posto di ogni fascia: quelle scelte riempiono la striscia; le altre aspettano, in fila, oltre il bordo sinistro o destro */
+  function disponi() {
+    const si = fasce.map(dentro), a = si.indexOf(true), z = si.lastIndexOf(true);
+    const peso = f => !f.classList.contains('aperta') ? 1 : classe ? 6 : 4;
+    const somma = fasce.reduce((n, f, i) => n + (si[i] ? peso(f) : 0), 0);
+    const ferma = f => larga.has(f) ? larga.get(f) : f.dataset.lab ? 0 : 100 / 19;
+    let x = 0;
+    for (let i = a; i <= z; i++) { const w = si[i] ? peso(fasce[i]) / somma * 100 : 0; metti(fasce[i], x, w); x += w; }
+    x = 0; for (let i = a - 1; i >= 0; i--) { const w = ferma(fasce[i]); x -= w; metti(fasce[i], x, w); }
+    x = 100; for (let i = z + 1; i < fasce.length; i++) { const w = ferma(fasce[i]); metti(fasce[i], x, w); x += w; }
+    fasce.forEach((f, i) => f.classList.toggle('fuori', !si[i]));
+    // con tutte le lezioni ogni classe sta sotto le sue fasce; con una classe scelta la barra in basso resta ferma
+    if (!classe || !schede[0].style.getPropertyValue('--w')) {
+      const p = CL.map((c, t) => fasce.reduce((n, f) => n + (!f.dataset.lab && FASCE.some(k => k[0] === t && k[2] === f.dataset.id) ? classe ? 1 : peso(f) : 0), 0)), s = p[0] + p[1] + p[2];
+      schede.forEach((k, i) => k.style.setProperty('--w', (p[i] / s * 100).toFixed(4)));
+    }
+  }
+  const corrente = () => fasce.find(f => dentro(f) && f.classList.contains('aperta'));
+  const apri = f => {
+    fasce.forEach(x => { if (dentro(x)) { x.classList.toggle('aperta', x === f); x.querySelector('.f-tasto').setAttribute('aria-expanded', String(x === f)); } });
+    disponi();
+  };
+  /* all'inizio è aperta l'ultima lezione usata (dalla sezione, se c'è una classe), altrimenti la prima della classe o l'Egitto */
   const iniziale = () => {
     let id = '';
-    try { const g = isStudente() ? visitaG() : gruppoDi(c); id = JSON.parse(leggi((isStudente() ? 'arte-studente-' : 'arte-pos-') + g))?.id; } catch {}
-    return fasce.find(f => f.dataset.id === id) || fasce.find(f => lz.some(l => l.id === f.dataset.id && l.classe === c.id)) || fasce[0];
+    try { id = JSON.parse(leggi(!classe ? 'arte-pos-' + leggi('arte-ultima') : isStudente() ? 'arte-studente-' + visitaG() : 'arte-pos-' + gruppoDi(classe)))?.id; } catch {}
+    const f = fasce.filter(x => dentro(x) && !x.dataset.lab);
+    return f.find(x => x.dataset.id === id) || f.find(x => classe ? lez(x).classe === classe.id : x.dataset.id === 'egitto') || f[0];
   };
-  apri(iniziale());
-  barra.querySelector('select').addEventListener('change', () => { if (!stretto()) apri(iniziale()); });
+  const {stretto, mostra} = creaPannello(apri, corrente);
+  function segna() {
+    radice.classList.toggle('classe', !!classe);
+    document.title = (classe ? classe.nome + ' · ' : '') + 'Lezioni di arte';
+    document.querySelector('.intro h1').textContent = classe ? 'Classe ' + classe.nome.toLowerCase() : 'Volti nel tempo';
+    schede.forEach(k => {
+      const q = !!classe && k.dataset.classe === classe.id;
+      if (q) k.setAttribute('aria-current', 'page'); else k.removeAttribute('aria-current');
+      k.href = q ? '/' : '/' + k.dataset.classe + '/'; k.title = q ? 'Mostra di nuovo tutte le lezioni' : '';
+    });
+    volti.querySelectorAll('[data-ruolo]').forEach(x => { x.hidden = !classe || x.dataset.ruolo !== classe.id; });
+  }
+  /* sceglie una classe, o tutte (''): resta aperta la fascia di prima, se c'è ancora */
+  let timer = 0;
+  function scegli(id) {
+    if ((classe ? classe.id : '') === id) return;
+    mostra(false);
+    const era = corrente();
+    classe = CL.find(c => c.id === id);
+    sezioni(); segna(); aggiorna();
+    radice.classList.add('scorre');
+    apri(era && dentro(era) ? era : iniziale());
+    clearTimeout(timer);
+    timer = setTimeout(() => {   // fuori scena: si chiudono, pronte a rientrare
+      fasce.forEach(f => { if (!dentro(f)) { f.classList.remove('aperta'); larga.delete(f); } });
+      disponi(); radice.classList.remove('scorre');
+    }, 700);
+    if (scrollY) scrollTo({top: 0});
+  }
+  segna(); apri(iniziale());
+  volti.offsetWidth; radice.classList.add('pronte');   // da qui in poi i cambi sono animati
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.cl,.logo');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const id = /^\/(\w+)\//.exec(a.getAttribute('href'))?.[1] || '';
+    if (id !== (classe ? classe.id : '')) history.pushState(null, '', id ? '/' + id + '/' : '/');
+    scegli(id);
+  });
+  addEventListener('popstate', () => { const id = location.pathname.split('/')[1]; scegli(CL.some(c => c.id === id) ? id : ''); });
+  scelta.addEventListener('change', () => { if (!stretto()) apri(iniziale()); });
   volti.addEventListener('click', e => {
-    const t = e.target.closest('.f-tasto'); if (!t) return;
+    const t = e.target.closest('.f-tasto');
+    if (!t) {   // con tutte le lezioni la fascia aperta è tutta un tasto: il secondo tocco apre la lezione
+      const f = !classe && e.target.closest('.aperta');
+      if (f && !e.target.closest('a,button')) f.querySelector('[data-lezione]').click();
+      return;
+    }
     const f = t.parentNode;
-    if (stretto()) mostra(false);
+    if (stretto()) mostra(false);   // con gli Strumenti aperti: il pannello si chiude e si apre la fascia toccata
     apri(f);
     // da tastiera il tasto della fascia aperta sparisce: si passa al primo comando
-    if (!e.detail) f.querySelector('.f-go:not([hidden])')?.focus();
-    if (matchMedia('(max-width:740px),(orientation:portrait)').matches) f.scrollIntoView({block: 'nearest'});
+    if (!e.detail) [...f.querySelectorAll('.f-go')].find(x => x.offsetWidth)?.focus();
+    if (classe && matchMedia('(max-width:740px),(orientation:portrait)').matches) f.scrollIntoView({block: 'nearest'});
   });
 
   /* galleria */

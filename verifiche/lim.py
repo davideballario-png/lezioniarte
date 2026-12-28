@@ -38,17 +38,28 @@ with sync_playwright() as pw:
    localStorage.setItem('arte-pos-2D',JSON.stringify({id:'arte-paleocristiana',hash:'#slide-6'}));
  }''')
  t.reload()
- t.evaluate('Promise.all(Array.from(document.images, im => im.decode()))')
+ t.evaluate('Promise.all(Array.from(document.querySelectorAll(".vf img"), im => im.decode()))')
  # sul telefono (fino a 740 px) i sedici volti sono riquadri e la pagina può scorrere in verticale
  for w,h in [(1366,700),(1280,720),(911,467),(844,390),(390,844),(360,640),(320,568),(1920,1080)]:
   t.set_viewport_size(dict(width=w,height=h))
-  assert t.locator('.volto').count()==16 and t.locator('.cl').count()==3
+  assert t.locator('.volto:not(.fuori)').count()==16 and t.locator('.cl').count()==3
   assert t.evaluate('''()=>(innerWidth<=740 || document.documentElement.scrollHeight<=innerHeight) &&
    document.documentElement.scrollWidth<=innerWidth &&
-   [...document.querySelectorAll('.volto,.cl,#strumentiTasto,.ripresa a')].every(a=>{
+   [...document.querySelectorAll('.volto:not(.fuori),.cl,#strumentiTasto,.ripresa a')].every(a=>{
      const r=a.getBoundingClientRect();return r.height>0 && r.top>=0 && (innerWidth<=740 || r.bottom<=innerHeight+1)
    })'''),(w,h)
  t.set_viewport_size(dict(width=1366,height=700))
+ # scegliendo una classe cambiano solo le fasce: barra in alto e barra delle classi restano dove sono
+ t.wait_for_timeout(450)
+ barre="()=>[...document.querySelectorAll('.top .logo,.top .azioni,.cl')].map(x=>{const r=x.getBoundingClientRect();return [r.x,r.y,r.width]})"
+ ferme=t.evaluate(barre)
+ for c,n in [('prima',8),('seconda',6),('terza',8)]:
+  t.locator('.cl[data-classe=%s]'%c).click()
+  t.wait_for_timeout(1000)
+  assert t.url.endswith('/%s/'%c) and t.locator('.volto:not(.fuori)').count()==n and t.evaluate(barre)==ferme,c
+ t.locator('.logo').click()
+ t.wait_for_timeout(1000)
+ assert t.locator('.volto:not(.fuori)').count()==16
  for p in sorted(Path('lezioni').glob('*/index.html')):
   key=p.parent.name
   legacy=key in ('cinquecento','sumeri','etruschi')
