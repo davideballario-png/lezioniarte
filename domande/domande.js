@@ -35,8 +35,8 @@ function griglia() {
         <span class="gd-mosaico">${t.slice(0, 4).map(x => `<img src="${esc(mini(x.lez, foto(x)[0]))}" alt="" loading="lazy" decoding="async">`).join('')}</span>
         <b>${esc(d.domanda)}</b><small>${d.tappe.length} immagini · ${new Set(d.tappe.map(epocaDi)).size} epoche</small></a></li>`;
     }).join('')}</ul>
-    <h2 class="gd-sotto">In preparazione</h2>
-    <ul class="gd-attese">${poi.map(d => `<li>${esc(d.domanda)}</li>`).join('')}</ul>
+    ${poi.length ? `<h2 class="gd-sotto">In preparazione</h2>
+    <ul class="gd-attese">${poi.map(d => `<li>${esc(d.domanda)}</li>`).join('')}</ul>` : ''}
     <p class="gd-piede">Le opere vengono da culture e religioni diverse: si osservano come testimonianze del loro tempo.${studente() ? '' : ' · <a href="#da-verificare">Contenuti da verificare</a> (per il docente)'}</p>`;
 }
 
@@ -138,7 +138,7 @@ function daVerificare() {
   ${sito.length ? `<section><h2>Didascalie già segnate «da verificare» nelle lezioni</h2><ul class="gd-lista">${sito.join('')}</ul></section>` : ''}
   <section><h2>Testi nuovi scritti per questa sezione</h2><p class="gd-fonte">Frasi d’ingresso, domande per i confronti e spunti: aperti, senza date né attribuzioni nuove, senza domande sulla vita privata. Da rileggere.</p><ul class="gd-lista">
     ${completi.map(d => `<li><b>${esc(d.domanda)}</b> ${esc(d.soglia || '')} <i>Confronti:</i> ${d.confronti.map(c => esc(c.guida)).join(' · ')} <i>Spunti:</i> ${d.spunti.map(esc).join(' · ')}</li>`).join('')}</ul></section>
-  <section><h2>Percorsi in preparazione (${GD.length - completi.length})</h2><ul class="gd-lista">${GD.filter(d => d.stato !== 'completo').map(d => `<li>${esc(d.domanda)}${(d.lezioni || []).length ? ' · lezioni da cui partire: ' + d.lezioni.map(l => esc(titoloLez(l))).join(', ') : ''}</li>`).join('')}</ul></section>`;
+  ${GD.length > completi.length ? `<section><h2>Percorsi in preparazione (${GD.length - completi.length})</h2><ul class="gd-lista">${GD.filter(d => d.stato !== 'completo').map(d => `<li>${esc(d.domanda)}${(d.lezioni || []).length ? ' · lezioni da cui partire: ' + d.lezioni.map(l => esc(titoloLez(l))).join(', ') : ''}</li>`).join('')}</ul></section>` : ''}`;
 }
 
 /* ---------- indirizzo ---------- */

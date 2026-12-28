@@ -8,6 +8,15 @@ Pubblicati i quattro modellini Blender e le pagine unite dell’Egitto (66 sul p
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Parti in preparazione completate: nove grandi domande e due rubriche
+
+- **Obiettivo:** completare le parti del sito ancora «in preparazione», su richiesta del docente.
+- **Le grandi domande** (`dati/domande.js`): scritti i nove percorsi mancanti (ricordati, bello, paura, distruggere, vedere, prezioso, mondi, invisibile, resta), 109 tappe. Ogni tappa cita una frase già nella slide. Sono nuovi solo frasi d’ingresso, domande per i confronti e spunti.
+- **Pagina** (`domande/`): dodici schede su quattro colonne; il titolo «In preparazione» compare solo se serve; nei confronti le foto verticali non coprono più la domanda (difetto già presente online).
+- **Crediti e fonti** (`dati/fonti.json`): rubrica «Le cose stanno proprio così?» per la maschera di Humbaba e le tavolette cuneiformi, da due schede del British Museum su Google Arts & Culture lette davvero.
+- **Da decidere (docente):** rileggere i testi nuovi in `/domande/#da-verificare`; data della scrittura (la slide 5 dei Sumeri dice 3500 a.C., il museo 3200 circa, voce `scrittura-data`).
+- **Non completato:** durata, materiali e modo di lavoro dei laboratori, che può indicare solo il docente; le immagini senza provenienza nota. «Le grandi domande» non sono ancora nella ricerca del sito.
+
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Egitto: quattro modellini Blender, pagine unite. Mesopotamia: Lamassu
 
 - **Obiettivo:** elenchi del docente (numeri vecchi). Egitto: modellini 3D alle pagine 11, 13, 14 e 55; 21 e 22 unite; 56 senza due foto; 49.6 solo le tre immagini; 49.7 un solo confronto più la seconda immagine della 49.8; tolte 49.14 e 49.18. Mesopotamia: 37 titolo in alto; 38 secondo modello in piccolo tra le foto; 40 incisione ad alta risoluzione; «44» solo la seconda immagine.

@@ -1,6 +1,6 @@
 {
   "nota": "Fonti e provenienza di opere, immagini e informazioni. Regole in fonti/LEGGIMI.md. Non inventare fonti, licenze, date, misure o bibliografia: un dato senza fonte consultata resta 'dalla-lezione' o 'da-verificare'. Controllo: node verifiche/fonti.mjs",
-  "aggiornato": "2026-12-23",
+  "aggiornato": "2026-12-28",
   "fonti": {
     "libro-u2": {
       "ente": "Libro di testo della classe",
@@ -105,6 +105,14 @@
       "url": "https://artsandculture.google.com/asset/the-dying-lion-a-stone-panel-from-the-north-palace-of-ashurbanipal/-wEtsa3L1B15gQ",
       "consultata": "2026-12-23",
       "nota": "Numero di registrazione 1992,0404.1. È un altro rilievo dello stesso palazzo, non quello della lezione."
+    },
+    "ga-bm-birra": {
+      "ente": "British Museum (su Google Arts & Culture)",
+      "titolo": "The first writing: counting beer for the workers",
+      "tipo": "scheda museale",
+      "url": "https://artsandculture.google.com/asset/the-first-writing-counting-beer-for-the-workers/fgF9ioy89DC2Uw",
+      "consultata": "2026-12-28",
+      "nota": "Numero di registrazione 1989,0130.4. È la prima tavoletta della slide."
     },
     "ga-bm-huwawa": {
       "ente": "British Museum (su Google Arts & Culture)",
@@ -447,7 +455,26 @@
       },
       "immagini": [
         {"file": "lezioni/sumeri/img/s6034_8a8ec2.webp", "slide": 32, "descrizione": "La maschera", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"}
-      ]
+      ],
+      "rubrica": {
+        "osservare": [
+          "Il volto è fatto di linee in rilievo che girano e si ripiegano.",
+          "Gli occhi sono grandi e allungati; la bocca è larga e mostra i denti.",
+          "Sulla fronte c'è una fascia di piccoli rilievi verticali."
+        ],
+        "fonti": [
+          {"testo": "Il British Museum conserva una maschera simile, di argilla cotta e modellata a mano, del 1800–1600 a.C.: il volto sembra fatto di cordoni arrotolati.", "fonti": ["ga-bm-huwawa"]},
+          {"testo": "Huwawa, cioè Humbaba, è il guardiano della Foresta dei Cedri. Nell'Epopea di Gilgamesh è sconfitto da Gilgamesh e dal suo compagno Enkidu.", "fonti": ["ga-bm-huwawa"]}
+        ],
+        "interpretazioni": [
+          {"testo": "Per la maschera di Londra il museo spiega che i cordoni sono gli intestini di una pecora: gli indovini li osservavano per prevedere il futuro.", "fonti": ["ga-bm-huwawa"]},
+          {"testo": "Secondo la scritta sul retro di quella maschera, vedere lì il volto di Huwawa era un presagio legato al re Sargon.", "fonti": ["ga-bm-huwawa"]}
+        ],
+        "incerto": [
+          {"testo": "Non sappiamo in quale museo si trovi la maschera di questa foto.", "fonti": []},
+          {"testo": "Non è certo che la spiegazione data per la maschera di Londra valga anche per questa.", "fonti": []}
+        ]
+      }
     },
     {
       "id": "tavolette-cuneiformi",
@@ -464,7 +491,27 @@
       "immagini": [
         {"file": "lezioni/sumeri/img/s6113_c73d3c.webp", "slide": 5, "descrizione": "Tavoletta con i conti della birra, British Museum ME 140855", "provenienza": "Wikimedia Commons", "autore": "BabelStone", "url": "https://commons.wikimedia.org/wiki/File:Early_writing_tablet_recording_the_allocation_of_beer.jpg", "licenza": "CC BY-SA 3.0", "condizioni": "Citare l'autore; stessa licenza per le opere derivate", "verificata": "2026-12-26", "stato": "documentata"},
         {"file": "lezioni/sumeri/img/s6114_9ccfb0.webp", "slide": 5, "descrizione": "Tavoletta «Gilgamesh e Huwawa», Ashmolean Museum AN1932.155", "provenienza": "Wikimedia Commons", "autore": "Zunkir", "url": "https://commons.wikimedia.org/wiki/File:Gilgamesh_and_Huwawa_Ashmolean.jpg", "licenza": "CC BY-SA 4.0", "condizioni": "Citare l'autore; stessa licenza per le opere derivate", "verificata": "2026-12-26", "stato": "documentata"}
-      ]
+      ],
+      "rubrica": {
+        "osservare": [
+          "La prima tavoletta è divisa in caselle, con pochi segni grandi in ognuna.",
+          "In basso a sinistra, nella prima, si vedono una testa e una ciotola.",
+          "Nella seconda i segni sono piccolissimi e disposti in righe fitte."
+        ],
+        "fonti": [
+          {"testo": "La prima tavoletta, del 3100–3000 a.C. circa, registra la birra data ai lavoratori come razione di ogni giorno.", "fonti": ["ga-bm-birra"]},
+          {"testo": "Il segno della birra è un vaso con la base a punta: compare tre volte. La ciotola vicino alla testa vuol dire «mangiare».", "fonti": ["ga-bm-birra"]},
+          {"testo": "All'inizio la scrittura non serviva per lettere o racconti, ma per fare i conti.", "fonti": ["ga-bm-birra"]}
+        ],
+        "interpretazioni": [
+          {"testo": "Si pensa che questa scrittura sia stata inventata a Uruk, nel sud dell'Iraq, da dove viene la maggior parte delle tavolette più antiche.", "fonti": ["ga-bm-birra"]},
+          {"testo": "La maggior parte degli esperti crede che la lingua della prima tavoletta sia il sumero.", "fonti": ["ga-bm-birra"]}
+        ],
+        "incerto": [
+          {"testo": "In quale lingua sia scritta la prima tavoletta non si sa con sicurezza.", "fonti": ["ga-bm-birra"]},
+          {"testo": "Per la seconda tavoletta non è ancora stata letta una scheda del museo.", "fonti": []}
+        ]
+      }
     }
   ],
   "daVerificare": [
@@ -485,6 +532,7 @@
     {"id": "ishtar-infografica", "opera": "ishtar", "lezione": "sumeri", "slide": 56, "testo": "Infografica «Ishtar Gate» con testi in inglese e due ricostruzioni della porta", "problema": "Sembra presa da una pubblicazione: individuare editore, autore e condizioni d'uso prima di riusarla fuori dalla classe.", "fonti": [], "priorita": "media", "aperto": "2026-12-22"},
     {"id": "sito-jost", "opera": null, "lezione": null, "slide": null, "testo": "Carattere Jost (cartella fonts/)", "problema": "La licenza SIL Open Font License è dichiarata nella lezione sull'Ottocento, ma nel repository manca il file di licenza (c'è solo quello di Source Serif 4).", "fonti": [], "priorita": "bassa", "aperto": "2026-12-22"},
     {"id": "lamassu-luogo", "opera": "lamassu", "lezione": "sumeri", "slide": 73, "testo": "Il Lamassu è collocato nel palazzo di Sargon II (didascalia)", "problema": "La scheda del Louvre AO 19859 indica, secondo Albenda, la porta n. 3 della città. Capire quale dei due Lamassu è nella foto.", "fonti": ["louvre-ao19859"], "priorita": "media", "aperto": "2026-12-23"},
+    {"id": "scrittura-data", "opera": "tavolette-cuneiformi", "lezione": "sumeri", "slide": 5, "testo": "Intorno al 3500 a.C. i Sumeri inventano la scrittura.", "problema": "La scheda del British Museum dice che la scrittura nasce nel sud dell'Iraq verso il 3200 a.C. Decidere se cambiare la data nella slide.", "fonti": ["ga-bm-birra"], "priorita": "media", "aperto": "2026-12-28"},
     {"id": "humbaba-quale", "opera": "maschera-humbaba", "lezione": "sumeri", "slide": 32, "testo": "Maschera di Humbaba", "problema": "Trovare in quale museo si trova la maschera della foto. Il British Museum ne ha una simile (1883,0118,AH.2598), ma non è stata riconosciuta come la stessa.", "fonti": ["ga-bm-huwawa"], "priorita": "media", "aperto": "2026-12-23"},
     {"id": "libro-pagine", "opera": null, "lezione": "sumeri", "slide": 1, "testo": "Pagine del libro di testo riprodotte nelle lezioni (tasto con la pagina, in alto)", "problema": "Il sito è pubblico e le pagine del libro sono protette dal diritto d’autore: completare i dati del volume e chiedere all’editore se si possono mostrare in rete.", "fonti": ["libro-u2"], "priorita": "media", "aperto": "2026-12-23"}
   ]
