@@ -8,6 +8,17 @@ Pubblicata la pagina `/laboratori/fasce/`. Controllati online il tasto dalla cla
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Barocco: Torino come deviazione, nuovo ordine, mappa animata, testi sul libro
+
+- **Obiettivo:** richiesta del docente, con l'unità 10 del libro: slide 1 a tutta pagina; 2-38 come deviazione al modo di Gilgamesh; 39-44 in fondo; soffitti subito dopo il primo capitolo; San Pietro più avanti; mappe di Torino in un'unica animazione.
+- **Ordine (89 slide, 55 sul percorso):** 1 copertina, 2 Torino (tasto giallo: 2.1-2.34), Che cos'è il Barocco 3-9, Soffitti 10-12, San Pietro 13-23, Caravaggio 24-36, Bernini 37-44, Vedute 45-50, Ripasso 51-55. Le vedute stanno prima del Ripasso, che resta l'ultimo.
+- **Mappa:** le slide 3, 4 e 6 sono diventate una sola («Torino cresce», 2.1). Mura e isolati sono ricalcati dalle cinque piante di prima (`mappa-torino.js`, `W.growth`). Le vecchie immagini restano in `img/`. Aggiunti i nomi dei luoghi.
+- **Testi:** 15 slide riviste con dati del libro, riscritti con parole nostre, e tradotte in tutte le lingue. In alto compare la pagina del libro, senza la scansione. Le traduzioni nuove non sono state rilette da madrelingua.
+- **Parti comuni:** il motore `preistoria/app.js` ora gestisce le deviazioni (`window.DEVIAZIONI`), usate solo dal Barocco. Nell'indice chiuso il riquadro giallo mostra il nome della deviazione, anche nei Sumeri.
+- **Rimandi:** aggiornati RINUMERATE, catalogo, domande, operazioni, percorsi, laboratori, indice e ricerca. `verifiche/lezioni.mjs` controlla le deviazioni; `lim.py` legge il numero mostrato.
+- **Prove:** 13 verifiche `.mjs`; controlli LIM su barocco e altre sette lezioni; Chromium 108 a 1366 × 768 nei due temi, 1920 × 940, telefono, arabo. Non provato il pannello vero.
+- **Prossimo passo:** nel libro ci sono argomenti che la lezione non ha (natura morta, Medusa, Artemisia Gentileschi, Rosalba Carriera, Borromini): da proporre al docente.
+- **Stato:** pubblicato.
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Home e classi in una sola striscia
 
 - **Obiettivo:** richiesta del docente: scegliendo una classe in basso cambia solo il numero di schede; le altre escono solo scorrendo; la barra in alto resta uguale e quella in basso non sparisce.

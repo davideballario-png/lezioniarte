@@ -54,6 +54,11 @@ for (const l of LEZIONI) {
   const html = readFileSync(l.cartella + 'index.html', 'utf8');
   const vere = slideVere(l);
   if (vere.motore === 'C') check(JSON.stringify((lessonC(html).deviazioni || []).map(v => [v.da, v.dal, v.al])) === JSON.stringify((l.deviazioni || []).map(v => [v.da, v.dal, v.al])), nome + ': "deviazioni" diverse tra dati/lezioni.js e la lezione');
+  else {   // motore S: window.DEVIAZIONI in data.js
+    const d = existsSync(l.cartella + 'data.js') && /window\.DEVIAZIONI = (\[[^\]]*\])/.exec(readFileSync(l.cartella + 'data.js', 'utf8'));
+    const vd = d ? runInNewContext(d[1]) : [];
+    check(JSON.stringify(vd.map(v => [v.da, v.dal, v.al])) === JSON.stringify((l.deviazioni || []).map(v => [v.da, v.dal, v.al])), nome + ': "deviazioni" diverse tra dati/lezioni.js e data.js');
+  }
   check((l.indirizzo === '#') === (vere.motore === 'C'), nome + ': "indirizzo" deve essere "#" solo per le presentazioni con window.LESSON');
   check(INDIRIZZO_SLIDE(l, 2) === '/' + l.cartella + (vere.motore === 'C' ? '#2' : '#slide-2'), nome + ': indirizzo delle slide');
   const homel = /<a class='homel'[^>]*href='\/([a-z]+)\/'/.exec(html);

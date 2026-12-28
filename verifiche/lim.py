@@ -78,7 +78,7 @@ with sync_playwright() as pw:
    t.keyboard.press('Escape')
    for k in ['next','next','next','next','prev','theme','text']:act(k)
    t.wait_for_timeout(750)
-   assert t.url.endswith('4'),t.url
+   assert t.evaluate("()=>{const c=document.getElementById('ucnt')||document.getElementById('cnt');return parseInt(c.dataset.n||c.textContent,10)}")==4,t.url  # numero mostrato: le frecce saltano le deviazioni
    assert t.locator('#tp').is_visible()
    for w,h in [(1280,720),(1366,768),(1366,700),(1600,900),(1920,1080),(3840,2160),(1093,560),(911,467)]:
     t.set_viewport_size(dict(width=w,height=h))

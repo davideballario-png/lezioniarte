@@ -24,6 +24,42 @@ deck.innerHTML = Lettore.differisci(S.map((s, i) => {
   return `<section class="slide" id="s${i}"><div class="media">${s.m.map((m, k) => fig(m, i, k)).join('')}</div><ul class="caps"></ul></section>`;
 }).join(''));
 const secs = [...deck.children];
+
+/* ---------- deviazioni (window.DEVIAZIONI in data.js, le stesse di dati/lezioni.js) ----------
+   Dalla slide «da» si prosegue dopo «al»: le slide in mezzo si aprono dal tasto giallo, dall'indice o con un collegamento.
+   #cnt contiene sempre la posizione vera, che altri file leggono; il numero da mostrare (2.1, 2.2…) sta in data-n. */
+const DEVIAZIONI = window.DEVIAZIONI || [], DEV = /[?&]percorso=/.test(location.search) ? [] : DEVIAZIONI;
+const numero = n => {
+  const v = DEVIAZIONI.find(x => n >= x.dal && n <= x.al), base = k => k - DEVIAZIONI.reduce((t, x) => t + (x.al < k ? x.al - x.dal + 1 : 0), 0);
+  return v ? base(v.da) + '.' + (n - v.dal + 1) : String(base(n));
+};
+const quota = i => (parseInt(numero(i + 1), 10) - 1) / (numero(S.length) - 1) * 100;
+const passo = (i, verso) => { let j = i + verso; DEV.forEach(v => { if (verso > 0 && i === v.da - 1) j = v.al; else if (verso < 0 && i === v.al) j = v.da - 1; }); return j; };
+let segnaDevia = () => {};
+if (DEVIAZIONI.length) {
+  window.NUMERI_SLIDE = {numero, quota};
+  if (!window.numSlide) window.numSlide = (id, n) => location.pathname.includes('/' + id + '/') ? numero(+n) : String(n);
+  const css = document.createElement('style');
+  css.textContent = '#cnt{font-size:0!important}#cnt::after{content:attr(data-n);font-size:14px}@media(max-width:600px){#cnt::after{font-size:12px}}' +
+    'html #limViews #devia{position:absolute;top:calc(100% + 8px);right:0;width:38px;height:38px;min-height:0;border-radius:50%;background:#efb93a;background-clip:padding-box;border:3px solid transparent;color:#221a14!important;opacity:1}' +
+    'html #limViews #devia[hidden]{display:none}html #limViews #devia svg{width:18px;height:18px}';
+  document.head.append(css);
+}
+if (DEV.length) {
+  let uscita = 0;
+  const b = document.createElement('button'); b.id = 'devia'; b.type = 'button'; b.hidden = true;
+  b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21V3M4 5h12l4 3.5-4 3.5H4z"/></svg>';
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(t => b.addEventListener(t, e => e.stopPropagation(), {passive: true}));
+  b.addEventListener('click', e => { e.stopPropagation(); b.blur(); go(uscita); });
+  segnaDevia = i => {
+    const bivio = DEV.find(v => i === v.da - 1), dentro = DEV.find(v => i >= v.dal - 1 && i < v.al);
+    b.hidden = !bivio && !dentro;
+    if (bivio) { uscita = bivio.dal - 1; b.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + numero(bivio.dal) + '–' + numero(bivio.al); }
+    if (dentro) { uscita = dentro.al; b.title = 'Torna alla lezione: slide ' + numero(dentro.al + 1); }
+    b.setAttribute('aria-label', b.title);
+    if (!b.parentNode) { const barra = $('#limViews'); if (barra) barra.append(b); else setTimeout(() => segnaDevia(cur), 200); }
+  };
+}
 const cellOf = f => { if (f.parentNode.classList.contains('cell')) return f.parentNode;
   const c = document.createElement('div'); c.className = 'cell'; f.replaceWith(c); c.append(f);
   const p = document.createElement('p'); p.className = 'fc'; c.append(p); return c; };
@@ -201,7 +237,7 @@ let cur = -1;
 const fade = $('#fade');
 function show(n) {
   clearTimeout(ingresso);
-  warm(n);
+  warm(n, DEV.length ? [passo(n, 1), passo(n, -1)] : []);
   const a = secs[cur], b = secs[n];
   if (cur >= 0) wcall(cur, 'leave');
   if (a) a.classList.remove('on', 'in');
@@ -211,8 +247,11 @@ function show(n) {
   renderT();
   lay(n);
   document.body.classList.toggle('dk', !!(S[n].cover || S[n].sec));
-  $('#prog').style.width = (n / (S.length - 1) * 100) + '%';
+  $('#prog').style.width = quota(n) + '%';
+  const sosta = DEVIAZIONI.find(v => n >= v.dal - 1 && n < v.al);
+  $('#cnt').dataset.n = numero(n + 1) + ' / ' + numero(sosta ? sosta.al : S.length);
   $('#cnt').textContent = (n + 1) + ' / ' + S.length;
+  segnaDevia(n);
   $('#prev').disabled = n === 0;
   $('#nextlab').textContent = n === S.length - 1 ? 'Fine' : n === 0 ? 'Inizia' : 'Avanti';
   try { history.replaceState(null, '', '#slide-' + (n + 1)); } catch (e) {}
@@ -220,7 +259,7 @@ function show(n) {
   ingresso = setTimeout(() => cur === n && wcall(n, 'enter'), 180);
 }
 const {go, next, prev} = Lettore.create({
-  surface: deck, fade, count: S.length, current: () => cur, show,
+  surface: deck, fade, count: S.length, current: () => cur, show, passo,
   resize() { lay(cur); if (!$('#zoom').hidden) sizeZoom(); }
 });
 window.goSlide = go; window.openZoomM = (m, src, h) => openZoomM(m, src, h);
@@ -230,7 +269,7 @@ const bookFile = p => `libro/p${String(p).padStart(2, '0')}.webp`;
 function renderLib(n) {
   const L = S[n].lib, el = $('#lib');
   el.classList.toggle('none', !L);
-  el.innerHTML = L ? `<span class="lt">Libro</span>` + L.map(p => `<button data-bp="${p}" aria-label="p. ${p} · apri la pagina del libro"><img src="${imgSrc(bookFile(p))}" alt=""><b>p. ${p}</b></button>`).join('')
+  el.innerHTML = L ? `<span class="lt">Libro</span>` + L.map(p => typeof IMGS !== 'undefined' && !IMGS[bookFile(p)] ? `<span class="pp">p. ${p}</span>` : `<button data-bp="${p}" aria-label="p. ${p} · apri la pagina del libro"><img src="${imgSrc(bookFile(p))}" alt=""><b>p. ${p}</b></button>`).join('')
     : `<span class="no">Sul libro non c’è</span>`;
 }
 $('#lib').addEventListener('click', e => {
@@ -250,7 +289,7 @@ function renderT() {
   if (lang !== 'it' && lang !== 'en' && lang !== 'fr') loadTR();
   const s = S[cur], t = (lang !== 'it' && window.TR_OK && TR[lang] && TR[lang][s.h]) || [Lingue.t(s.h), Lingue.t(s.p)], tr = t[0] !== s.h || Lingue.ha(s.h);
   const box = $('#tx'); box.lang = tr ? lang : 'it'; box.dir = tr && RTL[lang] ? 'rtl' : 'ltr'; // testo non tradotto: resta italiano, da sinistra
-  box.innerHTML = `<div class="hd"><p class="kick">${Lingue.t(CH[s.ch])} · ${cur + 1}</p><h2>${t[0]}</h2></div><p>${t[1]}</p>`;
+  box.innerHTML = `<div class="hd"><p class="kick">${Lingue.t(CH[s.ch])} · ${numero(cur + 1)}</p><h2>${t[0]}</h2></div><p>${t[1]}</p>`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
 $('#tb').onclick = () => { const p = $('#tp'); p.hidden = !p.hidden; $('#tb').setAttribute('aria-pressed', !p.hidden); document.body.classList.toggle('tpo', !p.hidden); renderT(); if (cur >= 0) lay(cur); };
@@ -342,13 +381,21 @@ const thImg = src => { const t = /^img\/[^?#'"]+\.\w+$/.test(src) && !/^img\/th\
   return t ? `<img src="${t}" data-o="${src}" onerror="this.onerror=null;this.src=this.dataset.o" alt="" loading="lazy">` : `<img src="${src}" alt="" loading="lazy">`; };
 function preparaIndice() {
   if ($('#idxin').childElementCount) return;
-  $('#idxin').innerHTML = CH.map((c, ci) => `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
+  const scheda = (s, i) => {
   /* slide senza immagini: miniatura di riserva della Preistoria; nelle lezioni che usano questo file
      (Barocco, Ottocento, Novecento) non esiste, quindi riquadro vuoto invece di un'immagine rotta */
   const im = s.m.find(m => m.f) || {}, f = s.th || (s.cover || s.sec ? s.m[0].f : im.f);
   const src = f ? I(f) : (typeof IMGS !== 'undefined' && IMGS['image18.gif']) || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-  return `<button data-go="${i}">${thImg(src)}<em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
-})()).join('')}</div>`).join('');
+  return `<button data-go="${i}">${thImg(src)}<em class="ixn">${numero(i + 1)}</em><span>${s.h}</span></button>`;
+  };
+  /* una deviazione sta tutta nel capitolo da cui parte: un riquadro giallo apre le sue schede, anche se ha più capitoli */
+  const dentro = i => DEV.find(v => i >= v.dal - 1 && i < v.al), capo = v => S[v.da - 1].ch;
+  $('#idxin').innerHTML = CH.map((c, ci) => {
+    const mie = S.map((s, i) => s.ch !== ci || dentro(i) ? '' : scheda(s, i) + DEV.map((v, n) => v.da !== i + 1 ? '' :
+      `<button type="button" class="ixdev" data-dev="${n}" aria-expanded="false" aria-controls="ixdev${n}"><span>${esc(v.t)}<small>slide ${numero(v.dal)}–${numero(v.al)}</small></span></button>`).join('')).join('');
+    return !mie ? '' : `<h3>${c}</h3><div class="ig">${mie}</div>` + DEV.map((v, n) => capo(v) !== ci ? '' :
+      `<div class="ig dev" id="ixdev${n}" hidden>${S.map((s, i) => dentro(i) === v ? scheda(s, i) : '').join('')}</div>`).join('');
+  }).join('');
 }
 /* ---------- Laboratorio: tasto Lab, scheda dell'attività e scheda dei risultati ---------- */
 const APPS_HTML = {};
@@ -439,7 +486,8 @@ $('#idx').insertAdjacentHTML('afterbegin', `<div class="themes"><span>Tema</span
 $('#themes').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { e.stopPropagation(); setTheme(b.dataset.t); } });
 if (theme) setTheme(theme); else document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === ''));
 $('#idxb').onclick = e => { e.stopPropagation(); const x = $('#idx'); if (x.hidden) preparaIndice(); x.hidden = !x.hidden; $('#idxb').textContent = x.hidden ? 'Indice' : 'Chiudi'; };
-$('#idx').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { $('#idx').hidden = true; $('#idxb').textContent = 'Indice'; go(+b.dataset.go); } });
+$('#idx').addEventListener('click', e => { const v = e.target.closest('[data-dev]'); if (v) { const su = v.getAttribute('aria-expanded') !== 'true'; v.setAttribute('aria-expanded', String(su)); $('#ixdev' + v.dataset.dev).hidden = !su; return; }
+  const b = e.target.closest('[data-go]'); if (b) { $('#idx').hidden = true; $('#idxb').textContent = 'Indice'; go(+b.dataset.go); } });
 
 const m0 = /^#slide-(\d+)$/.exec(location.hash);
 go(m0 ? +m0[1] - 1 : 0);

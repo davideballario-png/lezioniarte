@@ -498,15 +498,15 @@ window.Lettore = (() => {
       im.loading = 'eager'; im.decoding = 'async';
       im.src = im.dataset.src; im.removeAttribute('data-src');
     }
-    return n => {
-      (navigator.connection?.saveData ? [n, n + 1, n - 1] : [n, n + 1, n - 1, n + 2]).forEach(j => {
+    return (n, altre = []) => {   // altre: arrivi delle frecce che saltano una deviazione
+      (navigator.connection?.saveData ? [n, n + 1, n - 1] : [n, n + 1, n - 1, n + 2]).concat(altre).forEach(j => {
         if (!secs[j]) return;
         secs[j].querySelectorAll('img[data-src]').forEach(im => carica(im, j === n));
         if (j === n) secs[j].querySelectorAll(FISSE).forEach(im => { im.fetchPriority = 'high'; });
         caricate.add(j);
       });
       caricate.forEach(j => {
-        if (Math.abs(j - n) <= raggio) return;
+        if (Math.abs(j - n) <= raggio || altre.includes(j)) return;
         caricate.delete(j);
         secs[j].querySelectorAll(FISSE).forEach(im => {
           const s = im.getAttribute('src');

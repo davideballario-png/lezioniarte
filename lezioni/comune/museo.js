@@ -32,7 +32,8 @@
     const DS = typeof S !== 'undefined' ? S : null, DC = typeof CH !== 'undefined' ? CH : null;
     const cnt = $('cnt');
     if (!Array.isArray(DS) || !DC || !window.goSlide || !cnt || !$('idx')) return null;
-    return {classico:false, n:DS.length, numero:i => String(i + 1), quota:i => i / (DS.length - 1) * 100, go:i => window.goSlide(i), ch:i => DS[i]?.ch,
+    const N = window.NUMERI_SLIDE;   // solo nelle lezioni con deviazioni (preistoria/app.js)
+    return {classico:false, n:DS.length, numero:i => N ? N.numero(i + 1) : String(i + 1), quota:i => N ? N.quota(i) : i / (DS.length - 1) * 100, go:i => window.goSlide(i), ch:i => DS[i]?.ch,
       cur:() => Math.max(0, (parseInt(cnt.textContent, 10) || 1) - 1),
       capitolo:i => String(DC[DS[i]?.ch] ?? ''), contatore:cnt, indice:$('idx'), indiceIn:$('idxin'),
       zoomAperto:() => !!$('zoom') && !$('zoom').hidden, indiceAperto:() => !$('idx').hidden};
@@ -95,7 +96,7 @@
       const i = M.cur();
       cap.textContent = M.capitolo(i);
       cap.title = M.capitolo(i);
-      M.contatore.title = 'Slide ' + M.contatore.textContent.replace(' / ', ' di ') + (M.capitolo(i) ? ', capitolo «' + M.capitolo(i) + '»' : '');
+      M.contatore.title = 'Slide ' + (M.contatore.dataset.n || M.contatore.textContent).replace(' / ', ' di ') + (M.capitolo(i) ? ', capitolo «' + M.capitolo(i) + '»' : '');
       if (i === ultima) return;
       if (salto && Math.abs(i - ultima) > 1) {
         precedente = ultima;

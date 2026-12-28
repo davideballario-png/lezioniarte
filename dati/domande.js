@@ -40,7 +40,7 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-paleocristiana", n: 66, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
       {lez: "gotico", n: 8, frase: "Nel Gotico le chiese diventano altissime: torri, guglie e pinnacoli puntano verso il cielo."},
       {lez: "quattrocento", n: 24, frase: "È ancora oggi la più grande cupola in muratura del mondo."},
-      {lez: "barocco", n: 21, frase: "Dopo la conquista cristiana, dentro la moschea fu costruita una cattedrale."},
+      {lez: "barocco", n: 19, frase: "Dopo la conquista cristiana, dentro la moschea fu costruita una cattedrale."},
       {lez: "preistoria", n: 97, frase: "sette torri di massi enormi, impilati uno sull’altro e dipinti con colori fluorescenti", epoca: "novecento"}
     ],
     confronti: [
@@ -69,7 +69,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi-e-romani", n: 75, frase: "Costantino si fece ritrarre come Giove, il re degli dèi, seduto su un trono."},
       {lez: "etruschi-e-romani", n: 77, frase: "Augusto è giovane e ideale; Caracalla aggressivo e realistico; Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
       {lez: "arte-paleocristiana", n: 55, frase: "un mosaico lo mostra con la corona di perle e l’aureola"},
-      {lez: "barocco", n: 10, frase: "Fuori è sobrio e ordinato; dentro è pieno di ori, specchi e lampadari."},
+      {lez: "barocco", n: 8, frase: "Fuori è sobrio e ordinato; dentro è pieno di ori, specchi e lampadari."},
       {lez: "dopoguerra", n: 18, frase: "Il denaro diventa un'icona, un oggetto da guardare."},
       {lez: "dopoguerra", n: 24, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
     ],

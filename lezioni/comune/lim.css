@@ -485,7 +485,8 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 :is(#idx,#uidx).ind button:focus-visible{outline:3px solid #ffc3a3!important;outline-offset:-3px}
 :is(#idx,#uidx).ind :is(.ind-tasto,.ind-pan button):focus-visible{outline-color:var(--ind-ros)!important}
 /* chiusa: solo i numeri */
-:is(#idx,#uidx).ind .ind-r:not(.on) .ig>:is([data-go],.ixdev) b,:is(#idx,#uidx).ind .ind-r:not(.on) .ind-oltre,:is(#idx,#uidx).ind .ind-r:not(.on) .ig.dev{display:none}
+:is(#idx,#uidx).ind .ind-r:not(.on) .ig>[data-go] b,:is(#idx,#uidx).ind .ind-r:not(.on) .ind-oltre,:is(#idx,#uidx).ind .ind-r:not(.on) .ig.dev{display:none}
+:is(#idx,#uidx).ind .ind-r:not(.on) .ig>.ixdev small{display:none}:is(#idx,#uidx).ind .ind-r:not(.on) .ig>.ixdev b{display:block;white-space:nowrap;text-overflow:ellipsis;color:#221a14}
 /* aperta: tutte le slide, con i titoli */
 :is(#idx,#uidx).ind .ind-r.on{flex:2 0 auto;max-height:none;flex-wrap:wrap;animation:ind-apri .3s cubic-bezier(.22,.65,.3,1)}
 :is(#idx,#uidx).ind .ind-r.on .ig{display:grid;grid-template-columns:repeat(var(--ind-col,6),minmax(0,1fr));grid-auto-rows:minmax(clamp(112px,17.5vh,230px),1fr)}
