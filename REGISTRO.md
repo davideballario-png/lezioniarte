@@ -8,6 +8,18 @@ Pubblicati nel Barocco commedia dell'arte, parrucche, mappe delle chiese e nuove
 
 ## Cronologia
 
+### 28 dicembre 2026 · Claude Code (Opus 5.6) · Arte paleocristiana: ordine del libro, Santa Sofia deviazione, due modelli 3D nuovi
+
+- **Obiettivo:** richiesta del docente, con l'unità 5 del libro: integrare ciò che manca, riordinare gli argomenti, Santa Sofia come deviazione, modelli nuovi di Santa Costanza e Galla Placidia, più immagini, mappe aggiornate.
+- **Ordine (133 slide, 106 sul percorso):** apostoli 1-4, simboli 5-22, dal 300 all'anno 1000 23-30, basilica 31-33, Santa Costanza 34-45, Galla Placidia 46-59, Sant'Apollinare Nuovo 60-64, San Vitale 65-74, Santa Sofia e moschee (tasto giallo, 74.1-74.27), Longobardi, Aquisgrana, monaci e codici, mondo islamico, San Marco, Fondazione Prada.
+- **Nuovo (25 slide):** orante, Editto di Milano, linea del tempo, pianta della basilica da toccare, sarcofago di Costantina, Sant'Apollinare Nuovo (5), San Vitale (5), Longobardi (3), Carlo Magno, trono e cupola, Vuolvinio, moschea di Ibn Tulun (4). Fatti dal libro, riscritti con parole nostre.
+- **Corretto:** il sarcofago di Costantina stava nella nicchia di fronte all'ingresso, non al centro.
+- **Modelli 3D:** esterno, spaccato, interno, pianta, etichette da toccare; mosaici dalle fotografie. Altezze approssimate. I vecchi file `g3d.offline.js` e `santa-costanza3d.js` restano nella cartella, ma la lezione non li usa più.
+- **Mappe:** cinque luoghi nuovi; la mappa «I monumenti della lezione» ne elenca 17.
+- **Fonti:** 37 immagini nuove con autore e licenza nel registro. In «Cieli stellati» la foto con filigrana Alamy è stata sostituita; `s293_2` (slide 54) ha ancora la filigrana: da decidere con il docente.
+- **Rimandi:** terza tabella in RINUMERATE, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline.
+- **Prove:** 13 verifiche `.mjs`, controllo LIM; 1366 × 768 nei due temi, Chromium 108, telefono. Non provato il pannello vero. Traduzioni non rilette da madrelingua.
+- **Stato:** pubblicato.
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Mesopotamia: Gioco reale di Ur come deviazione
 
 - **Obiettivo:** richiesta del docente: inserire il gioco fornito da lui come deviazione nella Mesopotamia.

@@ -37,7 +37,7 @@ window.GRANDI_DOMANDE = [
       {lez: "egitto", n: 155, frase: "Le piramidi di Giza nel deserto."},
       {lez: "egitto", n: 65, j: 2, frase: "Le piramidi di Meroe, in Sudan."},
       {lez: "etruschi-e-romani", n: 39, frase: "Rimase la più grande del mondo per 1300 anni, finché Brunelleschi non costruì quella del Duomo di Firenze."},
-      {lez: "arte-paleocristiana", n: 66, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
+      {lez: "arte-paleocristiana", n: 85, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
       {lez: "gotico", n: 8, frase: "Nel Gotico le chiese diventano altissime: torri, guglie e pinnacoli puntano verso il cielo."},
       {lez: "quattrocento", n: 24, frase: "È ancora oggi la più grande cupola in muratura del mondo."},
       {lez: "barocco", n: 19, frase: "Dopo la conquista cristiana, dentro la moschea fu costruita una cattedrale."},
@@ -68,7 +68,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi-e-romani", n: 12, frase: "l’arco di trionfo, che celebrava le vittorie di generali e imperatori"},
       {lez: "etruschi-e-romani", n: 75, frase: "Costantino si fece ritrarre come Giove, il re degli dèi, seduto su un trono."},
       {lez: "etruschi-e-romani", n: 77, frase: "Augusto è giovane e ideale; Caracalla aggressivo e realistico; Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
-      {lez: "arte-paleocristiana", n: 55, frase: "un mosaico lo mostra con la corona di perle e l’aureola"},
+      {lez: "arte-paleocristiana", n: 71, frase: "un mosaico lo mostra con la corona di perle e l’aureola"},
       {lez: "barocco", n: 8, frase: "Fuori è sobrio e ordinato; dentro è pieno di ori, specchi e lampadari."},
       {lez: "dopoguerra", n: 18, frase: "Il denaro diventa un'icona, un oggetto da guardare."},
       {lez: "dopoguerra", n: 24, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
@@ -76,7 +76,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "sumeri", n: 46, j: 0}, b: {lez: "etruschi-e-romani", n: 75, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
       {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "etruschi-e-romani", n: 77, j: 2}, guida: "Augusto e Costantino: quale volto sembra una persona, quale un simbolo?"},
-      {a: {lez: "arte-paleocristiana", n: 55, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
+      {a: {lez: "arte-paleocristiana", n: 71, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
     ],
     laboratori: [
       {id: "studio-egitto", verifica: "Il canone egizio vale per tutte le figure, non solo per i faraoni: usarlo per osservare come si rappresenta chi comanda."},
@@ -100,7 +100,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi", n: 26, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
       {lez: "etruschi-e-romani", n: 44, frase: "le famiglie nobili facevano fare maschere di cera sul volto dei morti, per conservarne il ricordo"},
       {lez: "etruschi-e-romani", n: 69, frase: "sulle mummie si metteva un ritratto dipinto su una tavoletta di legno: il volto del defunto, che ci guarda con grandi occhi"},
-      {lez: "arte-paleocristiana", n: 20, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
+      {lez: "arte-paleocristiana", n: 21, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 59, j: 2, frase: "Lo scheletro sul sarcofago, particolare."},
       {lez: "ottocento", n: 15, frase: "Courbet dipinge il funerale di una persona del suo paese, Ornans."},
       {lez: "novecento", n: 75, frase: "Picasso ritrae ancora l'amico morto, con colori più freddi."},

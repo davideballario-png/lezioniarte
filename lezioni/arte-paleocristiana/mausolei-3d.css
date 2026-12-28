@@ -1,0 +1,14 @@
+/* Pagine dei modelli 3D dei due mausolei */
+html,body{margin:0;height:100%;overflow:hidden;font:500 16px/1.2 Jost,Futura,"Century Gothic",system-ui,sans-serif;color:#2b231b;background:linear-gradient(#cfdfe9,#efe7da) fixed}
+html.scuro,html.scuro body{background:#17120d;color:#efe6d6}
+#vista{position:fixed;inset:0;touch-action:none;cursor:grab}#vista:active{cursor:grabbing}#vista canvas{display:block}
+#eti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#eti button{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:4px 11px;border:0;border-radius:4px;background:#fffaf0f0;color:#2b231b;font:600 15px/1.1 inherit;font-family:inherit;font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px #0005}
+#eti .fermo{pointer-events:none;background:#2b231be0;color:#fffaf0;font-weight:500}
+header{position:fixed;left:16px;top:14px;max-width:270px;pointer-events:none;padding:8px 12px;border-radius:6px;background:#fffaf0d0;color:#2b231b}h1{font:600 19px/1.15 inherit;font-family:inherit;font-weight:600;font-size:19px;margin:0 0 3px}header a{pointer-events:auto;display:inline-block;padding:6px 10px 6px 0;color:inherit;font-size:13px}header p{margin:0;font-size:13px;line-height:1.3;opacity:.75}
+nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:94vw}
+nav button{min-height:42px;padding:0 16px;border:1px solid #2b231b40;border-radius:21px;background:#fffaf0;color:#2b231b;font:inherit;cursor:pointer}
+nav button[aria-pressed=true]{background:#b23f1c;border-color:#b23f1c;color:#fff}nav [data-e][aria-pressed=true]{background:#2b231b;border-color:#fffaf066}
+:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}#load[hidden]{display:none}
+@media(max-width:640px){header p{display:none}nav button{padding:0 11px;font-size:15px}#eti button{font-size:13px;padding:3px 8px}}

@@ -1,0 +1,13 @@
+﻿Crediti delle immagini usate come superfici nei modelli 3D dei due mausolei.
+Le fotografie sono state ritagliate e ridimensionate. Le superfici derivate da foto CC BY-SA restano disponibili con la stessa licenza.
+
+volta.webp: «Mausoleum of Galla Placidia ceiling mosaics», Petar Milošević, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mausoleum_of_Galla_Placidia_ceiling_mosaics.jpg
+pastore.webp: «Meister des Mausoleums der Galla Placidia in Ravenna 002», Meister des Mausoleums der Galla Placidia in Ravenna, Public domain, https://commons.wikimedia.org/wiki/File:Meister_des_Mausoleums_der_Galla_Placidia_in_Ravenna_002.jpg
+lorenzo.webp: «Mosaic showing St. Lawrence; Mausoleum of Galla Placidia, 425-50; Ravenna (2)», Richard Mortel, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mosaic_showing_St._Lawrence;_Mausoleum_of_Galla_Placidia,_425-50;_Ravenna_(2).jpg
+cervi.webp: «Mausoleo di galla placidia, int., cervi alla fonte di sx 01», Sailko, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mausoleo_di_galla_placidia,_int.,_cervi_alla_fonte_di_sx_01.JPG
+porfido.webp: «0 Sarcofago di Costantina - Museo Pio-Clementino - Vatican (1)», Jean-Pol GRANDMONT, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:0_Sarcofago_di_Costantina_-_Museo_Pio-Clementino_-_Vatican_(1).JPG
+uccelli.webp: «20251008 mosaics», Wombatjpw, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20251008_mosaics.jpg
+vendemmia.webp: «RomaSCostanzaMosaici02b», Wombatjpw, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RomaSCostanzaMosaici02b.jpg
+cupola, apostoli, tralci-oro, cerchi, rami, legge, chiavi: ritagli di immagini già presenti nella lezione, provenienza non documentata.
+
+Pianta di Galla Placidia: misure dal rilievo di M. Incerti e altri, Archeologia e Calcolatori 29, 2018, https://iadi.archcalc.cnr.it/volume/j/29/a/16. Le altezze sono approssimate.

@@ -172,7 +172,7 @@ window.LABORATORI = [
     titolo: "Un simbolo per la classe",
     classe: "prima",
     lezione: "arte-paleocristiana",
-    slide: 25,
+    slide: 34,
     opera: "Il Mausoleo di Santa Costanza",
     operazione: "Simbolo",
     consegna: "Scegli un valore comune. Trasformalo in un oggetto semplice. Costruisci l’immagine con tessere e chiedi a un compagno di interpretarla.",

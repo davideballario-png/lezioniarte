@@ -151,7 +151,7 @@ cssL.textContent = `
 .lrt .dx.dim{opacity:.25}
 .lleg{position:absolute;left:10px;bottom:10px;z-index:2;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:500 12.5px/1.5 var(--fut);color:var(--ink);pointer-events:none}
 .lls{flex:0 0 min(250px,30%);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;overflow:auto;counter-reset:l}
-.lls button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;font:500 15px/1.2 var(--fut);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-height:38px;cursor:pointer}
+@media(max-height:900px){.lls.lng button{min-height:34px;padding:4px 10px}}.lls button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;font:500 15px/1.2 var(--fut);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-height:38px;cursor:pointer}
 .lls button i{flex:none;width:22px;height:22px;border-radius:11px;background:var(--c-mon);color:#fff;font:700 12px/22px var(--fut);text-align:center;font-style:normal}
 .lls button.on{border-color:var(--och);color:var(--och)}
 @media(max-width:640px){.lls{display:none}.lpop{left:8px;right:8px;width:auto;max-height:60%}}
@@ -180,7 +180,7 @@ W.luoghi = (f, m) => {
   const AP = m.apost ? (window.APOS || []).map(a => ({ ...a, route: a.route.map(q => proj(q[1], q[0])), dxy: a.death ? proj(a.death[1], a.death[0]) : null })) : [];
   let apSel = null;
   const views = (m.v || ['qui']).map(k => k === 'qui' ? ['Qui', null] : VW[k]);
-  f.innerHTML = `<div class="lw">${listed.length ? `<ol class="lls">${listed.map((p, j) => `<li><button data-id="${p.id}"><i>${j + 1}</i>${esc(p.n)}</button></li>`).join('')}</ol>` : ''}${AP.length ? `<ol class="lls">${AP.map(a => `<li><button data-ap="${a.id}"><i style="background:${a.col}">✝</i>${esc(a.n)}</button></li>`).join('')}</ol>` : ''}
+  f.innerHTML = `<div class="lw">${listed.length ? `<ol class="lls${listed.length > 12 ? ' lng' : ''}">${listed.map((p, j) => `<li><button data-id="${p.id}"><i>${j + 1}</i>${esc(p.n)}</button></li>`).join('')}</ol>` : ''}${AP.length ? `<ol class="lls">${AP.map(a => `<li><button data-ap="${a.id}"><i style="background:${a.col}">✝</i>${esc(a.n)}</button></li>`).join('')}</ol>` : ''}
     <div class="lmap"><svg aria-label="Mappa"><g class="lgeo"><path class="lgrat" d="${gratD}"/><path class="lland"/><path class="lland lfine" style="display:none"/><g class="lregs"></g><path class="lbord"/></g><g class="lrt"></g><g class="lpts"></g></svg>${m.apost ? `<div class="lleg">→ viaggi &nbsp; ✝ dove morì (secondo la tradizione)</div>` : ''}
     <div class="lload">Carico la mappa…</div>
     <div class="ltools">${views.map((v, j) => `<button data-v="${j}" aria-pressed="${j === 0}">${esc(v[0])}</button>`).join('')}<button class="sq" data-z="1.8" aria-label="Avvicina">+</button><button class="sq" data-z="0.5556" aria-label="Allontana">−</button></div>
@@ -279,7 +279,7 @@ W.luoghi = (f, m) => {
     const here = +f.dataset.s;
     f.querySelector('.lpc').innerHTML = group.map(o => {
       const si = o.pg ? S.findIndex(s => s.pg === o.pg) : -1;
-      return `<div class="ls"><h4>${esc(o.n)}</h4><p class="wh">${esc(o.c)}</p>${o.img ? `<img src="${(window.IMGDATA && IMGDATA[o.img]) || o.img}" alt="">` : ''}<p>${esc(o.d)}</p>${si >= 0 && si !== here ? `<button class="go" data-go="${si}">Vai alla slide ${si + 1} →</button>` : ''}</div>`;
+      return `<div class="ls"><h4>${esc(o.n)}</h4><p class="wh">${esc(o.c)}</p>${o.img ? `<img src="${(window.IMGDATA && IMGDATA[o.img]) || o.img}" alt="">` : ''}<p>${esc(o.d)}</p>${si >= 0 && si !== here ? `<button class="go" data-go="${si}">Vai alla slide ${window.NUMERI_SLIDE ? NUMERI_SLIDE.numero(si + 1) : si + 1} →</button>` : ''}</div>`;
     }).join('');
     pop.hidden = false; pop.scrollTop = 0;
     f.querySelectorAll('.lls button').forEach(b => b.classList.toggle('on', b.dataset.id === p.id));
@@ -328,37 +328,83 @@ W.luoghi = (f, m) => {
     leave: () => { if (sel) closePop(); } };
 };
 }
-/* ---------- modelli 3D: Galla Placidia e Santa Costanza (three.js e i modelli si scaricano solo quando si apre la slide) ---------- */
+/* ---------- linea del tempo: dieci date, con le distanze vere fra una e l'altra (dati in window.DATE, data.js) ---------- */
 {
-const css3 = document.createElement('style');
-css3.textContent = `.g3{position:absolute;inset:0;display:flex;flex-direction:column}.g3v{position:relative;flex:1;min-height:0;border-radius:8px;overflow:hidden;background:linear-gradient(#cfe0ee,#efe7da);touch-action:none}
-.g3v canvas{display:block;width:100%;height:100%}.g3l{position:absolute;inset:0;display:grid;place-items:center;font:500 14px var(--fut);color:#5b4d40;text-align:center;padding:12px}
-.g3 .wbtns{padding:8px 10px 0}.g3 .wnote{padding:4px 10px 8px;min-height:0;font-size:12px}.g3 .wnote a{color:var(--och)}`;
-document.head.append(css3);
-const loadG3D = () => { if (loadG3D.on) return; loadG3D.on = 1; const s = document.createElement('script'); const inl = document.getElementById('g3src');
-  if (inl) s.textContent = inl.textContent; else { s.src = 'g3d.offline.js'; s.onerror = () => dispatchEvent(new Event('g3d-fail')); } document.head.append(s); };
-const NOTE = {
-  galla: 'Trascina per girare; in «Dentro» trascina per guardarti intorno. Ricostruzione semplificata: pianta a croce latina con le misure del rilievo di M. Incerti et al. (<a href="https://iadi.archcalc.cnr.it/volume/j/29/a/16" target="_blank" rel="noopener">Archeologia e Calcolatori 29, 2018</a>); altezze e mosaici approssimati.',
-  costanza: 'Trascina per girare; in «Dentro» trascina per guardarti intorno. Ricostruzione 3D del Mausoleo di Santa Costanza.'
+const st = document.createElement('style');
+st.textContent = `
+.tmp{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(12px,2.2%,26px);gap:clamp(8px,1.6%,18px);color:var(--ink);font-family:var(--fut)}
+.tmp-s{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4%,56px)}
+.tmp-s img{height:100%;max-width:44%;object-fit:contain;border-radius:4px}
+.tmp-s div{flex:0 1 26em;min-width:0}
+.tmp-s b{display:block;font:700 clamp(44px,7vw,104px)/1 var(--fut);color:var(--och);font-variant-numeric:tabular-nums}
+.tmp-s h3{font:600 clamp(20px,2.3vw,36px)/1.15 var(--fut);margin:.15em 0 .3em;text-wrap:balance}
+.tmp-s p{font-size:clamp(16px,1.45vw,24px);line-height:1.35;margin:0}
+.tmp-a{flex:none;display:block;width:100%;height:clamp(44px,9vh,80px);overflow:visible}
+.tmp-a .as{stroke:var(--ink);stroke-width:2}.tmp-a .me{fill:var(--och);opacity:.2}.tmp-a .fi{fill:none;stroke:var(--mut);stroke-width:1.2;opacity:.55}.tmp-a .fi.on{stroke:var(--och);stroke-width:2.5;opacity:1}
+.tmp-a circle{fill:var(--ink)}.tmp-a circle.on{fill:var(--och)}.tmp-a text{font:500 14px var(--fut);fill:var(--mut)}
+.tmp-b{flex:none;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.tmp-b button{min-height:46px;padding:0;border:0;border-radius:6px;background:none;color:var(--ink);font:600 clamp(16px,1.6vw,24px)/1 var(--fut);font-variant-numeric:tabular-nums;cursor:pointer}
+.tmp-b button[aria-pressed=true]{background:var(--och);color:#fff}
+.bsl{position:absolute;inset:0;display:flex;align-items:center;gap:clamp(10px,4%,30px);color:var(--ink);font-family:var(--fut)}
+.bsl svg{flex:0 1 auto;height:100%;max-width:52%;display:block}.bsl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(8px,2vh,18px)}
+.bsl .pt{cursor:pointer}.bsl .pt path,.bsl .pt rect{fill:light-dark(#efe5d4,#3a2f26);transition:fill .25s}
+.bsl .pt.on .z{fill:var(--och)}.bsl .mu{fill:none;stroke:var(--ink);stroke-width:9;stroke-linejoin:miter}.bsl .co{fill:var(--ink)}
+.bsl .nu circle{fill:var(--ink)}.bsl .nu text{font:700 19px var(--fut);fill:var(--paper);text-anchor:middle;dominant-baseline:central}
+.bsl .on .nu circle{fill:#fff}.bsl .on .nu text{fill:#8c2f12}
+.bsl-b{flex:none;display:grid;gap:6px}
+.bsl-b button{min-height:42px;display:flex;align-items:center;gap:8px;padding:4px 10px;text-align:start;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);font:500 clamp(14px,1.15vw,19px)/1.15 var(--fut);cursor:pointer}
+.bsl-b i{font-style:normal;font-weight:700}.bsl-b button[aria-pressed=true]{background:var(--och);border-color:var(--och);color:#fff}
+.bsl p{flex:none;margin:0;font-size:clamp(16px,1.35vw,23px);line-height:1.3;min-height:6.5em}
+@media(max-width:640px){.tmp-s{flex-direction:column;gap:8px;text-align:center}.tmp-s img{height:auto;max-height:42%;max-width:90%}.tmp-s div{flex:none}.tmp-s b{font-size:40px}.tmp-a{display:none}.tmp-b{grid-template-columns:repeat(5,1fr)}}
+@media(prefers-reduced-motion:reduce){.bsl .pt path,.bsl .pt rect{transition:none}}`;
+document.head.append(st);
+const ferma = el => ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(t => el.addEventListener(t, e => { if (e.target.closest('button,.pt')) e.stopPropagation(); }));
+
+W.tempo = f => {
+  const D = window.DATE || []; let sc = 0;
+  f.style.cssText += ';background:none;border:0';
+  f.innerHTML = `<div class="tmp"><div class="tmp-s" aria-live="polite"></div><svg class="tmp-a" aria-hidden="true"></svg><div class="tmp-b">${D.map((d, i) => `<button data-i="${i}">${d.a}</button>`).join('')}</div></div>`;
+  const s = f.querySelector('.tmp-s'), a = f.querySelector('.tmp-a');
+  const asse = () => {
+    const w = a.clientWidth, h = a.clientHeight; if (!w) return;
+    const X = y => 10 + (y - 300) / 510 * (w - 20), y0 = 24, n = D.length;
+    a.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    a.innerHTML = `<rect class="me" x="${X(476)}" y="${y0 - 6}" width="${X(810) - X(476)}" height="12"/><line class="as" x1="${X(300)}" x2="${X(810)}" y1="${y0}" y2="${y0}"/>` +
+      `<text x="${(X(476) + X(810)) / 2}" y="${y0 - 11}" text-anchor="middle">Medioevo</text>` +
+      D.map((d, i) => `<path class="fi${i === sc ? ' on' : ''}" d="M${X(d.a)} ${y0}V${y0 + 9}L${(i + .5) / n * w} ${h - 5}V${h}"/><circle class="${i === sc ? 'on' : ''}" cx="${X(d.a)}" cy="${y0}" r="${i === sc ? 7 : 5}"/>`).join('');
+  };
+  const vai = i => { sc = i; const d = D[i];
+    s.innerHTML = `${d.f ? `<img src="${d.f}" alt="">` : ''}<div><b>${d.a}</b><h3>${d.n}</h3><p>${d.d}</p></div>`;
+    f.querySelectorAll('.tmp-b button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); asse(); };
+  f.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) vai(+b.dataset.i); }); ferma(f);
+  vai(0);
+  return {enter: asse, leave() {}, resize: asse};
 };
-W.m3d = (f, m) => {
-  const model = m.model || 'galla';
-  f.innerHTML = `<div class="g3"><div class="g3v"><div class="g3l">Carico il modello 3D…</div></div>
-    <div class="wbtns"><button class="btn" data-m="out" aria-pressed="true">Esterno</button><button class="btn" data-m="cut" aria-pressed="false">Spaccato</button><button class="btn" data-m="in" aria-pressed="false">Dentro</button></div>
-    <p class="wnote">${NOTE[model]}</p></div>`;
-  const box = f.querySelector('.g3v'); let v = null, want = false, mode = 'out';
-  const fail = () => { const l = box.querySelector('.g3l'); if (l) l.textContent = 'Questo browser non riesce a mostrare il modello 3D.'; };
-  const mount = () => { if (v || !want) return; if (!window.G3D) { loadG3D(); return; }
-    try { v = G3D.mount(box, { model, mode }); v.ready.then(() => { const l = box.querySelector('.g3l'); l && l.remove(); }, fail); v.start(); } catch (e) { fail(); } };
-  addEventListener('g3d-ready', mount); addEventListener('g3d-fail', fail);
-  ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend'].forEach(t => box.addEventListener(t, e => e.stopPropagation()));
-  f.querySelector('.wbtns').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); mode = b.dataset.m;
-    f.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); v && v.setMode(mode); });
-  return { enter: () => { want = true; mount(); v && v.start(); }, leave: () => { want = false; v && v.stop(); }, resize: () => v && v.resize() };
+
+W.basilica = f => {
+  const P = window.BASILICA || [];
+  f.style.cssText += ';background:none;border:0';
+  const col = (x0, x1, y, n) => Array.from({length: n}, (_, i) => `<circle class="co" cx="${x0 + (x1 - x0) * i / (n - 1)}" cy="${y}" r="5"/>`).join('');
+  const colv = (y0, y1, x, n) => Array.from({length: n}, (_, i) => `<circle class="co" cx="${x}" cy="${y0 + (y1 - y0) * i / (n - 1)}" r="5"/>`).join('');
+  const G = {
+    quad: ['<rect class="z" x="40" y="80" width="260" height="270"/><rect x="92" y="132" width="156" height="166" style="fill:light-dark(#cfd9b4,#3e4a34)"/>', 170, 106],
+    nave: ['<rect class="z" x="304" y="132" width="436" height="166"/>', 520, 215],
+    lato: ['<rect class="z" x="304" y="60" width="436" height="72"/><rect class="z" x="304" y="298" width="436" height="72"/>', 520, 96],
+    tran: ['<rect class="z" x="740" y="18" width="104" height="394"/>', 792, 60],
+    abs: ['<path class="z" d="M844 145A70 70 0 0 1 844 285Z"/>', 876, 215],
+    alt: ['<rect x="770" y="175" width="56" height="80" style="fill:transparent"/><rect class="z" x="784" y="192" width="26" height="46" style="stroke:var(--ink);stroke-width:4"/>', 797, 272]
+  };
+  f.innerHTML = `<div class="bsl"><svg viewBox="8 16 414 896" role="img" aria-label="Pianta di una basilica"><g transform="translate(0 936) rotate(-90)">${['quad', 'nave', 'lato', 'tran', 'abs', 'alt'].map(k => { const n = P.findIndex(p => p.id === k), g = G[k];
+      return `<g class="pt" data-p="${k}">${g[0]}<g class="nu"><circle cx="${g[1]}" cy="${g[2]}" r="17"/><text x="${g[1]}" y="${g[2] + 1}" transform="rotate(90 ${g[1]} ${g[2]})">${n + 1}</text></g></g>`; }).join('')}
+    <g pointer-events="none"><path class="mu" d="M300 185V60H740V18H844V145A70 70 0 0 1 844 285V412H740V370H300V245M300 80H40V185M300 350H40V245"/>
+    ${col(336, 706, 132, 12)}${col(336, 706, 298, 12)}${col(92, 248, 132, 5)}${col(92, 248, 298, 5)}${colv(132, 298, 92, 5)}${colv(132, 298, 248, 5)}</g></g></svg>
+    <div class="bsl-t"><div class="bsl-b">${P.map((p, i) => `<button data-p="${p.id}" aria-pressed="false"><i>${i + 1}</i><span>${p.n}</span></button>`).join('')}</div><p aria-live="polite">Tocca una parte della pianta</p></div></div>`;
+  const vai = k => { f.querySelectorAll('.pt').forEach(g => g.classList.toggle('on', g.dataset.p === k)); f.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k)); f.querySelector('p').textContent = P.find(p => p.id === k).d; };
+  f.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) vai(b.dataset.p); }); ferma(f);
+  return {enter() {}, leave() {}, resize() {}};
 };
-W.galla3d = (f, m) => W.m3d(f, { ...m, model: 'galla' });
 }
-/* ---------- modelli 3D completi in una pagina propria (San Pietro, Santa Sofia): si caricano solo quando si apre la slide ---------- */
+/* ---------- modelli 3D completi in una pagina propria (San Pietro, Santa Sofia, Santa Costanza, Galla Placidia): si caricano solo quando si apre la slide ---------- */
 /* Dentro la lezione il modello occupa tutta la finestra (come gli altri 3D): i suoi riquadri si spostano
    a destra, sotto «Indice» e lontano dalla colonna dei comandi e dal pannello T a sinistra. */
 const pagina3D = (file, titolo, css) => f => {
@@ -374,7 +420,7 @@ const pagina3D = (file, titolo, css) => f => {
       fr.onload = () => { try { const d = fr.contentDocument, st = d.createElement('style'); st.textContent = css; d.head.append(st); } catch (e) {} };
       fr.src = file; f.append(fr);
     },
-    leave() { fr?.remove(); fr = null; }
+    leave() { fr?.remove(); fr = null; document.body.classList.remove('dentro3d'); }
   };
 };
 W.spietro3d = pagina3D('san-pietro-3d.html', 'Antica basilica di San Pietro · modello 3D interattivo',
@@ -382,4 +428,8 @@ W.spietro3d = pagina3D('san-pietro-3d.html', 'Antica basilica di San Pietro · m
 W.sofia3d = pagina3D('santa-sofia-3d.html', 'Santa Sofia · modello 3D interattivo',
   'h1{left:auto!important;right:56px!important;top:112px!important;text-align:right}#vers{right:56px!important;top:64px!important}' +
   '#load{left:auto!important;right:56px!important;top:210px!important}#note{right:56px!important;top:64px!important}');
+{ const c = document.createElement('style'); c.textContent = 'html:root body.dentro3d #tp#tp#tp{background:var(--paper)!important;box-shadow:0 0 0 12px var(--paper)!important;border-radius:2px}'; document.head.append(c); }
+const MAUS = 'header{left:auto!important;right:56px!important;top:64px!important}';
+W.costanza3d = pagina3D('santa-costanza-3d.html', 'Mausoleo di Santa Costanza · modello 3D', MAUS);
+W.galla3d = pagina3D('galla-placidia-3d.html', 'Mausoleo di Galla Placidia · modello 3D', MAUS);
 }

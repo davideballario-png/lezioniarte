@@ -57,6 +57,13 @@ window.TESTI = [
 "ep": "The Christogram appears on tombstones, sarcophagi, coins and everyday objects. It is often shown with the letters alpha (A) and omega (Ω), the first and last letters of the Greek alphabet: Christ is the beginning and the end of everything."
 },
 {
+"k": "img/orante.webp",
+"h": "L’orante",
+"p": "Una figura in piedi con le braccia aperte e le mani alzate: è l’orante, cioè «chi prega». Per secoli i cristiani pregarono così; la posa ricorda anche Cristo sulla croce. Le mani giunte arriveranno molto più tardi, nel Medioevo.",
+"eh": "The orant",
+"ep": "A figure standing with open arms and raised hands: this is the orant, “the one who prays”. For centuries Christians prayed like this; the pose also recalls Christ on the cross. Joined hands would come much later, in the Middle Ages."
+},
+{
 "k": "img/ichthys_w.webp",
 "h": "Il pesce",
 "p": "In greco «pesce» si dice ichthýs. Le sue lettere sono le iniziali di cinque parole: Iēsoûs Christós Theoû Hyiós Sōtḗr, «Gesù Cristo, Figlio di Dio, Salvatore». Per questo il pesce diventa un segno di riconoscimento dei cristiani.",
@@ -148,6 +155,69 @@ window.TESTI = [
 "ep": "In the church of Tabgha, on the Sea of Galilee, a 5th-century mosaic shows a basket of bread between two fish. It recalls the miracle in which Jesus fed a great crowd with five loaves and two fish."
 },
 {
+"k": "img/costantino.webp",
+"h": "313: i cristiani sono liberi",
+"p": "Nei primi secoli i cristiani furono più volte perseguitati, anche perché non adoravano l’imperatore come un dio. Nel 313 Costantino, con l’Editto di Milano, permise a tutti di pregare liberamente. Nascono le prime grandi chiese.",
+"eh": "313: Christians are free",
+"ep": "In the first centuries Christians were persecuted several times, partly because they did not worship the emperor as a god. In 313 Constantine, with the Edict of Milan, allowed everyone to pray freely. The first great churches were built."
+},
+{
+"k": "img/s219_1.webp",
+"h": "Bisanzio",
+"p": "Una moneta dell’antica Bisanzio, città greca sul Bosforo, lo stretto che separa l’Europa dall’Asia.",
+"eh": "Byzantium",
+"ep": "A coin from ancient Byzantium, a Greek city on the Bosphorus, the strait that separates Europe from Asia."
+},
+{
+"k": "luoghi",
+"h": "Una colonia greca",
+"p": "Secondo la tradizione Bisanzio fu fondata nel VII secolo a.C. da coloni partiti da Megara, in Grecia, guidati da Byzas.",
+"eh": "A Greek colony",
+"ep": "According to tradition, Byzantium was founded in the 7th century BC by settlers from Megara, in Greece, led by Byzas."
+},
+{
+"k": "luoghi",
+"h": "Costantinopoli",
+"p": "Nel 330 l’imperatore Costantino rifondò Bisanzio e ne fece la nuova capitale dell’Impero, con il nome di Costantinopoli. Oggi la città si chiama Istanbul.",
+"eh": "Constantinople",
+"ep": "In 330 Emperor Constantine refounded Byzantium and made it the new capital of the Empire, under the name Constantinople. Today the city is called Istanbul."
+},
+{
+"k": "luoghi",
+"h": "Le capitali dell’impero",
+"p": "Roma non fu sempre la capitale: l’impero fu governato anche da Milano, da Ravenna e da Costantinopoli. Nel 395 l’impero si divise in Impero d’Occidente e Impero d’Oriente.",
+"eh": "The capitals of the empire",
+"ep": "Rome was not always the capital: the empire was also governed from Milan, Ravenna and Constantinople. In 395 the empire split into the Western and the Eastern Empire."
+},
+{
+"k": "img/s223_1.webp",
+"h": "La città sul Bosforo",
+"p": "Una ricostruzione di Costantinopoli: l’ippodromo per le corse dei carri, il palazzo imperiale, la grande chiesa di Santa Sofia e le mura sul mare.",
+"eh": "The city on the Bosphorus",
+"ep": "A reconstruction of Constantinople: the hippodrome for chariot races, the imperial palace, the great church of Hagia Sophia and the sea walls."
+},
+{
+"k": "tempo",
+"h": "Dieci date da ricordare",
+"p": "Tocca una data. Nel 476 cade l’Impero romano d’Occidente: per gli storici comincia il Medioevo, che durerà circa mille anni.",
+"eh": "Ten dates to remember",
+"ep": "Touch a date. In 476 the Western Roman Empire falls: for historians this is the start of the Middle Ages, which will last about a thousand years."
+},
+{
+"k": "luoghi",
+"h": "I monumenti della lezione",
+"p": "Ecco gli edifici che incontreremo: tocca un nome nell’elenco. Molti sono a Ravenna, che nel 402 diventò capitale dell’Impero d’Occidente: per questo la città è piena di mosaici.",
+"eh": "The monuments in this lesson",
+"ep": "Here are the buildings we will meet: touch a name in the list. Many are in Ravenna, which became capital of the Western Empire in 402: that is why the city is full of mosaics."
+},
+{
+"k": "img/sabina.webp",
+"h": "Com’è fatta una basilica",
+"p": "Per le loro chiese i cristiani non copiano i templi, ma la basilica romana, che serviva da tribunale: una grande sala lunga, divisa da file di colonne. Per i mausolei e i battisteri si ispirano invece al ninfeo, una costruzione rotonda dei giardini romani.",
+"eh": "How a basilica is made",
+"ep": "For their churches Christians did not copy temples but the Roman basilica, which was used as a law court: a large long hall divided by rows of columns. For mausoleums and baptisteries they were inspired by the nymphaeum, a round building in Roman gardens."
+},
+{
 "k": "img/spietro_1.webp",
 "h": "L’antica basilica di San Pietro",
 "p": "Dopo il 313 l’imperatore Costantino fece costruire a Roma, sul colle Vaticano, una grande basilica sopra la tomba dell’apostolo Pietro. Davanti c’era un cortile circondato da portici, il quadriportico; dentro, una navata centrale alta e due navate laterali per parte, con il tetto di legno e, in fondo, l’abside con l’altare. Per più di mille anni fu una delle chiese più importanti dei cristiani. Nel Cinquecento fu demolita per costruire la basilica di San Pietro di oggi.",
@@ -160,13 +230,6 @@ window.TESTI = [
 "p": "Gira il modello dell’antica basilica. Con i tasti puoi guardare la facciata, entrare nella navata, arrivare all’altare, vedere la pianta, togliere i tetti o tagliare l’edificio a metà: così si capisce com’era fatta una basilica paleocristiana.",
 "eh": "St Peter’s in 3D",
 "ep": "Turn the model of the old basilica. With the buttons you can look at the façade, go into the nave, reach the altar, see the plan, remove the roofs or cut the building in half: this shows how an early Christian basilica was built."
-},
-{
-"k": "luoghi",
-"h": "I monumenti della lezione",
-"p": "Ecco gli edifici che visiteremo. Molti sono a Ravenna, che nel 402 diventò capitale dell’Impero romano d’Occidente: per questo la città è piena di mosaici paleocristiani e bizantini.",
-"eh": "The monuments in this lesson",
-"ep": "These are the buildings we will visit. Many are in Ravenna, which became the capital of the Western Roman Empire in 402: that is why the city is full of Early Christian and Byzantine mosaics."
 },
 {
 "k": "img/s273_1.webp",
@@ -192,12 +255,19 @@ window.TESTI = [
 {
 "k": "img/s276_1.webp",
 "h": "Sotto la cupola",
-"p": "Dodici coppie di colonne reggono gli archi su cui poggia il tamburo della cupola. Al centro, sotto la luce, c’era il sarcofago di porfido di Costantina (oggi ai Musei Vaticani).",
+"p": "Dodici coppie di colonne reggono gli archi su cui poggia il tamburo della cupola.",
 "eh": "Under the dome",
-"ep": "Twelve pairs of columns hold up the arches on which the drum of the dome rests. In the centre, under the light, stood Constantina’s porphyry sarcophagus (today in the Vatican Museums)."
+"ep": "Twelve pairs of columns hold up the arches on which the drum of the dome rests."
 },
 {
-"k": "m3d",
+"k": "img/sarcofago.webp",
+"h": "Il sarcofago di Costantina",
+"p": "Costantina volle questo mausoleo intorno al 350. Il suo sarcofago è di porfido rosso, una pietra durissima riservata agli imperatori. Tra i tralci, piccoli amorini vendemmiano. Stava nella nicchia di fronte all’ingresso; oggi è ai Musei Vaticani.",
+"eh": "The sarcophagus of Constantina",
+"ep": "Constantina wanted this mausoleum around 350. Her sarcophagus is made of red porphyry, a very hard stone reserved for emperors. Among the vines, little cupids harvest grapes. It stood in the niche opposite the entrance; today it is in the Vatican Museums."
+},
+{
+"k": "costanza3d",
 "h": "Santa Costanza in 3D",
 "p": "Gira il modello: guardalo da fuori, tagliato a metà («Spaccato») e da dentro. Si capisce bene come lo spazio centrale, alto, sia circondato dal deambulatorio, più basso.",
 "eh": "Santa Costanza in 3D",
@@ -213,9 +283,9 @@ window.TESTI = [
 {
 "k": "img/s285_2.webp",
 "h": "I mosaici della volta",
-"p": "La volta del deambulatorio è coperta di mosaici su fondo chiaro, del IV secolo: motivi geometrici, rami, fiori, uccelli. Sono quasi uguali ai mosaici delle ville romane non cristiane.",
+"p": "La volta del deambulatorio è coperta di mosaici su fondo chiaro, del IV secolo: motivi geometrici, rami, fiori, uccelli. Sono quasi uguali ai mosaici delle ville romane non cristiane. Sono i più antichi mosaici paleocristiani arrivati fino a noi.",
 "eh": "The vault mosaics",
-"ep": "The vault of the ambulatory is covered with 4th-century mosaics on a light background: geometric patterns, branches, flowers, birds. They are almost the same as the mosaics in non-Christian Roman villas."
+"ep": "The vault of the ambulatory is covered with 4th-century mosaics on a light background: geometric patterns, branches, flowers, birds. They are almost the same as the mosaics in non-Christian Roman villas. They are the oldest early Christian mosaics that have come down to us."
 },
 {
 "k": "img/s286_1.webp",
@@ -234,9 +304,9 @@ window.TESTI = [
 {
 "k": "img/s267_1.webp",
 "h": "La vendemmia",
-"p": "Bambini alati raccolgono l’uva, la portano su carri trainati da buoi e la pigiano. Nell’arte romana era una scena legata a Bacco, dio del vino; per i cristiani il vino ricorda l’Eucaristia.",
+"p": "Bambini alati raccolgono l’uva, la portano su carri trainati da buoi e la pigiano. Nell’arte romana era una scena legata a Bacco, dio del vino; per i cristiani il vino ricorda l’Eucaristia. Nel Vangelo di Giovanni Gesù dice: «Io sono la vite, voi i tralci».",
 "eh": "The grape harvest",
-"ep": "Winged children pick grapes, carry them on carts pulled by oxen and press them. In Roman art this scene was linked to Bacchus, god of wine; for Christians the wine recalls the Eucharist."
+"ep": "Winged children pick grapes, carry them on carts pulled by oxen and press them. In Roman art this scene was linked to Bacchus, god of wine; for Christians the wine recalls the Eucharist. In the Gospel of John Jesus says: “I am the vine, you are the branches”."
 },
 {
 "k": "img/s282_1.webp",
@@ -288,7 +358,7 @@ window.TESTI = [
 "ep": "Light enters through small windows covered with thin sheets of alabaster, a stone that lets through a golden light. In the half-light the blue and gold mosaics shine."
 },
 {
-"k": "img/s291_1.webp",
+"k": "img/gp_volta.webp",
 "h": "Un cielo di mosaico",
 "p": "Le volte sono coperte di mosaici blu scuro con stelle, fiori e decorazioni d’oro. Chi entra si trova come sotto un cielo stellato.",
 "eh": "A mosaic sky",
@@ -332,51 +402,93 @@ window.TESTI = [
 {
 "k": "img/s299_2.webp",
 "h": "La croce tra le stelle",
-"p": "Nella cupola centrale una croce d’oro brilla in mezzo a centinaia di stelle. Ai quattro angoli ci sono i simboli dei quattro evangelisti: l’uomo alato, il leone, il bue e l’aquila.",
+"p": "Nella cupola centrale una croce d’oro brilla in mezzo a centinaia di stelle. Ai quattro angoli ci sono i simboli dei quattro evangelisti: l’uomo alato, il leone, il bue e l’aquila. Le stelle sono 570, in cerchi sempre più stretti, e diventano più piccole verso il centro: così la cupola sembra più profonda.",
 "eh": "The cross among the stars",
-"ep": "In the central dome a golden cross shines among hundreds of stars. In the four corners are the symbols of the four evangelists: the winged man, the lion, the ox and the eagle."
+"ep": "In the central dome a golden cross shines among hundreds of stars. In the four corners are the symbols of the four evangelists: the winged man, the lion, the ox and the eagle. There are 570 stars, in smaller and smaller circles, and they shrink towards the centre: this makes the dome look deeper."
 },
 {
 "k": "img/s268_1.webp",
 "h": "Cieli stellati nella storia",
-"p": "Il cielo stellato sul soffitto ha una lunga storia: si trova già nelle tombe dell’antico Egitto e torna nelle decorazioni di tante epoche. Nel mausoleo c’è anche la lunetta di San Lorenzo, che corre verso la graticola su cui fu martirizzato.",
+"p": "Il cielo stellato sul soffitto ha una lunga storia: si trova già nelle tombe dell’antico Egitto e torna nelle decorazioni di tante epoche. Nel mausoleo c’è anche la lunetta di San Lorenzo, che corre verso la graticola su cui fu martirizzato. La parola «desiderio» viene dal latino «de sidera»: sentire la mancanza delle stelle.",
 "eh": "Starry skies through history",
-"ep": "The starry sky on a ceiling has a long history: it is already found in the tombs of ancient Egypt and returns in decorations of many periods. The mausoleum also has the lunette of Saint Lawrence, running towards the gridiron on which he was martyred."
+"ep": "The starry sky on a ceiling has a long history: it is already found in the tombs of ancient Egypt and returns in decorations of many periods. The mausoleum also has the lunette of Saint Lawrence, running towards the gridiron on which he was martyred. The Italian word “desiderio” (desire) comes from the Latin “de sidera”: to miss the stars."
 },
 {
-"k": "img/s219_1.webp",
-"h": "Bisanzio",
-"p": "Una moneta dell’antica Bisanzio, città greca sul Bosforo, lo stretto che separa l’Europa dall’Asia.",
-"eh": "Byzantium",
-"ep": "A coin from ancient Byzantium, a Greek city on the Bosphorus, the strait that separates Europe from Asia."
+"k": "img/apn_esterno.webp",
+"h": "Sant’Apollinare Nuovo",
+"p": "Teodorico, re degli Ostrogoti, la fece costruire a Ravenna all’inizio del VI secolo, vicino al suo palazzo. È una basilica a tre navate, senza transetto. Fuori, come in altre chiese di Ravenna, ci sono solo semplici mattoni.",
+"eh": "Sant’Apollinare Nuovo",
+"ep": "Theodoric, king of the Ostrogoths, had it built in Ravenna at the start of the 6th century, near his palace. It is a basilica with three naves and no transept. Outside, as in other churches of Ravenna, there is only plain brick."
 },
 {
-"k": "luoghi",
-"h": "Una colonia greca",
-"p": "Secondo la tradizione Bisanzio fu fondata nel VII secolo a.C. da coloni partiti da Megara, in Grecia, guidati da Byzas.",
-"eh": "A Greek colony",
-"ep": "According to tradition, Byzantium was founded in the 7th century BC by settlers from Megara, in Greece, led by Byzas."
+"k": "img/apn_interno.webp",
+"h": "Una navata d’oro",
+"p": "Due file di colonne portano gli archi. Sopra gli archi, sulle due pareti, corrono lunghe fasce di mosaico a fondo oro: la luce si riflette da ogni parte e i muri sembrano leggeri.",
+"eh": "A golden nave",
+"ep": "Two rows of columns carry the arches. Above the arches, on both walls, run long bands of mosaic with a gold background: light is reflected everywhere and the walls seem weightless."
 },
 {
-"k": "luoghi",
-"h": "Costantinopoli",
-"p": "Nel 330 l’imperatore Costantino rifondò Bisanzio e ne fece la nuova capitale dell’Impero, con il nome di Costantinopoli. Oggi la città si chiama Istanbul.",
-"eh": "Constantinople",
-"ep": "In 330 Emperor Constantine refounded Byzantium and made it the new capital of the Empire, under the name Constantinople. Today the city is called Istanbul."
+"k": "img/apn_vergini.webp",
+"h": "Vergini e Martiri",
+"p": "A sinistra ventidue Vergini, a destra ventisei Martiri vanno verso l’altare con un’offerta. Le pose sono rigide e si ripetono, i corpi sono piatti, senza ombre. L’oro non è un cielo vero: è lo spazio di Dio.",
+"eh": "Virgins and Martyrs",
+"ep": "On the left twenty-two Virgins, on the right twenty-six Martyrs move towards the altar with an offering. The poses are stiff and repeated, the bodies are flat, without shadows. The gold is not a real sky: it is the space of God."
 },
 {
-"k": "luoghi",
-"h": "Le capitali dell’impero",
-"p": "Roma non fu sempre la capitale: l’impero fu governato anche da Milano, da Ravenna e da Costantinopoli. Nel 395 l’impero si divise in Impero d’Occidente e Impero d’Oriente.",
-"eh": "The capitals of the empire",
-"ep": "Rome was not always the capital: the empire was also governed from Milan, Ravenna and Constantinople. In 395 the empire split into the Western and the Eastern Empire."
+"k": "img/apn_magi.webp",
+"h": "I tre Magi",
+"p": "Davanti alle Vergini, i Magi portano i doni a Maria e al Bambino. Sopra le teste si leggono i loro nomi: Baldassarre, Melchiorre e Gaspare. Berretti rossi e calzoni ricamati li mostrano come uomini venuti dall’Oriente.",
+"eh": "The three Magi",
+"ep": "In front of the Virgins, the Magi bring gifts to Mary and the Child. Their names can be read above their heads: Balthasar, Melchior and Caspar. Red caps and embroidered trousers show them as men from the East."
 },
 {
-"k": "img/s223_1.webp",
-"h": "La città sul Bosforo",
-"p": "Una ricostruzione di Costantinopoli: l’ippodromo per le corse dei carri, il palazzo imperiale, la grande chiesa di Santa Sofia e le mura sul mare.",
-"eh": "The city on the Bosphorus",
-"ep": "A reconstruction of Constantinople: the hippodrome for chariot races, the imperial palace, the great church of Hagia Sophia and the sea walls."
+"k": "img/apn_palazzo.webp",
+"h": "Il palazzo di Teodorico",
+"p": "Il palazzo aveva un cortile con portici su tre lati. Il mosaicista ha «aperto» le due ali laterali e le ha messe sulla stessa linea della facciata: non c’è profondità. Sull’altra parete c’è il porto di Classe, con tre navi.",
+"eh": "The palace of Theodoric",
+"ep": "The palace had a courtyard with porticoes on three sides. The mosaic artist “opened” the two side wings and put them in line with the façade: there is no depth. On the other wall is the port of Classe, with three ships."
+},
+{
+"k": "img/s258_1.webp",
+"h": "La Basilica di San Vitale",
+"p": "Costruita a Ravenna tra il 526 e il 547, negli anni in cui a Costantinopoli nasceva Santa Sofia. Fuori è di mattoni, semplice; dentro è coperta di marmi e mosaici.",
+"eh": "The Basilica of San Vitale",
+"ep": "Built in Ravenna between 526 and 547, in the same years Hagia Sophia was being built in Constantinople. Outside it is plain brick; inside it is covered with marble and mosaics."
+},
+{
+"k": "img/s259_1.webp",
+"h": "Una pianta a otto lati",
+"p": "La pianta è ottagonale: uno spazio centrale sotto la cupola, circondato da un deambulatorio e, sopra, da una galleria. L’ingresso, il nartece, è messo di sbieco e ha due absidi: si chiama «a forcipe».",
+"eh": "An eight-sided plan",
+"ep": "The plan is octagonal: a central space under the dome, surrounded by an ambulatory and, above it, a gallery. The entrance porch, the narthex, is set at an angle and has two apses: it is called a “forceps” narthex."
+},
+{
+"k": "img/sv_interno.webp",
+"h": "Dentro San Vitale",
+"p": "Intorno all’aula si aprono le esedre, pareti curve come i petali di un fiore. Non si capisce subito la forma: lo spazio sembra allargarsi, pieno di luce. L’esterno di mattoni è come il corpo, l’interno prezioso è come l’anima.",
+"eh": "Inside San Vitale",
+"ep": "Around the hall open the exedrae, curved walls like the petals of a flower. You cannot grasp the shape at once: the space seems to widen, full of light. The brick exterior is like the body, the precious interior is like the soul."
+},
+{
+"k": "img/sv_capitello.webp",
+"h": "Capitello e pulvino",
+"p": "Il capitello bizantino è un tronco di piramide rovesciato, traforato come un pizzo. Sopra c’è un secondo blocco, il pulvino: porta il peso dell’arco verso il centro della colonna e la fa sembrare più slanciata.",
+"eh": "Capital and pulvin",
+"ep": "The Byzantine capital is an upside-down cut pyramid, pierced like lace. Above it is a second block, the pulvin: it brings the weight of the arch to the centre of the column and makes it look slimmer."
+},
+{
+"k": "img/s260_1.webp",
+"h": "La cupola dipinta",
+"p": "La cupola di San Vitale non ha mosaici: fu affrescata nel Settecento, in stile barocco, con figure e architetture dipinte.",
+"eh": "The painted dome",
+"ep": "The dome of San Vitale has no mosaics: it was frescoed in the 18th century, in Baroque style, with painted figures and architecture."
+},
+{
+"k": "img/sv_abside.webp",
+"h": "L’abside di San Vitale",
+"p": "Cristo, giovane e senza barba, siede sul globo azzurro del mondo tra due angeli. Porge una corona a san Vitale, a sinistra. A destra il vescovo Ecclesio offre il modellino della chiesa.",
+"eh": "The apse of San Vitale",
+"ep": "Christ, young and beardless, sits on the blue globe of the world between two angels. He hands a crown to Saint Vitalis, on the left. On the right Bishop Ecclesius offers the model of the church."
 },
 {
 "k": "img/s224_1.webp",
@@ -384,6 +496,27 @@ window.TESTI = [
 "p": "Giustiniano regnò da Costantinopoli dal 527 al 565 e riconquistò l’Italia. A Ravenna, nella basilica di San Vitale, un mosaico lo mostra con la corona di perle e l’aureola.",
 "eh": "Emperor Justinian",
 "ep": "Justinian ruled from Constantinople from 527 to 565 and reconquered Italy. In Ravenna, in the basilica of San Vitale, a mosaic shows him with a pearl crown and a halo."
+},
+{
+"k": "img/sv_giustiniano.webp",
+"h": "Giustiniano e il suo seguito",
+"p": "L’imperatore, con corona e aureola, porta un’offerta verso l’altare. Accanto c’è il vescovo Massimiano, con il nome scritto sopra la testa; a sinistra i soldati, con il segno di Cristo sullo scudo. Giustiniano e Teodora non vennero mai a Ravenna.",
+"eh": "Justinian and his retinue",
+"ep": "The emperor, with crown and halo, carries an offering towards the altar. Next to him is Bishop Maximian, with his name written above his head; on the left the soldiers, with the sign of Christ on the shield. Justinian and Theodora never came to Ravenna."
+},
+{
+"k": "img/sv_teodora.webp",
+"h": "Teodora e la sua corte",
+"p": "L’imperatrice, coperta di gioielli, porta un calice. In fondo al suo mantello sono ricamati i Magi. Nessuno fa ombra e i piedi sembrano sulle punte: sono figure ferme e solenni, fuori dal tempo.",
+"eh": "Theodora and her court",
+"ep": "The empress, covered in jewels, carries a chalice. The Magi are embroidered at the bottom of her cloak. No one casts a shadow and the feet seem on tiptoe: they are still, solemn figures, outside time."
+},
+{
+"k": "img/s261_1.webp",
+"h": "San Vitale e Santa Sofia",
+"p": "Due chiese a pianta centrale, costruite negli stessi anni sotto Giustiniano: Santa Sofia è enorme, San Vitale più piccola e raccolta, ma l’idea di uno spazio che sale verso la cupola è la stessa.",
+"eh": "San Vitale and Hagia Sophia",
+"ep": "Two centrally planned churches, built in the same years under Justinian: Hagia Sophia is huge, San Vitale smaller and more intimate, but the idea of a space rising towards the dome is the same."
 },
 {
 "k": "img/s225_1.webp",
@@ -575,6 +708,69 @@ window.TESTI = [
 "ep": "The great Ottoman architect Sinan built the Süleymaniye in Istanbul (1550–1557) and the Selimiye in Edirne (1568–1575), trying to surpass the dome of Hagia Sophia."
 },
 {
+"k": "img/fibula.webp",
+"h": "I Longobardi",
+"p": "Nel 568 entra in Italia un popolo germanico, i Longobardi. Si sono spostati molte volte: per questo la loro arte è fatta soprattutto di oggetti piccoli e preziosi, facili da portare con sé, come spille, croci e armi.",
+"eh": "The Lombards",
+"ep": "In 568 a Germanic people, the Lombards, entered Italy. They had moved many times: that is why their art is mostly made of small, precious objects, easy to carry, such as brooches, crosses and weapons."
+},
+{
+"k": "img/gisulfo.webp",
+"h": "Oro e pietre",
+"p": "Croci d’oro come quella detta di Gisulfo si cucivano sul velo dei defunti. La copertina del Vangelo di Teodolinda, regina dei Longobardi, è d’oro con pietre e perle. Contano la materia preziosa e le forme geometriche.",
+"eh": "Gold and stones",
+"ep": "Gold crosses like the one known as Gisulf’s were sewn onto the veil of the dead. The Gospel cover of Theodelinda, queen of the Lombards, is gold with stones and pearls. What matters is the precious material and the geometric shapes."
+},
+{
+"k": "img/ratchis.webp",
+"h": "L’altare del duca Ratchis",
+"p": "Cristo siede in una mandorla portata da quattro angeli. Le braccia sono lunghissime, i corpi piatti e sproporzionati: lo scultore vuole soprattutto che la scena si capisca subito. Sui lati ci sono l’incontro di Maria ed Elisabetta e i Magi.",
+"eh": "The altar of Duke Ratchis",
+"ep": "Christ sits in a mandorla carried by four angels. The arms are very long, the bodies flat and out of proportion: above all the sculptor wants the scene to be understood at once. On the sides are the meeting of Mary and Elizabeth and the Magi."
+},
+{
+"k": "img/carlo_magno.webp",
+"h": "Carlo Magno",
+"p": "Re dei Franchi, nel 774 sconfigge i Longobardi e nell’800 è incoronato imperatore a Roma. Si sente l’erede degli antichi imperatori: vuole un’arte solenne come quella romana e preziosa come quella bizantina. È la rinascita carolingia.",
+"eh": "Charlemagne",
+"ep": "King of the Franks, in 774 he defeated the Lombards and in 800 he was crowned emperor in Rome. He felt he was the heir of the ancient emperors: he wanted an art as solemn as the Roman and as precious as the Byzantine. This is the Carolingian Renaissance."
+},
+{
+"k": "img/s262_1.webp",
+"h": "La Cappella Palatina di Aquisgrana",
+"p": "Carlo Magno, imperatore dal 800, fece costruire questa cappella nel suo palazzo di Aquisgrana, in Germania, prendendo come modello San Vitale. Oggi è il cuore del duomo della città.",
+"eh": "The Palatine Chapel in Aachen",
+"ep": "Charlemagne, emperor from 800, had this chapel built in his palace at Aachen, in Germany, taking San Vitale as his model. Today it is the heart of the city’s cathedral."
+},
+{
+"k": "img/s263_1.webp",
+"h": "Un ottagono in Germania",
+"p": "Come a San Vitale, lo spazio centrale è ottagonale e circondato da gallerie. Gli archi a strisce di pietra chiara e scura e i mosaici della cupola rendono l’interno prezioso.",
+"eh": "An octagon in Germany",
+"ep": "As at San Vitale, the central space is octagonal and surrounded by galleries. The arches striped with light and dark stone and the dome mosaics make the interior precious."
+},
+{
+"k": "img/aq_trono.webp",
+"h": "Il trono e la cupola",
+"p": "La cappella è alta 31 metri, come un palazzo di dieci piani. Sulla galleria c’è il trono, fatto di semplici lastre di marmo: secondo la tradizione vengono dal Santo Sepolcro di Gerusalemme.",
+"eh": "The throne and the dome",
+"ep": "The chapel is 31 metres high, like a ten-storey building. In the gallery is the throne, made of plain marble slabs: according to tradition they come from the Holy Sepulchre in Jerusalem."
+},
+{
+"k": "img/s264_1.webp",
+"h": "Aquisgrana e Santa Sofia",
+"p": "Due spazi sotto una cupola, lontani migliaia di chilometri: l’idea nata a Costantinopoli e a Ravenna arriva fino al Nord Europa.",
+"eh": "Aachen and Hagia Sophia",
+"ep": "Two spaces under a dome, thousands of kilometres apart: the idea born in Constantinople and Ravenna reaches all the way to Northern Europe."
+},
+{
+"k": "img/vuolvinio.webp",
+"h": "L’altare d’oro di Vuolvinio",
+"p": "In Sant’Ambrogio, a Milano, l’orafo Vuolvinio riveste un altare con oro, argento, gemme e smalti. Davanti ci sono Cristo, gli apostoli e dodici scene della sua vita. Sul retro l’artista ha raffigurato anche sé stesso, con il suo nome: una cosa rara nel Medioevo.",
+"eh": "Vuolvinius’s golden altar",
+"ep": "In Sant’Ambrogio, Milan, the goldsmith Vuolvinius covered an altar with gold, silver, gems and enamels. On the front are Christ, the apostles and twelve scenes of his life. On the back the artist also portrayed himself, with his name: a rare thing in the Middle Ages."
+},
+{
 "k": "img/s206_1.webp",
 "h": "Sant’Antonio nel deserto",
 "p": "Antonio (III-IV secolo) lasciò tutto per vivere da solo nel deserto d’Egitto, pregando. È considerato il padre dei monaci. Il dipinto mostra le sue tentazioni: i demoni che lo tormentano.",
@@ -666,6 +862,41 @@ window.TESTI = [
 "ep": "An alphabet of initials decorated with interlacing, animals and colours. Try drawing the initial of your name like an illuminator."
 },
 {
+"k": "img/s269_1.webp",
+"h": "La Cupola della Roccia",
+"p": "A Gerusalemme, costruita alla fine del VII secolo dal califfo Abd al-Malik: è uno dei più antichi monumenti islamici. La pianta ottagonale e la cupola ricordano gli edifici paleocristiani e bizantini.",
+"eh": "The Dome of the Rock",
+"ep": "In Jerusalem, built at the end of the 7th century by Caliph Abd al-Malik: it is one of the oldest Islamic monuments. Its octagonal plan and dome recall Early Christian and Byzantine buildings."
+},
+{
+"k": "img/tulun_cortile.webp",
+"h": "La moschea di Ibn Tulun",
+"p": "Mentre in Europa si diffonde l’arte carolingia, al Cairo il governatore Ahmad ibn Tulun fa costruire questa grande moschea (876-879). Con le mura esterne misura circa 170 metri per lato. «Moschea» viene dall’arabo masjid, «luogo dove ci si prostra».",
+"eh": "The mosque of Ibn Tulun",
+"ep": "While Carolingian art spreads in Europe, in Cairo the governor Ahmad ibn Tulun has this great mosque built (876-879). With its outer walls it measures about 170 metres on each side. “Mosque” comes from the Arabic masjid, “place where one bows down”."
+},
+{
+"k": "img/tulun_portico.webp",
+"h": "Una foresta di pilastri",
+"p": "La sala della preghiera è ipostila: il soffitto poggia su tante file di pilastri uguali, che sembrano non finire mai. Gli archi hanno la punta: sono archi a sesto acuto, disegnati con due centri. Secoli dopo li useranno anche le chiese gotiche.",
+"eh": "A forest of pillars",
+"ep": "The prayer hall is hypostyle: the ceiling rests on many rows of identical pillars that seem never to end. The arches have a point: they are pointed arches, drawn with two centres. Centuries later Gothic churches would use them too."
+},
+{
+"k": "img/tulun_mihrab.webp",
+"h": "Verso la Mecca",
+"p": "Il mihrab è una nicchia decorata nel muro di fondo: indica la direzione della Mecca, verso cui i musulmani pregano. Intorno ci sono geometrie e scritture, non figure: un motivo che si ripete senza fine fa pensare all’infinito, cioè a Dio.",
+"eh": "Towards Mecca",
+"ep": "The mihrab is a decorated niche in the back wall: it shows the direction of Mecca, towards which Muslims pray. Around it are geometry and writing, not figures: a pattern repeated without end makes us think of the infinite, that is, of God."
+},
+{
+"k": "img/tulun_minareto.webp",
+"h": "Il minareto e la fontana",
+"p": "Dal minareto, una torre, il muezzin chiama i fedeli alle cinque preghiere del giorno. Nel cortile, sotto una cupola, c’è la fontana delle abluzioni: prima di pregare ci si lava per purificarsi.",
+"eh": "The minaret and the fountain",
+"ep": "From the minaret, a tower, the muezzin calls the faithful to the five daily prayers. In the courtyard, under a dome, is the ablution fountain: before praying people wash to purify themselves."
+},
+{
 "k": "img/s255_1.webp",
 "h": "San Marco a Venezia",
 "p": "La basilica di San Marco, costruita nell’XI secolo, custodisce il corpo dell’evangelista Marco. La pianta è a croce greca, con cinque cupole: un modello che viene da Costantinopoli.",
@@ -685,62 +916,6 @@ window.TESTI = [
 "p": "L’interno è coperto da migliaia di metri quadrati di mosaici a fondo oro: per questo San Marco è chiamata la «chiesa d’oro».",
 "eh": "A golden church",
 "ep": "The inside is covered with thousands of square metres of gold-ground mosaics: that is why St Mark’s is called the “golden church”."
-},
-{
-"k": "img/s258_1.webp",
-"h": "La Basilica di San Vitale",
-"p": "Costruita a Ravenna tra il 526 e il 547, negli anni in cui a Costantinopoli nasceva Santa Sofia. Fuori è di mattoni, semplice; dentro è coperta di marmi e mosaici.",
-"eh": "The Basilica of San Vitale",
-"ep": "Built in Ravenna between 526 and 547, in the same years Hagia Sophia was being built in Constantinople. Outside it is plain brick; inside it is covered with marble and mosaics."
-},
-{
-"k": "img/s259_1.webp",
-"h": "Una pianta a otto lati",
-"p": "La pianta è ottagonale: uno spazio centrale sotto la cupola, circondato da un deambulatorio e, sopra, da una galleria. L’ingresso, il nartece, è messo di sbieco e ha due absidi: si chiama «a forcipe».",
-"eh": "An eight-sided plan",
-"ep": "The plan is octagonal: a central space under the dome, surrounded by an ambulatory and, above it, a gallery. The entrance porch, the narthex, is set at an angle and has two apses: it is called a “forceps” narthex."
-},
-{
-"k": "img/s260_1.webp",
-"h": "La cupola dipinta",
-"p": "La cupola di San Vitale non ha mosaici: fu affrescata nel Settecento, in stile barocco, con figure e architetture dipinte.",
-"eh": "The painted dome",
-"ep": "The dome of San Vitale has no mosaics: it was frescoed in the 18th century, in Baroque style, with painted figures and architecture."
-},
-{
-"k": "img/s261_1.webp",
-"h": "San Vitale e Santa Sofia",
-"p": "Due chiese a pianta centrale, costruite negli stessi anni sotto Giustiniano: Santa Sofia è enorme, San Vitale più piccola e raccolta, ma l’idea di uno spazio che sale verso la cupola è la stessa.",
-"eh": "San Vitale and Hagia Sophia",
-"ep": "Two centrally planned churches, built in the same years under Justinian: Hagia Sophia is huge, San Vitale smaller and more intimate, but the idea of a space rising towards the dome is the same."
-},
-{
-"k": "img/s262_1.webp",
-"h": "La Cappella Palatina di Aquisgrana",
-"p": "Carlo Magno, imperatore dal 800, fece costruire questa cappella nel suo palazzo di Aquisgrana, in Germania, prendendo come modello San Vitale. Oggi è il cuore del duomo della città.",
-"eh": "The Palatine Chapel in Aachen",
-"ep": "Charlemagne, emperor from 800, had this chapel built in his palace at Aachen, in Germany, taking San Vitale as his model. Today it is the heart of the city’s cathedral."
-},
-{
-"k": "img/s263_1.webp",
-"h": "Un ottagono in Germania",
-"p": "Come a San Vitale, lo spazio centrale è ottagonale e circondato da gallerie. Gli archi a strisce di pietra chiara e scura e i mosaici della cupola rendono l’interno prezioso.",
-"eh": "An octagon in Germany",
-"ep": "As at San Vitale, the central space is octagonal and surrounded by galleries. The arches striped with light and dark stone and the dome mosaics make the interior precious."
-},
-{
-"k": "img/s264_1.webp",
-"h": "Aquisgrana e Santa Sofia",
-"p": "Due spazi sotto una cupola, lontani migliaia di chilometri: l’idea nata a Costantinopoli e a Ravenna arriva fino al Nord Europa.",
-"eh": "Aachen and Hagia Sophia",
-"ep": "Two spaces under a dome, thousands of kilometres apart: the idea born in Constantinople and Ravenna reaches all the way to Northern Europe."
-},
-{
-"k": "img/s269_1.webp",
-"h": "La Cupola della Roccia",
-"p": "A Gerusalemme, costruita alla fine del VII secolo dal califfo Abd al-Malik: è uno dei più antichi monumenti islamici. La pianta ottagonale e la cupola ricordano gli edifici paleocristiani e bizantini.",
-"eh": "The Dome of the Rock",
-"ep": "In Jerusalem, built at the end of the 7th century by Caliph Abd al-Malik: it is one of the oldest Islamic monuments. Its octagonal plan and dome recall Early Christian and Byzantine buildings."
 },
 {
 "k": "img/s270_1.webp",

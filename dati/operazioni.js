@@ -68,7 +68,7 @@ window.OPERAZIONI = [
       {lez: "quattrocento", n: 95, frase: "Dietro le colonne si vede una città con un fiume, ponti e minuscole persone."},
       {lez: "etruschi-e-romani", n: 61, frase: "È fatto con più di un milione di tessere minuscole."},
       {lez: "quattrocento", n: 89, frase: "Anche nelle miniature dei libri si trovano interni simili.", verifica: "La miniatura è una pittura di libri: «miniatura» non significa di per sé «piccola». Controllare che l’esempio sia adatto."},
-      {lez: "arte-paleocristiana", n: 95, frase: "Prova anche tu a disegnare l’iniziale del tuo nome come un miniaturista.", verifica: "Stessa ambiguità di «miniatura»: il capolettera è piccolo rispetto al libro? Da valutare."}
+      {lez: "arte-paleocristiana", n: 123, frase: "Prova anche tu a disegnare l’iniziale del tuo nome come un miniaturista.", verifica: "Stessa ambiguità di «miniatura»: il capolettera è piccolo rispetto al libro? Da valutare."}
     ],
     laboratori: []
   },
@@ -109,7 +109,7 @@ window.OPERAZIONI = [
       {lez: "barocco", n: 78, frase: "con raggi dorati e luce che scende da una finestra nascosta"},
       {lez: "postimpressionismo", n: 34, frase: "Un angelo con le ali gialle si nasconde tra i fiori."},
       {lez: "dopoguerra", n: 5, frase: "In questi quadri compaiono volti, animali e segni magici, nascosti tra colori forti e linee nere."},
-      {lez: "arte-paleocristiana", n: 11, frase: "La sua forma, con la barra di traverso, ricorda anche una croce nascosta."},
+      {lez: "arte-paleocristiana", n: 12, frase: "La sua forma, con la barra di traverso, ricorda anche una croce nascosta."},
       {lez: "postimpressionismo", n: 8, frase: "Le forme geometriche nascoste nel quadro", verifica: "Qui le forme «nascoste» sono messe in evidenza dall’analisi: controllare che si tratti di una scelta dell’artista."}
     ],
     laboratori: [{id: "pinocchio-humument", verifica: "Nella consegna si copre tutto il resto della pagina: è un modo di nascondere, ma il laboratorio è pensato per cancellare e ricomporre."}]
@@ -232,7 +232,7 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "cinquecento", n: 28, frase: "Cristo è isolato al centro e le linee del soffitto e degli arazzi convergono verso il suo volto."},
       {lez: "novecento", n: 118, j: 0, frase: "una ruota di bicicletta su uno sgabello", verifica: "Isolare l’oggetto dal suo uso è un’interpretazione del ready-made: la slide parla di scelta dell’artista."},
-      {lez: "arte-paleocristiana", n: 98, frase: "L’interno è coperto da migliaia di metri quadrati di mosaici a fondo oro", verifica: "Il fondo oro separa le figure dallo spazio reale, ma la slide non lo dice."}
+      {lez: "arte-paleocristiana", n: 131, frase: "L’interno è coperto da migliaia di metri quadrati di mosaici a fondo oro", verifica: "Il fondo oro separa le figure dallo spazio reale, ma la slide non lo dice."}
     ],
     laboratori: []
   },
