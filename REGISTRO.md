@@ -8,6 +8,18 @@
 
 ## Cronologia
 
+### 29 dicembre 2026 · Claude Code (Opus 5.6) · Arte paleocristiana nell’ordine del libro, con dodici deviazioni
+
+- **Obiettivo:** richiesta del docente: come per i Romani, la lezione segue il libro (unità 5, pp. 101-117); ciò che non rientra negli argomenti diventa deviazione.
+- **Percorso:** da 133 a 146 slide: 70 sul percorso e 76 nelle deviazioni (tasto giallo). Nessun contenuto tolto: confronto automatico delle 133 slide di prima, zero differenze. Capitoli: dal 300 all’anno 1000, San Pietro, Santa Costanza, simboli nelle catacombe, Galla Placidia, Sant’Apollinare Nuovo, San Vitale, gli altari medievali (prima «L’arte dei Longobardi»), Cappella Palatina, il mondo islamico.
+- **Deviazioni:** 2 Gesù e gli apostoli; 3 Bisanzio; 21 Altri mosaici di Santa Costanza; 30 Altri simboli cristiani; 37 Altri mosaici di Galla Placidia; 44 San Marco e Fondazione Prada; 45 I tre Magi; 49 Cupola e abside di San Vitale; 54 Santa Sofia e le moschee di Istanbul; 60 Monaci, abbazie e codici miniati; 63 Aquisgrana e Santa Sofia; 66 La Cupola della Roccia.
+- **Slide nuove:** 13, con testi riscritti, domande e otto traduzioni: 7-11, 25, 31, 42, 54, 58, 64, 66, 70. Quattro sono attività al tocco: parole, immagini con due significati, indizi nei mosaici, Cappella Palatina in tre passi.
+- **Foto:** 14 nuove da Wikimedia Commons con autore e licenza nel registro delle immagini; due riprese da Egitto e Romani, con provenienza non documentata come nelle lezioni d’origine.
+- **Rimandi:** quarta tabella in RINUMERATE, `VERSIONE_SLIDE` 4, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline.
+- **Prove:** 13 verifiche `.mjs`; tutte le slide a 1366 × 768 con testo, metà in chiaro e metà in scuro; quattro sul telefono, sei a 1920 × 1080, tre in arabo; dodici deviazioni con frecce e tasto giallo; un vecchio segnalibro (78 → 92); testi in otto lingue. `lim.py` in tre parti: 0 anomalie in 15 lezioni; negli Etruschi, non modificati, il controllo sulla fine di un’animazione entro 0,3 s passa a volte sì e a volte no. Non provati il pannello vero, Chromium 108, la stampa.
+- **Aperto (docente):** rileggere i testi nuovi e le risposte degli indizi, scritte da Claude; traduzioni non rilette da madrelingua. San Vitale: la slide 47 dice 526-547, il libro 532-547. Manca una foto libera della Visitazione (slide 58), raccontata solo nel testo. Nel modello 3D di Santa Sofia (54.6), in tema scuro, il testo è chiaro su fondo bianco e si legge male: difetto già presente.
+- **Stato:** inviato con questo commit; conferma di Netlify da registrare.
+
 ### 29 dicembre 2026 · Claude Code (Opus 5.6) · Romani nell’ordine del libro, con undici deviazioni
 
 - **Obiettivo:** richiesta del docente: la presentazione sui Romani segue l’ordine del testo (unità 4, pp. 74-95); le cose in più diventano deviazioni, come nella Mesopotamia.

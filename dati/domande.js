@@ -37,7 +37,7 @@ window.GRANDI_DOMANDE = [
       {lez: "egitto", n: 14, frase: "Le piramidi di Giza nel deserto."},
       {lez: "egitto", n: 154, j: 2, frase: "Le piramidi di Meroe, in Sudan."},
       {lez: "etruschi-e-romani", n: 65, frase: "Rimase la più grande del mondo per 1300 anni, finché Brunelleschi non costruì quella del Duomo di Firenze."},
-      {lez: "arte-paleocristiana", n: 85, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
+      {lez: "arte-paleocristiana", n: 99, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
       {lez: "gotico", n: 8, frase: "Nel Gotico le chiese diventano altissime: torri, guglie e pinnacoli puntano verso il cielo."},
       {lez: "quattrocento", n: 24, frase: "È ancora oggi la più grande cupola in muratura del mondo."},
       {lez: "barocco", n: 19, frase: "Dopo la conquista cristiana, dentro la moschea fu costruita una cattedrale."},
@@ -68,7 +68,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi-e-romani", n: 31, frase: "l’arco di trionfo, che celebrava le vittorie di generali e imperatori"},
       {lez: "etruschi-e-romani", n: 87, frase: "Costantino si fece ritrarre come Giove, il re degli dèi, seduto su un trono."},
       {lez: "etruschi-e-romani", n: 89, frase: "Augusto è giovane e ideale; Caracalla aggressivo e realistico; Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
-      {lez: "arte-paleocristiana", n: 71, frase: "un mosaico lo mostra con la corona di perle e l’aureola"},
+      {lez: "arte-paleocristiana", n: 84, frase: "un mosaico lo mostra con la corona di perle e l’aureola"},
       {lez: "barocco", n: 8, frase: "Fuori è sobrio e ordinato; dentro è pieno di ori, specchi e lampadari."},
       {lez: "dopoguerra", n: 18, frase: "Il denaro diventa un'icona, un oggetto da guardare."},
       {lez: "dopoguerra", n: 24, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
@@ -76,7 +76,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "sumeri", n: 46, j: 0}, b: {lez: "etruschi-e-romani", n: 87, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
       {a: {lez: "etruschi-e-romani", n: 89, j: 0}, b: {lez: "etruschi-e-romani", n: 89, j: 2}, guida: "Augusto e Costantino: quale volto sembra una persona, quale un simbolo?"},
-      {a: {lez: "arte-paleocristiana", n: 71, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
+      {a: {lez: "arte-paleocristiana", n: 84, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
     ],
     laboratori: [
       {id: "studio-egitto", verifica: "Il canone egizio vale per tutte le figure, non solo per i faraoni: usarlo per osservare come si rappresenta chi comanda."},
@@ -100,7 +100,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi", n: 26, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
       {lez: "etruschi-e-romani", n: 70, frase: "le famiglie nobili facevano fare maschere di cera sul volto dei morti, per conservarne il ricordo"},
       {lez: "etruschi-e-romani", n: 17, frase: "sulle mummie si metteva un ritratto dipinto su una tavoletta di legno: il volto del defunto, che ci guarda con grandi occhi"},
-      {lez: "arte-paleocristiana", n: 21, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
+      {lez: "arte-paleocristiana", n: 38, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 59, j: 2, frase: "Lo scheletro sul sarcofago, particolare."},
       {lez: "ottocento", n: 15, frase: "Courbet dipinge il funerale di una persona del suo paese, Ornans."},
       {lez: "novecento", n: 75, frase: "Picasso ritrae ancora l'amico morto, con colori più freddi."},
@@ -129,7 +129,7 @@ window.GRANDI_DOMANDE = [
       {lez: "sumeri", n: 54, frase: "Serve come firma: chiude vasi, sacchi e tavolette, e dice a chi appartengono.", verifica: "Il sigillo serve prima di tutto a dire di chi è una cosa: il legame con il ricordo è un’interpretazione."},
       {lez: "egitto", n: 16, frase: "si facevano costruire tombe monumentali, dove la loro anima avrebbe potuto dimorare per sempre"},
       {lez: "etruschi-e-romani", n: 75, frase: "Per celebrare la conquista della Dacia (l’attuale Romania) Traiano fece innalzare nel 113 d.C. una colonna onoraria"},
-      {lez: "arte-paleocristiana", n: 110, j: 2, frase: "Sul retro l’artista ha raffigurato anche sé stesso, con il suo nome: una cosa rara nel Medioevo."},
+      {lez: "arte-paleocristiana", n: 120, j: 2, frase: "Sul retro l’artista ha raffigurato anche sé stesso, con il suo nome: una cosa rara nel Medioevo."},
       {lez: "gotico", n: 28, frase: "Le loro statue sono sdraiate sopra le tombe."},
       {lez: "gotico", n: 102, frase: "Cimabue pensava di essere il pittore migliore, ma ora tutti parlano di Giotto."},
       {lez: "quattrocento", n: 83, j: 1, frase: "“Johannes de eyck fuit hic 1434”, cioè “Jan van Eyck è stato qui, 1434”"},
@@ -140,7 +140,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 47, frase: "È un luogo della memoria che sembra fragile, pronto a bruciare."}
     ],
     confronti: [
-      {a: {lez: "arte-paleocristiana", n: 110, j: 2}, b: {lez: "cinquecento", n: 58, j: 0}, guida: "Due artisti mettono il proprio nome in un’opera religiosa: dove si trova, e quanto si vede?"},
+      {a: {lez: "arte-paleocristiana", n: 120, j: 2}, b: {lez: "cinquecento", n: 58, j: 0}, guida: "Due artisti mettono il proprio nome in un’opera religiosa: dove si trova, e quanto si vede?"},
       {a: {lez: "etruschi-e-romani", n: 75, j: 0}, b: {lez: "quattrocento", n: 45, j: 0}, guida: "Un imperatore e un condottiero: come si racconta la loro storia a chi passa nella piazza?"},
       {a: {lez: "egitto", n: 16, j: 0}, b: {lez: "dopoguerra", n: 47, j: 0}, guida: "Pietra e legno, enorme e fragile: quale materiale sembra adatto a custodire un ricordo?"}
     ],
@@ -198,7 +198,7 @@ window.GRANDI_DOMANDE = [
       {lez: "egitto", n: 168, j: 7, frase: "Nella tomba la partita ha un significato: chi vince supera le prove dell’aldilà."},
       {lez: "etruschi", n: 13, frase: "è un banchetto, una grande festa con cibo, vino e musica"},
       {lez: "arte-greca", n: 5, frase: "Forse rappresenta il passaggio dalla vita alla morte, un salto verso l’ignoto."},
-      {lez: "arte-paleocristiana", n: 18, frase: "le anime dei defunti si dissetano all’acqua della vita eterna", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
+      {lez: "arte-paleocristiana", n: 48, frase: "le anime dei defunti si dissetano all’acqua della vita eterna", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 76, frase: "Accanto, Maria e San Giovanni piangono."},
       {lez: "cinquecento", n: 125, frase: "i salvati salgono in cielo, i dannati precipitano", verifica: "Racconto della tradizione cristiana: presentarlo come testimonianza di una cultura."},
       {lez: "neoclassicismo", n: 22, frase: "I romantici amano le rovine gotiche perché parlano del tempo che passa."},
@@ -235,10 +235,10 @@ window.GRANDI_DOMANDE = [
       {lez: "cinquecento", n: 65, frase: "un uomo scavalcò la balaustra e colpì la Pietà con un martello"},
       {lez: "dopoguerra", n: 64, frase: "si fa fotografare mentre lascia cadere un vaso antico di 2000 anni, che si rompe a terra"},
       {lez: "dopoguerra", n: 63, frase: "Viene venduta per 120.000 dollari, e un artista la mangia davanti a tutti!"},
-      {lez: "arte-paleocristiana", n: 92, frase: "durante la preghiera alcuni mosaici con figure vengono coperti da teli bianchi", verifica: "Qui le immagini non sono distrutte ma coperte per un momento: chiarire la differenza e presentare l’uso con rispetto."}
+      {lez: "arte-paleocristiana", n: 106, frase: "durante la preghiera alcuni mosaici con figure vengono coperti da teli bianchi", verifica: "Qui le immagini non sono distrutte ma coperte per un momento: chiarire la differenza e presentare l’uso con rispetto."}
     ],
     confronti: [
-      {a: {lez: "cinquecento", n: 132, j: 1}, b: {lez: "arte-paleocristiana", n: 92, j: 0}, guida: "Coprire con la pittura e coprire con un telo: che cosa cambia per l’opera?"},
+      {a: {lez: "cinquecento", n: 132, j: 1}, b: {lez: "arte-paleocristiana", n: 106, j: 0}, guida: "Coprire con la pittura e coprire con un telo: che cosa cambia per l’opera?"},
       {a: {lez: "cinquecento", n: 65, j: 0}, b: {lez: "dopoguerra", n: 64, j: 0}, guida: "Un uomo colpisce una statua, un artista lascia cadere un vaso: i due gesti si possono paragonare?"},
       {a: {lez: "barocco", n: 66, j: 0}, b: {lez: "ottocento", n: 13, j: 0}, guida: "Due quadri che non esistono più: che cosa resta quando resta solo una fotografia?"}
     ],
@@ -288,7 +288,7 @@ window.GRANDI_DOMANDE = [
       {lez: "preistoria", n: 72, j: 2, frase: "qualcuno lo ha portato da chilometri di distanza"},
       {lez: "sumeri", n: 51, frase: "Per questo è preziosissimo, come l’oro."},
       {lez: "egitto", n: 121, frase: "La maschera d’oro di Tutankhamon di lato."},
-      {lez: "arte-paleocristiana", n: 103, j: 1, frase: "La copertina del Vangelo di Teodolinda, regina dei Longobardi, è d’oro con pietre e perle."},
+      {lez: "arte-paleocristiana", n: 117, j: 1, frase: "La copertina del Vangelo di Teodolinda, regina dei Longobardi, è d’oro con pietre e perle."},
       {lez: "gotico", n: 61, frase: "Luigi IX la fa costruire per custodire reliquie molto preziose", verifica: "Le reliquie sono preziose per i cristiani: presentarle come testimonianza di una cultura."},
       {lez: "quattrocento", n: 32, frase: "Ghiberti lavorò alle due porte per quasi cinquant’anni, aiutato da una grande bottega."},
       {lez: "barocco", n: 10, j: 2, frase: "Una delle stanze più famose è decorata con pannelli neri e oro in stile cinese"},
@@ -301,7 +301,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "preistoria", n: 72, j: 2}, b: {lez: "novecento", n: 118, j: 0}, guida: "Un sasso raccolto e una ruota scelta: nessuno dei due è stato scolpito. Che cosa li rende speciali?"},
       {a: {lez: "egitto", n: 121, j: 0}, b: {lez: "dopoguerra", n: 51, j: 0}, guida: "Oro e diamanti intorno a un volto: a che cosa serve la materia preziosa?"},
-      {a: {lez: "arte-paleocristiana", n: 103, j: 1}, b: {lez: "dopoguerra", n: 39, j: 0}, guida: "Una copertina d’oro e un mucchio di caramelle: quale valore si vede e quale va raccontato?"}
+      {a: {lez: "arte-paleocristiana", n: 117, j: 1}, b: {lez: "dopoguerra", n: 39, j: 0}, guida: "Una copertina d’oro e un mucchio di caramelle: quale valore si vede e quale va raccontato?"}
     ],
     laboratori: [{id: "prime-sasso"}, {id: "seconde-lattina", verifica: "Un oggetto di tutti i giorni al centro dell’attenzione: controllare che il collegamento sia adatto."}],
     spunti: [
@@ -348,9 +348,9 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "sumeri", n: 42, frase: "Le statue venivano messe nel tempio al posto della persona, per pregare il dio sempre, giorno e notte."},
       {lez: "egitto", n: 171, frase: "il cielo notturno, per gli Egizi, simboleggiava la morte e il sonno eterno"},
-      {lez: "arte-paleocristiana", n: 9, frase: "Una figura in piedi con le braccia aperte e le mani alzate: è l’orante, cioè «chi prega»."},
-      {lez: "arte-paleocristiana", n: 80, frase: "per i bizantini la luce era il segno della presenza di Dio"},
-      {lez: "arte-paleocristiana", n: 127, frase: "un motivo che si ripete senza fine fa pensare all’infinito, cioè a Dio", verifica: "Significato per la cultura islamica: presentarlo come testimonianza, accanto a quelle cristiane."},
+      {lez: "arte-paleocristiana", n: 35, frase: "Una figura in piedi con le braccia aperte e le mani alzate: è l’orante, cioè «chi prega»."},
+      {lez: "arte-paleocristiana", n: 94, frase: "per i bizantini la luce era il segno della presenza di Dio"},
+      {lez: "arte-paleocristiana", n: 144, frase: "un motivo che si ripete senza fine fa pensare all’infinito, cioè a Dio", verifica: "Significato per la cultura islamica: presentarlo come testimonianza, accanto a quelle cristiane."},
       {lez: "gotico", n: 64, frase: "Qui i muri quasi scompaiono: ci sono quindici vetrate alte circa quindici metri."},
       {lez: "barocco", n: 84, frase: "Bernini mette la scena in una cappella come su un palcoscenico, con raggi dorati e luce che scende da una finestra nascosta."},
       {lez: "postimpressionismo", n: 50, frase: "Il cielo e il fiordo si muovono in onde."},
@@ -360,8 +360,8 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 11, frase: "Vuole che chi guarda si avvicini e si senta avvolto dal colore, come in una preghiera."}
     ],
     confronti: [
-      {a: {lez: "arte-paleocristiana", n: 80, j: 0}, b: {lez: "gotico", n: 64, j: 0}, guida: "Due edifici pieni di luce: da dove entra e che cosa fa allo spazio?"},
-      {a: {lez: "arte-paleocristiana", n: 127, j: 0}, b: {lez: "barocco", n: 84, j: 0}, guida: "Geometrie senza figure e una scena di teatro: due culture, due modi di parlare del sacro. Che cosa si nota per primo?"},
+      {a: {lez: "arte-paleocristiana", n: 94, j: 0}, b: {lez: "gotico", n: 64, j: 0}, guida: "Due edifici pieni di luce: da dove entra e che cosa fa allo spazio?"},
+      {a: {lez: "arte-paleocristiana", n: 144, j: 0}, b: {lez: "barocco", n: 84, j: 0}, guida: "Geometrie senza figure e una scena di teatro: due culture, due modi di parlare del sacro. Che cosa si nota per primo?"},
       {a: {lez: "novecento", n: 12, j: 0}, b: {lez: "novecento", n: 36, j: 0}, guida: "In quale immagine si sente di più un ritmo: con le figure o senza?"}
     ],
     laboratori: [{id: "studio-novecento"}, {id: "prime-nefertari", verifica: "Si lavora sulle stelle del soffitto della tomba: ricordare il significato del cielo per gli Egizi."}],

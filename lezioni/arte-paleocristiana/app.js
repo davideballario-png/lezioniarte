@@ -56,7 +56,7 @@ if (DEV.length) {
   segnaDevia = i => {
     const bivio = DEV.find(v => i === v.da - 1), dentro = DEV.find(v => i >= v.dal - 1 && i < v.al);
     b.hidden = !bivio && !dentro;
-    if (bivio) { uscita = bivio.dal - 1; b.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + numero(bivio.dal) + '–' + numero(bivio.al); }
+    if (bivio) { uscita = bivio.dal - 1; b.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + numero(bivio.dal) + (bivio.al > bivio.dal ? '–' + numero(bivio.al) : ''); }
     if (dentro) { uscita = dentro.al; b.title = 'Torna alla lezione: slide ' + numero(dentro.al + 1); }
     b.setAttribute('aria-label', b.title);
     if (!b.parentNode) { const barra = $('#limViews'); if (barra) barra.append(b); else setTimeout(() => segnaDevia(cur), 200); }
@@ -250,7 +250,7 @@ function renderT() {
   /* italiano o inglese: titolo, testo e didascalie delle immagini della slide */
   const T = x => (lang === 'en' && window.EN && x && EN[x]) || Lingue.t(x) || '';
   const s = S[cur], caps = (s.m || []).map(m => m.c).filter(Boolean).map(T), X = TX(cur) || {}, en = lang === 'en';
-  const box = $('#tx'); box.lang = lang; box.dir = 'ltr';
+  const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr';
   const h = ((en ? X.eh : Lingue.t(X.h)) || T(s.h)).replace(/\n/g, ' '), mine = (en ? X.ep : Lingue.t(X.p)) || '', p = [mine, T(s.p)].filter(Boolean).join('\n\n');
   box.innerHTML = `<div class="hd"><p class="kick">${esc(T(CH[s.ch]))} · ${numero(cur + 1)}</p>${h ? `<h2>${esc(h)}</h2>` : ''}</div><div>${p ? p.split('\n\n').map(x => `<p>${esc(x)}</p>`).join('') : ''}${caps.length ? `<ul class="txc">${caps.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${!p && !caps.length ? `<p class="txe">${lang === 'en' ? 'This slide has no text.' : 'Questa slide non ha testo.'}</p>` : ''}</div>`;
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
@@ -352,7 +352,7 @@ function preparaIndice() {
   const dentro = i => DEV.find(v => i >= v.dal - 1 && i < v.al), capo = v => S[v.da - 1].ch;
   $('#idxin').innerHTML = CH.map((c, ci) => {
     const mie = S.map((s, i) => s.ch !== ci || dentro(i) ? '' : scheda(s, i) + DEV.map((v, n) => v.da !== i + 1 ? '' :
-      `<button type="button" class="ixdev" data-dev="${n}" aria-expanded="false" aria-controls="ixdev${n}"><span>${esc(v.t)}<small>slide ${numero(v.dal)}–${numero(v.al)}</small></span></button>`).join('')).join('');
+      `<button type="button" class="ixdev" data-dev="${n}" aria-expanded="false" aria-controls="ixdev${n}"><span>${esc(v.t)}<small>slide ${numero(v.dal)}${v.al > v.dal ? '–' + numero(v.al) : ''}</small></span></button>`).join('')).join('');
     return !mie ? '' : `<h3>${c}</h3><div class="ig">${mie}</div>` + DEV.map((v, n) => capo(v) !== ci ? '' :
       `<div class="ig dev" id="ixdev${n}" hidden>${S.map((s, i) => dentro(i) === v ? scheda(s, i) : '').join('')}</div>`).join('');
   }).join('');

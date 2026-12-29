@@ -8,6 +8,13 @@ window.TESTI = [
 "ep": "This is the art of the first Christians, from about the 2nd to the 6th century. At first it is a simple art of signs and symbols; after 313, when Christians are free to worship, great churches and golden mosaics appear. On the cover: the Good Shepherd, a marble statue (Vatican Museums)."
 },
 {
+"k": "img/costantino.webp",
+"h": "313: i cristiani sono liberi",
+"p": "Nei primi secoli i cristiani furono più volte perseguitati, anche perché non adoravano l’imperatore come un dio. Nel 313 Costantino, con l’Editto di Milano, permise a tutti di pregare liberamente. Nascono le prime grandi chiese.",
+"eh": "313: Christians are free",
+"ep": "In the first centuries Christians were persecuted several times, partly because they did not worship the emperor as a god. In 313 Constantine, with the Edict of Milan, allowed everyone to pray freely. The first great churches were built."
+},
+{
 "k": "img/s187_1.webp",
 "h": "Dove visse Gesù",
 "p": "Gesù visse in Palestina, una regione dell’Impero romano. Predicò soprattutto in Galilea, intorno al lago di Tiberiade. Il dipinto (Carl Bloch, 1877) mostra il Discorso della montagna, sul Monte delle Beatitudini.",
@@ -29,137 +36,11 @@ window.TESTI = [
 "ep": "The evening before he dies, Jesus has supper with the twelve apostles: the Last Supper, painted here by Leonardo (Milan) and by Giotto (Padua). Fifty days after Easter, at Pentecost, the Holy Spirit comes down on the apostles, who begin to preach."
 },
 {
-"k": "img/s186_1.webp",
-"h": "Le catacombe",
-"p": "Le catacombe sono cimiteri sotterranei, scavati nel tufo fuori dalle mura di Roma, lungo le grandi strade come la via Appia. Nei lunghi corridoi si aprono le tombe (loculi) e piccole stanze dipinte (cubicoli). Qui nascono le prime immagini cristiane.",
-"eh": "The catacombs",
-"ep": "The catacombs are underground cemeteries dug into the soft tuff rock outside the walls of Rome, along the great roads such as the Appian Way. Tombs (loculi) and small painted rooms (cubicula) open off the long corridors. The first Christian images were born here."
-},
-{
-"k": "img/chirho_w.webp",
-"h": "Il monogramma di Cristo",
-"p": "Due lettere greche intrecciate: X (chi) e P (rho), le prime due lettere della parola Christós, «Cristo». Secondo la tradizione l’imperatore Costantino fece mettere questo segno sugli scudi dei soldati prima della battaglia di Ponte Milvio, nel 312.",
-"eh": "The Christogram",
-"ep": "Two Greek letters joined together: X (chi) and P (rho), the first two letters of the word Christós, “Christ”. According to tradition, Emperor Constantine had this sign painted on his soldiers’ shields before the battle of the Milvian Bridge in 312."
-},
-{
-"k": "|Χριστός",
-"h": "Christós",
-"p": "Χριστός (Christós) è la parola greca per «Cristo», cioè «l’unto», il consacrato. Guarda le prime due lettere: X (chi) e P (rho). Sovrapposte formano il monogramma di Cristo che abbiamo appena visto.",
-"eh": "Christós",
-"ep": "Χριστός (Christós) is the Greek word for “Christ”, meaning “the anointed one”. Look at the first two letters: X (chi) and P (rho). Placed one on top of the other, they form the Christogram we have just seen."
-},
-{
-"k": "img/s192_2.webp",
-"h": "Il monogramma ovunque",
-"p": "Il monogramma di Cristo compare su lapidi, sarcofagi, monete e oggetti. Spesso è accompagnato dalle lettere alfa (A) e omega (Ω), la prima e l’ultima dell’alfabeto greco: Cristo è il principio e la fine di tutto.",
-"eh": "The Christogram everywhere",
-"ep": "The Christogram appears on tombstones, sarcophagi, coins and everyday objects. It is often shown with the letters alpha (A) and omega (Ω), the first and last letters of the Greek alphabet: Christ is the beginning and the end of everything."
-},
-{
-"k": "img/orante.webp",
-"h": "L’orante",
-"p": "Una figura in piedi con le braccia aperte e le mani alzate: è l’orante, cioè «chi prega». Per secoli i cristiani pregarono così; la posa ricorda anche Cristo sulla croce. Le mani giunte arriveranno molto più tardi, nel Medioevo.",
-"eh": "The orant",
-"ep": "A figure standing with open arms and raised hands: this is the orant, “the one who prays”. For centuries Christians prayed like this; the pose also recalls Christ on the cross. Joined hands would come much later, in the Middle Ages."
-},
-{
-"k": "img/ichthys_w.webp",
-"h": "Il pesce",
-"p": "In greco «pesce» si dice ichthýs. Le sue lettere sono le iniziali di cinque parole: Iēsoûs Christós Theoû Hyiós Sōtḗr, «Gesù Cristo, Figlio di Dio, Salvatore». Per questo il pesce diventa un segno di riconoscimento dei cristiani.",
-"eh": "The fish",
-"ep": "In Greek, “fish” is ichthýs. Its letters are the initials of five words: Iēsoûs Christós Theoû Hyiós Sōtḗr, “Jesus Christ, Son of God, Saviour”. That is why the fish became a sign by which Christians recognised one another."
-},
-{
-"k": "img/s194_2.webp",
-"h": "Pesci sulle lapidi",
-"p": "Pesci incisi o scolpiti sulle tombe, a volte con la parola ΙΧΘΥΣ scritta accanto. Sono disegni semplici, fatti con pochi segni: chi li vedeva capiva subito che lì era sepolto un cristiano.",
-"eh": "Fish on tombstones",
-"ep": "Fish carved or engraved on tombs, sometimes with the word ΙΧΘΥΣ written next to them. They are simple drawings made with just a few lines: anyone who saw them understood at once that a Christian was buried there."
-},
-{
-"k": "img/s195_2.webp",
-"h": "L’àncora",
-"p": "L’àncora tiene ferma la nave anche nella tempesta: per i cristiani è il simbolo della speranza e della fede salda. La sua forma, con la barra di traverso, ricorda anche una croce nascosta.",
-"eh": "The anchor",
-"ep": "An anchor holds a ship steady even in a storm: for Christians it is the symbol of hope and firm faith. Its shape, with the crossbar, also recalls a hidden cross."
-},
-{
-"k": "img/s196_1.webp",
-"h": "Àncora e pesci",
-"p": "Su questa lastra di marmo due simboli si uniscono: due pesci ai lati di un’àncora. Insieme vogliono dire che il defunto ha posto la sua speranza in Cristo.",
-"eh": "Anchor and fish",
-"ep": "On this marble slab two symbols come together: two fish on either side of an anchor. Together they say that the dead person placed their hope in Christ."
-},
-{
-"k": "img/s197_1.webp",
-"h": "L’arca di Noè",
-"p": "Noè si salva dal diluvio dentro l’arca; la colomba torna con un ramoscello d’ulivo: la terra è di nuovo asciutta. Per i cristiani l’arca è la Chiesa, che porta in salvo chi vi entra. Qui in un mosaico medievale.",
-"eh": "Noah’s Ark",
-"ep": "Noah survives the Flood inside the ark; the dove returns with an olive branch: the land is dry again. For Christians the ark stands for the Church, which carries to safety those who enter it. Here in a medieval mosaic."
-},
-{
-"k": "img/s198_2.webp",
-"h": "L’agnello",
-"p": "Giovanni Battista, vedendo Gesù, dice: «Ecco l’Agnello di Dio». L’agnello, animale mite usato nei sacrifici, diventa il simbolo di Cristo che dà la vita per gli uomini. Spesso porta una croce o ha l’aureola.",
-"eh": "The lamb",
-"ep": "When John the Baptist sees Jesus he says: “Behold the Lamb of God”. The lamb, a gentle animal used in sacrifices, becomes the symbol of Christ who gives his life for people. It often carries a cross or has a halo."
-},
-{
-"k": "img/s199_2.webp",
-"h": "Il Buon Pastore",
-"p": "Un giovane pastore porta sulle spalle una pecora: è Cristo che cerca la pecora smarrita e la riporta a casa. L’immagine esisteva già nell’arte greca e romana; i cristiani le danno un significato nuovo.",
-"eh": "The Good Shepherd",
-"ep": "A young shepherd carries a sheep on his shoulders: it is Christ, who looks for the lost sheep and brings it home. The image already existed in Greek and Roman art; Christians gave it a new meaning."
-},
-{
-"k": "img/s200_1.webp",
-"h": "Il pavone",
-"p": "Si credeva che la carne del pavone non si decomponesse, e ogni anno il pavone perde e rinnova le sue piume. Per questo diventa il simbolo dell’immortalità e della risurrezione. Lo troviamo dipinto nelle catacombe e scolpito sui sarcofagi.",
-"eh": "The peacock",
-"ep": "People believed that peacock flesh did not decay, and every year the peacock loses and grows back its feathers. So it became the symbol of immortality and resurrection. We find it painted in the catacombs and carved on sarcophagi."
-},
-{
-"k": "img/s201_1.webp",
-"h": "Pavoni alla fonte",
-"p": "Due pavoni si avvicinano a un grande vaso pieno d’acqua. È un’immagine del paradiso: le anime dei defunti si dissetano all’acqua della vita eterna.",
-"eh": "Peacocks at the fountain",
-"ep": "Two peacocks approach a large vase full of water. It is an image of paradise: the souls of the dead drink the water of eternal life."
-},
-{
-"k": "img/s203_1.webp",
-"h": "Uccelli e pellicano",
-"p": "Gli uccelli rappresentano spesso le anime in paradiso. Il pellicano, secondo un’antica leggenda, si ferisce il petto per nutrire i piccoli con il proprio sangue: è il simbolo di Cristo che si sacrifica per gli uomini.",
-"eh": "Birds and the pelican",
-"ep": "Birds often represent souls in paradise. According to an ancient legend, the pelican wounds its own breast to feed its young with its blood: it is the symbol of Christ who sacrifices himself for people."
-},
-{
-"k": "img/s204_1.webp",
-"h": "Segni incisi",
-"p": "Sulle lapidi compaiono altri segni: una luna crescente con una stella, simbolo del cielo e dell’eternità, e un vaso, che ricorda l’acqua della vita e il vino dell’Eucaristia.",
-"eh": "Engraved signs",
-"ep": "Other signs appear on tombstones: a crescent moon with a star, a symbol of heaven and eternity, and a vase, which recalls the water of life and the wine of the Eucharist."
-},
-{
-"k": "img/s205_1.webp",
-"h": "Colomba e palma",
-"p": "La colomba con il ramoscello d’ulivo ricorda Noè e significa pace; rappresenta anche l’anima del defunto. La palma è il segno della vittoria: la vittoria del martire e di chi ha vinto la morte.",
-"eh": "Dove and palm",
-"ep": "The dove with an olive branch recalls Noah and means peace; it also represents the soul of the dead person. The palm is the sign of victory: the victory of the martyr and of whoever has overcome death."
-},
-{
-"k": "img/s265_1.webp",
-"h": "Pani e pesci",
-"p": "Nella chiesa di Tabgha, sul lago di Tiberiade, un mosaico del V secolo mostra un cesto di pani tra due pesci. Ricorda il miracolo in cui Gesù sfamò una grande folla con cinque pani e due pesci.",
-"eh": "Loaves and fish",
-"ep": "In the church of Tabgha, on the Sea of Galilee, a 5th-century mosaic shows a basket of bread between two fish. It recalls the miracle in which Jesus fed a great crowd with five loaves and two fish."
-},
-{
-"k": "img/costantino.webp",
-"h": "313: i cristiani sono liberi",
-"p": "Nei primi secoli i cristiani furono più volte perseguitati, anche perché non adoravano l’imperatore come un dio. Nel 313 Costantino, con l’Editto di Milano, permise a tutti di pregare liberamente. Nascono le prime grandi chiese.",
-"eh": "313: Christians are free",
-"ep": "In the first centuries Christians were persecuted several times, partly because they did not worship the emperor as a god. In 313 Constantine, with the Edict of Milan, allowed everyone to pray freely. The first great churches were built."
+"k": "luoghi",
+"h": "Costantinopoli",
+"p": "Nel 330 l’imperatore Costantino rifondò Bisanzio e ne fece la nuova capitale dell’Impero, con il nome di Costantinopoli. Oggi la città si chiama Istanbul.",
+"eh": "Constantinople",
+"ep": "In 330 Emperor Constantine refounded Byzantium and made it the new capital of the Empire, under the name Constantinople. Today the city is called Istanbul."
 },
 {
 "k": "img/s219_1.webp",
@@ -176,11 +57,11 @@ window.TESTI = [
 "ep": "According to tradition, Byzantium was founded in the 7th century BC by settlers from Megara, in Greece, led by Byzas."
 },
 {
-"k": "luoghi",
-"h": "Costantinopoli",
-"p": "Nel 330 l’imperatore Costantino rifondò Bisanzio e ne fece la nuova capitale dell’Impero, con il nome di Costantinopoli. Oggi la città si chiama Istanbul.",
-"eh": "Constantinople",
-"ep": "In 330 Emperor Constantine refounded Byzantium and made it the new capital of the Empire, under the name Constantinople. Today the city is called Istanbul."
+"k": "img/s223_1.webp",
+"h": "La città sul Bosforo",
+"p": "Una ricostruzione di Costantinopoli: l’ippodromo per le corse dei carri, il palazzo imperiale, la grande chiesa di Santa Sofia e le mura sul mare.",
+"eh": "The city on the Bosphorus",
+"ep": "A reconstruction of Constantinople: the hippodrome for chariot races, the imperial palace, the great church of Hagia Sophia and the sea walls."
 },
 {
 "k": "luoghi",
@@ -188,13 +69,6 @@ window.TESTI = [
 "p": "Roma non fu sempre la capitale: l’impero fu governato anche da Milano, da Ravenna e da Costantinopoli. Nel 395 l’impero si divise in Impero d’Occidente e Impero d’Oriente.",
 "eh": "The capitals of the empire",
 "ep": "Rome was not always the capital: the empire was also governed from Milan, Ravenna and Constantinople. In 395 the empire split into the Western and the Eastern Empire."
-},
-{
-"k": "img/s223_1.webp",
-"h": "La città sul Bosforo",
-"p": "Una ricostruzione di Costantinopoli: l’ippodromo per le corse dei carri, il palazzo imperiale, la grande chiesa di Santa Sofia e le mura sul mare.",
-"eh": "The city on the Bosphorus",
-"ep": "A reconstruction of Constantinople: the hippodrome for chariot races, the imperial palace, the great church of Hagia Sophia and the sea walls."
 },
 {
 "k": "tempo",
@@ -209,6 +83,41 @@ window.TESTI = [
 "p": "Ecco gli edifici che incontreremo: tocca un nome nell’elenco. Molti sono a Ravenna, che nel 402 diventò capitale dell’Impero d’Occidente: per questo la città è piena di mosaici.",
 "eh": "The monuments in this lesson",
 "ep": "Here are the buildings we will meet: touch a name in the list. Many are in Ravenna, which became capital of the Western Empire in 402: that is why the city is full of mosaics."
+},
+{
+"k": "img/n_maggiore.webp",
+"h": "Quattro arti dell’Alto Medioevo",
+"p": "In settecento anni l’arte cambia più volte. L’arte paleocristiana riprende le forme romane. Quella bizantina copre i muri di mosaici dorati. I Longobardi lavorano oggetti piccoli e preziosi. Con Carlo Magno si torna a guardare Roma. I soggetti sono quasi sempre religiosi.",
+"eh": "Four arts of the Early Middle Ages",
+"ep": "In seven hundred years art changes several times. Early Christian art takes up Roman forms. Byzantine art covers the walls with golden mosaics. The Lombards make small, precious objects. With Charlemagne, artists look back to Rome. The subjects are almost always religious."
+},
+{
+"k": "img/n_basilica.webp",
+"h": "Che cosa cambia: racconto e simbolo",
+"p": "La basilica romana era un tribunale, quella cristiana è una chiesa: la grande sala con le colonne resta. Cambia il senso delle immagini. Sul sarcofago romano i pastori raccontano la vita dei campi. Su quello cristiano il pastore è un simbolo: rappresenta Cristo.",
+"eh": "What changes: story and symbol",
+"ep": "The Roman basilica was a law court, the Christian one is a church: the large hall with columns remains. The meaning of the images changes. On the Roman sarcophagus the shepherds tell of life in the fields. On the Christian one the shepherd is a symbol: he stands for Christ."
+},
+{
+"k": "img/n_corinzio.webp",
+"h": "Che cosa cambia: naturale e solenne",
+"p": "Il capitello romano ha foglie che sembrano vere; quello bizantino è un blocco traforato. A Pompei le persone comprano il pane in uno spazio profondo. A Ravenna la Madonna e gli angeli stanno fermi, visti di fronte, su un fondo d’oro: non è più un luogo reale.",
+"eh": "What changes: natural and solemn",
+"ep": "The Roman capital has leaves that look real; the Byzantine one is a pierced block. In Pompeii people buy bread in a deep space. In Ravenna the Virgin and the angels stand still, seen from the front, on a gold background: it is no longer a real place."
+},
+{
+"k": "img/n_tellus.webp",
+"h": "Che cosa cambia: i corpi",
+"p": "Nel rilievo romano i corpi hanno proporzioni giuste e le vesti cadono morbide. Nell’altare longobardo le mani sono enormi, i volti quasi uguali e le pieghe sono righe parallele. Allo scultore non interessa imitare la realtà: vuole che la scena si capisca subito.",
+"eh": "What changes: the bodies",
+"ep": "In the Roman relief the bodies have correct proportions and the clothes fall softly. On the Lombard altar the hands are huge, the faces almost the same and the folds are parallel lines. The sculptor does not want to imitate reality: he wants the scene to be understood at once."
+},
+{
+"k": "carte",
+"h": "Le parole dell’Alto Medioevo",
+"p": "Dieci parole per descrivere gli edifici e le immagini di questa lezione. Guarda la foto, prova a dare la definizione, poi tocca la carta.",
+"eh": "The words of the Early Middle Ages",
+"ep": "Ten words to describe the buildings and images in this lesson. Look at the photo, try to give the definition, then touch the card."
 },
 {
 "k": "img/sabina.webp",
@@ -260,20 +169,6 @@ window.TESTI = [
 "ep": "Twelve pairs of columns hold up the arches on which the drum of the dome rests."
 },
 {
-"k": "img/sarcofago.webp",
-"h": "Il sarcofago di Costantina",
-"p": "Costantina volle questo mausoleo intorno al 350. Il suo sarcofago è di porfido rosso, una pietra durissima riservata agli imperatori. Tra i tralci, piccoli amorini vendemmiano. Stava nella nicchia di fronte all’ingresso; oggi è ai Musei Vaticani.",
-"eh": "The sarcophagus of Constantina",
-"ep": "Constantina wanted this mausoleum around 350. Her sarcophagus is made of red porphyry, a very hard stone reserved for emperors. Among the vines, little cupids harvest grapes. It stood in the niche opposite the entrance; today it is in the Vatican Museums."
-},
-{
-"k": "costanza3d",
-"h": "Santa Costanza in 3D",
-"p": "Gira il modello: guardalo da fuori, tagliato a metà («Spaccato») e da dentro. Si capisce bene come lo spazio centrale, alto, sia circondato dal deambulatorio, più basso.",
-"eh": "Santa Costanza in 3D",
-"ep": "Turn the model: look at it from outside, cut in half (“Section”) and from inside. You can clearly see how the tall central space is surrounded by the lower ambulatory."
-},
-{
 "k": "img/s284_2.webp",
 "h": "Colonne binate",
 "p": "Le colonne sono a coppie (binate), unite da un unico pezzo di pietra sopra i capitelli. Molte colonne e capitelli furono presi da edifici romani più antichi e riusati: si chiamano «spolia».",
@@ -286,6 +181,13 @@ window.TESTI = [
 "p": "La volta del deambulatorio è coperta di mosaici su fondo chiaro, del IV secolo: motivi geometrici, rami, fiori, uccelli. Sono quasi uguali ai mosaici delle ville romane non cristiane. Sono i più antichi mosaici paleocristiani arrivati fino a noi.",
 "eh": "The vault mosaics",
 "ep": "The vault of the ambulatory is covered with 4th-century mosaics on a light background: geometric patterns, branches, flowers, birds. They are almost the same as the mosaics in non-Christian Roman villas. They are the oldest early Christian mosaics that have come down to us."
+},
+{
+"k": "img/s267_1.webp",
+"h": "La vendemmia",
+"p": "Bambini alati raccolgono l’uva, la portano su carri trainati da buoi e la pigiano. Nell’arte romana era una scena legata a Bacco, dio del vino; per i cristiani il vino ricorda l’Eucaristia. Nel Vangelo di Giovanni Gesù dice: «Io sono la vite, voi i tralci».",
+"eh": "The grape harvest",
+"ep": "Winged children pick grapes, carry them on carts pulled by oxen and press them. In Roman art this scene was linked to Bacchus, god of wine; for Christians the wine recalls the Eucharist. In the Gospel of John Jesus says: “I am the vine, you are the branches”."
 },
 {
 "k": "img/s286_1.webp",
@@ -302,18 +204,165 @@ window.TESTI = [
 "ep": "Close up you can see vines, branches, birds, vases and small figures inside circles and octagons. It is a world full of nature, a symbol of paradise."
 },
 {
-"k": "img/s267_1.webp",
-"h": "La vendemmia",
-"p": "Bambini alati raccolgono l’uva, la portano su carri trainati da buoi e la pigiano. Nell’arte romana era una scena legata a Bacco, dio del vino; per i cristiani il vino ricorda l’Eucaristia. Nel Vangelo di Giovanni Gesù dice: «Io sono la vite, voi i tralci».",
-"eh": "The grape harvest",
-"ep": "Winged children pick grapes, carry them on carts pulled by oxen and press them. In Roman art this scene was linked to Bacchus, god of wine; for Christians the wine recalls the Eucharist. In the Gospel of John Jesus says: “I am the vine, you are the branches”."
-},
-{
 "k": "img/s282_1.webp",
 "h": "Cristo e gli apostoli",
 "p": "Nelle due nicchie laterali, mosaici più tardi: a sinistra Cristo consegna la legge a Pietro e Paolo; a destra Cristo, seduto sul globo del mondo, consegna le chiavi a Pietro.",
 "eh": "Christ and the apostles",
 "ep": "In the two side niches, later mosaics: on the left Christ hands the law to Peter and Paul; on the right Christ, seated on the globe of the world, hands the keys to Peter."
+},
+{
+"k": "img/sarcofago.webp",
+"h": "Il sarcofago di Costantina",
+"p": "Costantina volle questo mausoleo intorno al 350. Il suo sarcofago è di porfido rosso, una pietra durissima riservata agli imperatori. Tra i tralci, piccoli amorini vendemmiano. Stava nella nicchia di fronte all’ingresso; oggi è ai Musei Vaticani.",
+"eh": "The sarcophagus of Constantina",
+"ep": "Constantina wanted this mausoleum around 350. Her sarcophagus is made of red porphyry, a very hard stone reserved for emperors. Among the vines, little cupids harvest grapes. It stood in the niche opposite the entrance; today it is in the Vatican Museums."
+},
+{
+"k": "costanza3d",
+"h": "Santa Costanza in 3D",
+"p": "Gira il modello: guardalo da fuori, tagliato a metà («Spaccato») e da dentro. Si capisce bene come lo spazio centrale, alto, sia circondato dal deambulatorio, più basso.",
+"eh": "Santa Costanza in 3D",
+"ep": "Turn the model: look at it from outside, cut in half (“Section”) and from inside. You can clearly see how the tall central space is surrounded by the lower ambulatory."
+},
+{
+"k": "img/s186_1.webp",
+"h": "Le catacombe",
+"p": "Le catacombe sono cimiteri sotterranei, scavati nel tufo fuori dalle mura di Roma, lungo le grandi strade come la via Appia. Nei lunghi corridoi si aprono le tombe (loculi) e piccole stanze dipinte (cubicoli). Qui nascono le prime immagini cristiane.",
+"eh": "The catacombs",
+"ep": "The catacombs are underground cemeteries dug into the soft tuff rock outside the walls of Rome, along the great roads such as the Appian Way. Tombs (loculi) and small painted rooms (cubicula) open off the long corridors. The first Christian images were born here."
+},
+{
+"k": "carte",
+"h": "Immagini con due significati",
+"p": "Finché furono perseguitati, i cristiani usarono immagini che sembravano normali: un animale, un mestiere, un oggetto. Solo chi conosceva la nuova religione capiva il secondo significato. Prova a indovinarlo, poi tocca la carta.",
+"eh": "Images with two meanings",
+"ep": "While they were persecuted, Christians used images that looked normal: an animal, a job, an object. Only those who knew the new religion understood the second meaning. Try to guess it, then touch the card."
+},
+{
+"k": "img/orante.webp",
+"h": "L’orante",
+"p": "Una figura in piedi con le braccia aperte e le mani alzate: è l’orante, cioè «chi prega». Per secoli i cristiani pregarono così; la posa ricorda anche Cristo sulla croce. Le mani giunte arriveranno molto più tardi, nel Medioevo.",
+"eh": "The orant",
+"ep": "A figure standing with open arms and raised hands: this is the orant, “the one who prays”. For centuries Christians prayed like this; the pose also recalls Christ on the cross. Joined hands would come much later, in the Middle Ages."
+},
+{
+"k": "img/s199_2.webp",
+"h": "Il Buon Pastore",
+"p": "Un giovane pastore porta sulle spalle una pecora: è Cristo che cerca la pecora smarrita e la riporta a casa. L’immagine esisteva già nell’arte greca e romana; i cristiani le danno un significato nuovo.",
+"eh": "The Good Shepherd",
+"ep": "A young shepherd carries a sheep on his shoulders: it is Christ, who looks for the lost sheep and brings it home. The image already existed in Greek and Roman art; Christians gave it a new meaning."
+},
+{
+"k": "img/ichthys_w.webp",
+"h": "Il pesce",
+"p": "In greco «pesce» si dice ichthýs. Le sue lettere sono le iniziali di cinque parole: Iēsoûs Christós Theoû Hyiós Sōtḗr, «Gesù Cristo, Figlio di Dio, Salvatore». Per questo il pesce diventa un segno di riconoscimento dei cristiani.",
+"eh": "The fish",
+"ep": "In Greek, “fish” is ichthýs. Its letters are the initials of five words: Iēsoûs Christós Theoû Hyiós Sōtḗr, “Jesus Christ, Son of God, Saviour”. That is why the fish became a sign by which Christians recognised one another."
+},
+{
+"k": "img/s205_1.webp",
+"h": "Colomba e palma",
+"p": "La colomba con il ramoscello d’ulivo ricorda Noè e significa pace; rappresenta anche l’anima del defunto. La palma è il segno della vittoria: la vittoria del martire e di chi ha vinto la morte.",
+"eh": "Dove and palm",
+"ep": "The dove with an olive branch recalls Noah and means peace; it also represents the soul of the dead person. The palm is the sign of victory: the victory of the martyr and of whoever has overcome death."
+},
+{
+"k": "img/s200_1.webp",
+"h": "Il pavone",
+"p": "Si credeva che la carne del pavone non si decomponesse, e ogni anno il pavone perde e rinnova le sue piume. Per questo diventa il simbolo dell’immortalità e della risurrezione. Lo troviamo dipinto nelle catacombe e scolpito sui sarcofagi.",
+"eh": "The peacock",
+"ep": "People believed that peacock flesh did not decay, and every year the peacock loses and grows back its feathers. So it became the symbol of immortality and resurrection. We find it painted in the catacombs and carved on sarcophagi."
+},
+{
+"k": "img/chirho_w.webp",
+"h": "Il monogramma di Cristo",
+"p": "Due lettere greche intrecciate: X (chi) e P (rho), le prime due lettere della parola Christós, «Cristo». Secondo la tradizione l’imperatore Costantino fece mettere questo segno sugli scudi dei soldati prima della battaglia di Ponte Milvio, nel 312.",
+"eh": "The Christogram",
+"ep": "Two Greek letters joined together: X (chi) and P (rho), the first two letters of the word Christós, “Christ”. According to tradition, Emperor Constantine had this sign painted on his soldiers’ shields before the battle of the Milvian Bridge in 312."
+},
+{
+"k": "|Χριστός",
+"h": "Christós",
+"p": "Χριστός (Christós) è la parola greca per «Cristo», cioè «l’unto», il consacrato. Guarda le prime due lettere: X (chi) e P (rho). Sovrapposte formano il monogramma di Cristo che abbiamo appena visto.",
+"eh": "Christós",
+"ep": "Χριστός (Christós) is the Greek word for “Christ”, meaning “the anointed one”. Look at the first two letters: X (chi) and P (rho). Placed one on top of the other, they form the Christogram we have just seen."
+},
+{
+"k": "img/s192_2.webp",
+"h": "Il monogramma ovunque",
+"p": "Il monogramma di Cristo compare su lapidi, sarcofagi, monete e oggetti. Spesso è accompagnato dalle lettere alfa (A) e omega (Ω), la prima e l’ultima dell’alfabeto greco: Cristo è il principio e la fine di tutto.",
+"eh": "The Christogram everywhere",
+"ep": "The Christogram appears on tombstones, sarcophagi, coins and everyday objects. It is often shown with the letters alpha (A) and omega (Ω), the first and last letters of the Greek alphabet: Christ is the beginning and the end of everything."
+},
+{
+"k": "img/s194_2.webp",
+"h": "Pesci sulle lapidi",
+"p": "Pesci incisi o scolpiti sulle tombe, a volte con la parola ΙΧΘΥΣ scritta accanto. Sono disegni semplici, fatti con pochi segni: chi li vedeva capiva subito che lì era sepolto un cristiano.",
+"eh": "Fish on tombstones",
+"ep": "Fish carved or engraved on tombs, sometimes with the word ΙΧΘΥΣ written next to them. They are simple drawings made with just a few lines: anyone who saw them understood at once that a Christian was buried there."
+},
+{
+"k": "img/s195_2.webp",
+"h": "L’àncora",
+"p": "L’àncora tiene ferma la nave anche nella tempesta: per i cristiani è il simbolo della speranza e della fede salda. La sua forma, con la barra di traverso, ricorda anche una croce nascosta.",
+"eh": "The anchor",
+"ep": "An anchor holds a ship steady even in a storm: for Christians it is the symbol of hope and firm faith. Its shape, with the crossbar, also recalls a hidden cross."
+},
+{
+"k": "img/s196_1.webp",
+"h": "Àncora e pesci",
+"p": "Su questa lastra di marmo due simboli si uniscono: due pesci ai lati di un’àncora. Insieme vogliono dire che il defunto ha posto la sua speranza in Cristo.",
+"eh": "Anchor and fish",
+"ep": "On this marble slab two symbols come together: two fish on either side of an anchor. Together they say that the dead person placed their hope in Christ."
+},
+{
+"k": "img/s197_1.webp",
+"h": "L’arca di Noè",
+"p": "Noè si salva dal diluvio dentro l’arca; la colomba torna con un ramoscello d’ulivo: la terra è di nuovo asciutta. Per i cristiani l’arca è la Chiesa, che porta in salvo chi vi entra. Qui in un mosaico medievale.",
+"eh": "Noah’s Ark",
+"ep": "Noah survives the Flood inside the ark; the dove returns with an olive branch: the land is dry again. For Christians the ark stands for the Church, which carries to safety those who enter it. Here in a medieval mosaic."
+},
+{
+"k": "img/s198_2.webp",
+"h": "L’agnello",
+"p": "Giovanni Battista, vedendo Gesù, dice: «Ecco l’Agnello di Dio». L’agnello, animale mite usato nei sacrifici, diventa il simbolo di Cristo che dà la vita per gli uomini. Spesso porta una croce o ha l’aureola.",
+"eh": "The lamb",
+"ep": "When John the Baptist sees Jesus he says: “Behold the Lamb of God”. The lamb, a gentle animal used in sacrifices, becomes the symbol of Christ who gives his life for people. It often carries a cross or has a halo."
+},
+{
+"k": "img/s201_1.webp",
+"h": "Pavoni alla fonte",
+"p": "Due pavoni si avvicinano a un grande vaso pieno d’acqua. È un’immagine del paradiso: le anime dei defunti si dissetano all’acqua della vita eterna.",
+"eh": "Peacocks at the fountain",
+"ep": "Two peacocks approach a large vase full of water. It is an image of paradise: the souls of the dead drink the water of eternal life."
+},
+{
+"k": "img/s203_1.webp",
+"h": "Uccelli e pellicano",
+"p": "Gli uccelli rappresentano spesso le anime in paradiso. Il pellicano, secondo un’antica leggenda, si ferisce il petto per nutrire i piccoli con il proprio sangue: è il simbolo di Cristo che si sacrifica per gli uomini.",
+"eh": "Birds and the pelican",
+"ep": "Birds often represent souls in paradise. According to an ancient legend, the pelican wounds its own breast to feed its young with its blood: it is the symbol of Christ who sacrifices himself for people."
+},
+{
+"k": "img/s204_1.webp",
+"h": "Segni incisi",
+"p": "Sulle lapidi compaiono altri segni: una luna crescente con una stella, simbolo del cielo e dell’eternità, e un vaso, che ricorda l’acqua della vita e il vino dell’Eucaristia.",
+"eh": "Engraved signs",
+"ep": "Other signs appear on tombstones: a crescent moon with a star, a symbol of heaven and eternity, and a vase, which recalls the water of life and the wine of the Eucharist."
+},
+{
+"k": "img/s265_1.webp",
+"h": "Pani e pesci",
+"p": "Nella chiesa di Tabgha, sul lago di Tiberiade, un mosaico del V secolo mostra un cesto di pani tra due pesci. Ricorda il miracolo in cui Gesù sfamò una grande folla con cinque pani e due pesci.",
+"eh": "Loaves and fish",
+"ep": "In the church of Tabgha, on the Sea of Galilee, a 5th-century mosaic shows a basket of bread between two fish. It recalls the miracle in which Jesus fed a great crowd with five loaves and two fish."
+},
+{
+"k": "img/n_classe.webp",
+"h": "L’arte bizantina: muri di luce",
+"p": "Da Bisanzio arriva a Ravenna un modo nuovo di fare arte. Piacciono le decorazioni preziose e non interessa più imitare la realtà: questo allontanarsi si chiama astrazione. Il mosaico a fondo oro riflette la luce in ogni direzione e fa sembrare leggeri i muri.",
+"eh": "Byzantine art: walls of light",
+"ep": "From Byzantium a new way of making art reaches Ravenna. People like precious decoration and no longer want to imitate reality: moving away from it is called abstraction. The gold mosaic reflects light in every direction and makes the walls look light."
 },
 {
 "k": "img/s287_1.webp",
@@ -372,20 +421,6 @@ window.TESTI = [
 "ep": "High up, in pairs, the apostles raise their arms towards the centre. Below them, two doves drink from a basin: they are souls drinking from the fountain of life."
 },
 {
-"k": "img/pastore_lunetta.webp",
-"h": "Sopra la porta",
-"p": "Entrando e girandosi verso la porta si vede, nella lunetta sopra l’ingresso, il mosaico del Buon Pastore.",
-"eh": "Above the door",
-"ep": "When you enter and turn towards the door, you see the Good Shepherd mosaic in the lunette above the entrance."
-},
-{
-"k": "img/s294_1.webp",
-"h": "Il Buon Pastore",
-"p": "Cristo, giovane, siede in un paesaggio di rocce e piante. È vestito d’oro e porpora come un imperatore e tiene una croce; con la mano accarezza una delle sei pecore che lo guardano.",
-"eh": "The Good Shepherd",
-"ep": "Christ, young, sits in a landscape of rocks and plants. He is dressed in gold and purple like an emperor and holds a cross; with his hand he strokes one of the six sheep looking at him."
-},
-{
 "k": "img/s295_1.webp",
 "h": "La lunetta nella volta",
 "p": "La lunetta del Buon Pastore sotto il cielo blu della volta: il verde del prato e l’oro della veste spiccano sul blu intenso.",
@@ -398,6 +433,20 @@ window.TESTI = [
 "p": "Nei bracci della croce, girali di foglie d’acanto dorate si arrotolano sul fondo blu. In due lunette, cervi si avvicinano a bere alla fonte, come nel Salmo: «Come la cerva anela ai corsi d’acqua».",
 "eh": "Golden scrolls",
 "ep": "In the arms of the cross, scrolls of golden acanthus leaves curl over the blue background. In two lunettes, deer come to drink at the spring, as in the Psalm: “As the deer longs for streams of water”."
+},
+{
+"k": "img/pastore_lunetta.webp",
+"h": "Sopra la porta",
+"p": "Entrando e girandosi verso la porta si vede, nella lunetta sopra l’ingresso, il mosaico del Buon Pastore.",
+"eh": "Above the door",
+"ep": "When you enter and turn towards the door, you see the Good Shepherd mosaic in the lunette above the entrance."
+},
+{
+"k": "img/s294_1.webp",
+"h": "Il Buon Pastore",
+"p": "Cristo, giovane, siede in un paesaggio di rocce e piante. È vestito d’oro e porpora come un imperatore e tiene una croce; con la mano accarezza una delle sei pecore che lo guardano.",
+"eh": "The Good Shepherd",
+"ep": "Christ, young, sits in a landscape of rocks and plants. He is dressed in gold and purple like an emperor and holds a cross; with his hand he strokes one of the six sheep looking at him."
 },
 {
 "k": "img/s299_2.webp",
@@ -414,6 +463,13 @@ window.TESTI = [
 "ep": "The starry sky on a ceiling has a long history: it is already found in the tombs of ancient Egypt and returns in decorations of many periods. The mausoleum also has the lunette of Saint Lawrence, running towards the gridiron on which he was martyred. The Italian word “desiderio” (desire) comes from the Latin “de sidera”: to miss the stars."
 },
 {
+"k": "img/n_nefertari.webp",
+"h": "Tetti di stelle",
+"p": "Un cielo stellato copre già la tomba della regina egizia Nefertari: per gli Egizi la morte era un lungo sonno, e la notte è il tempo del sonno. L’idea ritorna nel mausoleo di Galla Placidia. Nel Trecento Giotto dipinge le stelle a Padova, intorno a Cristo.",
+"eh": "Ceilings of stars",
+"ep": "A starry sky already covers the tomb of the Egyptian queen Nefertari: for the Egyptians death was a long sleep, and night is the time for sleep. The idea returns in the mausoleum of Galla Placidia. In the 14th century Giotto paints the stars in Padua, around Christ."
+},
+{
 "k": "img/apn_esterno.webp",
 "h": "Sant’Apollinare Nuovo",
 "p": "Teodorico, re degli Ostrogoti, la fece costruire a Ravenna all’inizio del VI secolo, vicino al suo palazzo. È una basilica a tre navate, senza transetto. Fuori, come in altre chiese di Ravenna, ci sono solo semplici mattoni.",
@@ -426,6 +482,41 @@ window.TESTI = [
 "p": "Due file di colonne portano gli archi. Sopra gli archi, sulle due pareti, corrono lunghe fasce di mosaico a fondo oro: la luce si riflette da ogni parte e i muri sembrano leggeri.",
 "eh": "A golden nave",
 "ep": "Two rows of columns carry the arches. Above the arches, on both walls, run long bands of mosaic with a gold background: light is reflected everywhere and the walls seem weightless."
+},
+{
+"k": "img/s255_1.webp",
+"h": "San Marco a Venezia",
+"p": "La basilica di San Marco, costruita nell’XI secolo, custodisce il corpo dell’evangelista Marco. La pianta è a croce greca, con cinque cupole: un modello che viene da Costantinopoli.",
+"eh": "St Mark’s in Venice",
+"ep": "St Mark’s Basilica, built in the 11th century, holds the body of the evangelist Mark. Its plan is a Greek cross with five domes: a model that comes from Constantinople."
+},
+{
+"k": "img/s256_1.webp",
+"h": "Cinque cupole",
+"p": "Dall’alto si vedono le cinque cupole: una al centro e una su ciascun braccio della croce.",
+"eh": "Five domes",
+"ep": "From above you can see the five domes: one in the centre and one on each arm of the cross."
+},
+{
+"k": "img/s257_1.webp",
+"h": "Una chiesa d’oro",
+"p": "L’interno è coperto da migliaia di metri quadrati di mosaici a fondo oro: per questo San Marco è chiamata la «chiesa d’oro».",
+"eh": "A golden church",
+"ep": "The inside is covered with thousands of square metres of gold-ground mosaics: that is why St Mark’s is called the “golden church”."
+},
+{
+"k": "img/s270_1.webp",
+"h": "La Fondazione Prada",
+"p": "A Milano, in una vecchia distilleria del 1910, l’architetto Rem Koolhaas ha creato un centro per l’arte contemporanea, aperto nel 2015. Una delle torri è tutta ricoperta d’oro.",
+"eh": "The Fondazione Prada",
+"ep": "In Milan, in an old 1910 distillery, the architect Rem Koolhaas created a centre for contemporary art, opened in 2015. One of the towers is completely covered in gold."
+},
+{
+"k": "img/s271_1.webp",
+"h": "L’oro di oggi",
+"p": "La «Haunted House» della Fondazione Prada è rivestita di foglia d’oro: come nei mosaici bizantini, l’oro fa brillare l’edificio e lo fa sembrare prezioso e fuori dal tempo.",
+"eh": "Today’s gold",
+"ep": "The “Haunted House” at the Fondazione Prada is covered in gold leaf: as in Byzantine mosaics, the gold makes the building shine and seem precious and timeless."
 },
 {
 "k": "img/apn_vergini.webp",
@@ -470,13 +561,6 @@ window.TESTI = [
 "ep": "Around the hall open the exedrae, curved walls like the petals of a flower. You cannot grasp the shape at once: the space seems to widen, full of light. The brick exterior is like the body, the precious interior is like the soul."
 },
 {
-"k": "img/sv_capitello.webp",
-"h": "Capitello e pulvino",
-"p": "Il capitello bizantino è un tronco di piramide rovesciato, traforato come un pizzo. Sopra c’è un secondo blocco, il pulvino: porta il peso dell’arco verso il centro della colonna e la fa sembrare più slanciata.",
-"eh": "Capital and pulvin",
-"ep": "The Byzantine capital is an upside-down cut pyramid, pierced like lace. Above it is a second block, the pulvin: it brings the weight of the arch to the centre of the column and makes it look slimmer."
-},
-{
 "k": "img/s260_1.webp",
 "h": "La cupola dipinta",
 "p": "La cupola di San Vitale non ha mosaici: fu affrescata nel Settecento, in stile barocco, con figure e architetture dipinte.",
@@ -489,6 +573,13 @@ window.TESTI = [
 "p": "Cristo, giovane e senza barba, siede sul globo azzurro del mondo tra due angeli. Porge una corona a san Vitale, a sinistra. A destra il vescovo Ecclesio offre il modellino della chiesa.",
 "eh": "The apse of San Vitale",
 "ep": "Christ, young and beardless, sits on the blue globe of the world between two angels. He hands a crown to Saint Vitalis, on the left. On the right Bishop Ecclesius offers the model of the church."
+},
+{
+"k": "img/sv_capitello.webp",
+"h": "Capitello e pulvino",
+"p": "Il capitello bizantino è un tronco di piramide rovesciato, traforato come un pizzo. Sopra c’è un secondo blocco, il pulvino: porta il peso dell’arco verso il centro della colonna e la fa sembrare più slanciata.",
+"eh": "Capital and pulvin",
+"ep": "The Byzantine capital is an upside-down cut pyramid, pierced like lace. Above it is a second block, the pulvin: it brings the weight of the arch to the centre of the column and makes it look slimmer."
 },
 {
 "k": "img/s224_1.webp",
@@ -510,6 +601,13 @@ window.TESTI = [
 "p": "L’imperatrice, coperta di gioielli, porta un calice. In fondo al suo mantello sono ricamati i Magi. Nessuno fa ombra e i piedi sembrano sulle punte: sono figure ferme e solenni, fuori dal tempo.",
 "eh": "Theodora and her court",
 "ep": "The empress, covered in jewels, carries a chalice. The Magi are embroidered at the bottom of her cloak. No one casts a shadow and the feet seem on tiptoe: they are still, solemn figures, outside time."
+},
+{
+"k": "carte",
+"h": "Indaga nei mosaici",
+"p": "Guarda da vicino i mosaici di Giustiniano e Teodora e cerca gli indizi. Prova a rispondere, poi tocca la carta per controllare.",
+"eh": "Investigate the mosaics",
+"ep": "Look closely at the mosaics of Justinian and Theodora and search for clues. Try to answer, then touch the card to check."
 },
 {
 "k": "img/s261_1.webp",
@@ -729,39 +827,11 @@ window.TESTI = [
 "ep": "Christ sits in a mandorla carried by four angels. The arms are very long, the bodies flat and out of proportion: above all the sculptor wants the scene to be understood at once. On the sides are the meeting of Mary and Elizabeth and the Magi."
 },
 {
-"k": "img/carlo_magno.webp",
-"h": "Carlo Magno",
-"p": "Re dei Franchi, nel 774 sconfigge i Longobardi e nell’800 è incoronato imperatore a Roma. Si sente l’erede degli antichi imperatori: vuole un’arte solenne come quella romana e preziosa come quella bizantina. È la rinascita carolingia.",
-"eh": "Charlemagne",
-"ep": "King of the Franks, in 774 he defeated the Lombards and in 800 he was crowned emperor in Rome. He felt he was the heir of the ancient emperors: he wanted an art as solemn as the Roman and as precious as the Byzantine. This is the Carolingian Renaissance."
-},
-{
-"k": "img/s262_1.webp",
-"h": "La Cappella Palatina di Aquisgrana",
-"p": "Carlo Magno, imperatore dal 800, fece costruire questa cappella nel suo palazzo di Aquisgrana, in Germania, prendendo come modello San Vitale. Oggi è il cuore del duomo della città.",
-"eh": "The Palatine Chapel in Aachen",
-"ep": "Charlemagne, emperor from 800, had this chapel built in his palace at Aachen, in Germany, taking San Vitale as his model. Today it is the heart of the city’s cathedral."
-},
-{
-"k": "img/s263_1.webp",
-"h": "Un ottagono in Germania",
-"p": "Come a San Vitale, lo spazio centrale è ottagonale e circondato da gallerie. Gli archi a strisce di pietra chiara e scura e i mosaici della cupola rendono l’interno prezioso.",
-"eh": "An octagon in Germany",
-"ep": "As at San Vitale, the central space is octagonal and surrounded by galleries. The arches striped with light and dark stone and the dome mosaics make the interior precious."
-},
-{
-"k": "img/aq_trono.webp",
-"h": "Il trono e la cupola",
-"p": "La cappella è alta 31 metri, come un palazzo di dieci piani. Sulla galleria c’è il trono, fatto di semplici lastre di marmo: secondo la tradizione vengono dal Santo Sepolcro di Gerusalemme.",
-"eh": "The throne and the dome",
-"ep": "The chapel is 31 metres high, like a ten-storey building. In the gallery is the throne, made of plain marble slabs: according to tradition they come from the Holy Sepulchre in Jerusalem."
-},
-{
-"k": "img/s264_1.webp",
-"h": "Aquisgrana e Santa Sofia",
-"p": "Due spazi sotto una cupola, lontani migliaia di chilometri: l’idea nata a Costantinopoli e a Ravenna arriva fino al Nord Europa.",
-"eh": "Aachen and Hagia Sophia",
-"ep": "Two spaces under a dome, thousands of kilometres apart: the idea born in Constantinople and Ravenna reaches all the way to Northern Europe."
+"k": "img/n_magi.webp",
+"h": "I lati dell’altare di Ratchis",
+"p": "Su un lato Maria ed Elisabetta si abbracciano: la scena si chiama Visitazione. Sull’altro i Magi portano i doni al Bambino. Maria è molto più grande di loro, perché è più importante: qui la grandezza non indica la distanza, ma il valore.",
+"eh": "The sides of the altar of Ratchis",
+"ep": "On one side Mary and Elizabeth embrace: the scene is called the Visitation. On the other the Magi bring gifts to the Child. Mary is much bigger than they are, because she is more important: here size does not show distance, but value."
 },
 {
 "k": "img/vuolvinio.webp",
@@ -769,6 +839,13 @@ window.TESTI = [
 "p": "In Sant’Ambrogio, a Milano, l’orafo Vuolvinio riveste un altare con oro, argento, gemme e smalti. Davanti ci sono Cristo, gli apostoli e dodici scene della sua vita. Sul retro l’artista ha raffigurato anche sé stesso, con il suo nome: una cosa rara nel Medioevo.",
 "eh": "Vuolvinius’s golden altar",
 "ep": "In Sant’Ambrogio, Milan, the goldsmith Vuolvinius covered an altar with gold, silver, gems and enamels. On the front are Christ, the apostles and twelve scenes of his life. On the back the artist also portrayed himself, with his name: a rare thing in the Middle Ages."
+},
+{
+"k": "img/carlo_magno.webp",
+"h": "Carlo Magno",
+"p": "Re dei Franchi, nel 774 sconfigge i Longobardi e nell’800 è incoronato imperatore a Roma. Si sente l’erede degli antichi imperatori: vuole un’arte solenne come quella romana e preziosa come quella bizantina. È la rinascita carolingia.",
+"eh": "Charlemagne",
+"ep": "King of the Franks, in 774 he defeated the Lombards and in 800 he was crowned emperor in Rome. He felt he was the heir of the ancient emperors: he wanted an art as solemn as the Roman and as precious as the Byzantine. This is the Carolingian Renaissance."
 },
 {
 "k": "img/s206_1.webp",
@@ -862,11 +939,39 @@ window.TESTI = [
 "ep": "An alphabet of initials decorated with interlacing, animals and colours. Try drawing the initial of your name like an illuminator."
 },
 {
-"k": "img/s269_1.webp",
-"h": "La Cupola della Roccia",
-"p": "A Gerusalemme, costruita alla fine del VII secolo dal califfo Abd al-Malik: è uno dei più antichi monumenti islamici. La pianta ottagonale e la cupola ricordano gli edifici paleocristiani e bizantini.",
-"eh": "The Dome of the Rock",
-"ep": "In Jerusalem, built at the end of the 7th century by Caliph Abd al-Malik: it is one of the oldest Islamic monuments. Its octagonal plan and dome recall Early Christian and Byzantine buildings."
+"k": "img/s262_1.webp",
+"h": "La Cappella Palatina di Aquisgrana",
+"p": "Carlo Magno, imperatore dal 800, fece costruire questa cappella nel suo palazzo di Aquisgrana, in Germania, prendendo come modello San Vitale. Oggi è il cuore del duomo della città.",
+"eh": "The Palatine Chapel in Aachen",
+"ep": "Charlemagne, emperor from 800, had this chapel built in his palace at Aachen, in Germany, taking San Vitale as his model. Today it is the heart of the city’s cathedral."
+},
+{
+"k": "img/s263_1.webp",
+"h": "Un ottagono in Germania",
+"p": "Come a San Vitale, lo spazio centrale è ottagonale e circondato da gallerie. Gli archi a strisce di pietra chiara e scura e i mosaici della cupola rendono l’interno prezioso.",
+"eh": "An octagon in Germany",
+"ep": "As at San Vitale, the central space is octagonal and surrounded by galleries. The arches striped with light and dark stone and the dome mosaics make the interior precious."
+},
+{
+"k": "img/aq_trono.webp",
+"h": "Il trono e la cupola",
+"p": "La cappella è alta 31 metri, come un palazzo di dieci piani. Sulla galleria c’è il trono, fatto di semplici lastre di marmo: secondo la tradizione vengono dal Santo Sepolcro di Gerusalemme.",
+"eh": "The throne and the dome",
+"ep": "The chapel is 31 metres high, like a ten-storey building. In the gallery is the throne, made of plain marble slabs: according to tradition they come from the Holy Sepulchre in Jerusalem."
+},
+{
+"k": "img/s264_1.webp",
+"h": "Aquisgrana e Santa Sofia",
+"p": "Due spazi sotto una cupola, lontani migliaia di chilometri: l’idea nata a Costantinopoli e a Ravenna arriva fino al Nord Europa.",
+"eh": "Aachen and Hagia Sophia",
+"ep": "Two spaces under a dome, thousands of kilometres apart: the idea born in Constantinople and Ravenna reaches all the way to Northern Europe."
+},
+{
+"k": "passi3",
+"h": "La Cappella Palatina in tre passi",
+"p": "Per leggere un edificio bastano tre domande: che cos’è, com’è fatto, che cosa vuole dire. Prova a rispondere, poi tocca i tasti.",
+"eh": "The Palatine Chapel in three steps",
+"ep": "Three questions are enough to read a building: what it is, how it is made, what it means. Try to answer, then touch the buttons."
 },
 {
 "k": "img/tulun_cortile.webp",
@@ -874,6 +979,20 @@ window.TESTI = [
 "p": "Mentre in Europa si diffonde l’arte carolingia, al Cairo il governatore Ahmad ibn Tulun fa costruire questa grande moschea (876-879). Con le mura esterne misura circa 170 metri per lato. «Moschea» viene dall’arabo masjid, «luogo dove ci si prostra».",
 "eh": "The mosque of Ibn Tulun",
 "ep": "While Carolingian art spreads in Europe, in Cairo the governor Ahmad ibn Tulun has this great mosque built (876-879). With its outer walls it measures about 170 metres on each side. “Mosque” comes from the Arabic masjid, “place where one bows down”."
+},
+{
+"k": "img/n_tappeti.webp",
+"h": "Nasce l’islam",
+"p": "Nel 622 il profeta Maometto lascia la Mecca e va a Medina, dove nasce la prima moschea. È l’ègira: da qui i musulmani contano gli anni. In pochi secoli l’islam arriva dalla Spagna all’India. Nella moschea si entra scalzi e si prega sui tappeti, rivolti verso la Mecca.",
+"eh": "Islam is born",
+"ep": "In 622 the prophet Muhammad leaves Mecca and goes to Medina, where the first mosque is built. This is the Hijra: Muslims count the years from here. In a few centuries Islam stretches from Spain to India. People enter a mosque barefoot and pray on carpets, facing Mecca."
+},
+{
+"k": "img/s269_1.webp",
+"h": "La Cupola della Roccia",
+"p": "A Gerusalemme, costruita alla fine del VII secolo dal califfo Abd al-Malik: è uno dei più antichi monumenti islamici. La pianta ottagonale e la cupola ricordano gli edifici paleocristiani e bizantini.",
+"eh": "The Dome of the Rock",
+"ep": "In Jerusalem, built at the end of the 7th century by Caliph Abd al-Malik: it is one of the oldest Islamic monuments. Its octagonal plan and dome recall Early Christian and Byzantine buildings."
 },
 {
 "k": "img/tulun_portico.webp",
@@ -897,38 +1016,10 @@ window.TESTI = [
 "ep": "From the minaret, a tower, the muezzin calls the faithful to the five daily prayers. In the courtyard, under a dome, is the ablution fountain: before praying people wash to purify themselves."
 },
 {
-"k": "img/s255_1.webp",
-"h": "San Marco a Venezia",
-"p": "La basilica di San Marco, costruita nell’XI secolo, custodisce il corpo dell’evangelista Marco. La pianta è a croce greca, con cinque cupole: un modello che viene da Costantinopoli.",
-"eh": "St Mark’s in Venice",
-"ep": "St Mark’s Basilica, built in the 11th century, holds the body of the evangelist Mark. Its plan is a Greek cross with five domes: a model that comes from Constantinople."
-},
-{
-"k": "img/s256_1.webp",
-"h": "Cinque cupole",
-"p": "Dall’alto si vedono le cinque cupole: una al centro e una su ciascun braccio della croce.",
-"eh": "Five domes",
-"ep": "From above you can see the five domes: one in the centre and one on each arm of the cross."
-},
-{
-"k": "img/s257_1.webp",
-"h": "Una chiesa d’oro",
-"p": "L’interno è coperto da migliaia di metri quadrati di mosaici a fondo oro: per questo San Marco è chiamata la «chiesa d’oro».",
-"eh": "A golden church",
-"ep": "The inside is covered with thousands of square metres of gold-ground mosaics: that is why St Mark’s is called the “golden church”."
-},
-{
-"k": "img/s270_1.webp",
-"h": "La Fondazione Prada",
-"p": "A Milano, in una vecchia distilleria del 1910, l’architetto Rem Koolhaas ha creato un centro per l’arte contemporanea, aperto nel 2015. Una delle torri è tutta ricoperta d’oro.",
-"eh": "The Fondazione Prada",
-"ep": "In Milan, in an old 1910 distillery, the architect Rem Koolhaas created a centre for contemporary art, opened in 2015. One of the towers is completely covered in gold."
-},
-{
-"k": "img/s271_1.webp",
-"h": "L’oro di oggi",
-"p": "La «Haunted House» della Fondazione Prada è rivestita di foglia d’oro: come nei mosaici bizantini, l’oro fa brillare l’edificio e lo fa sembrare prezioso e fuori dal tempo.",
-"eh": "Today’s gold",
-"ep": "The “Haunted House” at the Fondazione Prada is covered in gold leaf: as in Byzantine mosaics, the gold makes the building shine and seem precious and timeless."
+"k": "img/n_archi.webp",
+"h": "Decorazioni senza fine",
+"p": "Nelle moschee non si raffigurano Dio né Maometto. Gli artisti usano cerchi, stelle, foglie e scritte, ripetuti senza interruzione. Un disegno che potrebbe continuare per sempre fa pensare all’infinito.",
+"eh": "Endless decoration",
+"ep": "In mosques neither God nor Muhammad is shown. Artists use circles, stars, leaves and writing, repeated without a break. A pattern that could go on for ever makes us think of infinity."
 }
 ];

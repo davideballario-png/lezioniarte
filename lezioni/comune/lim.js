@@ -189,7 +189,7 @@
         ]
       },
       "arte-paleocristiana": {
-        "7": [
+        "41": [
           "img/chirho_w.webp",
           "Il monogramma di Cristo"
         ]

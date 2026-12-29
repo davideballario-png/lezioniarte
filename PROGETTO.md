@@ -54,7 +54,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 | Famiglia | Lezioni | File | Indirizzo slide |
 | --- | --- | --- | --- |
 | A · Motore della Preistoria (`S`, `CH`, `W`) | preistoria, barocco, neoclassicismo, ottocento, postimpressionismo, novecento, dopoguerra, gotico (con `../preistoria/app.js` e `widgets.js`); quattrocento (`../preistoria/app.js` senza i widget comuni) | `data.js`, `immagini.js` (chiave → `img/…webp`, `I()`), `ratios.js` (`R`), `tr.js` (`TR[lingua][titolo]`), `domande.js`, `widgets-lezione.js` | `#slide-N` |
-| B · Motori propri derivati | egitto, arte-greca, arte-paleocristiana (`app.js`, `widgets.js`, `viewer3d.js`), etruschi-e-romani (`tdict.js`, `worldmap.js`, `geo-hi.js`, `immagini2.js`, `widgets-lezione.js`) | `data.js`, `ratios.js`, `tr.js`, `domande.js`; paleocristiana anche `testi.js`, `en.js` e `libro/` | `#slide-N` |
+| B · Motori propri derivati | egitto, arte-greca, arte-paleocristiana (`app.js`, `widgets.js`, `viewer3d.js`), etruschi-e-romani (`tdict.js`, `worldmap.js`, `geo-hi.js`, `immagini2.js`, `widgets-lezione.js`) | `data.js`, `ratios.js`, `tr.js`, `domande.js`; paleocristiana anche `testi.js`, `en.js`, `widgets-lezione.js` e `libro/` | `#slide-N` |
 | C · Motore incorporato (`window.LESSON`) | sumeri, etruschi, cinquecento | Codice e dati dentro `index.html` (776 KB, 423 KB, 512 KB). Comandi da `comune/comandi.js` | `#N` |
 
 - Formato di una slide (famiglia A):

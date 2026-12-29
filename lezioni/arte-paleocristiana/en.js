@@ -1,5 +1,6 @@
 /* testi della lezione in inglese (pannello T) */
 window.EN = {
+"Gli altari medievali": "Medieval altars",
 "Antica basilica di San Pietro: pianta, ricostruzione e l’interno in un affresco del Seicento": "Old St Peter’s Basilica: plan, reconstruction and the interior in a 17th-century fresco",
 "Henry William Brewer, l’antica basilica di San Pietro verso il 1450, disegno del 1891": "Henry William Brewer, Old St Peter’s Basilica around 1450, drawing from 1891",
 "La basilica di San Pietro": "St Peter’s Basilica",
