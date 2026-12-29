@@ -70,6 +70,14 @@ W.archsum = f => {
   } }
 /* una parte sola della lezione: window.RANGE = [prima, ultima] (indici delle slide) */
 if (window.RANGE) { const [ra, rb] = window.RANGE; S.splice(rb + 1); S.splice(0, ra); for (const l in TR) if (Array.isArray(TR[l])) TR[l] = TR[l].slice(ra, rb + 1); }
+/* ordine del libro e deviazioni: PERCORSO, NUOVE e RITOCCHI in data.js */
+{ const tutte = [...S, ...NUOVE], ORA = [], CAP = []; let main = 0;
+  const metti = (h, ch, dev) => { const x = tutte.find(y => y.h === h); if (!x) { console.error('?', h); return; }
+    const r = RITOCCHI[h] || {}, y = { ...x, ...r, ch }; delete y['m+']; if (r['m+']) y.m = [...x.m, ...r['m+']]; if (!y.sec) delete y.sec;
+    y.kick = dev ? 'Approfondimento' : 'Capitolo ' + main; ORA.push(y); };
+  PERCORSO.forEach(c => { const mio = CAP.push(c.t) - 1; main++;
+    c.s.forEach(v => { if (typeof v === 'string') metti(v, mio); else { const k = CAP.push(v.dev) - 1; v.s.forEach(h => metti(h, k, 1)); } }); });
+  S.splice(0, S.length, ...ORA); CH.splice(0, CH.length, ...CAP); }
 const $ = s => document.querySelector(s);
 const deck = $('#deck'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -77,6 +85,42 @@ const ratio = m => m.r || R[m.f] || 1.5;
 const H1 = t => t.toUpperCase().split(' ').map((w, k) => `<span class="wd">${[...w].map((c, j) => `<span style="--i:${k * 4 + j}">${c}</span>`).join('')}</span>`).join(' ');
 const TT = x => { let L = 'it'; try { L = lang; } catch (e) {} if (x == null || L === 'it') return x; const d = TDICT[L]; if (!d) return Lingue.t(x); const k = String(x).trim(); return d[k] != null ? d[k] : Lingue.t(x); }; window.TT = x => TT(x);
 const capHTML = c => { if (!c) return ''; c = TT(c); const m = /(, |\. |: )/.exec(c); return m ? `<b>${esc(c.slice(0, m.index + 1))}</b> ${esc(c.slice(m.index + 2))}` : `<b>${esc(c)}</b>`; };
+
+/* ---------- deviazioni (window.DEVIAZIONI in data.js, le stesse di dati/lezioni.js) ----------
+   Dalla slide «da» si prosegue dopo «al»: le slide in mezzo si aprono dal tasto giallo, dall'indice o con un collegamento.
+   #cnt contiene sempre la posizione vera, che altri file leggono; il numero da mostrare (2.1, 2.2…) sta in data-n. */
+const DEVIAZIONI = window.DEVIAZIONI || [], DEV = /[?&]percorso=/.test(location.search) ? [] : DEVIAZIONI;
+const numero = n => {
+  const v = DEVIAZIONI.find(x => n >= x.dal && n <= x.al), base = k => k - DEVIAZIONI.reduce((t, x) => t + (x.al < k ? x.al - x.dal + 1 : 0), 0);
+  return v ? base(v.da) + '.' + (n - v.dal + 1) : String(base(n));
+};
+const quota = i => (parseInt(numero(i + 1), 10) - 1) / (numero(S.length) - 1) * 100;
+const passo = (i, verso) => { let j = i + verso; DEV.forEach(v => { if (verso > 0 && i === v.da - 1) j = v.al; else if (verso < 0 && i === v.al) j = v.da - 1; }); return j; };
+let segnaDevia = () => {};
+if (DEVIAZIONI.length) {
+  window.NUMERI_SLIDE = {numero, quota};
+  if (!window.numSlide) window.numSlide = (id, n) => location.pathname.includes('/' + id + '/') ? numero(+n) : String(n);
+  const css = document.createElement('style');
+  css.textContent = '#cnt{font-size:0!important}#cnt::after{content:attr(data-n);font-size:14px}@media(max-width:600px){#cnt::after{font-size:12px}}' +
+    'html #limViews #devia{position:absolute;top:calc(100% + 8px);right:0;width:38px;height:38px;min-height:0;border-radius:50%;background:#efb93a;background-clip:padding-box;border:3px solid transparent;color:#221a14!important;opacity:1}' +
+    'html #limViews #devia[hidden]{display:none}html #limViews #devia svg{width:18px;height:18px}';
+  document.head.append(css);
+}
+if (DEV.length) {
+  let uscita = 0;
+  const b = document.createElement('button'); b.id = 'devia'; b.type = 'button'; b.hidden = true;
+  b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21V3M4 5h12l4 3.5-4 3.5H4z"/></svg>';
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(t => b.addEventListener(t, e => e.stopPropagation(), {passive: true}));
+  b.addEventListener('click', e => { e.stopPropagation(); b.blur(); go(uscita); });
+  segnaDevia = i => {
+    const bivio = DEV.find(v => i === v.da - 1), dentro = DEV.find(v => i >= v.dal - 1 && i < v.al);
+    b.hidden = !bivio && !dentro;
+    if (bivio) { uscita = bivio.dal - 1; b.title = 'Apri la deviazione: ' + bivio.t + ', slide ' + numero(bivio.dal) + (bivio.al > bivio.dal ? '–' + numero(bivio.al) : ''); }
+    if (dentro) { uscita = dentro.al; b.title = 'Torna alla lezione: slide ' + numero(dentro.al + 1); }
+    b.setAttribute('aria-label', b.title);
+    if (!b.parentNode) { const barra = $('#limViews'); if (barra) barra.append(b); else setTimeout(() => segnaDevia(cur), 200); }
+  };
+}
 
 /* ---------- costruzione delle slide ---------- */
 function fig(m, i, k) {
@@ -88,7 +132,7 @@ function fig(m, i, k) {
 /* ---------- immagini: si scaricano solo quelle della slide corrente e delle vicine ---------- */
 deck.innerHTML = Lettore.differisci(S.map((s, i) => {
   if (s.sec) return `<section class="slide cover sec" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}" loading="lazy"><div class="veil"></div>
-   <div class="ct"><p class="kick">Capitolo ${s.ch + 1}</p><h1>${H1(s.h)}</h1><p>${s.p}</p>
+   <div class="ct"><p class="kick">${s.kick}</p><h1>${H1(s.h)}</h1><p>${s.p}</p>
    <button class="chip" data-open="0">${esc(s.m[0].c)}</button></div></section>`;
   if (s.cover) return `<section class="slide cover${s.strip ? ' hasstrip' : ''}" id="s${i}">${s.strip ? `<div class="cstrip">${s.strip.map((x, k) => `<figure style="--k:${k}"><img src="${I(x.f)}" alt="" decoding="async"><figcaption><b>${x.d}</b>${x.n}</figcaption></figure>`).join('')}</div>` : `<img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}">`}<div class="veil"></div>
    <div class="ct"><h1>${H1(s.h)}</h1><p>${s.p}</p>
@@ -208,7 +252,7 @@ let cur = -1;
 const fade = $('#fade');
 function show(n) {
   clearTimeout(ingresso);
-  warm(n);
+  warm(n, DEV.length ? [passo(n, 1), passo(n, -1)] : []);
   [n, n + 1, n + 2].forEach(j => S[j] && S[j].m && S[j].m.some(x => NEED3D[x.w]) && load3());
   const a = secs[cur], b = secs[n];
   if (cur >= 0) wcall(cur, 'leave');
@@ -219,8 +263,11 @@ function show(n) {
   renderT();
   lay(n);
   document.body.classList.toggle('dk', !!(S[n].cover || S[n].sec));
-  $('#prog').style.width = (n / (S.length - 1) * 100) + '%';
+  $('#prog').style.width = quota(n) + '%';
   $('#cnt').textContent = (n + 1) + ' / ' + S.length;
+  const sosta = DEVIAZIONI.find(v => n >= v.dal - 1 && n < v.al);
+  $('#cnt').dataset.n = numero(n + 1) + ' / ' + numero(sosta ? sosta.al : S.length);
+  segnaDevia(n);
   { const b = S[n].bp, e = $('#bp'); e.textContent = b ? TT('Libro') + ', ' + b : TT('Non c’è sul libro'); e.className = b ? '' : 'no';
     const pg = []; (b.replace(/\(.*\)/, '').match(/\d+(-\d+)?/g) || []).forEach(r => { const [x, y] = r.split('-').map(Number); for (let p = x; p <= (y || x); p++) pg.push(p); });
     $('#bth').innerHTML = pg.filter(p => IMG['libro_p' + String(p).padStart(3, '0') + '.webp']).map(p => `<button data-pg="${p}" aria-label="Pagina ${p} del libro" title="Pagina ${p} del libro"><img src="${I('libro_p' + String(p).padStart(3, '0') + '.webp')}" alt=""></button>`).join(''); }
@@ -231,7 +278,7 @@ function show(n) {
   ingresso = setTimeout(() => cur === n && wcall(n, 'enter'), 180);
 }
 const {go, next, prev} = Lettore.create({
-  surface: deck, fade, count: S.length, current: () => cur, show,
+  surface: deck, fade, count: S.length, current: () => cur, show, passo,
   resize() { lay(cur); if (!$('#zoom').hidden) sizeZoom(); }
 });
 window.goSlide = go;
@@ -243,7 +290,7 @@ $('#tl').innerHTML = LANGS.map(([k, n]) => `<button data-l="${k}" lang="${k}">${
 function fillT(i) {
   const s = S[i], t = lang !== 'it' ? [TT(s.h), TT(s.p)] : [s.h, s.p];
   const box = $('#tx'); box.lang = lang; box.dir = RTL[lang] ? 'rtl' : 'ltr';
-  box.innerHTML = `<div class="hd"><p class="kick">${TT(CH[s.ch])} · ${i + 1}</p><h2>${t[0]}</h2></div><p>${t[1]}</p>`
+  box.innerHTML = `<div class="hd"><p class="kick">${TT(CH[s.ch])} · ${numero(i + 1)}</p><h2>${t[0]}</h2></div><p>${t[1]}</p>`
     + (s.o ? `<div class="orig"><p class="kick">${TT(s.o.length > 1 ? 'Le carte originali' : 'La carta originale')}</p><div>${s.o.map((m, j) => `<button data-o="${j}" aria-label="${esc(m.c)}"><img src="${I(m.f)}" alt="" loading="lazy"></button>`).join('')}</div></div>` : '');
   $('#tl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
@@ -339,13 +386,19 @@ const thImg = src => { const t = /^img\/[^?#'"]+\.\w+$/.test(src) && !/^img\/th\
   return t ? `<img src="${t}" data-o="${src}" onerror="this.onerror=null;this.src=this.dataset.o" alt="" loading="lazy">` : `<img src="${src}" alt="" loading="lazy">`; };
 function preparaIndice() {
   if ($('#idxin').childElementCount) return;
-  $('#idxin').innerHTML = CH.map((c, ci) => !S.some(s => s.ch === ci) ? '' : `<h3>${c}</h3><div class="ig">${S.map((s, i) => s.ch !== ci ? '' : (() => {
-  const im = s.m.find(m => m.f || m.th) || {}; const src = I(im.f || im.th);
-  return `<button data-go="${i}">${thImg(src)}<em class="ixn">${i + 1}</em><span>${s.h}</span></button>`;
-})()).join('')}</div>`).join('');
+  const scheda = (s, i) => { const im = s.m.find(m => m.f || m.th) || {}; return `<button data-go="${i}">${thImg(I(im.f || im.th))}<em class="ixn">${numero(i + 1)}</em><span>${s.h}</span></button>`; };
+  /* la deviazione sta nel capitolo da cui parte: un riquadro giallo apre le sue schede */
+  const dentro = i => DEV.find(v => i >= v.dal - 1 && i < v.al), capo = v => S[v.da - 1].ch;
+  $('#idxin').innerHTML = CH.map((c, ci) => {
+    const mie = S.map((s, i) => s.ch !== ci || dentro(i) ? '' : scheda(s, i) + DEV.map((v, n) => v.da !== i + 1 ? '' :
+      `<button type="button" class="ixdev" data-dev="${n}" aria-expanded="false" aria-controls="ixdev${n}"><span>${esc(v.t)}<small>slide ${numero(v.dal)}${v.al > v.dal ? '–' + numero(v.al) : ''}</small></span></button>`).join('')).join('');
+    return !mie ? '' : `<h3>${c}</h3><div class="ig">${mie}</div>` + DEV.map((v, n) => capo(v) !== ci ? '' :
+      `<div class="ig dev" id="ixdev${n}" hidden>${S.map((s, i) => dentro(i) === v ? scheda(s, i) : '').join('')}</div>`).join('');
+  }).join('');
 }
 $('#idxb').onclick = e => { e.stopPropagation(); const x = $('#idx'); if (x.hidden) preparaIndice(); x.hidden = !x.hidden; $('#idxb').textContent = x.hidden ? 'Indice' : 'Chiudi'; };
-$('#idx').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { $('#idx').hidden = true; $('#idxb').textContent = 'Indice'; go(+b.dataset.go); } });
+$('#idx').addEventListener('click', e => { const v = e.target.closest('[data-dev]'); if (v) { const su = v.getAttribute('aria-expanded') !== 'true'; v.setAttribute('aria-expanded', String(su)); $('#ixdev' + v.dataset.dev).hidden = !su; return; }
+  const b = e.target.closest('[data-go]'); if (b) { $('#idx').hidden = true; $('#idxb').textContent = 'Indice'; go(+b.dataset.go); } });
 
 
 /* ---------- cambio lingua: tutte le scritte ---------- */
@@ -397,7 +450,7 @@ const trObs = new MutationObserver(ms => { if (lang === 'it' || trBusy) return; 
 trObs.observe(document.body, { childList: true, subtree: true, characterData: true });
 function relangCovers() {
   S.forEach((s, i) => { if (!(s.cover || s.sec)) return; const ct = secs[i].querySelector('.ct'); if (!ct) return;
-    const kick = s.sec ? `<p class="kick">${esc(TT('Capitolo'))} ${s.ch + 1}</p>` : '';
+    const kick = s.sec ? `<p class="kick">${esc(TT(s.kick.replace(/ \d+$/, '')) + (/ \d+$/.exec(s.kick) || ''))}</p>` : '';
     ct.innerHTML = `${kick}<h1>${H1(TT(s.h))}</h1><p>${TT(s.p)}</p><button class="chip" data-open="0">${esc(TT(s.chip || s.m[0].c))}</button>`; });
 }
 function applyLang() {

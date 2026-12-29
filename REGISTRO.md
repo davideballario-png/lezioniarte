@@ -8,6 +8,18 @@
 
 ## Cronologia
 
+### 29 dicembre 2026 · Claude Code (Opus 5.6) · Romani nell’ordine del libro, con undici deviazioni
+
+- **Obiettivo:** richiesta del docente: la presentazione sui Romani segue l’ordine del testo (unità 4, pp. 74-95); le cose in più diventano deviazioni, come nella Mesopotamia.
+- **Percorso:** da 79 a 103 slide: 59 sul percorso e 44 nelle deviazioni (tasto giallo). Nessun contenuto tolto. Capitoli: la civiltà romana, l’arco e le tecniche, strade ponti e acque, la città, teatro e anfiteatro, Pantheon, ritratto, colonne e statue imperiali, pittura e mosaico, Villa dei Misteri.
+- **Deviazioni:** 2 Enea, colli, dèi e popoli italici; 4 Un impero sul Mediterraneo; 7 Vitruvio e il capitello corinzio; 12 L’Arco di Tito; 26 Augusta Taurinorum; 33 Terme e spettacoli; 37 La basilica romana; 41 Facce da monete; 46 La Colonna di Marco Aurelio; 49 Costantino; 54 Il mosaico.
+- **Slide nuove:** 24, per gli argomenti del libro che mancavano, con testi riscritti, domande e otto traduzioni. Sei attività al tocco e una carta in `widgets-lezione.js`: linea del tempo, parole, pianta della domus, Colosseo in tre passi, interno della Colonna Traiana, colori; carta dei luoghi.
+- **Foto:** 38 nuove da Wikimedia Commons e Wikipedia, con autore e licenza nel registro delle immagini. Tre sono ritagli; le quattro scene della Colonna Traiana sono calchi in gesso, indicati in didascalia.
+- **Rimandi:** prima tabella dei Romani in RINUMERATE, `VERSIONE_SLIDE` 2, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline.
+- **Prove:** 13 verifiche `.mjs`; `lim.py` su tutte le 16 lezioni, 0 anomalie (eseguito in tre parti); tutte le 103 slide a 1366 × 768 con testo, metà in chiaro e metà in scuro; dieci sul telefono, quattro a 1920 × 1080, otto in arabo; sei attività toccate; tutte le undici deviazioni con frecce e tasto giallo; un vecchio segnalibro (39 → 65); testi cercati in tutte le otto lingue. Non provati il pannello vero, Chromium 108, la stampa.
+- **Aperto (docente):** rileggere i testi nuovi; traduzioni non rilette da madrelingua. La slide 56 dice 24 ottobre 79 d.C. per l’eruzione, come prima.
+- **Stato:** inviato al repository; conferma di Netlify nella sezione in alto.
+
 ### 29 dicembre 2026 · Claude Code (Opus 5.6) · Una sola grafica per tutto il sito, striscia delle lingue, Barocco completato
 
 - **Obiettivo:** richieste del docente: completare le parti mancanti; identità grafica coerente e chiara in tutte le pagine; lingue in una sola striscia colorata che non si confonda col testo.

@@ -224,7 +224,7 @@ window.LABORATORI = [
     titolo: "Mosaico di carta",
     classe: "prima",
     lezione: "etruschi-e-romani",
-    slide: 39,
+    slide: 65,
     opera: "La cupola del Pantheon",
     operazione: "Mosaico",
     consegna: "Disegna un profilo. Ritaglia tessere di due tonalità. Segui prima il contorno, poi riempi lo sfondo cambiando direzione.",

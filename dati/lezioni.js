@@ -89,11 +89,12 @@ window.LEZIONI = [
     titolo: "I Romani",
     sottotitolo: "Da Roma a Costantino",
     domanda: "Come può una cupola coprire uno spazio così grande?",
-    testo: "Le origini di Roma, archi e volte, strade, ponti e acquedotti, Augusta Taurinorum, terme e anfiteatri, il Pantheon, il ritratto, la Colonna Traiana, Pompei e il mosaico, fino a Costantino.",
+    testo: "La civiltà romana, l’arco e le tecniche, strade e acquedotti, la città, il Colosseo, il Pantheon, il ritratto, la Colonna Traiana, la pittura e la Villa dei Misteri. Negli approfondimenti: Enea, l’impero, Torino romana, le terme, Costantino.",
     linea: [0, 0.83],
     cartella: "lezioni/etruschi-e-romani/",
     copertina: "lezioni/etruschi-e-romani/img/s122_1.webp",
-    info: ["79 slide", "Volte in 3D", "Testi in 7 lingue"],
+    info: ["103 slide", "Volte in 3D", "Testi in 9 lingue"],
+    deviazioni: [{ da: 2, dal: 3, al: 7 }, { da: 9, dal: 10, al: 20 }, { da: 23, dal: 24, al: 25 }, { da: 30, dal: 31, al: 31 }, { da: 45, dal: 46, al: 52 }, { da: 59, dal: 60, al: 62 }, { da: 66, dal: 67, al: 68 }, { da: 72, dal: 73, al: 73 }, { da: 78, dal: 79, al: 81 }, { da: 84, dal: 85, al: 91 }, { da: 96, dal: 97, al: 98 }],
   },
   {
     id: "gotico", classe: "seconda",
@@ -228,6 +229,8 @@ window.numSlide = (id, n) => {
    2) nuova slide 22 «L’antica basilica di San Pietro»; Bisanzio e Santa Sofia (61-92) dopo Galla Placidia (49-80). */
 /* 23/12/2026: Ottocento e Novecento divise in quattro lezioni. "lezione/numero" = la slide è passata a un'altra lezione. */
 window.RINUMERATE = {
+  /* 29/12/2026: Romani nell’ordine del libro (unità 4, pp. 74-95), undici deviazioni, 24 slide nuove */
+  "etruschi-e-romani": [ {}, { 2: 3, 3: 4, 4: 5, 5: 8, 8: 22, 9: 24, 10: 25, 11: 30, 12: 31, 13: 32, 14: 35, 15: 37, 16: 9, 17: 38, 18: 39, 19: 40, 20: 41, 21: 42, 22: 46, 23: 47, 24: 44, 25: 45, 26: 48, 27: 49, 28: 50, 29: 51, 30: 52, 31: 60, 32: 56, 33: 57, 34: 59, 35: 61, 36: 62, 37: 67, 38: 64, 39: 65, 40: 66, 41: 68, 42: 103, 43: 69, 44: 70, 45: 71, 46: 72, 47: 73, 48: 74, 49: 75, 50: 77, 51: 82, 52: 79, 53: 80, 54: 81, 55: 92, 56: 100, 57: 93, 58: 27, 59: 101, 60: 97, 61: 98, 62: 10, 63: 11, 64: 12, 65: 13, 66: 14, 67: 15, 68: 16, 69: 17, 70: 18, 71: 19, 72: 20, 73: 85, 74: 86, 75: 87, 76: 88, 77: 89, 78: 90, 79: 91 } ],
   /* 26/12/2026: Mesopotamia da 85 a 75 slide (unite, spostate, tolte la 7 e la 53) */
   "sumeri": [ {}, { 7: 6, 8: 7, 9: 8, 10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14, 16: 15, 17: 16, 18: 17, 19: 18, 20: 19, 21: 20, 22: 21, 23: 22, 24: 23, 25: 24, 26: 25, 27: 25, 28: 26, 29: 27, 30: 28, 31: 29, 32: 37, 33: 38, 34: 39, 35: 40, 36: 41, 37: 30, 38: 31, 39: 32, 40: 33, 41: 34, 42: 35, 43: 36, 44: 42, 45: 43, 46: 44, 47: 45, 48: 46, 49: 47, 50: 47, 51: 47, 52: 47, 53: 47, 54: 48, 55: 49, 56: 50, 57: 51, 58: 52, 59: 53, 60: 54, 61: 55, 62: 56, 63: 57, 64: 58, 65: 59, 66: 59, 67: 60, 68: 60, 69: 61, 70: 62, 71: 63, 72: 64, 73: 65, 74: 66, 75: 67, 76: 69, 77: 69, 78: 70, 79: 71, 80: 68, 81: 72, 82: 73, 83: 73, 84: 74, 85: 75 },
   /* 26/12/2026: i volti degli oranti (39, 40, 41) in una sola slide */

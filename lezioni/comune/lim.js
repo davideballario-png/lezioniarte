@@ -691,7 +691,7 @@ window.stringiFonti = function(section) {
     'egitto':['s001_1.webp','s090_1.webp','s115_1.webp','s155_1.webp','s153_1.webp','s145_1.webp','micerino.webp','s171_2.webp','egizio.webp'],
     'preistoria':['cover_venere.webp','p136.webp'],
     'barocco':['s1_0.webp','s10_0.webp','s120_0.webp','s87_0.webp','s64_0.webp','s122_0.webp','s13_0.webp','s20_0.webp','x_santivocupola_a59d19.webp','s60_0.webp','s77_0.webp','s127_0.webp','s143_0.webp'],
-    'etruschi-e-romani':['s059_1.webp','s015_1.webp','s049_1.webp','s084_1.webp','s094_1.webp','s105_1.webp','s122_1.webp','s129_1.webp','s154_1.webp'],
+    'etruschi-e-romani':['s059_1.webp','s015_1.webp','s049_1.webp','s084_1.webp','s094_1.webp','s105_1.webp','s122_1.webp','s129_1.webp','s154_1.webp','n_severo.webp','n_citta.webp','n_colosseo.webp','s119_1.webp','s138_1.webp'],
     'quattrocento':['i011.webp','i124.webp']
   };
   const full = {

@@ -1073,3 +1073,168 @@ const SYM = [["s192_5.webp", "Chi-Rho", "Le lettere greche X e P, iniziali di Ch
   ["s204_2.webp", "Kantharos", "Il vaso da cui bevono gli uccelli: l’acqua della vita eterna."],
   ["s197_1.webp", "Arca di Noè", "La salvezza dal diluvio: per i cristiani, la Chiesa che accoglie e salva."],
   ["s267_1.webp", "Vite e uva", "Il vino dell’Eucaristia; Gesù disse: «Io sono la vite, voi i tralci»."]];
+
+/* ---------- I Romani nell'ordine del libro (Unità 4, pp. 74-95) ----------
+   PERCORSO: capitoli e titoli delle slide; { dev, s } è una deviazione, si apre dalla slide che la precede con il tasto giallo.
+   Le slide si cercano per titolo tra quelle di S e tra le NUOVE. app.js ricava l'ordine da qui. */
+window.VERSIONE_SLIDE = 2;
+/* le stesse in dati/lezioni.js (controlla verifiche/lezioni.mjs) */
+window.DEVIAZIONI = [{"da": 2, "dal": 3, "al": 7, "t": "Enea, i colli, gli dèi e i popoli italici"}, {"da": 9, "dal": 10, "al": 20, "t": "Un impero sul Mediterraneo"}, {"da": 23, "dal": 24, "al": 25, "t": "Vitruvio e il capitello corinzio"}, {"da": 30, "dal": 31, "al": 31, "t": "L’Arco di Tito"}, {"da": 45, "dal": 46, "al": 52, "t": "Augusta Taurinorum"}, {"da": 59, "dal": 60, "al": 62, "t": "Terme e spettacoli"}, {"da": 66, "dal": 67, "al": 68, "t": "La basilica romana"}, {"da": 72, "dal": 73, "al": 73, "t": "Facce da monete"}, {"da": 78, "dal": 79, "al": 81, "t": "La Colonna di Marco Aurelio"}, {"da": 84, "dal": 85, "al": 91, "t": "Costantino"}, {"da": 96, "dal": 97, "al": 98, "t": "Il mosaico"}];
+const PERCORSO = [
+  { t: "La civiltà romana", s: ["Roma: le origini", "Le date di Roma",
+    { dev: "Enea, i colli, gli dèi e i popoli italici", s: ["Enea fugge da Troia", "I sette colli", "Gli dèi di Roma", "I popoli dell’Italia antica", "I Taurini"] },
+    "Il Senato di Roma", "L’impero più grande",
+    { dev: "Un impero sul Mediterraneo", s: ["Un impero sul Mediterraneo", "Il mito di Alessandro", "Due imperi a confronto", "Volubilis, in Marocco", "Tesori di Volubilis", "Alessandria d’Egitto", "Iside, una dea egizia a Roma", "I ritratti del Fayum", "Tutankhamon e il Fayum", "Due volti per l’eternità", "I volti del Fayum"] },
+    "I luoghi della lezione", "Costruire come i Romani", "Che cosa cambia: l’architettura",
+    { dev: "Vitruvio e il capitello corinzio", s: ["Vitruvio", "Il capitello corinzio"] },
+    "Che cosa cambia: la scultura", "Due pitture a confronto", "Le parole dell’arte romana"] },
+  { t: "L’arco e le tecniche costruttive", s: ["L’arco", "Come si costruisce un arco",
+    { dev: "L’Arco di Tito", s: ["L’Arco di Tito"] },
+    "Le murature romane", "Tre tipi di muro", "Nuove aperture", "Archi e volte", "Nuove coperture"] },
+  { t: "Strade, ponti e acque", s: ["Strade, ponti e acque", "Tutte le strade portano a Roma", "Come si costruisce una strada", "Ponti", "Gli acquedotti", "Cisterne e fogne"] },
+  { t: "La città", s: ["La città romana", "Come nasce una città romana", "Città a scacchiera",
+    { dev: "Augusta Taurinorum", s: ["Augusta Taurinorum", "Il castrum", "Torino vista dall’alto", "La Torino romana", "Le Porte Palatine", "Una porta dentro un palazzo", "Torino nel tempo"] },
+    "La domus", "L’insula"] },
+  { t: "Il teatro e l’anfiteatro", s: ["Teatro e anfiteatro", "Il teatro", "L’anfiteatro", "Il Colosseo in tre passi", "Gladiatori",
+    { dev: "Terme e spettacoli", s: ["Terme e spettacoli", "Corse di carri", "Le terme"] }] },
+  { t: "Il Pantheon", s: ["Un tempio rotondo", "Il Pantheon", "La cupola del Pantheon", "Una sfera perfetta",
+    { dev: "La basilica romana", s: ["Pantheon e basiliche", "La basilica"] }] },
+  { t: "Il ritratto romano", s: ["Il ritratto romano", "Il ritratto verista", "Ideale e carattere", "Un volto per tutti",
+    { dev: "Facce da monete", s: ["Facce da monete"] }] },
+  { t: "Colonne e statue imperiali", s: ["Colonne istoriate", "La Colonna Traiana", "Dentro la Colonna Traiana", "Una storia a spirale", "Quattro scene",
+    { dev: "La Colonna di Marco Aurelio", s: ["La Colonna di Marco Aurelio", "Rilievi a confronto", "Il miracolo della pioggia"] },
+    "Augusto, il primo imperatore", "Confronta le statue", "Marco Aurelio a cavallo",
+    { dev: "Costantino", s: ["Costantino", "Il colosso di Costantino", "Statue giganti", "Il colosso rinasce", "Tre imperatori, tre volti", "Con questo segno vincerai", "L’Arco di Costantino"] }] },
+  { t: "Pittura e mosaico", s: ["Pittura e mosaico", "Gli stili sulle pareti", "Un giardino dipinto", "Terzo e quarto stile", "I colori dei Romani",
+    { dev: "Il mosaico", s: ["Il mosaico", "Il mosaico di Alessandro"] }] },
+  { t: "La Villa dei Misteri", s: ["Dentro la Villa dei Misteri", "Pompei ed Ercolano", "La Villa dei Misteri", "Le scene del rito", "L’architettura romana in una tavola"] }];
+
+/* ritocchi alle slide già presenti: «sec: 0» toglie la copertina, «m+» aggiunge immagini in coda */
+const RITOCCHI = {
+  "Costruire come i Romani": { "sec": 0, "m+": [{ "f": "n_pontgard.webp", "c": "Pont du Gard, I secolo d.C., Francia.", "i": "Tre file di archi, una sull’altra: in alto passava l’acqua diretta alla città di Nîmes." }] },
+  "Un volto per tutti": { "bp": "p. 87" }
+};
+
+const NUOVE = [
+{ "h": "Le date di Roma", "bp": "pp. 74-75", "p": "Più di mille anni in una linea. Roma comincia come piccola città governata dai re, diventa una Repubblica e poi un Impero. Tocca le date: sopra trovi gli avvenimenti, sotto le opere che vedremo. Quale opera è più vicina alla nascita dell’Impero?", "m": [{ "w": "tempo", "fill": 1, "th": "s119_1.webp" }] },
+{ "h": "I luoghi della lezione", "bp": "pp. 74-75", "p": "Le opere di questa lezione non sono solo a Roma. I Romani costruirono archi, ponti, teatri e acquedotti in tutto l’impero, dalla Spagna alla Turchia. Tocca i punti sulla carta: quale luogo è più vicino a noi?", "m": [{ "w": "hmap", "id": "luoghi", "fill": 1, "th": "s097_1.webp" }] },
+{ "h": "Che cosa cambia: l’architettura", "bp": "p. 75", "lay": [[0, 1], [2, 3]], "p": "I Greci costruivano con colonne e architravi. Gli edifici più importanti erano i templi, da ammirare soprattutto da fuori. I Romani usano l’arco: possono coprire spazi più larghi e sovrapporre più piani. Costruiscono anche edifici utili a tutti. Nel Pantheon lo spazio più sorprendente è quello interno.", "m": [
+  { "f": "n_tesoro.webp", "c": "Tesoro degli Ateniesi, inizio del V secolo a.C., Delfi.", "i": "Colonne verticali e architrave orizzontale: il sistema trilitico dei Greci." },
+  { "f": "n_arena.webp", "c": "Arena di Verona, I secolo d.C., Verona.", "i": "File di archi una sull’altra: così l’edificio cresce in altezza anche in pianura." },
+  { "f": "n_eretteo.webp", "c": "Eretteo, 421-406 a.C., Atene, Acropoli.", "i": "Il tempio greco si guarda soprattutto dall’esterno." },
+  { "f": "s122_1.webp", "c": "L’interno del Pantheon, 112-124 d.C., Roma.", "i": "Qui conta lo spazio interno, coperto da una cupola." }] },
+{ "h": "Che cosa cambia: la scultura", "bp": "p. 75", "lay": [[0, 1, 2, 3]], "p": "Lo scultore greco cerca la perfezione: corpi armoniosi, volti calmi e senza età. I Romani ammirano quelle statue e le copiano, ma vogliono riconoscere le persone. Un generale porta la corazza e fa un gesto di comando; un anziano mostra tutte le sue rughe. In quale volto riconosci una persona precisa?", "m": [
+  { "f": "n_bronzo.webp", "nocrop": 1, "c": "Bronzo A di Riace, metà del V secolo a.C., Reggio Calabria, Museo Archeologico Nazionale.", "i": "Un corpo ideale, modello di bellezza e di forza." },
+  { "f": "n_germanico.webp", "nocrop": 1, "c": "Statua di Germanico, I secolo d.C., Amelia, Museo Archeologico.", "i": "Un generale romano con la corazza e il braccio alzato." },
+  { "f": "n_pericle.webp", "nocrop": 1, "c": "Busto di Pericle, copia romana da un originale greco del V secolo a.C.", "i": "Un politico famoso, con un volto calmo e senza difetti." },
+  { "f": "s127_1.webp", "nocrop": 1, "c": "Ritratto di anziano, arte romana.", "i": "Rughe, guance scavate, labbra sottili: una persona vera." }] },
+{ "h": "Le parole dell’arte romana", "bp": "pp. 74-75", "p": "Dieci parole per descrivere l’arte romana. Prima guarda l’immagine e prova a dare la definizione, poi tocca la carta per controllare.", "m": [{ "w": "carte", "fill": 1, "th": "s105_1.webp" }] },
+
+{ "sec": 1, "h": "L’arco", "bp": "p. 77", "p": "Una fila di pietre a forma di cuneo che si sostengono l’una con l’altra. Con l’arco i Romani costruirono porte, ponti, teatri, acquedotti e monumenti per celebrare le vittorie.", "m": [{ "f": "n_severo.webp", "c": "Arco di Settimio Severo, 203 d.C., Roma, Foro Romano.", "i": "Un arco di trionfo con tre passaggi, detti fornici: quello centrale è il più alto." }] },
+{ "h": "Tre tipi di muro", "bp": "p. 78", "p": "Il nome latino della muratura, opus, cambia secondo il modo di disporre pietre e mattoni. Nell’opus quadratum ci sono blocchi squadrati in file regolari. Nell’opus latericium la superficie è di mattoni. Nell’opus reticulatum piccoli blocchi quadrati, disposti in diagonale, disegnano una rete. Quale muro ti sembra più veloce da costruire?", "m": [
+  { "f": "n_quadratum.webp", "c": "Opus quadratum: blocchi squadrati in file regolari.", "i": "È la tecnica più antica: i blocchi sono grandi e pesanti." },
+  { "f": "n_latericium.webp", "c": "Opus latericium: superficie di mattoni.", "i": "Dietro i mattoni c’è spesso un nucleo di calcestruzzo." },
+  { "f": "n_reticulatum.webp", "c": "Opus reticulatum: piccoli blocchi quadrati in diagonale.", "i": "Il nome viene da «reticulum», piccola rete." }] },
+{ "h": "Nuove aperture", "bp": "p. 79", "p": "L’arco permette di aprire porte e finestre nei muri senza farli crollare. L’arco a tutto sesto è un semicerchio completo. L’arco ribassato è più schiacciato e occupa meno spazio in altezza. L’arco cieco è chiuso dal muro: serve a renderlo più forte e a scaricare il peso ai lati. Quali archi vedi nel tuo quartiere?", "m": [
+  { "f": "n_tutto.webp", "c": "Archi a tutto sesto.", "i": "La curva è un semicerchio intero." },
+  { "f": "n_ribassato.webp", "c": "Arco ribassato.", "i": "La curva è solo una parte del semicerchio." },
+  { "f": "n_cieco.webp", "c": "Archi ciechi.", "i": "L’arco si vede nel muro, ma è chiuso: porta il peso ai lati della porta." }] },
+{ "h": "Nuove coperture", "bp": "p. 79", "p": "Un arco ripetuto in profondità diventa una volta a botte, adatta a corridoi e sale lunghe. Due volte a botte che si incrociano formano una volta a crociera, che copre grandi sale e lascia spazio alle finestre. Un arco fatto ruotare su sé stesso diventa una cupola, per gli ambienti rotondi o poligonali.", "m": [
+  { "f": "n_botte.webp", "c": "Volta a botte.", "i": "È come un tunnel: il peso scende lungo i due muri laterali." },
+  { "f": "n_aurea.webp", "c": "Cupola della Sala Ottagonale, 64-68 d.C., Roma, Domus Aurea.", "i": "Il palazzo di Nerone: la luce entra dall’apertura al centro della cupola." },
+  { "f": "n_crociera.webp", "c": "Volte a crociera delle Terme di Diocleziano, 298-306 d.C., Roma, oggi basilica di Santa Maria degli Angeli.", "i": "La grande sala delle terme è diventata una chiesa." }] },
+
+{ "sec": 1, "h": "La città romana", "bp": "pp. 82-83", "p": "Strade dritte, isolati regolari, una piazza al centro. Dentro la città ci sono case molto diverse: la domus delle famiglie ricche e l’insula, il palazzo dove molti vivono in affitto.", "m": [{ "f": "n_citta.webp", "c": "Gli scavi di Pompei visti dall’alto.", "i": "Una città romana con le strade, gli isolati e le case." }] },
+{ "h": "La domus", "bp": "p. 83", "p": "La domus era la casa delle famiglie ricche. Verso la strada aveva pochissime finestre: la vita si svolgeva intorno all’atrio e al giardino. Dal tetto aperto dell’atrio entravano luce e acqua piovana, raccolta in una vasca. Tocca i numeri sulla pianta e immagina di entrare dalla porta.", "m": [{ "w": "domus", "id": "domus", "th": "n_domus.webp" }, { "f": "n_domus.webp", "c": "Giardino della Casa dei Vettii, I secolo d.C., Pompei.", "i": "Un portico con le colonne gira intorno al giardino: è il peristilium." }] },
+{ "h": "L’insula", "bp": "p. 83", "p": "Nelle grandi città la maggior parte delle persone viveva nelle insulae, palazzi di più piani divisi in appartamenti in affitto. Al piano terra c’erano botteghe e laboratori. Più si saliva, più le stanze erano piccole, buie e scomode; il fuoco era un pericolo continuo. Somigliano ai palazzi di oggi?", "m": [
+  { "f": "n_diana.webp", "c": "Casa di Diana, II secolo d.C., Ostia Antica.", "i": "Muri di mattoni, botteghe sulla strada e scale per i piani superiori." },
+  { "f": "n_insula.webp", "c": "Un’insula romana.", "i": "Al piano terra le botteghe, sopra gli appartamenti." }] },
+
+{ "sec": 1, "h": "Teatro e anfiteatro", "bp": "pp. 84-85", "p": "Due edifici per gli spettacoli, da non confondere. Il teatro è un semicerchio e ospita commedie e tragedie. L’anfiteatro è un’ellisse, con gradinate tutto intorno all’arena.", "m": [{ "f": "n_colosseo.webp", "c": "Colosseo o Anfiteatro Flavio, 70-80 d.C., Roma.", "i": "L’anfiteatro più grande del mondo romano." }] },
+{ "h": "Il Colosseo in tre passi", "bp": "p. 85", "p": "Per leggere un’opera d’architettura possiamo fare tre passi: che cos’è, com’è fatta, che cosa vuole dire. Prova prima da solo a rispondere alle tre domande, poi tocca i tasti e confronta le tue idee.", "m": [{ "w": "passi3", "fill": 1, "th": "n_colosseo.webp" }] },
+
+{ "sec": 1, "h": "Un tempio rotondo", "bp": "p. 86", "p": "Da fuori sembra un tempio greco, con colonne e frontone. Basta varcare la porta per trovarsi in un grande spazio rotondo, coperto da una cupola e illuminato dall’alto.", "m": [{ "f": "s119_1.webp", "c": "Pantheon, 112-124 d.C., Roma.", "i": "La facciata nasconde la grande sala rotonda." }] },
+
+{ "h": "Dentro la Colonna Traiana", "bp": "p. 88", "p": "La colonna sembra un blocco pieno, ma dentro nasconde una scala a chiocciola scavata nel marmo. È insieme un monumento, un racconto e una tomba. Tocca i numeri dal basso verso l’alto: che cosa si trovava in cima?", "m": [{ "w": "spaccato", "r": 1.3, "th": "s136_1.webp" }, { "f": "s136_1.webp", "c": "Colonna Traiana, 113 d.C., Roma, Foro di Traiano." }] },
+{ "h": "Quattro scene", "bp": "p. 89", "lay": [[0, 1], [2, 3]], "p": "Nel fregio non ci sono solo battaglie. L’imperatore parla ai soldati: è l’adlocutio. I soldati attraversano il Danubio, costruiscono mura e accampamenti, partecipano a un sacrificio. Il racconto non si interrompe: colline, alberi e mura separano una scena dall’altra. Da che cosa riconosci Traiano?", "m": [
+  { "f": "n_adlocutio.webp", "c": "Traiano parla ai soldati, Colonna Traiana, 113 d.C., Roma (calco in gesso).", "i": "L’imperatore è in alto e i soldati sono rivolti verso di lui." },
+  { "f": "n_flotta.webp", "c": "Le navi sul Danubio, Colonna Traiana, 113 d.C., Roma (calco in gesso).", "i": "Il fiume è disegnato con linee ondulate." },
+  { "f": "n_costruttori.webp", "c": "I soldati costruiscono, Colonna Traiana, 113 d.C., Roma (calco in gesso).", "i": "I legionari sapevano combattere, ma anche tagliare alberi e alzare mura." },
+  { "f": "n_sacrificio.webp", "c": "Un sacrificio agli dèi, Colonna Traiana, 113 d.C., Roma (calco in gesso).", "i": "Prima della guerra si chiede la protezione degli dèi." }] },
+{ "h": "Confronta le statue", "bp": "p. 90", "lay": [[0, 1]], "p": "Due uomini alzano il braccio per chiedere silenzio e parlare. L’Arringatore è un magistrato in toga: ha un volto vero, con le rughe. Augusto è un generale con la corazza: ha un volto giovane e ideale, e ai suoi piedi c’è un piccolo Amore. Che cosa hanno in comune? Chi ti sembra più vicino alla realtà?", "m": [
+  { "f": "n_arringatore.webp", "nocrop": 1, "c": "Arringatore, II-I secolo a.C., Firenze, Museo Archeologico Nazionale.", "i": "Una statua in bronzo di Aulo Metello, opera etrusca di gusto già romano." },
+  { "f": "n_augusto.webp", "nocrop": 1, "c": "Augusto di Prima Porta, I secolo d.C., Città del Vaticano, Musei Vaticani.", "i": "Il gesto è quello del generale che parla all’esercito." }] },
+{ "h": "Marco Aurelio a cavallo", "bp": "p. 91", "p": "È l’unica grande statua equestre in bronzo di un imperatore romano arrivata intera fino a noi. Marco Aurelio non porta armi: tende il braccio in un gesto di pace e di comando. Il cavallo solleva una zampa e gira la testa: si vedono muscoli e vene. Nel Cinquecento Michelangelo la mise al centro del Campidoglio; oggi nella piazza c’è una copia.", "m": [
+  { "f": "n_marco.webp", "nocrop": 1, "c": "Statua equestre di Marco Aurelio, 176-180 d.C., Roma, Musei Capitolini.", "i": "Bronzo un tempo dorato. Nel Medioevo si credeva che fosse Costantino: per questo non fu fusa." },
+  { "f": "n_campidoglio.webp", "c": "Piazza del Campidoglio, Roma.", "i": "Il disegno della piazza è di Michelangelo. La statua al centro è una copia." }] },
+
+{ "h": "Un giardino dipinto", "bp": "p. 92", "p": "Nella villa di Livia, moglie di Augusto, una sala senza finestre sembrava un giardino. Sulle quattro pareti si vedono un recinto basso, alberi da frutto, fiori e uccelli sotto un cielo azzurro. Le piante vicine sono precise, quelle lontane più chiare e sfumate: è un modo per dare profondità. Quanti uccelli riesci a trovare?", "m": [
+  { "f": "n_livia.webp", "c": "Giardino dipinto della Villa di Livia, 40-20 a.C., Roma, Museo Nazionale Romano, Palazzo Massimo.", "i": "Melograni, cotogni, allori, fiori e uccelli: sembra di essere all’aperto." },
+  { "f": "n_sala.webp", "c": "La sala del giardino dipinto, come è esposta oggi nel museo.", "i": "La sala era in parte sotto terra e restava fresca d’estate." }] },
+{ "h": "Terzo e quarto stile", "bp": "p. 93", "p": "Nel terzo stile la parete torna piatta: grandi campi di un solo colore, decorazioni sottili e piccoli quadri al centro. Nel quarto stile ritornano le architetture dipinte, ma diventano fantastiche, come scenografie di teatro, piene di figure e di ornamenti. Quale parete sceglieresti per la tua camera?", "m": [
+  { "f": "n_farnesina.webp", "c": "Affresco dalla Villa della Farnesina, I secolo a.C., Roma, Museo Nazionale Romano, Palazzo Massimo.", "i": "Decorazioni leggere ed eleganti: la pittura va verso il terzo stile." },
+  { "f": "n_quarto.webp", "c": "Stucchi dipinti dalla Casa di Meleagro, I secolo d.C., Napoli, Museo Archeologico Nazionale.", "i": "Quarto stile: finte architetture, tende e figure, in rilievo e a colori." }] },
+{ "h": "I colori dei Romani", "bp": "p. 93", "p": "I pittori romani preparavano i colori macinando terre, minerali e carbone. Alcuni costavano poco, altri erano un vero lusso: il cinabro lo pagava a parte il padrone di casa. Tocca un colore per sapere da dove viene. Quali riconosci negli affreschi di Pompei?", "m": [{ "w": "tinte", "fill": 1, "th": "s139_1.webp" }] },
+
+{ "sec": 1, "h": "Dentro la Villa dei Misteri", "bp": "pp. 94-95", "p": "Appena fuori da Pompei, una sala rossa piena di figure grandi quasi come noi. Sembrano muoversi intorno a chi entra e raccontano un rito segreto.", "m": [{ "f": "s138_1.webp", "c": "Sala del grande fregio, Villa dei Misteri, 60 a.C. circa, Pompei.", "i": "Le figure occupano tutte le pareti della sala." }] },
+{ "h": "Le scene del rito", "bp": "p. 95", "p": "Le scene si leggono camminando lungo le pareti. Un bambino legge un testo, le donne preparano le offerte, Dioniso si appoggia ad Arianna. Una giovane si fa pettinare come una sposa. Forse è il racconto di un matrimonio, forse dell’ingresso nel culto di Dioniso: gli studiosi non sono d’accordo. Tu che cosa ne pensi?", "m": [
+  { "f": "n_legge.webp", "c": "Il bambino che legge, Villa dei Misteri, 60 a.C. circa, Pompei.", "i": "Il bambino tiene un rotolo; accanto a lui una donna ascolta." },
+  { "f": "n_dioniso.webp", "c": "Dioniso e Arianna, Villa dei Misteri, 60 a.C. circa, Pompei.", "i": "Il dio del vino è al centro della parete di fondo. Una parte della pittura è perduta." },
+  { "f": "n_pettina.webp", "c": "La giovane che si pettina, Villa dei Misteri, 60 a.C. circa, Pompei.", "i": "Un piccolo Amore le regge lo specchio." }] }];
+
+/* linea del tempo: a = anno (negativo: a.C.), o = 1 opera */
+const DATE = [
+  { "a": -753, "n": "Fondazione di Roma", "d": "Secondo la tradizione, Romolo fonda la città il 21 aprile." },
+  { "a": -509, "n": "Nasce la Repubblica", "d": "L’ultimo re è cacciato. Governano i magistrati e il Senato." },
+  { "a": -396, "n": "Conquista di Veio", "d": "Roma vince una grande città etrusca." },
+  { "a": -264, "n": "Guerre puniche", "d": "Comincia lo scontro con Cartagine per il Mediterraneo." },
+  { "a": -146, "n": "Conquista della Grecia", "d": "I Romani scoprono e collezionano l’arte greca." },
+  { "a": -27, "n": "Nasce l’Impero", "d": "Ottaviano riceve il titolo di Augusto." },
+  { "a": 395, "n": "L’Impero diviso", "d": "Da una parte l’Occidente, dall’altra l’Oriente." },
+  { "a": 476, "n": "Fine dell’Impero d’Occidente", "d": "L’ultimo imperatore è deposto." },
+  { "a": -30, "o": 1, "e": "40-20 a.C.", "n": "Giardino di Livia", "f": "n_livia.webp", "d": "Una sala dipinta come un giardino." },
+  { "a": 75, "o": 1, "e": "70-80 d.C.", "n": "Colosseo", "f": "n_colosseo.webp", "d": "L’anfiteatro più grande del mondo romano." },
+  { "a": 113, "o": 1, "e": "113 d.C.", "n": "Colonna Traiana", "f": "s136_1.webp", "d": "Un racconto di guerra scolpito a spirale." },
+  { "a": 118, "o": 1, "e": "112-124 d.C.", "n": "Pantheon", "f": "s119_1.webp", "d": "Il tempio rotondo con la grande cupola." },
+  { "a": 178, "o": 1, "e": "176-180 d.C.", "n": "Marco Aurelio a cavallo", "f": "n_marco.webp", "d": "La statua equestre in bronzo dorato." }];
+const PAROLE = [
+  { "f": "n_severo.webp", "n": "Arco", "d": "Struttura curva fatta di conci, che scarica il peso sui piedritti." },
+  { "f": "s105_1.webp", "n": "Acquedotto", "d": "Canale in leggera pendenza che porta l’acqua in città, spesso su file di archi." },
+  { "f": "n_botte.webp", "n": "Volta a botte", "d": "Copertura curva formata da un arco ripetuto in profondità." },
+  { "f": "s121_1.webp", "n": "Cupola", "d": "Copertura a forma di mezza sfera." },
+  { "f": "n_aspendos.webp", "n": "Teatro", "d": "Edificio a semicerchio per commedie e tragedie." },
+  { "f": "n_colosseo.webp", "n": "Anfiteatro", "d": "Edificio a ellisse per i giochi, con l’arena al centro." },
+  { "f": "s136_1.webp", "n": "Colonna onoraria", "d": "Colonna isolata che celebra un personaggio o una vittoria.", "o": "50% 20%" },
+  { "f": "n_domus.webp", "n": "Domus", "d": "Casa di una famiglia ricca, con atrio e giardino." },
+  { "f": "s127_1.webp", "n": "Ritratto veristico", "d": "Ritratto che mostra il volto vero, con rughe e difetti.", "o": "50% 20%" },
+  { "f": "n_marco.webp", "n": "Statua equestre", "d": "Statua di un personaggio a cavallo.", "o": "50% 20%" }];
+/* pianta della domus (disegno nostro, 1000 x 520, ingresso a sinistra): r = rettangoli x, y, larghezza, altezza */
+const STANZE = [
+  { "n": "Ingresso", "l": "vestibulum", "r": [[20, 210, 110, 100]], "d": "Il corridoio che porta dalla strada all’atrio." },
+  { "n": "Botteghe", "l": "tabernae", "r": [[20, 40, 110, 160], [20, 320, 110, 160]], "d": "Negozi aperti sulla strada, spesso dati in affitto." },
+  { "n": "Atrio", "l": "atrium", "r": [[140, 150, 260, 220]], "d": "Il cuore della casa: qui si ricevono gli ospiti." },
+  { "n": "Vasca e tetto aperto", "l": "impluvium, compluvium", "r": [[225, 220, 90, 80]], "d": "Dall’apertura nel tetto, il compluvium, la pioggia cade nella vasca, l’impluvium." },
+  { "n": "Camere da letto", "l": "cubicula", "r": [[140, 40, 125, 100], [275, 40, 125, 100], [140, 380, 125, 100], [275, 380, 125, 100]], "d": "Stanze piccole e poco illuminate, intorno all’atrio." },
+  { "n": "Studio", "l": "tablinum", "r": [[410, 190, 110, 140]], "d": "La stanza del padrone di casa, tra l’atrio e il giardino." },
+  { "n": "Sala da pranzo", "l": "triclinium", "r": [[410, 40, 110, 140]], "d": "Si mangia sdraiati su tre letti disposti a ferro di cavallo." },
+  { "n": "Cucina", "l": "culina", "r": [[410, 340, 110, 140]], "d": "Un ambiente piccolo, dove lavorano gli schiavi." },
+  { "n": "Portico con colonne", "l": "peristilium", "r": [[530, 40, 450, 440]], "d": "Un cortile circondato da colonne, preso dalle case greche." },
+  { "n": "Giardino", "l": "hortus", "r": [[600, 110, 310, 300]], "d": "Piante, fontane e statue al centro del portico." }];
+/* spaccato della Colonna Traiana (disegno nostro): y del numero da 0 a 100 */
+const COLONNA = [
+  { "n": "Stanza della tomba", "y": 91, "d": "Nella base c’era una piccola stanza per l’urna d’oro con le ceneri di Traiano." },
+  { "n": "Scala a chiocciola", "y": 70, "d": "È scavata nel marmo e porta fino in cima. Piccole feritoie fanno entrare la luce." },
+  { "n": "Fregio", "y": 47, "d": "Una fascia scolpita gira 23 volte intorno alla colonna. Srotolata è lunga più di 200 metri." },
+  { "n": "Capitello", "y": 20, "d": "È un capitello dorico e sostiene una terrazza." },
+  { "n": "Statua", "y": 8, "d": "In cima c’era la statua di Traiano. Dal 1587 c’è san Pietro." }];
+const PASSI3 = [
+  { "n": "Che cos’è?", "d": "È un anfiteatro, l’edificio per i giochi dei gladiatori. Lo costruì la famiglia dei Flavi tra il 70 e l’80 d.C. Le gradinate accoglievano decine di migliaia di spettatori: i più importanti vicino all’arena, gli altri più in alto." },
+  { "n": "Com’è fatto?", "d": "Ha pianta ellittica e quattro piani. Nei primi tre ci sono archi incorniciati da semicolonne: tuscaniche in basso, poi ioniche, poi corinzie. L’ultimo piano è un muro con lesene. Archi, volte e corridoi reggono le gradinate e fanno uscire il pubblico in fretta." },
+  { "n": "Che cosa vuole dire?", "d": "Offrire spettacoli gratuiti serviva agli imperatori per ottenere il favore del popolo. L’edificio sorge dove Nerone aveva il lago del suo palazzo: i Flavi restituiscono quel luogo alla città e mostrano la potenza di Roma." }];
+const TINTE = [
+  { "n": "Nero", "c": "#231f1d", "d": "Si ottiene dalla fuliggine o dal carbone di legna. Si usava anche per gli sfondi." },
+  { "n": "Cinabro", "c": "#c0301f", "d": "Un minerale rosso acceso, raro e carissimo. Alla luce del sole può scurirsi." },
+  { "n": "Ceruleo", "c": "#2f6f9f", "d": "L’azzurro inventato dagli Egizi: si cuociono insieme sabbia, rame e calcare." },
+  { "n": "Ocra rossa", "c": "#97442a", "d": "Una terra ricca di ferro. Si può ottenere anche scaldando l’ocra gialla." },
+  { "n": "Ocra gialla", "c": "#cf9a3c", "d": "Una terra comune, economica e molto resistente." },
+  { "n": "Verde", "c": "#63774b", "d": "Una terra di colore naturale: si trovava anche vicino a Verona." }];

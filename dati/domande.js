@@ -36,7 +36,7 @@ window.GRANDI_DOMANDE = [
       {lez: "sumeri", n: 36, frase: "Per dare agli dei una casa nelle città realizzano quindi delle montagne artificiali."},
       {lez: "egitto", n: 14, frase: "Le piramidi di Giza nel deserto."},
       {lez: "egitto", n: 154, j: 2, frase: "Le piramidi di Meroe, in Sudan."},
-      {lez: "etruschi-e-romani", n: 39, frase: "Rimase la più grande del mondo per 1300 anni, finché Brunelleschi non costruì quella del Duomo di Firenze."},
+      {lez: "etruschi-e-romani", n: 65, frase: "Rimase la più grande del mondo per 1300 anni, finché Brunelleschi non costruì quella del Duomo di Firenze."},
       {lez: "arte-paleocristiana", n: 85, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
       {lez: "gotico", n: 8, frase: "Nel Gotico le chiese diventano altissime: torri, guglie e pinnacoli puntano verso il cielo."},
       {lez: "quattrocento", n: 24, frase: "È ancora oggi la più grande cupola in muratura del mondo."},
@@ -46,7 +46,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "preistoria", n: 99, j: 2}, b: {lez: "preistoria", n: 97, j: 0}, guida: "Undicimila anni separano queste pietre. Che cosa hanno in comune? Che cosa no?"},
       {a: {lez: "egitto", n: 14, j: 0}, b: {lez: "egitto", n: 154, j: 2}, guida: "Due paesi lungo lo stesso fiume, due modi di costruire piramidi: che cosa cambia?"},
-      {a: {lez: "etruschi-e-romani", n: 39, j: 0}, b: {lez: "quattrocento", n: 24, j: 1}, guida: "Due cupole viste da sotto: dove porta lo sguardo?"}
+      {a: {lez: "etruschi-e-romani", n: 65, j: 0}, b: {lez: "quattrocento", n: 24, j: 1}, guida: "Due cupole viste da sotto: dove porta lo sguardo?"}
     ],
     laboratori: [{id: "studio-etruschi-e-romani", verifica: "È collegato alla slide della cupola del Pantheon, ma lavora sul mosaico, non sul monumento."}],
     spunti: [
@@ -63,19 +63,19 @@ window.GRANDI_DOMANDE = [
       {lez: "sumeri", n: 46, frase: "il re si riconosce perché è la figura più grande"},
       {lez: "sumeri", n: 72, frase: "Gli Assiri, un popolo di guerrieri del nord della Mesopotamia, decoravano i palazzi dei loro re con statue gigantesche e grandi rilievi di pietra."},
       {lez: "egitto", n: 53, frase: "La facciata del grande tempio con i quattro colossi di Ramses II."},
-      {lez: "etruschi-e-romani", n: 70, frase: "con le braccia incrociate tiene lo scettro e il flagello ed è raffigurato come il dio Osiride"},
-      {lez: "etruschi-e-romani", n: 48, frase: "E due statue celebri mostrano come gli imperatori volevano essere visti"},
-      {lez: "etruschi-e-romani", n: 12, frase: "l’arco di trionfo, che celebrava le vittorie di generali e imperatori"},
-      {lez: "etruschi-e-romani", n: 75, frase: "Costantino si fece ritrarre come Giove, il re degli dèi, seduto su un trono."},
-      {lez: "etruschi-e-romani", n: 77, frase: "Augusto è giovane e ideale; Caracalla aggressivo e realistico; Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
+      {lez: "etruschi-e-romani", n: 18, frase: "con le braccia incrociate tiene lo scettro e il flagello ed è raffigurato come il dio Osiride"},
+      {lez: "etruschi-e-romani", n: 74, frase: "E due statue celebri mostrano come gli imperatori volevano essere visti"},
+      {lez: "etruschi-e-romani", n: 31, frase: "l’arco di trionfo, che celebrava le vittorie di generali e imperatori"},
+      {lez: "etruschi-e-romani", n: 87, frase: "Costantino si fece ritrarre come Giove, il re degli dèi, seduto su un trono."},
+      {lez: "etruschi-e-romani", n: 89, frase: "Augusto è giovane e ideale; Caracalla aggressivo e realistico; Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
       {lez: "arte-paleocristiana", n: 71, frase: "un mosaico lo mostra con la corona di perle e l’aureola"},
       {lez: "barocco", n: 8, frase: "Fuori è sobrio e ordinato; dentro è pieno di ori, specchi e lampadari."},
       {lez: "dopoguerra", n: 18, frase: "Il denaro diventa un'icona, un oggetto da guardare."},
       {lez: "dopoguerra", n: 24, frase: "per dire che gli artisti neri meritano di essere re, come i grandi eroi della storia e dello sport"}
     ],
     confronti: [
-      {a: {lez: "sumeri", n: 46, j: 0}, b: {lez: "etruschi-e-romani", n: 75, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
-      {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "etruschi-e-romani", n: 77, j: 2}, guida: "Augusto e Costantino: quale volto sembra una persona, quale un simbolo?"},
+      {a: {lez: "sumeri", n: 46, j: 0}, b: {lez: "etruschi-e-romani", n: 87, j: 0}, guida: "In tutte e due le immagini il capo è più grande degli altri. Perché proprio la grandezza?"},
+      {a: {lez: "etruschi-e-romani", n: 89, j: 0}, b: {lez: "etruschi-e-romani", n: 89, j: 2}, guida: "Augusto e Costantino: quale volto sembra una persona, quale un simbolo?"},
       {a: {lez: "arte-paleocristiana", n: 71, j: 0}, b: {lez: "dopoguerra", n: 24, j: 0}, guida: "Una corona di perle e una corona disegnata: che cosa dice ciascuna?"}
     ],
     laboratori: [
@@ -98,8 +98,8 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-greca", n: 46, frase: "Erano monumenti funebri che ricordavano giovani morti."},
       {lez: "etruschi", n: 25, frase: "Così il vaso diventa un ritratto del morto."},
       {lez: "etruschi", n: 26, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
-      {lez: "etruschi-e-romani", n: 44, frase: "le famiglie nobili facevano fare maschere di cera sul volto dei morti, per conservarne il ricordo"},
-      {lez: "etruschi-e-romani", n: 69, frase: "sulle mummie si metteva un ritratto dipinto su una tavoletta di legno: il volto del defunto, che ci guarda con grandi occhi"},
+      {lez: "etruschi-e-romani", n: 70, frase: "le famiglie nobili facevano fare maschere di cera sul volto dei morti, per conservarne il ricordo"},
+      {lez: "etruschi-e-romani", n: 17, frase: "sulle mummie si metteva un ritratto dipinto su una tavoletta di legno: il volto del defunto, che ci guarda con grandi occhi"},
       {lez: "arte-paleocristiana", n: 21, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 59, j: 2, frase: "Lo scheletro sul sarcofago, particolare."},
       {lez: "ottocento", n: 15, frase: "Courbet dipinge il funerale di una persona del suo paese, Ornans."},
@@ -107,8 +107,8 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 38, frase: "Col tempo uno dei due rimarrà indietro."}
     ],
     confronti: [
-      {a: {lez: "egitto", n: 158, j: 1}, b: {lez: "etruschi-e-romani", n: 69, j: 0}, guida: "Una maschera d’oro e un volto dipinto, lontani più di mille anni: quale sembra più vicino a una persona vera?"},
-      {a: {lez: "etruschi", n: 25, j: 0}, b: {lez: "etruschi-e-romani", n: 44, j: 0}, guida: "Un volto semplificato e un volto pieno di rughe: che cosa vuole conservare ciascuno?"},
+      {a: {lez: "egitto", n: 158, j: 1}, b: {lez: "etruschi-e-romani", n: 17, j: 0}, guida: "Una maschera d’oro e un volto dipinto, lontani più di mille anni: quale sembra più vicino a una persona vera?"},
+      {a: {lez: "etruschi", n: 25, j: 0}, b: {lez: "etruschi-e-romani", n: 70, j: 0}, guida: "Un volto semplificato e un volto pieno di rughe: che cosa vuole conservare ciascuno?"},
       {a: {lez: "ottocento", n: 15, j: 0}, b: {lez: "dopoguerra", n: 38, j: 0}, guida: "Una folla dipinta e due orologi: in quale opera si vede la persona che manca?"}
     ],
     laboratori: [
@@ -128,7 +128,7 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "sumeri", n: 54, frase: "Serve come firma: chiude vasi, sacchi e tavolette, e dice a chi appartengono.", verifica: "Il sigillo serve prima di tutto a dire di chi è una cosa: il legame con il ricordo è un’interpretazione."},
       {lez: "egitto", n: 16, frase: "si facevano costruire tombe monumentali, dove la loro anima avrebbe potuto dimorare per sempre"},
-      {lez: "etruschi-e-romani", n: 49, frase: "Per celebrare la conquista della Dacia (l’attuale Romania) Traiano fece innalzare nel 113 d.C. una colonna onoraria"},
+      {lez: "etruschi-e-romani", n: 75, frase: "Per celebrare la conquista della Dacia (l’attuale Romania) Traiano fece innalzare nel 113 d.C. una colonna onoraria"},
       {lez: "arte-paleocristiana", n: 110, j: 2, frase: "Sul retro l’artista ha raffigurato anche sé stesso, con il suo nome: una cosa rara nel Medioevo."},
       {lez: "gotico", n: 28, frase: "Le loro statue sono sdraiate sopra le tombe."},
       {lez: "gotico", n: 102, frase: "Cimabue pensava di essere il pittore migliore, ma ora tutti parlano di Giotto."},
@@ -141,7 +141,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "arte-paleocristiana", n: 110, j: 2}, b: {lez: "cinquecento", n: 58, j: 0}, guida: "Due artisti mettono il proprio nome in un’opera religiosa: dove si trova, e quanto si vede?"},
-      {a: {lez: "etruschi-e-romani", n: 49, j: 0}, b: {lez: "quattrocento", n: 45, j: 0}, guida: "Un imperatore e un condottiero: come si racconta la loro storia a chi passa nella piazza?"},
+      {a: {lez: "etruschi-e-romani", n: 75, j: 0}, b: {lez: "quattrocento", n: 45, j: 0}, guida: "Un imperatore e un condottiero: come si racconta la loro storia a chi passa nella piazza?"},
       {a: {lez: "egitto", n: 16, j: 0}, b: {lez: "dopoguerra", n: 47, j: 0}, guida: "Pietra e legno, enorme e fragile: quale materiale sembra adatto a custodire un ricordo?"}
     ],
     laboratori: [
@@ -254,7 +254,7 @@ window.GRANDI_DOMANDE = [
     id: "vedere", domanda: "Possiamo fidarci di ciò che vediamo?", stato: "completo",
     soglia: "Marmi che sono dipinti, cupole di cielo su soffitti piatti, volti fatti di verdura. Guarda bene, poi guarda di nuovo.",
     tappe: [
-      {lez: "etruschi-e-romani", n: 57, j: 1, frase: "Secondo stile: finte colonne corinzie e finti marmi, I secolo a.C."},
+      {lez: "etruschi-e-romani", n: 93, j: 1, frase: "Secondo stile: finte colonne corinzie e finti marmi, I secolo a.C."},
       {lez: "gotico", n: 99, frase: "Era così vera che il maestro provò a scacciarla con la mano.", verifica: "È un aneddoto raccontato da Vasari: presentarlo come leggenda."},
       {lez: "quattrocento", n: 58, frase: "Sembra di vedere una vera cappella scavata nel muro."},
       {lez: "quattrocento", n: 61, frase: "Sembra una statua di bronzo, ma è un affresco."},
@@ -269,7 +269,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 66, frase: "Eliasson crea un enorme sole artificiale con luci e nebbia"}
     ],
     confronti: [
-      {a: {lez: "etruschi-e-romani", n: 57, j: 1}, b: {lez: "quattrocento", n: 58, j: 0}, guida: "Due muri che sembrano aprirsi: con quali trucchi?"},
+      {a: {lez: "etruschi-e-romani", n: 93, j: 1}, b: {lez: "quattrocento", n: 58, j: 0}, guida: "Due muri che sembrano aprirsi: con quali trucchi?"},
       {a: {lez: "quattrocento", n: 84, j: 0}, b: {lez: "ottocento", n: 25, j: 0}, guida: "Due specchi dipinti: che cosa mostrano che altrimenti non si vedrebbe?"},
       {a: {lez: "barocco", n: 46, j: 0}, b: {lez: "dopoguerra", n: 66, j: 0}, guida: "Un cielo dipinto e un sole artificiale: chi entra viene ingannato o partecipa a un gioco?"}
     ],
@@ -381,7 +381,7 @@ window.GRANDI_DOMANDE = [
       {lez: "sumeri", n: 5, j: 3, frase: "Tavolette nella terra"},
       {lez: "egitto", n: 164, frase: "la trovò completamente vuota: il corredo funerario era stato tutto saccheggiato"},
       {lez: "arte-greca", n: 98, frase: "all’inizio pensò di aver trovato un corpo umano"},
-      {lez: "etruschi-e-romani", n: 59, frase: "morirono oltre duemila persone, ma la città si è conservata quasi intatta"},
+      {lez: "etruschi-e-romani", n: 101, frase: "morirono oltre duemila persone, ma la città si è conservata quasi intatta"},
       {lez: "quattrocento", n: 8, frase: "Nel 1506 a Roma, in una vigna, viene trovato un gruppo di statue antiche: il Laocoonte."},
       {lez: "neoclassicismo", n: 22, frase: "Una fila di monaci cammina tra le tombe verso una chiesa in rovina."},
       {lez: "novecento", n: 96, frase: "Le foto delle rovine fanno il giro del mondo."},
@@ -391,7 +391,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "preistoria", n: 62, j: 0}, b: {lez: "dopoguerra", n: 43, j: 0}, guida: "Impronte di mani lontane migliaia di anni: che cosa si capisce di chi le ha lasciate?"},
-      {a: {lez: "etruschi-e-romani", n: 59, j: 0}, b: {lez: "novecento", n: 96, j: 0}, guida: "Una città coperta dalla cenere e una distrutta dalle bombe: che cosa è rimasto dell’una e dell’altra?"},
+      {a: {lez: "etruschi-e-romani", n: 101, j: 0}, b: {lez: "novecento", n: 96, j: 0}, guida: "Una città coperta dalla cenere e una distrutta dalle bombe: che cosa è rimasto dell’una e dell’altra?"},
       {a: {lez: "arte-greca", n: 98, j: 0}, b: {lez: "quattrocento", n: 8, j: 0}, guida: "Statue ritrovate per caso, in mare e in una vigna: che cosa cambia quando tornano alla luce?"}
     ],
     laboratori: [{id: "studio-preistoria"}, {id: "studio-sumeri"}],
