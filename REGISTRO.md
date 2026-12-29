@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **28 dicembre 2026**, commit `5026484`, deploy Netlify `6b32a4c0897305873cd3b46a`, https://lezioniarte.netlify.app
-- Contenuto: nove percorsi delle «Grandi domande» completati; due rubriche in «Crediti e fonti».
-- Controlli online (Chromium 108): dodici domande, nove percorsi nuovi con tutte le immagini, rubriche visibili, nessun errore né file mancante. In locale: 13 controlli superati, temi chiaro e scuro, telefono. Non provato sul pannello vero.
+- **29 dicembre 2026**, commit `9ebd1fc`, deploy Netlify `6b33d93cabcd4bef29f60a5c`, https://lezioniarte.netlify.app
+- Contenuto: una sola grafica per le pagine interne, striscia blu delle lingue, sette slide nuove nel Barocco, ripasso del Gotico, grandi domande nella ricerca.
+- Controlli online: dodici pagine a 1366 × 768 (home, Terza, strumenti, tre slide di Barocco ed Egitto), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
 
@@ -17,7 +17,7 @@
 - **Altre parti completate:** ripasso del Gotico; «Le grandi domande» nella ricerca; traduzione di «Il restauro della tomba» (Egitto); numeri vecchi corretti nei percorsi brevi sull'Egitto di Studio.
 - **Prove:** 13 verifiche `.mjs`; `lim.py` su tutte le 16 lezioni, 0 anomalie (nel test aggiornate le slide 3D dell'Egitto, 97 e 98; prima parte e seconda parte eseguite separatamente); 21 pagine a 1366 × 768 e telefono, 9 anche in tema scuro; arabo e wolof. Non provati il pannello vero, Chromium 108, la stampa. Traduzioni nuove non rilette da madrelingua.
 - **Aperto (docente):** testi nuovi del Barocco da rileggere; approfondimenti «Metodo Kora 6» presenti solo in tre lezioni (serve il documento); durata, materiali e modo di lavoro dei laboratori; provenienza di circa 2500 immagini.
-- **Stato:** pubblicazione con questo commit, conferma nella sezione in alto.
+- **Stato:** pubblicato.
 
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Parti in preparazione completate: nove grandi domande e due rubriche
 
