@@ -103,6 +103,8 @@ const GLO=[["Barocco","Dal portoghese barroco, una perla irregolare. È lo stile
  ["Croce latina","Pianta di chiesa con un braccio più lungo degli altri. Maderno la usa per allungare San Pietro.","p/s134_0.webp"],
  ["Colonnato","Una fila di colonne. Quello di Bernini in piazza San Pietro sembra due braccia che accolgono.","p/s141_0.webp"],
  ["Baldacchino","Copertura sopra un altare o un trono. Quello di Bernini in San Pietro è di bronzo, con colonne a spirale.","p/s150_1.webp"],
+ ["Natura morta","Quadro che mostra solo oggetti, frutti o fiori, senza persone.","p/x_canestra.webp"],
+ ["Pastello","Colore in polvere pressato in bastoncini. Rosalba Carriera lo usa per i ritratti.","p/x_rosalba.webp"],
  ["Ostensione","Quando la Sindone viene mostrata al pubblico, in occasioni speciali.","p/s40_0.webp"]];
 W.glossary=(f)=>{const w=el("div","bw"),g=el("div","cards");w.append(g);f.append(w);
  GLO.forEach(([t,d,im])=>{const c=el("div","card",`<div class="in"><div class="f"><img src="${IMG(im)}" alt=""><b>${t}</b></div><div class="r"><b>${t}</b>${d}</div></div>`);c.onclick=e=>{e.stopPropagation();c.classList.toggle("flip")};g.append(c)});return{}};
@@ -125,9 +127,10 @@ W.quiz=(f)=>{const w=el("div","bw"),g=el("div","cards");w.append(g);f.append(w);
 const SUM=[[5,"Il Barocco è movimento, curve, luce e meraviglia; il Rinascimento è ordine e calma."],
  [6,"Pietro da Cortona e Andrea Pozzo aprono i soffitti sul cielo."],
  [7,"San Pietro: cento anni di progetti, la cupola di Michelangelo, il colonnato di Bernini."],
- [8,"Caravaggio dipinge storie sacre con persone vere e con la luce che esce dal buio."],
- [9,"Bernini rende il marmo vivo: Apollo e Dafne, il David, Santa Teresa."],
- [10,"Canaletto e Bellotto dipingono le città con la precisione della camera ottica."],
+ [8,"Borromini piega i muri come onde e disegna cupole ovali e a stella."],
+ [9,"Caravaggio dipinge storie sacre con persone vere e con la luce che esce dal buio."],
+ [10,"Bernini rende il marmo vivo: Apollo e Dafne, il David, Santa Teresa."],
+ [11,"Canaletto e Bellotto dipingono le città con la precisione della camera ottica."],
  [1,"Da città romana a scacchiera, Torino diventa capitale e cresce tre volte, difesa dalla Cittadella a stella."],
  [2,"Intorno a piazza Castello nascono i palazzi dei Savoia, ricchi di ori, specchi e lampadari."],
  [3,"Guarini costruisce cupole di archi incrociati a San Lorenzo e nella Cappella della Sindone."],
@@ -137,7 +140,7 @@ W.summary=(f)=>{const w=el("div","bw"),g=el("div","sum");w.append(g);f.append(w)
 const TL={y0:1560,y1:1760,per:[["Caravaggio",1571,1610,"#b0462a"],["Bernini",1598,1680,"#c99a2e"],["Guarini",1624,1683,"#4f7a8c"],["Juvarra",1678,1736,"#6d8a3e"]],
  ev:[[1563,"Torino capitale","Torino diventa capitale"],[1564,"La Cittadella","La Cittadella"],[1578,"La Sindone a Torino","La Sindone"],[1600,"Cappella Contarelli","La Cappella Contarelli"],
  [1606,"Cena in Emmaus (Brera)","La Cena in Emmaus"],[1612,"Facciata di Maderno","Da croce greca a croce latina"],[1620,"1° ampliamento","Torino cresce"],[1624,"Apollo e Dafne","Apollo e Dafne di Bernini"],
- [1633,"Baldacchino","Il Baldacchino"],[1639,"Volta Barberini","Il soffitto di Palazzo Barberini"],[1652,"Santa Teresa","L'Estasi di Santa Teresa"],[1667,"Colonnato","Il colonnato di Bernini"],
+ [1633,"Baldacchino","Il Baldacchino"],[1639,"Volta Barberini","Il soffitto di Palazzo Barberini"],[1646,"San Carlo alle Quattro Fontane","Una chiesa che si muove"],[1652,"Santa Teresa","L'Estasi di Santa Teresa"],[1667,"Colonnato","Il colonnato di Bernini"],
  [1673,"2° ampliamento","Torino cresce"],[1680,"San Lorenzo","San Lorenzo: una chiesa nascosta"],[1679,"Palazzo Carignano","Palazzo Carignano"],[1694,"Cappella della Sindone","Il Duomo e la cupola della Sindone"],[1694,"Volta di Sant'Ignazio","Il soffitto di Sant'Ignazio"],
  [1706,"Assedio di Torino","Superga, sulla collina"],[1714,"3° ampliamento","Torino cresce"],[1721,"Palazzo Madama","Palazzo Madama"],[1731,"Superga","La Basilica di Superga"],[1729,"Stupinigi","La Palazzina di Stupinigi"],[1745,"Bellotto a Torino","Bellotto a Torino"]]};
 W.timeline=(f)=>{

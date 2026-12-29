@@ -31,9 +31,9 @@ function griglia() {
     <p>Domande che attraversano epoche e culture. Nessuna ha una sola risposta: si guardano le opere, si confrontano, si discute.</p></header>
     <ul class="gd-griglia">${pronte.map(d => {
       const t = d.tappe.filter(foto), cop = t[0];
-      return `<li class="gd-pronta"><a href="#${esc(d.id)}">
+      return `<li class="gd-pronta"><a class="fotonome" href="#${esc(d.id)}">
         <span class="gd-mosaico">${t.slice(0, 4).map(x => `<img src="${esc(mini(x.lez, foto(x)[0]))}" alt="" loading="lazy" decoding="async">`).join('')}</span>
-        <b>${esc(d.domanda)}</b><small>${d.tappe.length} immagini · ${new Set(d.tappe.map(epocaDi)).size} epoche</small></a></li>`;
+        <span><b>${esc(d.domanda)}</b><small>${d.tappe.length} immagini · ${new Set(d.tappe.map(epocaDi)).size} epoche</small></span></a></li>`;
     }).join('')}</ul>
     ${poi.length ? `<h2 class="gd-sotto">In preparazione</h2>
     <ul class="gd-attese">${poi.map(d => `<li>${esc(d.domanda)}</li>`).join('')}</ul>` : ''}

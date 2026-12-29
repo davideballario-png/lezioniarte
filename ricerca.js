@@ -22,7 +22,8 @@ window.Ricerca = (() => {
     const X = d.laboratori.map(([id, titolo, classe, op, lezione, slide, im, testo]) => ({id, titolo, classe, op, lezione, slide, im, testo,
       N: norm([titolo, op, testo].join(' '))}));
     const E = d.voci.map(([t, n, v, scheda, sog, cit]) => ({t, n, v, scheda, sog, cit, K: [n, ...v].map(norm)}));
-    D = {S, A, X, E};
+    const G = (d.domande || []).map(([id, titolo, tappe, im, testo]) => ({id, titolo, tappe, im, testo, N: norm(titolo + ' ' + testo)}));
+    D = {S, A, X, E, G};
     return D;
   }
   const carica = () => promessa || (promessa = fetch('/dati/ricerca.json').then(r => { if (!r.ok) throw Error('ricerca.json'); return r.json(); }).then(prepara));
@@ -36,6 +37,7 @@ window.Ricerca = (() => {
     for (const s of D.S) { add(s.H, 3); add(s.T, 1); }
     for (const a of D.A) add(a.N, 2);
     for (const x of D.X) add(x.N, 2);
+    for (const g of D.G) add(g.N, 2);
     VOC = {parole: [...conta.keys()].sort(), conta};
     return VOC;
   }
@@ -113,12 +115,13 @@ window.Ricerca = (() => {
     }
     const sched = new Set(forti.map(v => v.e.scheda).filter(Boolean));
     const atlante = D.A.filter(a => sched.has(a.id) || tutte(a.N)).sort((a, b) => (sched.has(b.id) || tutte(b.H)) - (sched.has(a.id) || tutte(a.H)));
+    const domande = D.G.filter(g => tutte(g.N) || forti.some(v => v.e.K.some(k => g.N.includes(k))));
     const ops = new Map();
     const laboratori = D.X.filter(x => tutte(x.N) || forti.some(v => v.e.K.some(k => x.N.includes(k))));
     for (const x of D.X) if (x.op && (tutte(norm(x.op)) || laboratori.includes(x))) ops.set(x.op, (ops.get(x.op) || 0) + 1);
     const operazioni = [...ops].filter(([op]) => tutte(norm(op)) || laboratori.some(x => x.op === op)).map(([nome, n]) => ({nome, n}));
-    return {q, parole, correzione, voci: voci.map(v => v.e), operazioni, laboratori, atlante, dedicate: ded, citazioni: cits, altri: alt,
-      totale: voci.length + operazioni.length + laboratori.length + atlante.length + ded.length + cits.length + alt.length};
+    return {q, parole, correzione, voci: voci.map(v => v.e), operazioni, laboratori, domande, atlante, dedicate: ded, citazioni: cits, altri: alt,
+      totale: voci.length + operazioni.length + laboratori.length + domande.length + atlante.length + ded.length + cits.length + alt.length};
   }
 
   /* ---------- risultati in HTML ---------- */
@@ -162,6 +165,7 @@ window.Ricerca = (() => {
     <b>${esc(s.h || s.ch)}</b><span class="ric-txt">${evidenzia(s.t || '', parole)}</span></span></a>`;
   const rigaAtl = a => `<a class="ric-item" href="/atlante/#${esc(a.id)}">${img(a.im)}<span><small>Atlante · ${esc(a.tipo)}${a.luogo ? ' · ' + esc(a.luogo) : ''}</small><b>${esc(a.titolo)}</b>${a.autore ? `<span class="ric-txt">${esc(a.autore)}</span>` : ''}</span></a>`;
   const rigaLab = x => `<a class="ric-item" href="/laboratori/#${esc(x.id)}">${img(x.im ? '/' + x.im : '')}<span><small>Laboratorio · ${esc(x.classe)}${x.lezione ? ' · ' + esc(lezTitolo(x.lezione)) : ''}</small><b>${esc(x.titolo)}</b>${x.op ? `<span class="ric-txt">${esc(x.op)}</span>` : ''}</span></a>`;
+  const rigaDom = g => `<a class="ric-item" href="/domande/#${esc(g.id)}">${img(g.im ? '/' + g.im : '')}<span><small>Le grandi domande · ${g.tappe} opere</small><b>${esc(g.titolo)}</b></span></a>`;
   function blocco(id, titolo, items, riga, quanti = 6) {
     if (!items.length) return '';
     const primi = items.slice(0, quanti).map(riga).join(''), resto = items.slice(quanti);
@@ -176,6 +180,7 @@ window.Ricerca = (() => {
     for (const [t, titolo] of TIPI) metti(t, titolo, r.voci.filter(e => e.t === t), e => voce(e, o), o.compatto ? 2 : 4);
     metti('operazioni', 'Operazioni artistiche', r.operazioni, x => `<a class="ric-item ric-op" href="/laboratori/?operazione=${encodeURIComponent(x.nome)}"><span><small>Operazione artistica</small><b>${esc(x.nome)}</b><span class="ric-txt">${x.n === 1 ? '1 laboratorio' : x.n + ' laboratori'}</span></span></a>`);
     metti('laboratori', 'Laboratori', r.laboratori, rigaLab, o.compatto ? 3 : 6);
+    metti('domande', 'Le grandi domande', r.domande, rigaDom, o.compatto ? 3 : 6);
     metti('atlante', 'Schede dell’Atlante', r.atlante, rigaAtl, o.compatto ? 3 : 6);
     metti('dedicate', 'Slide dedicate', r.dedicate, s => rigaSlide(s, o, r.parole), o.compatto ? 4 : 8);
     metti('citazioni', 'Citato nelle slide', r.citazioni, s => rigaSlide(s, o, r.parole), o.compatto ? 3 : 8);
@@ -187,7 +192,7 @@ window.Ricerca = (() => {
     // il resto di ogni categoria si disegna solo quando si apre «Mostra tutti»
     const resti = {
       ...Object.fromEntries(TIPI.map(([t]) => [t, () => r.voci.filter(e => e.t === t).slice(o.compatto ? 2 : 4).map(e => voce(e, o))])),
-      operazioni: () => [], laboratori: () => r.laboratori.slice(o.compatto ? 3 : 6).map(rigaLab), atlante: () => r.atlante.slice(o.compatto ? 3 : 6).map(rigaAtl),
+      operazioni: () => [], laboratori: () => r.laboratori.slice(o.compatto ? 3 : 6).map(rigaLab), domande: () => r.domande.slice(o.compatto ? 3 : 6).map(rigaDom), atlante: () => r.atlante.slice(o.compatto ? 3 : 6).map(rigaAtl),
       dedicate: () => r.dedicate.slice(o.compatto ? 4 : 8).map(s => rigaSlide(s, o, r.parole)), citazioni: () => r.citazioni.slice(o.compatto ? 3 : 8).map(s => rigaSlide(s, o, r.parole)),
       altri: () => r.altri.slice(o.compatto ? 3 : 8).map(s => rigaSlide(s, o, r.parole))};
     div.querySelectorAll('details.ric-altri').forEach(d => d.addEventListener('toggle', () => {

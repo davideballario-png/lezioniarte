@@ -856,7 +856,7 @@ window.LABORATORI = [
     titolo: "Il teatro della luce",
     classe: "terza",
     lezione: "barocco",
-    slide: 66,
+    slide: 71,
     opera: "Giuditta",
     operazione: "Chiaroscuro e sfumato",
     consegna: "Illumina lateralmente un oggetto. Disegna solo le parti chiare. Sposta la lampada e ripeti accanto.",

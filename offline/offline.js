@@ -164,7 +164,7 @@
     lista.innerHTML = gruppi.map(g => `<section class="ol-classe"><h2>${esc(g.c.n ? g.c.n + ' · ' + g.c.nome : g.c.nome)}</h2><ul class="ol-lista">${g.l.map(l => {
       const x = info(l.lezione);
       return `<li class="ol-lez" data-id="${esc(l.lezione)}">
-        <a class="ol-pic" href="/${esc(x.cartella || 'lezioni/' + l.lezione + '/')}" tabindex="-1" aria-hidden="true">${x.copertina ? `<img src="/${esc(x.copertina)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</a>
+        <a class="ol-pic" href="/${esc(x.cartella || 'lezioni/' + l.lezione + '/')}" tabindex="-1" aria-hidden="true"><img src="${window.VOLTO(l.lezione)}" alt="" loading="lazy" onerror="this.remove()"></a>
         <div class="ol-tx"><h3><a href="/${esc(x.cartella || 'lezioni/' + l.lezione + '/')}">${esc(x.titolo || l.titolo)}</a></h3>
         <p class="ol-st"></p><p class="ol-dim">${mb(l.byte)}${l.video.n ? ` · ${l.video.n} video solo con la connessione` : ''}</p>
         <progress hidden></progress><p class="ol-prog" aria-live="polite"></p><div class="ol-tasti"></div></div></li>`;

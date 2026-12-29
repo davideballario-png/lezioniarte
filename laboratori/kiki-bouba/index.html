@@ -11,10 +11,10 @@
 VOICE   grafica svizzera: oggettiva, essenziale, solo forme e scritte
 IDEA    un manifesto tipografico a griglia per ogni slide
 PICTURE forme generate, sempre diverse: nere nell'indovinello, rosse o tenui nella risposta
-COLOUR  bianco, nero, rosso svizzero; rosa tenue per le forme morbide
+COLOUR  i colori del sito: calcare, carbone, ocra rossa; ocra tenue per le forme morbide
 TYPE    Helvetica neretto, allineato a sinistra, forte contrasto di corpo
 */
-:root{--bg:#fff;--ink:#111;--mut:#8a8a8a;--red:#E3001B;--soft:#F3B5B0;--rule:#111}
+:root{--bg:#ebe3d5;--ink:#221a14;--mut:#6c5d4f;--red:#b23f1c;--soft:#e0a58f;--rule:#221a14}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
 body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
@@ -72,8 +72,8 @@ ol li::before{content:counter(n);color:var(--red);min-width:40px}
 .fonti i{font-style:italic}
 
 /* ---------- interfaccia comune alle lezioni del sito ---------- */
-:root[data-theme=dark]{--bg:#141414;--ink:#f1f1f1;--mut:#9a9a9a;--rule:#f1f1f1}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141414;--ink:#f1f1f1;--mut:#9a9a9a;--rule:#f1f1f1}}
+:root[data-theme=dark]{--bg:#17120f;--ink:#f0e7d9;--mut:#b2a391;--red:#ea7a4b;--rule:#f0e7d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17120f;--ink:#f0e7d9;--mut:#b2a391;--red:#ea7a4b;--rule:#f0e7d9}}
 :root[data-theme=dark] .fonti li{color:#ccc}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fonti li{color:#ccc}}
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--red);z-index:6;transition:width .3s}
@@ -100,8 +100,9 @@ ol li::before{content:counter(n);color:var(--red);min-width:40px}
 #idx button.cur .th{outline:3px solid var(--red)}
 #idx button small{color:var(--mut);font-weight:400}
 #idxx{position:fixed;top:12px;right:max(3vw,16px);z-index:41}
+.lng{display:flex;gap:0;padding:0;border:0;border-radius:0;background:#254e87;overflow:hidden}.lng button{border:0;border-radius:0;background:none;color:#fff;opacity:1;min-height:36px;padding:0 12px}.lng button[aria-pressed=true]{background:#fff;color:#1c3d6c}
 </style>
-<script src="/lezioni/comune/compat.js?v=62178d65"></script><script src="/dati/sezioni.js?v=9a7e3652"></script>
+<script src="/lezioni/comune/compat.js?v=62178d65"></script><script src="/dati/sezioni.js?v=f2845f48"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage"></div></div>

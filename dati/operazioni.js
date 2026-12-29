@@ -106,7 +106,7 @@ window.OPERAZIONI = [
     spiegazione: "Rendere qualcosa poco visibile, o visibile solo a chi guarda con attenzione: una fonte di luce, un segno, una figura tra le altre.",
     domanda: "Perché un artista dovrebbe nascondere qualcosa proprio dentro l’opera che vuole mostrarci?",
     esempi: [
-      {lez: "barocco", n: 78, frase: "con raggi dorati e luce che scende da una finestra nascosta"},
+      {lez: "barocco", n: 84, frase: "con raggi dorati e luce che scende da una finestra nascosta"},
       {lez: "postimpressionismo", n: 34, frase: "Un angelo con le ali gialle si nasconde tra i fiori."},
       {lez: "dopoguerra", n: 5, frase: "In questi quadri compaiono volti, animali e segni magici, nascosti tra colori forti e linee nere."},
       {lez: "arte-paleocristiana", n: 12, frase: "La sua forma, con la barra di traverso, ricorda anche una croce nascosta."},
@@ -120,7 +120,7 @@ window.OPERAZIONI = [
     domanda: "Che cosa cambia se giri un’immagine sottosopra? Prova con un disegno della classe.",
     esempi: [
       {lez: "cinquecento", n: 224, frase: "Alcuni sono reversibili: girati sottosopra, il cesto di frutta diventa un volto."},
-      {lez: "barocco", n: 94, frase: "La luce entra dal foro e proietta l'immagine del paesaggio, capovolta."},
+      {lez: "barocco", n: 100, frase: "La luce entra dal foro e proietta l'immagine del paesaggio, capovolta."},
       {lez: "quattrocento", n: 84, frase: "Nello specchio vediamo la stanza al contrario"},
       {lez: "gotico", n: 78, frase: "Sembra quasi capovolto: il pieno sopra, il vuoto sotto."},
       {lez: "quattrocento", n: 26, frase: "Guardando dal buco, in uno specchio, il dipinto coincideva con il Battistero vero.", verifica: "Lo specchio rovescia l’immagine, ma la slide non lo dice: associazione interpretativa."}
@@ -146,8 +146,8 @@ window.OPERAZIONI = [
     spiegazione: "Far diventare una cosa un’altra: una figura in un albero, un vaso in un ritratto, un albero in linee. L’opera mostra il passaggio o il risultato.",
     domanda: "In quale momento una cosa smette di essere sé stessa e diventa un’altra?",
     esempi: [
-      {lez: "barocco", n: 73, frase: "Bernini scolpisce il momento esatto della trasformazione."},
-      {lez: "barocco", n: 74, frase: "Apollo e Dafne, le mani diventano rami."},
+      {lez: "barocco", n: 79, frase: "Bernini scolpisce il momento esatto della trasformazione."},
+      {lez: "barocco", n: 80, frase: "Apollo e Dafne, le mani diventano rami."},
       {lez: "etruschi", n: 25, frase: "Così il vaso diventa un ritratto del morto."},
       {lez: "novecento", n: 49, frase: "Le curve diventano linee dritte, orizzontali e verticali."},
       {lez: "novecento", n: 93, frase: "Dipinge bagnanti sulla spiaggia trasformate in strane sculture, fatte di ossa e di sassi."},

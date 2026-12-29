@@ -90,8 +90,8 @@ function review(id){
  <div class="strip">${[a[0],a[2],a[4]].map(x=>`<figure>${image(id,x.pics[0],x.h)}<figcaption>${esc(x.h)}</figcaption></figure>`).join('')}</div>
  ${o.terms.map(([k,v],i)=>`<article>${link(jump(id,a[i].n),(i+1)+' · '+esc(k))} <small>Slide ${numSlide(id,a[i].n)}</small><p>${esc(v)}</p></article>`).join('')}
  ${id==='egitto'?`<details class="brevi"><summary>Percorsi brevi sull’Egitto</summary>${[
- ['Il Nilo e il territorio', [1,2,43,162]],['La scoperta di Tutankhamon',[12,18,24,30,32]],['Le piramidi',[155,156,158,168]],['Abu Simbel e Karnak',[90,96,110,120,126]],['La pittura di Nefertari',[138,140,145,148,199]]
- ].map(([label,seq])=>`<p><b>${label}</b> · ${seq.map(n=>link(jump(id,n),n)).join(' → ')}</p>`).join('')}</details>`:''}
+ ['Il Nilo e il territorio', [2,3,15,102]],['La scoperta di Tutankhamon',[106,108,111,116,121]],['Le piramidi',[14,17,18,20]],['Abu Simbel e Karnak',[34,36,53,57,64]],['La pittura di Nefertari',[162,164,167,168,175]]
+ ].map(([label,seq])=>`<p><b>${label}</b> · ${seq.map(n=>link(jump(id,n),numSlide(id,n))).join(' → ')}</p>`).join('')}</details>`:''}
  <h2>Ragiona sulle immagini</h2><p>${esc(l.domanda)} Scegli un dettaglio e cerca un confronto nella lezione ${link('#ripasso/'+o.other,title(o.other))}.</p>
  <div class="actions"><button id="print">Stampa A4 / PDF</button>${link('#leggi/'+id+'/'+o.steps[0],'Leggi la prima tappa')}${link('#laboratorio/'+id,'Vai al laboratorio')}${share('Ripasso · '+byId[id].titolo,[{etichetta:'Ripasso in cinque tappe',percorso:'/studio/',hash:'#ripasso/'+id}])}</div>`;
  $('#print').onclick=()=>window.print();
@@ -135,7 +135,7 @@ function render(){
    ${punto?.n?link('#leggi/'+punto.id+'/'+punto.n,'Riprendi la lettura · '+title(punto.id)+' · slide '+numSlide(punto.id,punto.n)):''}
    <p>${mode.value==='studente'?'Scegli una lettura, rispondi alle domande e rivedi i concetti chiave.':'Cerca una slide da proiettare, confronta le opere o stampa le schede. Per registrare il punto della classe entra dalla sua pagina.'}</p>
    ${(window.CLASSI||[]).map(c=>`<h2 class="classe-studio" id="classe-${c.id}">${esc(c.nome)} · ${esc(c.periodo)}</h2>
-   <div class="grid">${lessons.filter(l=>l.classe===c.id).map(l=>`<article>${image(l.id,[l.copertina.slice(l.cartella.length)],l.titolo)}<h2>${title(l.id)}</h2>${tabs(l.id)}</article>`).join('')}</div>`).join('')}`;
+   <div class="grid">${lessons.filter(l=>l.classe===c.id).map(l=>`<article><a class="fotonome" href="${full(l.id,1)}"><img loading="lazy" src="${window.VOLTO(l.id)}" alt=""><span><b>${title(l.id)}</b></span></a>${tabs(l.id)}</article>`).join('')}</div>`).join('')}`;
  }
  const topic=$('#topic');
  if(topic)topic.onchange=()=>location.hash=topic.dataset.page+'/'+topic.value;

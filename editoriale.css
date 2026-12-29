@@ -23,7 +23,7 @@ body .cl .go{color:white}
 @media(max-width:520px){body .cl .tx{padding-right:58px}}
 
 /* Home «Volti nel tempo»: sedici fasce della stessa altezza, una aperta. Nessuno scorrimento sulla LIM. */
-.home{--fascia:clamp(46px,5.4vh,60px)}
+html:is(.home,.interna){--fascia:clamp(46px,5.4vh,60px)}
 .home body{height:100vh;height:100dvh;display:flex;flex-direction:column;margin:0}
 .home .top{position:relative;z-index:9;border:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 body .top .wrap{max-width:none;padding-inline:clamp(6px,1vw,18px) clamp(12px,1.1vw,22px)}
@@ -35,20 +35,20 @@ body .top .logo svg path{fill:#d9582b}
 .top .logo b{font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
 .top .logo .firma{width:clamp(88px,7vw,128px);height:clamp(34px,3.6vh,46px);margin-left:14px;border:0;opacity:.62}
 .home .top .thb{width:38px;height:38px;min-width:38px;min-height:38px}
-.home .azioni{margin-left:0;display:flex;gap:4px}
-.home .azioni :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:0;border-radius:19px;background:none;color:var(--ink);font:500 clamp(15px,1.1vw,20px)/1 var(--fut);text-decoration:none;cursor:pointer;touch-action:manipulation}
-.home .azioni :is(a,button):hover,.home .azioni [aria-expanded=true]{color:var(--och)}
-.home .azioni :focus-visible{outline:2px solid var(--och);outline-offset:-2px}
-.home .azioni svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.home .azioni a svg{width:clamp(20px,1.6vw,28px);height:clamp(20px,1.6vw,28px)}
-.home .azioni .chiude,.home .azioni [aria-expanded=true] .apre{display:none}
-.home .azioni [aria-expanded=true] .chiude{display:inline}
+.top .azioni{margin-left:0;display:flex;gap:4px}
+.top .azioni :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:0;border-radius:19px;background:none;color:var(--ink);font:500 clamp(15px,1.1vw,20px)/1 var(--fut);text-decoration:none;cursor:pointer;touch-action:manipulation}
+.top .azioni :is(a,button):hover,.top .azioni [aria-expanded=true]{color:var(--och)}
+.top .azioni :focus-visible{outline:2px solid var(--och);outline-offset:-2px}
+.top .azioni svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.top .azioni a svg{width:clamp(20px,1.6vw,28px);height:clamp(20px,1.6vw,28px)}
+.top .azioni .chiude,.top .azioni [aria-expanded=true] .apre{display:none}
+.top .azioni [aria-expanded=true] .chiude{display:inline}
 /* Strumenti: tendina del colore dello sfondo che entra da destra; le fasce le fanno posto.
    La scritta «Strumenti» della barra fa da titolo: parte dove partono le voci. */
-.home{--pan:clamp(236px,20vw,400px);--pp:clamp(16px,1.5vw,30px)}
+html:is(.home,.interna){--pan:clamp(236px,20vw,400px);--pp:clamp(16px,1.5vw,30px)}
 @media(min-width:1001px) and (orientation:landscape){
  .home .top .wrap{gap:0;padding-right:calc(var(--pp) - 9px)}
- .home .azioni{gap:8px}
+ .top .azioni{gap:8px}
  .home #strumentiTasto{position:relative;box-sizing:border-box;width:calc(var(--pan) - var(--pp) - 29px);min-height:var(--fascia);padding:0 0 0 calc(var(--pp) + 1px);border-radius:0;font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}
  .home #strumentiTasto:before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:1px;background:var(--mut);transition:top .3s,bottom .3s}
  .con-strumenti #strumentiTasto:before{top:0;bottom:0;background:var(--line)}
@@ -66,12 +66,12 @@ body .top .logo svg path{fill:#d9582b}
 .pt button:hover{background:var(--card)}
 .pt button:focus-visible{outline:2px solid var(--och);outline-offset:-2px}
 .pt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.home .strumenti{flex:1 0 auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;margin:0;padding:0;border:0}
-.home .strumenti a{flex:1 0 38px;max-height:62px;display:flex;align-items:center;padding:0;color:var(--ink);text-decoration:none;font-size:clamp(17px,1.3vw,26px);border-bottom:1px solid var(--line)}
-.home .strumenti a[hidden]{display:none}
-.home .strumenti a:hover{color:var(--och)}
-.home .strumenti a:focus-visible{outline-offset:-2px}
-.home .strumenti label{flex:none;margin:clamp(8px,1.4vh,18px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(16px,1.15vw,22px)}
+.pannello .strumenti{flex:1 0 auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;margin:0;padding:0;border:0}
+.pannello .strumenti a{flex:1 0 38px;max-height:62px;display:flex;align-items:center;padding:0;color:var(--ink);text-decoration:none;font-size:clamp(17px,1.3vw,26px);border-bottom:1px solid var(--line)}
+.pannello .strumenti a[hidden]{display:none}
+.pannello .strumenti a:hover{color:var(--och)}
+.pannello .strumenti a:focus-visible{outline-offset:-2px}
+.pannello .strumenti label{flex:none;margin:clamp(8px,1.4vh,18px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(16px,1.15vw,22px)}
 .con-strumenti footer{display:none}
 .home select{padding:8px 12px}
 .home body>main{flex:1;min-height:0;display:flex}
@@ -115,7 +115,7 @@ body .top .logo svg path{fill:#d9582b}
 /* barra delle classi, sotto le fasce */
 .sotto{position:relative;flex:none;background:var(--bg)}
 .cls{display:flex}
-.home [data-classe=prima]{--c:#b0401d}.home [data-classe=seconda]{--c:#2a5597}.home [data-classe=terza]{--c:#1f7264}
+.cls [data-classe=prima],.home [data-classe=prima]{--c:#b0401d}.cls [data-classe=seconda],.home [data-classe=seconda]{--c:#2a5597}.cls [data-classe=terza],.home [data-classe=terza]{--c:#1f7264}
 .cls .cl{flex:0 0 calc(var(--w)*1%);min-width:0;min-height:0;display:flex;flex-direction:row;justify-content:flex-start;gap:10px;align-items:center;overflow:hidden;isolation:auto;
  border-radius:0;background:none;color:var(--ink);border-top:3px solid var(--c);height:var(--fascia);box-sizing:border-box;padding:0 12px 0 clamp(12px,1.1vw,22px);touch-action:manipulation}
 .pronte .cls .cl{transition:flex-basis .38s cubic-bezier(.22,.65,.3,1),background-color .3s,color .3s}
@@ -140,18 +140,18 @@ body .top .logo svg path{fill:#d9582b}
 @media(min-width:741px) and (max-width:1100px) and (orientation:landscape){.home footer{display:none}}
 /* schermi stretti o in verticale: il pannello scorre sopra le fasce, a tutta altezza */
 @media(max-width:1000px),(orientation:portrait){
- .home{--pan:min(340px,84vw)}
+ html:is(.home,.interna){--pan:min(340px,84vw)}
  .home main{position:static}
  .pannello,.con-strumenti .pannello{position:fixed;z-index:20;top:0;right:0;bottom:0;width:var(--pan);transform:translateX(100%);transition:transform .32s cubic-bezier(.22,.65,.3,1),visibility 0s .32s}
  .con-strumenti .pannello{transform:none;transition:transform .32s cubic-bezier(.22,.65,.3,1),visibility 0s;box-shadow:0 0 0 100vmax rgba(11,8,6,.45)}
- .home .strumenti a{flex:0 0 46px}
+ .pannello .strumenti a{flex:0 0 46px}
 }
 @media(prefers-reduced-motion:reduce){.vf img,.pannello,.con-strumenti .pannello{transition:none}}
 /* Telefono: riquadri uguali raggruppati per classe, un tocco apre la lezione. */
 /* telefono e schermi in verticale: fasce orizzontali, nome a sinistra e occhi a destra; una sola aperta */
 @media(max-width:740px),(orientation:portrait){
  .home body{height:auto;min-height:100vh}
- .home .azioni :is(a,button){padding:0 9px}
+ .top .azioni :is(a,button){padding:0 9px}
  .home footer{position:static}
  .volti{display:block}
  .vs{overflow:visible}
@@ -171,7 +171,7 @@ body .top .logo svg path{fill:#d9582b}
  .cls .cl{flex:1 1 0;justify-content:center;padding:0 6px}
  .home .ripresa{position:static;height:auto;padding-block:4px;justify-content:flex-end;border-top:1px solid var(--line)}
 }
-@media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.home .azioni{gap:0}}
+@media(max-width:480px){.home .logo .firma{display:none}.home .logo b{display:block;font-size:21px}.top .azioni{gap:0}}
 @media(max-height:480px) and (orientation:landscape){.home{--fascia:40px}}
 
 /* ---------- Una classe scelta ----------
@@ -263,3 +263,48 @@ body .top .logo svg path{fill:#d9582b}
  .al-barra a{display:none}
 }
 @media(prefers-reduced-motion:reduce){.pronte .lp,.pronte .lp.fuori,.labo.pronte .volto{transition:none}.labo .volto.aperta .vf img{animation:none}}
+
+/* ---------- Pagine interne ----------
+   Stessa cornice della home (cornice.js): barra in alto, tendina «Strumenti», classi in basso.
+   Regole della casa: titoli in Source Serif, tutto il resto in Jost, angoli vivi, niente riquadri attorno alle foto,
+   nome bianco dentro la foto su un'ombra nera alla base, un solo colore d'accento (--och). */
+.interna body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;margin:0;font:400 clamp(17px,1.25vw,24px)/1.45 var(--fut)}
+.interna main{flex:1 0 auto;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:clamp(10px,2vh,28px) clamp(16px,2.4vw,48px) clamp(24px,4vh,56px)}
+.interna .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line);z-index:9}
+.interna .top .wrap{min-height:var(--fascia)}
+.interna .top .azioni{margin:0;flex-wrap:nowrap}
+.interna main :is(h1,h2){font-family:var(--serif);font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.interna main h1{font-size:clamp(30px,2.9vw,58px);line-height:1.05;margin:0 0 .25em}
+.interna main h2{font-size:clamp(22px,1.9vw,38px);line-height:1.12}
+.interna main :is(b,strong,summary,h3){font-weight:500}
+.interna main :is(button,select,input,textarea){border-radius:0}
+.interna main select{padding-right:8px}
+.interna main :is(input[type=search],input:not([type]),textarea):focus{outline:2px solid var(--och);outline-offset:0}
+/* la tendina qui scorre sopra la pagina, a tutte le larghezze */
+.interna .pannello,.interna.con-strumenti .pannello{position:fixed;z-index:30;top:0;right:0;bottom:0;width:var(--pan);min-width:280px;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .32s cubic-bezier(.22,.65,.3,1),visibility 0s .32s}
+.interna.con-strumenti .pannello{transform:none;transition:transform .32s cubic-bezier(.22,.65,.3,1),visibility 0s;box-shadow:0 0 0 100vmax rgba(11,8,6,.45)}
+.interna .pn{width:100%;border:0}
+.interna .pannello .pt{display:flex}
+.pannello .strumenti a[aria-current]{color:var(--och)}
+.pannello .strumenti select{padding:8px 12px;border-radius:0}
+.interna .cls{position:sticky;bottom:0;z-index:4;background:var(--bg);flex:none}
+.interna .cls .cl{flex:1 1 0;text-decoration:none}
+.interna .cls .cl h2{margin:0}
+.interna .cls .cl:hover{color:var(--c)}
+@media(prefers-reduced-motion:reduce){.interna .pannello,.interna.con-strumenti .pannello{transition:none}}
+@media(max-width:480px){.interna .logo .firma{display:none}.interna .logo b{display:block;font-size:21px}.top .azioni{gap:0}}
+@media print{.pannello,.cls{display:none!important}.interna body{display:block}}
+/* foto con il nome dentro: la stessa «fascia» della home, distesa */
+.fotonome{position:relative;display:block;overflow:hidden;background:#0b0806;color:#fff!important;text-decoration:none}
+.fotonome:after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(rgba(11,8,6,0),rgba(11,8,6,.7) 50%,rgba(11,8,6,.95));pointer-events:none}
+.fotonome>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.22,.65,.3,1)}
+.fotonome:is(:hover,:focus-visible)>img{transform:scale(1.03)}
+.fotonome>span:last-child{position:absolute;z-index:1;left:clamp(12px,1vw,22px);right:12px;bottom:clamp(9px,1vw,18px);display:block;color:#fff}
+.fotonome>span:last-child b{display:block;color:#fff;font:500 clamp(20px,1.75vw,34px)/1.08 var(--serif);letter-spacing:-.02em}
+.fotonome>span:last-child small{display:block;margin-top:3px;color:#ffc3a3;font:500 clamp(14px,1vw,19px)/1.25 var(--fut)}
+@media(prefers-reduced-motion:reduce){.fotonome>img{transition:none}}
+.top .azioni button{white-space:nowrap}
+.interna main .intro{display:block;margin-top:0}
+.interna main .intro p{font-size:1.05em}
+@media(min-width:1001px) and (orientation:landscape){.interna #strumentiTasto{font:500 clamp(23px,1.85vw,34px)/1 var(--serif);letter-spacing:-.025em}}
+@media(max-width:480px){.interna .top .wrap{gap:0}.interna .top .azioni :is(a,button){padding:0 8px;gap:6px}.interna .logo b{white-space:nowrap}}

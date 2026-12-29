@@ -98,14 +98,14 @@ with sync_playwright() as pw:
   print('Anomalie',len(bad),flush=True)
  print('TOTAL',len(bad),bad[:14])
  # Verifica il modello 3D e il ritorno alla stessa slide.
- go('egitto',34)
+ go('egitto',97)
  def posizioni():
   return t.locator('#limViews button:visible').evaluate_all('''buttons=>Object.fromEntries(buttons.map(b=>{
    const r=b.getBoundingClientRect();return [b.dataset.command,[r.x,r.y,r.bottom]]
   }))''')
  prima=posizioni()
  assert 'model' not in prima
- go('egitto',35)
+ go('egitto',98)
  dopo=posizioni()
  cubo=dopo.pop('model')
  assert prima==dopo and cubo[1]>=max(p[2] for p in prima.values()) and cubo[2]<=t.viewport_size['height']

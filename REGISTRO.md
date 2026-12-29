@@ -8,6 +8,17 @@
 
 ## Cronologia
 
+### 29 dicembre 2026 · Claude Code (Opus 5.6) · Una sola grafica per tutto il sito, striscia delle lingue, Barocco completato
+
+- **Obiettivo:** richieste del docente: completare le parti mancanti; identità grafica coerente e chiara in tutte le pagine; lingue in una sola striscia colorata che non si confonda col testo.
+- **Grafica:** le pagine interne hanno la cornice della home (mano, tendina «Strumenti», barra Prima/Seconda/Terza), gli stessi caratteri, angoli vivi e foto col nome in bianco. `cornice.js` nuovo; elenco unico degli strumenti in `dati/sezioni.js`. Rifatta la pagina `tre-video`; Kiki-Bouba usa i colori del sito. Le presentazioni conservano il loro aspetto.
+- **Lingue:** striscia blu su una riga, lingua scelta in bianco, nel testo e nelle domande (`lezioni/comune/lim.css`, `lim.js`).
+- **Barocco:** da 109 a 116 slide (62 sul percorso). Nuovo capitolo Borromini (58-60), Canestra di frutta (62), Medusa (63), Artemisia Gentileschi (72), Rosalba Carriera (111), con domande e otto traduzioni. Undici foto da Wikimedia Commons con autore e licenza nel registro delle immagini. Quarta tabella in RINUMERATE, `VERSIONE_SLIDE` 4, rimandi aggiornati ovunque.
+- **Altre parti completate:** ripasso del Gotico; «Le grandi domande» nella ricerca; traduzione di «Il restauro della tomba» (Egitto); numeri vecchi corretti nei percorsi brevi sull'Egitto di Studio.
+- **Prove:** 13 verifiche `.mjs`; `lim.py` su tutte le 16 lezioni, 0 anomalie (nel test aggiornate le slide 3D dell'Egitto, 97 e 98; prima parte e seconda parte eseguite separatamente); 21 pagine a 1366 × 768 e telefono, 9 anche in tema scuro; arabo e wolof. Non provati il pannello vero, Chromium 108, la stampa. Traduzioni nuove non rilette da madrelingua.
+- **Aperto (docente):** testi nuovi del Barocco da rileggere; approfondimenti «Metodo Kora 6» presenti solo in tre lezioni (serve il documento); durata, materiali e modo di lavoro dei laboratori; provenienza di circa 2500 immagini.
+- **Stato:** pubblicazione con questo commit, conferma nella sezione in alto.
+
 ### 28 dicembre 2026 · Claude Code (Opus 5.6) · Parti in preparazione completate: nove grandi domande e due rubriche
 
 - **Obiettivo:** completare le parti del sito ancora «in preparazione», su richiesta del docente.

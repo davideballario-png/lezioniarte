@@ -476,6 +476,9 @@ window.componiSlide = function(ratios, canTile) {
   delete attr.measure;
   set('--tile-gap',gap);
   tp.scrollTop=0;
+  // la lingua scelta resta in vista nella striscia, se questa scorre
+  const strip = tp.querySelector('#tl,.langs'), on = strip?.querySelector('.on,[aria-pressed=true]');
+  if (on && strip.scrollWidth>strip.clientWidth) strip.scrollLeft = on.offsetLeft-strip.offsetLeft-(strip.clientWidth-on.offsetWidth)/2;
 };
 
 // Bordo invisibile della composizione. Si misurano le immagini e le
@@ -687,7 +690,7 @@ window.stringiFonti = function(section) {
     'arte-greca':['s195_1.webp','s282_1.webp'],
     'egitto':['s001_1.webp','s090_1.webp','s115_1.webp','s155_1.webp','s153_1.webp','s145_1.webp','micerino.webp','s171_2.webp','egizio.webp'],
     'preistoria':['cover_venere.webp','p136.webp'],
-    'barocco':['s1_0.webp','s10_0.webp','s120_0.webp','s87_0.webp','s64_0.webp','s122_0.webp','s13_0.webp','s20_0.webp','s60_0.webp','s77_0.webp','s127_0.webp','s143_0.webp'],
+    'barocco':['s1_0.webp','s10_0.webp','s120_0.webp','s87_0.webp','s64_0.webp','s122_0.webp','s13_0.webp','s20_0.webp','x_santivocupola_a59d19.webp','s60_0.webp','s77_0.webp','s127_0.webp','s143_0.webp'],
     'etruschi-e-romani':['s059_1.webp','s015_1.webp','s049_1.webp','s084_1.webp','s094_1.webp','s105_1.webp','s122_1.webp','s129_1.webp','s154_1.webp'],
     'quattrocento':['i011.webp','i124.webp']
   };

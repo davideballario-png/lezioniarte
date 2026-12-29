@@ -1,9 +1,9 @@
-body{font:16px/1.45 var(--hel);overflow-wrap:anywhere}
+body{font:16px/1.45 var(--fut);overflow-wrap:anywhere}
 .line,.tools,fieldset{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 h1,h2,h3,p{margin:0}
-h1,h2{font:400 clamp(29px,3vw,42px)/1.12 Georgia,serif}
-h2{font-size:25px}h3,summary{font:700 18px var(--fut)}
-button,input,select,.tools a{font:500 16px var(--fut);min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;max-width:100%;text-decoration:none}
+h1,h2{font:500 clamp(29px,3vw,42px)/1.12 var(--serif)}
+h2{font-size:25px}h3,summary{font:500 18px var(--fut)}
+button,input,select,.tools a{font:500 16px var(--fut);min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:0;padding:6px 12px;max-width:100%;text-decoration:none}
 button,select,summary,input[type=range]{cursor:pointer}
 button:hover,.tools a:hover,button[aria-expanded=true]{border-color:var(--och);color:var(--och)}
 button:disabled{opacity:.5;cursor:default}
@@ -16,10 +16,10 @@ label{white-space:nowrap}fieldset{border:1px solid var(--line);margin:10px 0}
 #misura,#avviso,#geonota,small{font-size:15px;color:var(--mut)}
 #misura{margin-left:auto}
 #cursore{flex:1;min-width:120px;padding:0}
-#quando,#distanza{font:700 19px var(--fut);color:var(--och)}
+#quando,#distanza{font:500 19px var(--fut);color:var(--och)}
 #quando{min-width:120px;text-align:right}
 #avviso{margin-bottom:5px}
-#tavola{border-block:1px solid var(--line);background:var(--card);border-radius:6px;max-height:62vh;overflow:auto;overscroll-behavior:contain}
+#tavola{border-block:1px solid var(--line);background:var(--card);border-radius:0;max-height:62vh;overflow:auto;overscroll-behavior:contain}
 #traccia{position:relative;user-select:none;touch-action:none;cursor:grab;--gutter:142px}
 #traccia:active{cursor:grabbing}
 .axis,.lane{position:relative;margin-left:var(--gutter);margin-right:12px}
@@ -30,9 +30,9 @@ label{white-space:nowrap}fieldset{border:1px solid var(--line);margin:10px 0}
 .lane{border-top:1px solid var(--line);min-height:48px}
 .region{position:absolute;width:var(--gutter);left:calc(-1 * var(--gutter));top:0;bottom:0;padding:4px 10px;display:flex;align-items:center;border-right:1px solid var(--line);font:500 15px/1.15 var(--fut)}
 .band{position:absolute;height:4px;background:var(--pig);min-width:2px;pointer-events:none}
-.mark{position:absolute;display:flex;align-items:center;gap:6px;min-width:0;min-height:0;height:37px;padding:2px 6px;border:0;border-left:4px solid var(--pig);text-align:left;border-radius:4px;box-shadow:0 1px 3px #20150813;font-size:15px;z-index:2}
+.mark{position:absolute;display:flex;align-items:center;gap:6px;min-width:0;min-height:0;height:37px;padding:2px 6px;border:0;border-left:4px solid var(--pig);text-align:left;border-radius:0;box-shadow:0 1px 3px #20150813;font-size:15px;z-index:2}
 .mark span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mark img{width:32px;height:32px;object-fit:cover;border-radius:3px;flex:none}
+.mark img{width:32px;height:32px;object-fit:cover;border-radius:0;flex:none}
 .mark:hover,.mark.active{outline:2px solid var(--pig);z-index:4}
 .evento{--pig:light-dark(#7d5634,#ffc081)}.opera{--pig:var(--och)}.periodo{--pig:light-dark(#25675e,#93dfd0)}.artista{--pig:light-dark(#315486,#accfff)}
 #risultati,#luoghi,#coeve{display:flex;gap:6px;flex-wrap:wrap}
@@ -54,7 +54,7 @@ article{border-top:1px solid var(--line);padding:16px 0}
 #geo circle{fill:var(--och);stroke:var(--paper);stroke-width:3;cursor:pointer}
 #terra{border-bottom:1px solid var(--line);padding-bottom:18px}
 details p{max-width:78ch;margin:12px 0}
-footer{padding:18px 0 30px;font:italic 20px Georgia,serif}
+footer{padding:18px 0 30px;font:italic 20px var(--serif)}
 @media(max-width:800px){
  #traccia{--gutter:94px}.region{font-size:14px;padding:3px}
  #cerca{width:100%}#misura{width:100%}#quando{text-align:left}
@@ -71,3 +71,5 @@ footer{padding:18px 0 30px;font:italic 20px Georgia,serif}
 .mark{min-height:40px}
 .mark.active{outline-offset:0}
 .mark:focus-visible{outline:3px solid var(--ink)}
+
+#tavola{border-radius:0}

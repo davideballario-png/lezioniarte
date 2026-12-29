@@ -101,3 +101,26 @@ window.SEZIONI = ["1A", "1B", "1C", "1G", "2A", "2B", "3A", "3B", "3D"];
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ritorno, { once: true });
   else ritorno();
 })();
+
+/* Strumenti: elenco unico della tendina a destra (sito.js nella home, cornice.js nelle pagine interne): [indirizzo, nome, solo docente] */
+window.STRUMENTI = [
+  ["/studio/#cerca", "Cerca"],
+  ["/atlante/", "Atlante"],
+  ["/atlante/opere.html", "Mappa delle opere"],
+  ["/atlante/operazioni.html", "Operazioni"],
+  ["/domande/", "Grandi domande"],
+  ["/studio/#confronto", "Confronta opere"],
+  ["/studio/#percorsi", "Ripassi"],
+  ["/approfondimenti/", "Approfondimenti"],
+  ["/laboratori/", "Laboratori"],
+  ["/prepara/", "Prepara lezione", 1],
+  ["/offline/", "Senza connessione"],
+  ["/fonti/", "Crediti e fonti"]
+];
+window.STRUMENTI_HTML = window.STRUMENTI.map(function (s) {
+  return '<a href="' + s[0] + '"' + (s[2] ? ' class="solo-docente"' : "") + ">" + s[1] + "</a>";
+}).join("");
+/* il volto di ogni lezione (img/home/volti/), usato anche fuori dalla home */
+window.VOLTO = function (id) {
+  return "/img/home/volti/" + ({ ottocento: "realismo", postimpressionismo: "ottocento" }[id] || id) + ".webp";
+};

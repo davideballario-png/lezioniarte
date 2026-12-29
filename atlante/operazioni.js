@@ -77,9 +77,8 @@ function griglia() {
     <p>La storia dell’arte attraverso le azioni degli artisti. Ogni verbo raccoglie esempi dalle lezioni, laboratori e confronti fra epoche. Accanto all’<a href="/atlante/">Atlante del tempo</a>.</p></header>
     ${barraFiltri()}
     <p class="op-conta" aria-live="polite">${visibili.length === OP.length ? OP.length + ' operazioni' : visibili.length + ' operazioni su ' + OP.length + ' con esempi per questi filtri'}</p>
-    <ul class="op-griglia">${visibili.map(({o, n, c}) => `<li><a class="op-verbo" href="#${esc(o.id)}">
-      <span class="op-img">${c ? `<img src="${esc(mini(c.lez, c.pic[0]))}" alt="" loading="lazy" decoding="async">` : ''}</span>
-      <b>${esc(o.verbo)}</b><small>${n} ${n === 1 ? 'esempio' : 'esempi'}</small></a></li>`).join('')}</ul>
+    <ul class="op-griglia">${visibili.map(({o, n, c}) => `<li><a class="op-verbo fotonome" href="#${esc(o.id)}">${c ? `<img src="${esc(mini(c.lez, c.pic[0]))}" alt="" loading="lazy" decoding="async">` : ''}
+      <span><b>${esc(o.verbo)}</b><small>${n} ${n === 1 ? 'esempio' : 'esempi'}</small></span></a></li>`).join('')}</ul>
     ${visibili.length ? '' : '<p class="op-vuoto">Nessuna operazione ha esempi con questi filtri.</p>'}
     ${studente() ? '' : '<p class="op-piede"><a href="#da-verificare">Contenuti da verificare</a> · per il docente</p>'}`;
   collegaFiltri(griglia);

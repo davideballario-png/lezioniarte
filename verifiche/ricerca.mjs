@@ -12,8 +12,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const aggiorna = process.argv.includes('--aggiorna');
 const ctx = {window: {}};
 vm.createContext(ctx);
-for (const f of ['dati/lezioni.js', 'dati/voci.js', 'laboratori/laboratori.js']) vm.runInContext(readFileSync(join(root, f), 'utf8'), ctx);
-const {LEZIONI, VOCI, LABORATORI} = ctx.window;
+for (const f of ['dati/lezioni.js', 'dati/voci.js', 'laboratori/laboratori.js', 'dati/domande.js']) vm.runInContext(readFileSync(join(root, f), 'utf8'), ctx);
+const {LEZIONI, VOCI, LABORATORI, GRANDI_DOMANDE} = ctx.window;
 const indice = JSON.parse(readFileSync(join(root, 'dati/indice.json'), 'utf8'));
 const catalogo = JSON.parse(readFileSync(join(root, 'dati/catalogo.json'), 'utf8'));
 // stessa normalizzazione di /ricerca.js
@@ -48,6 +48,12 @@ const A = catalogo.map(c => [c.id, c.titolo, c.tipo, c.autoreCultura || '', c.lu
 const X = LABORATORI.filter(l => l && l.id).map(l => [l.id, l.titolo, l.classe || '', l.operazione || '', l.lezione || '', l.slide || 0,
   l.anteprima || '', [l.opera, l.consegna || l.descrizione, (l.materiali || []).join(', '), l.modalita, l.sito].filter(Boolean).join(' · ')]);
 
+// ---------- grandi domande (solo i percorsi completi) ----------
+const G = GRANDI_DOMANDE.filter(d => d.stato === 'completo').map(d => {
+  const im = d.tappe.map(t => { const f = indice[t.lez]?.[t.n - 1]?.pics?.[t.j || 0]?.[0], th = f && thumb(t.lez, f); return th ? `lezioni/${t.lez}/img/th/${th}` : ''; }).find(Boolean) || '';
+  return [d.id, d.domanda, d.tappe.length, im, [d.soglia, ...d.tappe.map(t => t.frase)].join(' · ')];
+});
+
 // ---------- voci ----------
 const CIV = new Set(['Sumeri', 'Babilonesi', 'Assiri', 'Persiani', 'Civiltà etrusca']);
 const MOV = new Set(['Arte accademica (Salon)', 'Realismo e Macchiaioli', 'Impressionismo', 'Postimpressionismo', 'Simbolismo', 'Fauves', 'Die Brücke',
@@ -75,12 +81,12 @@ for (const v of voci) {
   E.push([v.t, v.n, v.v, v.scheda, sog, cit]);
 }
 
-const dati = {versione: 1, lezioni: lez, capitoli, slide: S, atlante: A, laboratori: X, voci: E};
+const dati = {versione: 1, lezioni: lez, capitoli, slide: S, atlante: A, laboratori: X, domande: G, voci: E};
 const json = JSON.stringify(dati);
 const file = join(root, 'dati/ricerca.json');
 const vecchio = existsSync(file) ? readFileSync(file, 'utf8') : '';
 const conta = t => E.filter(e => e[0] === t).length;
-const riepilogo = `${S.length} slide, ${A.length} schede dell'Atlante, ${X.length} laboratori, ${E.length} voci ` +
+const riepilogo = `${S.length} slide, ${A.length} schede dell'Atlante, ${X.length} laboratori, ${G.length} grandi domande, ${E.length} voci ` +
   `(artisti ${conta('artista')}, opere ${conta('opera')}, movimenti ${conta('movimento')}, periodi ${conta('periodo')}, civiltà ${conta('civilta')}, luoghi ${conta('luogo')}, tecniche ${conta('tecnica')}). ` +
   `${Math.round(json.length / 1024)} KB.`;
 if (aggiorna) {

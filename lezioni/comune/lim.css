@@ -509,3 +509,23 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
  :is(#idx,#uidx).ind .ind-r.on{flex-wrap:nowrap}:is(#idx,#uidx).ind .ind-r.on h3{flex:0 0 58px}:is(#idx,#uidx).ind .ind-r.on .ig,:is(#idx,#uidx).ind .ind-r.on .ig.dev{flex:none}
 }
 @media(prefers-reduced-motion:reduce){:is(#idx,#uidx).ind .ind-r.on{animation:none}}
+
+/* Lingue: una sola striscia piena, blu, staccata dal testo. Non va mai a capo: se lo spazio non basta scorre di lato col dito
+   (la lingua scelta resta in vista: componiSlide in lim.js). Vale per il pannello T, le domande e i lettori a file unico. */
+.lim body #tp :is(#tl,.langs),.lim body #qp .ql,.lim body #tp[data-form=side]:not([data-dense]) :is(#tl,.langs){
+ display:flex;flex-wrap:nowrap!important;gap:0!important;align-items:stretch;box-sizing:border-box;width:100%;max-width:640px;
+ margin:0 0 14px;padding:0;border:0;border-radius:0;background:var(--cobalto,#254e87);color:#fff;
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x
+}
+.lim body #tp :is(#tl,.langs)::-webkit-scrollbar,.lim body #qp .ql::-webkit-scrollbar{display:none}
+.lim body #tp :is(#tl,.langs) [data-l],.lim body #tp :is(#tl,.langs) [data-l]:first-child:not(.on,[aria-pressed=true]),.lim body #tp[data-form=side] :is(#tl,.langs) [data-l],.lim body #qp .ql button[data-ql]{
+ flex:1 0 auto;min-width:0!important;min-height:36px!important;padding:0 2px!important;border:0;border-radius:0;margin:0;
+ background:none;color:#fff;opacity:1;font:500 13px/1 var(--fut);font-size:clamp(12px,.78vw,18px)!important;white-space:nowrap;text-align:center
+}
+.lim body #tp :is(#tl,.langs) [data-l]:hover,.lim body #qp .ql button[data-ql]:hover{background:rgba(255,255,255,.16);color:#fff}
+.lim body #tp :is(#tl,.langs) [data-l]:is(.on,[aria-pressed=true]),.lim body #qp .ql button[data-ql][aria-pressed=true]{background:#fff;color:#1c3d6c}
+.lim body #tp :is(#tl,.langs) [data-l]:focus-visible,.lim body #qp .ql button[data-ql]:focus-visible{outline:2px solid #ffc3a3;outline-offset:-3px}
+@media(max-width:739px){.lim body #tp :is(#tl,.langs) [data-l],.lim body #tp :is(#tl,.langs) [data-l]:first-child:not(.on,[aria-pressed=true]),.lim body #tp[data-form] :is(#tl,.langs) [data-l],.lim body #qp .ql button[data-ql]{padding:0 1px!important;font-size:min(10.6px,2.72vw)!important}}
+
+/* Telefono: sotto le copertine il testo non tocca il bordo dello schermo. */
+@media(max-width:739px){.lim body #tp[data-form=band] #tx{box-sizing:border-box;padding-inline:max(0px,16px - var(--tx-left,16px))}}

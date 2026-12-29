@@ -164,8 +164,8 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-greca", n: 96, frase: "Per i Greci la bellezza nasceva dall’ordine e dalla misura."},
       {lez: "quattrocento", n: 103, j: 1, frase: "Non è il ritratto di una persona vera, ma un’idea di bellezza."},
       {lez: "cinquecento", n: 9, frase: "Leonardo cerca le proporzioni matematiche che rendono perfetto il corpo umano"},
-      {lez: "barocco", n: 61, frase: "Ai preti il quadro non piacque e fu rifiutato."},
-      {lez: "barocco", n: 99, frase: "La regina Maria Antonietta lancia la moda."},
+      {lez: "barocco", n: 66, frase: "Ai preti il quadro non piacque e fu rifiutato."},
+      {lez: "barocco", n: 105, frase: "La regina Maria Antonietta lancia la moda."},
       {lez: "neoclassicismo", n: 15, frase: "Ingres sceglie una linea elegante, non un corpo vero."},
       {lez: "ottocento", n: 7, frase: "Qui piacevano quadri perfetti e lisci, con angeli, santi e storie antiche."},
       {lez: "novecento", n: 6, frase: "Il suo viso è verde, giallo e rosa: non sono i colori veri della pelle!"},
@@ -176,7 +176,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "quattrocento", n: 103, j: 1}, b: {lez: "novecento", n: 6, j: 1}, guida: "Due volti di donna, due modi di usare il colore: che cosa ha scelto ogni pittore?"},
       {a: {lez: "arte-greca", n: 96, j: 0}, b: {lez: "neoclassicismo", n: 15, j: 0}, guida: "Un corpo misurato e un corpo allungato: che cosa succede quando un artista cambia le proporzioni?"},
-      {a: {lez: "ottocento", n: 7, j: 0}, b: {lez: "barocco", n: 61, j: 0}, guida: "Un quadro da Salon e un quadro rifiutato, tutti e due con angeli: che cosa cambia?"}
+      {a: {lez: "ottocento", n: 7, j: 0}, b: {lez: "barocco", n: 66, j: 0}, guida: "Un quadro da Salon e un quadro rifiutato, tutti e due con angeli: che cosa cambia?"}
     ],
     laboratori: [
       {id: "studio-egitto", verifica: "Il canone egizio è una regola per rappresentare il corpo: collegarlo alle altre regole di proporzione."},
@@ -228,7 +228,7 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "quattrocento", n: 5, frase: "Per secoli i monumenti antichi di Roma furono smontati per costruire case e chiese."},
       {lez: "cinquecento", n: 132, j: 1, frase: "Dopo il Concilio di Trento molti nudi del Giudizio furono coperti con drappi dipinti, le cosiddette «braghe»."},
-      {lez: "barocco", n: 61, frase: "Questo dipinto è andato distrutto nel 1945."},
+      {lez: "barocco", n: 66, frase: "Questo dipinto è andato distrutto nel 1945."},
       {lez: "novecento", n: 25, frase: "Organizzano a Monaco una mostra per prendere in giro l'arte moderna: la chiamano «Arte degenerata»."},
       {lez: "novecento", n: 26, frase: "Dai musei vengono tolte migliaia di opere"},
       {lez: "ottocento", n: 13, frase: "Gustave Courbet, Gli spaccapietre, 1849. Distrutto nel 1945"},
@@ -240,7 +240,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "cinquecento", n: 132, j: 1}, b: {lez: "arte-paleocristiana", n: 92, j: 0}, guida: "Coprire con la pittura e coprire con un telo: che cosa cambia per l’opera?"},
       {a: {lez: "cinquecento", n: 65, j: 0}, b: {lez: "dopoguerra", n: 64, j: 0}, guida: "Un uomo colpisce una statua, un artista lascia cadere un vaso: i due gesti si possono paragonare?"},
-      {a: {lez: "barocco", n: 61, j: 0}, b: {lez: "ottocento", n: 13, j: 0}, guida: "Due quadri che non esistono più: che cosa resta quando resta solo una fotografia?"}
+      {a: {lez: "barocco", n: 66, j: 0}, b: {lez: "ottocento", n: 13, j: 0}, guida: "Due quadri che non esistono più: che cosa resta quando resta solo una fotografia?"}
     ],
     laboratori: [{id: "pinocchio-humument", verifica: "Si coprono le parole di una pagina per farne nascere un’altra storia: collegarlo all’idea che cancellare può anche creare."}],
     spunti: [
@@ -352,7 +352,7 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-paleocristiana", n: 80, frase: "per i bizantini la luce era il segno della presenza di Dio"},
       {lez: "arte-paleocristiana", n: 127, frase: "un motivo che si ripete senza fine fa pensare all’infinito, cioè a Dio", verifica: "Significato per la cultura islamica: presentarlo come testimonianza, accanto a quelle cristiane."},
       {lez: "gotico", n: 64, frase: "Qui i muri quasi scompaiono: ci sono quindici vetrate alte circa quindici metri."},
-      {lez: "barocco", n: 78, frase: "Bernini mette la scena in una cappella come su un palcoscenico, con raggi dorati e luce che scende da una finestra nascosta."},
+      {lez: "barocco", n: 84, frase: "Bernini mette la scena in una cappella come su un palcoscenico, con raggi dorati e luce che scende da una finestra nascosta."},
       {lez: "postimpressionismo", n: 50, frase: "Il cielo e il fiordo si muovono in onde."},
       {lez: "novecento", n: 12, frase: "Uno suona il violino, un altro il flauto, gli altri cantano o ascoltano."},
       {lez: "novecento", n: 36, frase: "Non c'è niente da riconoscere: solo macchie e segni che danzano sul foglio."},
@@ -361,7 +361,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "arte-paleocristiana", n: 80, j: 0}, b: {lez: "gotico", n: 64, j: 0}, guida: "Due edifici pieni di luce: da dove entra e che cosa fa allo spazio?"},
-      {a: {lez: "arte-paleocristiana", n: 127, j: 0}, b: {lez: "barocco", n: 78, j: 0}, guida: "Geometrie senza figure e una scena di teatro: due culture, due modi di parlare del sacro. Che cosa si nota per primo?"},
+      {a: {lez: "arte-paleocristiana", n: 127, j: 0}, b: {lez: "barocco", n: 84, j: 0}, guida: "Geometrie senza figure e una scena di teatro: due culture, due modi di parlare del sacro. Che cosa si nota per primo?"},
       {a: {lez: "novecento", n: 12, j: 0}, b: {lez: "novecento", n: 36, j: 0}, guida: "In quale immagine si sente di più un ritmo: con le figure o senza?"}
     ],
     laboratori: [{id: "studio-novecento"}, {id: "prime-nefertari", verifica: "Si lavora sulle stelle del soffitto della tomba: ricordare il significato del cielo per gli Egizi."}],
