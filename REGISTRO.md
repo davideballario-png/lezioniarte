@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **29 dicembre 2026**, commit `2a081a0`, deploy Netlify `6b33ebf6388d696495d97704`, https://lezioniarte.netlify.app
-- Contenuto: Romani nell’ordine del libro, 103 slide, undici deviazioni, attività e foto nuove.
-- Controlli online: quindici pagine a 1366 × 768 (home, Prima, strumenti, nove slide dei Romani), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **29 dicembre 2026**, commit `43c87c4`, deploy Netlify `6b33fd3671214d3c5b2fac0a`, https://lezioniarte.netlify.app
+- Contenuto: Arte paleocristiana nell’ordine del libro, 146 slide, dodici deviazioni, attività e foto nuove.
+- Controlli online: sedici pagine a 1366 × 768 (home, Prima, strumenti, dieci slide della Paleocristiana), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
 
@@ -18,7 +18,7 @@
 - **Rimandi:** quarta tabella in RINUMERATE, `VERSIONE_SLIDE` 4, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline.
 - **Prove:** 13 verifiche `.mjs`; tutte le slide a 1366 × 768 con testo, metà in chiaro e metà in scuro; quattro sul telefono, sei a 1920 × 1080, tre in arabo; dodici deviazioni con frecce e tasto giallo; un vecchio segnalibro (78 → 92); testi in otto lingue. `lim.py` in tre parti: 0 anomalie in 15 lezioni; negli Etruschi, non modificati, il controllo sulla fine di un’animazione entro 0,3 s passa a volte sì e a volte no. Non provati il pannello vero, Chromium 108, la stampa.
 - **Aperto (docente):** rileggere i testi nuovi e le risposte degli indizi, scritte da Claude; traduzioni non rilette da madrelingua. San Vitale: la slide 47 dice 526-547, il libro 532-547. Manca una foto libera della Visitazione (slide 58), raccontata solo nel testo. Nel modello 3D di Santa Sofia (54.6), in tema scuro, il testo è chiaro su fondo bianco e si legge male: difetto già presente.
-- **Stato:** inviato con questo commit; conferma di Netlify da registrare.
+- **Stato:** pubblicato.
 
 ### 29 dicembre 2026 · Claude Code (Opus 5.6) · Romani nell’ordine del libro, con undici deviazioni
 
