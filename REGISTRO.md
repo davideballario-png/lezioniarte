@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **29 dicembre 2026**, commit `43c87c4`, deploy Netlify `6b33fd3671214d3c5b2fac0a`, https://lezioniarte.netlify.app
-- Contenuto: Arte paleocristiana nell’ordine del libro, 146 slide, dodici deviazioni, attività e foto nuove.
-- Controlli online: sedici pagine a 1366 × 768 (home, Prima, strumenti, dieci slide della Paleocristiana), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **29 dicembre 2026**, commit `e2020b8`, deploy Netlify `6b342b76f438958f4fbe6f30`, https://lezioniarte.netlify.app
+- Contenuto: modelli 3D di Santa Costanza, Galla Placidia e Cappella Palatina rifatti in Blender; Arte paleocristiana a 147 slide.
+- Controlli online: nove pagine a 1366 × 768 (home, Prima, sette slide della Paleocristiana con i quattro modelli aperti), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
 
@@ -18,7 +18,7 @@
 - **Rimandi:** quinta tabella in RINUMERATE, `VERSIONE_SLIDE` 5, deviazione 143, domande, indice, ricerca, immagini, offline. `verifiche/traduzioni.mjs` legge anche i testi dei modelli.
 - **Prove:** 13 verifiche `.mjs`; `lim.py` in tre parti, 0 anomalie (la parte A si era fermata una volta su un clic nella home con il computer sotto carico; ripetuta da sola, passa). Viste principali dei tre modelli a 1366 × 768; nella lezione tema chiaro e scuro, tocco sui tasti, arabo, francese a 1920 × 1080; Galla Placidia sul telefono. Percorsi a piedi senza uscire dai muri; dodici deviazioni; un vecchio segnalibro (78 → 92). Non provati il pannello vero, Chromium 108 e la fluidità su un computer di scuola.
 - **Aperto (docente):** le misure di Aquisgrana vengono da Wikipedia e, dove mancano, sono stimate dalle foto; le altezze dei due mausolei restano approssimate. Traduzioni non rilette da madrelingua.
-- **Stato:** in pubblicazione con il commit di questa voce.
+- **Stato:** pubblicato.
 
 ### 29 dicembre 2026 · Claude Code (Opus 5.6) · Arte paleocristiana nell’ordine del libro, con dodici deviazioni
 
