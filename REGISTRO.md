@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **29 dicembre 2026**, commit `9ebd1fc`, deploy Netlify `6b33d93cabcd4bef29f60a5c`, https://lezioniarte.netlify.app
-- Contenuto: una sola grafica per le pagine interne, striscia blu delle lingue, sette slide nuove nel Barocco, ripasso del Gotico, grandi domande nella ricerca.
-- Controlli online: dodici pagine a 1366 × 768 (home, Terza, strumenti, tre slide di Barocco ed Egitto), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **29 dicembre 2026**, commit `2a081a0`, deploy Netlify `6b33ebf6388d696495d97704`, https://lezioniarte.netlify.app
+- Contenuto: Romani nell’ordine del libro, 103 slide, undici deviazioni, attività e foto nuove.
+- Controlli online: quindici pagine a 1366 × 768 (home, Prima, strumenti, nove slide dei Romani), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
 
@@ -18,7 +18,7 @@
 - **Rimandi:** prima tabella dei Romani in RINUMERATE, `VERSIONE_SLIDE` 2, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline.
 - **Prove:** 13 verifiche `.mjs`; `lim.py` su tutte le 16 lezioni, 0 anomalie (eseguito in tre parti); tutte le 103 slide a 1366 × 768 con testo, metà in chiaro e metà in scuro; dieci sul telefono, quattro a 1920 × 1080, otto in arabo; sei attività toccate; tutte le undici deviazioni con frecce e tasto giallo; un vecchio segnalibro (39 → 65); testi cercati in tutte le otto lingue. Non provati il pannello vero, Chromium 108, la stampa.
 - **Aperto (docente):** rileggere i testi nuovi; traduzioni non rilette da madrelingua. La slide 56 dice 24 ottobre 79 d.C. per l’eruzione, come prima.
-- **Stato:** inviato al repository; conferma di Netlify nella sezione in alto.
+- **Stato:** pubblicato.
 
 ### 29 dicembre 2026 · Claude Code (Opus 5.6) · Una sola grafica per tutto il sito, striscia delle lingue, Barocco completato
 
