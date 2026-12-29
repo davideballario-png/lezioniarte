@@ -8,6 +8,18 @@
 
 ## Cronologia
 
+### 29 dicembre 2026 · Claude Code (Opus 5.6) · Santa Costanza, Galla Placidia e Aquisgrana rifatti in Blender come Santa Sofia
+
+- **Obiettivo:** richiesta del docente: rifare in Blender i modelli 3D di Galla Placidia, Santa Costanza e Aquisgrana con la qualità di quello di Santa Sofia, poi pubblicare.
+- **Risultato:** tre modelli con esterno, spaccato mobile in tre direzioni, interno in cui si cammina, pianta con misure, etichette, note, luce calcolata. I mosaici sono le fotografie già usate prima; ridisegnati i due motivi geometrici di Santa Costanza. Santa Costanza ha anche la vista «In origine», con il portico esterno ipotetico.
+- **Aquisgrana:** prima non aveva un modello: nuova slide 140 «La Cappella Palatina in 3D», dopo i tre passi (sul percorso). La lezione ha ora 147 slide. Esterno ipotetico del tempo di Carlo Magno, interno di oggi: è scritto nelle note.
+- **File:** visore comune `edificio-3d.js` e `edificio-3d.css`, descrizioni `<nome>-3d.js`, solidi e caratteri in `modelli/`. Tolti `mausolei-3d.js` e `mausolei-3d.css`. I file `.blend` sono sul Desktop del docente, fuori dal sito.
+- **Santa Sofia:** corretto il tema scuro (sfondo bianco e testo chiaro): `pagina3D` in `widgets.js` passa il tema alla pagina del modello.
+- **Rimandi:** quinta tabella in RINUMERATE, `VERSIONE_SLIDE` 5, deviazione 143, domande, indice, ricerca, immagini, offline. `verifiche/traduzioni.mjs` legge anche i testi dei modelli.
+- **Prove:** 13 verifiche `.mjs`; `lim.py` in tre parti, 0 anomalie (la parte A si era fermata una volta su un clic nella home con il computer sotto carico; ripetuta da sola, passa). Viste principali dei tre modelli a 1366 × 768; nella lezione tema chiaro e scuro, tocco sui tasti, arabo, francese a 1920 × 1080; Galla Placidia sul telefono. Percorsi a piedi senza uscire dai muri; dodici deviazioni; un vecchio segnalibro (78 → 92). Non provati il pannello vero, Chromium 108 e la fluidità su un computer di scuola.
+- **Aperto (docente):** le misure di Aquisgrana vengono da Wikipedia e, dove mancano, sono stimate dalle foto; le altezze dei due mausolei restano approssimate. Traduzioni non rilette da madrelingua.
+- **Stato:** in pubblicazione con il commit di questa voce.
+
 ### 29 dicembre 2026 · Claude Code (Opus 5.6) · Arte paleocristiana nell’ordine del libro, con dodici deviazioni
 
 - **Obiettivo:** richiesta del docente: come per i Romani, la lezione segue il libro (unità 5, pp. 101-117); ciò che non rientra negli argomenti diventa deviazione.

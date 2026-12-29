@@ -410,17 +410,20 @@ W.basilica = f => {
 const pagina3D = (file, titolo, css) => f => {
   f.dataset.modello = file.replace('.html', '');
   f.style.cssText += ';background:none;border:0;box-shadow:none';
-  let fr = null;
+  let fr = null, oss = null;
+  /* stesso tema della lezione: altrimenti il fondo della pagina 3D diventa opaco e il titolo non si legge */
+  const segui = () => { const t = document.documentElement.dataset.theme, h = fr?.contentDocument?.documentElement; if (h && h.dataset.theme !== t) { if (t) h.dataset.theme = t; else delete h.dataset.theme; } };
   return {
     enter() {
       if (fr) return;
+      oss = new MutationObserver(() => { try { segui(); } catch (e) {} }); oss.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
       fr = document.createElement('iframe');
       fr.title = titolo; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
       fr.style.cssText = 'display:block;width:100%;height:100%;border:0;border-radius:8px';
-      fr.onload = () => { try { const d = fr.contentDocument, st = d.createElement('style'); st.textContent = css; d.head.append(st); } catch (e) {} };
+      fr.onload = () => { try { const d = fr.contentDocument, st = d.createElement('style'); st.textContent = css; d.head.append(st); segui(); } catch (e) {} };
       fr.src = file; f.append(fr);
     },
-    leave() { fr?.remove(); fr = null; document.body.classList.remove('dentro3d'); }
+    leave() { oss?.disconnect(); fr?.remove(); fr = null; document.body.classList.remove('dentro3d'); }
   };
 };
 W.spietro3d = pagina3D('san-pietro-3d.html', 'Antica basilica di San Pietro · modello 3D interattivo',
@@ -429,7 +432,9 @@ W.sofia3d = pagina3D('santa-sofia-3d.html', 'Santa Sofia · modello 3D interatti
   'h1{left:auto!important;right:56px!important;top:112px!important;text-align:right}#vers{right:56px!important;top:64px!important}' +
   '#load{left:auto!important;right:56px!important;top:210px!important}#note{right:56px!important;top:64px!important}');
 { const c = document.createElement('style'); c.textContent = 'html:root body.dentro3d #tp#tp#tp{background:var(--paper)!important;box-shadow:0 0 0 12px var(--paper)!important;border-radius:2px}'; document.head.append(c); }
-const MAUS = 'header{left:auto!important;right:56px!important;top:64px!important}';
-W.costanza3d = pagina3D('santa-costanza-3d.html', 'Mausoleo di Santa Costanza · modello 3D', MAUS);
-W.galla3d = pagina3D('galla-placidia-3d.html', 'Mausoleo di Galla Placidia · modello 3D', MAUS);
+/* Costanza, Galla Placidia e Aquisgrana: modelli Blender con lo stesso visore di Santa Sofia (edificio-3d.js) */
+const EDIF = su => `h1{font-size:28px!important;left:auto!important;right:56px!important;top:${su}px!important;text-align:right}#vers{right:56px!important;top:64px!important}#load{left:auto!important;right:56px!important;top:${su + 70}px!important}#note{right:56px!important;top:64px!important}`;
+W.costanza3d = pagina3D('santa-costanza-3d.html', 'Mausoleo di Santa Costanza · modello 3D', EDIF(120));
+W.galla3d = pagina3D('galla-placidia-3d.html', 'Mausoleo di Galla Placidia · modello 3D', EDIF(64));
+W.aquisgrana3d = pagina3D('cappella-palatina-3d.html', 'Cappella Palatina di Aquisgrana · modello 3D', EDIF(64));
 }

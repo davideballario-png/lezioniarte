@@ -350,7 +350,7 @@ window.GRANDI_DOMANDE = [
       {lez: "egitto", n: 171, frase: "il cielo notturno, per gli Egizi, simboleggiava la morte e il sonno eterno"},
       {lez: "arte-paleocristiana", n: 35, frase: "Una figura in piedi con le braccia aperte e le mani alzate: è l’orante, cioè «chi prega»."},
       {lez: "arte-paleocristiana", n: 94, frase: "per i bizantini la luce era il segno della presenza di Dio"},
-      {lez: "arte-paleocristiana", n: 144, frase: "un motivo che si ripete senza fine fa pensare all’infinito, cioè a Dio", verifica: "Significato per la cultura islamica: presentarlo come testimonianza, accanto a quelle cristiane."},
+      {lez: "arte-paleocristiana", n: 145, frase: "un motivo che si ripete senza fine fa pensare all’infinito, cioè a Dio", verifica: "Significato per la cultura islamica: presentarlo come testimonianza, accanto a quelle cristiane."},
       {lez: "gotico", n: 64, frase: "Qui i muri quasi scompaiono: ci sono quindici vetrate alte circa quindici metri."},
       {lez: "barocco", n: 84, frase: "Bernini mette la scena in una cappella come su un palcoscenico, con raggi dorati e luce che scende da una finestra nascosta."},
       {lez: "postimpressionismo", n: 50, frase: "Il cielo e il fiordo si muovono in onde."},
@@ -361,7 +361,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "arte-paleocristiana", n: 94, j: 0}, b: {lez: "gotico", n: 64, j: 0}, guida: "Due edifici pieni di luce: da dove entra e che cosa fa allo spazio?"},
-      {a: {lez: "arte-paleocristiana", n: 144, j: 0}, b: {lez: "barocco", n: 84, j: 0}, guida: "Geometrie senza figure e una scena di teatro: due culture, due modi di parlare del sacro. Che cosa si nota per primo?"},
+      {a: {lez: "arte-paleocristiana", n: 145, j: 0}, b: {lez: "barocco", n: 84, j: 0}, guida: "Geometrie senza figure e una scena di teatro: due culture, due modi di parlare del sacro. Che cosa si nota per primo?"},
       {a: {lez: "novecento", n: 12, j: 0}, b: {lez: "novecento", n: 36, j: 0}, guida: "In quale immagine si sente di più un ritmo: con le figure o senza?"}
     ],
     laboratori: [{id: "studio-novecento"}, {id: "prime-nefertari", verifica: "Si lavora sulle stelle del soffitto della tomba: ricordare il significato del cielo per gli Egizi."}],

@@ -1,4 +1,4 @@
-﻿Crediti delle immagini usate come superfici nei modelli 3D dei due mausolei.
+﻿Crediti delle immagini usate come superfici nei modelli 3D di Santa Costanza, Galla Placidia e Cappella Palatina.
 Le fotografie sono state ritagliate e ridimensionate. Le superfici derivate da foto CC BY-SA restano disponibili con la stessa licenza.
 
 volta.webp: «Mausoleum of Galla Placidia ceiling mosaics», Petar Milošević, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mausoleum_of_Galla_Placidia_ceiling_mosaics.jpg
@@ -11,3 +11,7 @@ vendemmia.webp: «RomaSCostanzaMosaici02b», Wombatjpw, CC BY-SA 4.0, https://co
 cupola, apostoli, tralci-oro, cerchi, rami, legge, chiavi: ritagli di immagini già presenti nella lezione, provenienza non documentata.
 
 Pianta di Galla Placidia: misure dal rilievo di M. Incerti e altri, Archeologia e Calcolatori 29, 2018, https://iadi.archcalc.cnr.it/volume/j/29/a/16. Le altezze sono approssimate.
+Santa Costanza: geometrico e croci sono disegni nuovi, non fotografie. Il portico esterno è un’ipotesi.
+Cappella Palatina, cupola: img/aq_cupola.webp, «Main mosaic ceiling, Aachen Cathedral, Germany», Jebulon, CC0, https://commons.wikimedia.org/wiki/File:Main_mosaic_ceiling,_Aachen_Cathedral,_Germany.jpg
+Cappella Palatina, misure: voci di Wikipedia «Aachener Dom» (tedesco), «Palatine Chapel, Aachen» (inglese) e «Cappella Palatina (Aquisgrana)» (italiano). Ciò che le voci non dicono è approssimato a occhio dalle fotografie.
+I solidi e la luce sono calcolati con Blender. Caratteri: Forum e Alegreya Sans, SIL Open Font License.

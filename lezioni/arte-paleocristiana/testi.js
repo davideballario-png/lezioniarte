@@ -974,6 +974,13 @@ window.TESTI = [
 "ep": "Three questions are enough to read a building: what it is, how it is made, what it means. Try to answer, then touch the buttons."
 },
 {
+"k": "aquisgrana3d",
+"h": "La Cappella Palatina in 3D",
+"p": "Gira il modello: guardalo da fuori, tagliato a metà e da dentro. L’esterno mostra come poteva essere al tempo di Carlo Magno; l’interno è quello che si vede oggi. Cerca l’ottagono, il corridoio su due piani e il trono.",
+"eh": "The Palatine Chapel in 3D",
+"ep": "Turn the model: look at it from outside, cut in half and from inside. The outside shows what it may have looked like in Charlemagne’s time; the inside is what you see today. Look for the octagon, the corridor on two floors and the throne."
+},
+{
 "k": "img/tulun_cortile.webp",
 "h": "La moschea di Ibn Tulun",
 "p": "Mentre in Europa si diffonde l’arte carolingia, al Cairo il governatore Ahmad ibn Tulun fa costruire questa grande moschea (876-879). Con le mura esterne misura circa 170 metri per lato. «Moschea» viene dall’arabo masjid, «luogo dove ci si prostra».",

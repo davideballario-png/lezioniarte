@@ -1,7 +1,7 @@
 /* Contenuti della lezione, nell’ordine del libro (unità 5), divisi per argomento.
    pg = pagina della vecchia presentazione, o una parola per le slide nuove; lib = pagine del libro; m = immagini o widget della slide */
 /* versione della numerazione delle slide (segnalibri: vedi RINUMERATE in dati/lezioni.js) */
-window.VERSIONE_SLIDE = 4;
+window.VERSIONE_SLIDE = 5;
 const CH = ["Dal 300 all’anno 1000", "La basilica di San Pietro", "Il Mausoleo di Santa Costanza", "Simboli nelle catacombe", "Il Mausoleo di Galla Placidia", "Sant’Apollinare Nuovo a Ravenna", "La Basilica di San Vitale", "Gli altari medievali", "La Cappella Palatina di Aquisgrana", "Intanto, nel mondo islamico", "Gesù e gli apostoli", "Santa Sofia e le moschee di Istanbul", "Monaci, abbazie e codici miniati", "San Marco a Venezia", "Fondazione Prada"];
 /* deviazioni: dalla slide «da» il tasto giallo apre «dal»–«al»; le stesse in dati/lezioni.js */
 window.DEVIAZIONI = [
@@ -16,7 +16,7 @@ window.DEVIAZIONI = [
 {"da": 87, "dal": 88, "al": 115, "t": "Santa Sofia e le moschee di Istanbul"},
 {"da": 121, "dal": 122, "al": 134, "t": "Monaci, abbazie e codici miniati"},
 {"da": 137, "dal": 138, "al": 138, "t": "Aquisgrana e Santa Sofia"},
-{"da": 141, "dal": 142, "al": 142, "t": "La Cupola della Roccia"}
+{"da": 142, "dal": 143, "al": 143, "t": "La Cupola della Roccia"}
 ];
 
 /* luoghi della lezione sulla mappa: t = mon (monumento) o cit (città); pg = slide dove se ne parla. Punti collocati a mano, approssimativi. */
@@ -281,6 +281,7 @@ const S = [
 {"pg": "trono", "lib": [115], "ch": 8, "h": "", "p": "", "m": [{"f": "img/aq_trono.webp", "c": "Il trono di Carlo Magno, marmo. Aquisgrana, Cappella Palatina"}, {"f": "img/aq_cupola.webp", "c": "La cupola a otto lati, con i mosaici rifatti nell’Ottocento"}]},
 {"pg": 264, "lib": [115], "ch": 8, "h": "", "p": "", "m": [{"f": "img/s264_1.webp", "c": ""}, {"f": "img/s264_2.webp", "c": ""}]},
 {"pg": "passi", "th": "img/th/s264_1.webp", "lib": [115], "ch": 8, "h": "", "p": "", "m": [{"w": "passi3", "r": 1.6, "c": ""}]},
+{"pg": "aqu3d", "lib": [115], "ch": 8, "h": "", "p": "", "th": "img/3d/anteprima-aquisgrana.webp", "m": [{"w": "aquisgrana3d", "r": 1.6, "c": ""}]},
 {"pg": "tulun", "lib": [116], "ch": 9, "h": "", "p": "", "m": [{"f": "img/tulun_cortile.webp", "c": "Moschea di Ibn Tulun, il cortile, 876-879. Il Cairo"}, {"w": "luoghi", "on": ["tulun"], "v": ["oriente", "mediterraneo"], "r": 1.5, "c": "Dove si trova: la moschea di Ibn Tulun, Il Cairo"}], "newch": 1},
 {"pg": "islam", "lib": [116, 117], "ch": 9, "h": "", "p": "", "m": [{"f": "img/n_tappeti.webp", "c": "Il mihrab, il pulpito e i tappeti. Il Cairo, moschea di Ibn Tulun"}]},
 {"pg": 269, "ch": 9, "h": "", "p": "", "m": [{"f": "img/s269_1.webp", "c": ""}, {"w": "luoghi", "on": ["roccia"], "v": ["terrasanta", "mediterraneo"], "r": 1.5, "c": "Dove si trova: la Cupola della Roccia, Gerusalemme"}]},
