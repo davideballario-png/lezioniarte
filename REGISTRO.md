@@ -8,6 +8,14 @@
 
 ## Cronologia
 
+### 30 dicembre 2026 · Claude Code (Opus 5.6) · Ordini in 3D: ogni capitello da solo
+
+- **Obiettivo:** richiesta del docente: nella slide 27 di Arte greca scegliere i capitelli uno per volta e vederli singolarmente.
+- **Risultato:** tasti «Tutti, Dorico, Ionico, Corinzio», oppure un tocco sul capitello. Vale in tutte e quattro le viste, anche con «Smonta», che ora c’è anche sul telefono. «Tutti» torna ai tre ordini.
+- **File:** `edificio-3d.js` (`singoli`, `dividi`, `soli`, `appoggio`), `ordini-3d.js`, `scheda3d.css`, otto traduzioni di «Tutti».
+- **Prove:** scelta con tasti e tocco, testo aperto, telefono in arabo e tema scuro; Partenone e Pantheon ricontrollati; 13 verifiche `.mjs`. `lim.py` non ripetuto. Non provati il pannello vero e Chromium 108.
+- **Stato:** pubblicato.
+
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Partenone, tempio etrusco e ordini architettonici in 3D
 
 - **Obiettivo:** richiesta del docente: Partenone e tempio etrusco in Blender «come prima»; portare nel formato dei modelli 3D il suo file «Ordini architettonici» e inserirlo in Arte greca.
