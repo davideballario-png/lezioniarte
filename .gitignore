@@ -6,3 +6,6 @@ node_modules/
 
 # modelli Blender originali: pesanti, non servono al sito
 *.blend
+
+# libro di testo del docente: solo sul PC, mai nel sito pubblico
+lezioni/dopoguerra/*.pdf

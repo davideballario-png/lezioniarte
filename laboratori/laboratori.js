@@ -873,7 +873,7 @@ window.LABORATORI = [
     titolo: "Disegnare un suono",
     classe: "terza",
     lezione: "novecento",
-    slide: 56,
+    slide: 124,
     opera: "Castello e sole",
     operazione: "Suono e segno",
     consegna: "Ascolta due ritmi diversi. Traduci il primo in forme angolari e il secondo in curve. Scambia i fogli e prova a riconoscere i brani.",

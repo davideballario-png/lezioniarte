@@ -2,11 +2,23 @@
 
 ## Ultima pubblicazione confermata
 
-- **30 dicembre 2026**, commit `16480b7`, deploy Netlify `6b3576e1abd968e443e83ce1`, https://lezioniarte.netlify.app
-- Contenuto: Realismo e Impressionismo, Postimpressionismo e Decadentismo nell’ordine del libro, con deviazioni e pagine; Torre Eiffel in 3D.
-- Controlli online: otto slide delle due lezioni a 1366 × 768 (protagonisti, copertina, deviazioni, Torre Eiffel in 3D, Quarto Stato, Klimt), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **30 dicembre 2026**, commit `62eafa4`, deploy Netlify `6b35826f8ef616d197cd52b3`, https://lezioniarte.netlify.app
+- Contenuto: Romanticismo e Realismo nell’ordine del libro (unità 12), con 19 slide nuove, deviazioni e pagine.
+- Controlli online: tredici slide delle due lezioni a 1366 × 768, compresa la Torre Eiffel in 3D, nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
+
+### 30 dicembre 2026 · Claude Code (Opus 5.6) · Avanguardie nell’ordine del libro
+
+- **Obiettivo:** richiesta del docente: adattare Avanguardie (`novecento`) all’unità 14 «Avanguardie storiche» (pp. 409-469). Dopoguerra e oggi resta com’è.
+- **Risultato:** 165 slide, 103 sul percorso e 62 in 19 deviazioni (numeri mostrati): 10 Matisse: la stanza rossa e la Musica; 20 Kirchner: la folla e lo specchio; 21 Paesaggi e ritratti a confronto; 25 Picasso bambino e studente; 26 Un amico perduto e il periodo rosa; 27 Gertrude Stein, un ritratto difficile; 29 Come nascono le Demoiselles; 31 Picasso: corride, ritorno all'antico e ritratti; 35 Guernica in lavorazione; 38 Donne che piangono; 40 Braque: dalle brocche ai paesaggi; 45 I futuristi in viaggio; 53 Balla: le automobili in corsa; 60 Kandinskij: dalle fiabe alla montagna; 61 Improvvisazioni e Composizioni; 67 Klee: città di quadretti; 68 Mondrian: altri alberi; 76 L'ultimo quadro di Mondrian; 88 Altri sogni: Ernst e Picasso. 41 slide nuove, nessuna tolta. Capitoli: Fauves, Espressionismo, Picasso e il Cubismo, Guernica, Braque e Brâncuși, Futurismo, Metafisica, Astrattismo, Scuola di Parigi, Dada, Surrealismo, Funzionalismo, Architettura organica.
+- **Animazioni nuove:** 63 forme e colori di Kandinskij, 88 cadavere squisito, 91 i cinque punti di Villa Savoye (disegni del sito, in `widgets-lezione.js`, testi in `data.js`). La linea del tempo ora usa tutto il riquadro.
+- **Immagini:** 38 nuove con licenza libera, crediti in `dati/immagini/novecento.json`. Per 18 opere ancora protette c’è un segnaposto (libro e numero di pagina), file `img/n_L_*.webp`: le immagini le fornisce il docente. Elenco: 11 Bouquet di foglie (Henri Matisse) p. 417; 11 Il circo (dal libro «Jazz») p. 417; 43 Chitarra (Programma «Statue d'épouvante») p. 426; 54 Festa della sedia (Fortunato Depero) p. 431; 55 Treno blindato in azione (Gino Severini) p. 432; 57 Le Muse inquietanti (Giorgio De Chirico) p. 434; 58 Piazza d'Italia metafisica (Giorgio De Chirico) p. 435; 79 Io e il mio villaggio (Marc Chagall) p. 445; 79 Parigi dalla finestra (Marc Chagall) p. 445; 84 L'uso della parola I (René Magritte) p. 448; 84 La condizione umana (René Magritte) p. 448; 85 La riproduzione vietata (René Magritte) p. 449; 85 L'impero delle luci (René Magritte) p. 449; 86 Il carnevale di Arlecchino (Joan Miró) p. 450; 86 Ballerina II (Joan Miró) p. 450; 87 Cigni che riflettono elefanti (Salvador Dalí) p. 452; 87 Giraffa in fiamme (Salvador Dalí) p. 452; 93 Cappella di Notre-Dame-du-Haut (Le Corbusier) p. 459.
+- **Differenze dal libro:** Modigliani è mostrato con Madame Kisling al posto della Donna con la cravatta nera; Aalto con la Poltrona 400 al posto del vaso; l’Unité d’habitation con quella di Berlino. «Marcella» di Kirchner resta solo sul libro.
+- **Rimandi:** RINUMERATE, `VERSIONE_SLIDE` 3, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, otto traduzioni, `lim.py` (mappa ora alla 37).
+- **Prove:** 13 verifiche `.mjs`; `lim.py` in quattro parti: 0 anomalie. La prova finale cercava la mappa alla vecchia slide 28: corretta e ripetuta, passa. Slide nuove viste a 1366 × 768 con e senza testo; animazioni toccate; alcune in arabo, in tema scuro e sul telefono; indice. Non provati il pannello vero e Chromium 108.
+- **Aperto (docente):** 18 immagini da fornire; traduzioni non rilette da madrelingua.
+- **Stato:** pronto, in pubblicazione.
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Romanticismo e Realismo nell’ordine del libro
 
@@ -18,7 +30,7 @@
 - **Rimandi:** RINUMERATE, `VERSIONE_SLIDE` 2 e 4, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, otto traduzioni.
 - **Prove:** 13 verifiche `.mjs`; `lim.py` in quattro parti: 0 anomalie, salvo gli Etruschi (non modificati) falliti una volta con il computer sotto carico e passati due volte da soli. Slide nuove viste a 1366 × 768 con e senza testo; alcune in arabo, in tema scuro e sul telefono; indice. Non provati il pannello vero e Chromium 108.
 - **Aperto (docente):** unità 11 da confrontare; il libro dice che gli Spaccapietre andarono distrutti nel 1943, la slide 1945; il file di «Soldati francesi del ’59» è piccolo (600 pixel); traduzioni non rilette da madrelingua.
-- **Stato:** solo locale, da pubblicare.
+- **Stato:** pubblicato.
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Impressionismo e Postimpressionismo nell’ordine del libro, Torre Eiffel in 3D
 

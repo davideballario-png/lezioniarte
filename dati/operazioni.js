@@ -78,7 +78,7 @@ window.OPERAZIONI = [
     domanda: "Un’immagine ripetuta cento volte diventa più forte o perde valore?",
     esempi: [
       {lez: "dopoguerra", n: 14, frase: "La stessa immagine viene ripetuta, ogni volta con colori diversi."},
-      {lez: "novecento", n: 114, frase: "Le zampe, la coda e il guinzaglio sono ripetuti tante volte: come in una foto mossa, vediamo il movimento."},
+      {lez: "novecento", n: 96, frase: "Le zampe, la coda e il guinzaglio sono ripetuti tante volte: come in una foto mossa, vediamo il movimento."},
       {lez: "dopoguerra", n: 19, frase: "Duecento banconote da un dollaro, tutte uguali, una accanto all'altra."},
       {lez: "dopoguerra", n: 38, frase: "Félix González-Torres appende due orologi uguali, uno accanto all'altro, sincronizzati."},
       {lez: "ottocento", n: 37, j: 1, frase: "Anche i covoni di grano diventano una serie."},
@@ -96,8 +96,8 @@ window.OPERAZIONI = [
     spiegazione: "Togliere o coprire una parte già fatta per rifarla, cambiarla o lasciarne solo una traccia. Anche ciò che viene cancellato fa parte del lavoro.",
     domanda: "Che cosa si impara da ciò che un artista decide di cancellare?",
     esempi: [
-      {lez: "novecento", n: 89, frase: "Picasso la fa posare più di ottanta volte, poi cancella il viso e lo ridipinge come una maschera."},
-      {lez: "novecento", n: 98, frase: "Picasso sposta le figure, aggiunge e cancella."}
+      {lez: "novecento", n: 51, frase: "Picasso la fa posare più di ottanta volte, poi cancella il viso e lo ridipinge come una maschera."},
+      {lez: "novecento", n: 72, frase: "Picasso sposta le figure, aggiunge e cancella."}
     ],
     laboratori: [{id: "pinocchio-humument"}]
   },
@@ -149,8 +149,8 @@ window.OPERAZIONI = [
       {lez: "barocco", n: 79, frase: "Bernini scolpisce il momento esatto della trasformazione."},
       {lez: "barocco", n: 80, frase: "Apollo e Dafne, le mani diventano rami."},
       {lez: "etruschi", n: 26, frase: "Così il vaso diventa un ritratto del morto."},
-      {lez: "novecento", n: 49, frase: "Le curve diventano linee dritte, orizzontali e verticali."},
-      {lez: "novecento", n: 93, frase: "Dipinge bagnanti sulla spiaggia trasformate in strane sculture, fatte di ossa e di sassi."},
+      {lez: "novecento", n: 130, frase: "Le curve diventano linee dritte, orizzontali e verticali."},
+      {lez: "novecento", n: 150, frase: "Dipinge bagnanti sulla spiaggia trasformate in strane sculture, fatte di ossa e di sassi."},
       {lez: "preistoria", n: 84, j: 1, frase: "L’artista americano Jeff Koons ha trasformato le Veneri preistoriche in grandi sculture di acciaio lucido", epoca: "novecento"},
       {lez: "arte-greca", n: 39, frase: "La leggenda ci insegna che gli artisti greci osservavano la natura e la trasformavano in forme ordinate e regolari."},
       {lez: "cinquecento", n: 30, frase: "L'Ultima Cena di Leonardo è così famosa che viene copiata e trasformata di continuo", verifica: "Le trasformazioni sono di altri autori, in epoche successive: indicarlo in classe."}
@@ -162,9 +162,9 @@ window.OPERAZIONI = [
     spiegazione: "Spezzare una forma in parti più piccole, o mostrarla da più lati nello stesso momento. L’insieme si riconosce ancora, ma va ricostruito con lo sguardo.",
     domanda: "Riconosci ancora una persona se la vedi a pezzi? Che cosa ti aiuta a ricomporla?",
     esempi: [
-      {lez: "novecento", n: 57, frase: "Gli oggetti vengono scomposti in forme geometriche e mostrati da più punti di vista insieme."},
-      {lez: "novecento", n: 62, j: 1, frase: "il viso è spezzato in tante faccette, come uno specchio rotto"},
-      {lez: "novecento", n: 71, frase: "Qui il toro e il cavallo sono scomposti in forme taglienti."},
+      {lez: "novecento", n: 38, frase: "Gli oggetti vengono scomposti in forme geometriche e mostrati da più punti di vista insieme."},
+      {lez: "novecento", n: 49, j: 1, frase: "il viso è spezzato in tante faccette, come uno specchio rotto"},
+      {lez: "novecento", n: 63, frase: "Qui il toro e il cavallo sono scomposti in forme taglienti."},
       {lez: "preistoria", n: 48, frase: "pezzi di parete dipinta sono appesi come sculture", epoca: "novecento", verifica: "È l’allestimento di Lascaux IV (2016) con copie della grotta: chiarire che non è un’operazione degli artisti preistorici."},
       {lez: "etruschi-e-romani", n: 87, j: 1, frase: "Nel cortile dei Musei Capitolini ci sono pezzi enormi: una testa, una mano con il dito alzato, un piede, un ginocchio.", verifica: "Il colosso è in frammenti perché è andato perduto, non per scelta dell’artista."}
     ],
@@ -175,8 +175,8 @@ window.OPERAZIONI = [
     spiegazione: "Rimettere insieme parti separate per formare un intero, nuovo o ritrovato: tessere, frammenti, ritagli, piccoli punti di colore.",
     domanda: "Quando rimetti insieme dei pezzi, l’opera torna quella di prima o diventa un’altra?",
     esempi: [
-      {lez: "novecento", n: 79, j: 1, frase: "Il mandolino, lo spartito e la tromba sono scomposti e ricomposti."},
-      {lez: "novecento", n: 119, frase: "Gli artisti Dada ritagliano foto, lettere e pezzi di giornale e li incollano insieme."},
+      {lez: "novecento", n: 85, j: 1, frase: "Il mandolino, lo spartito e la tromba sono scomposti e ricomposti."},
+      {lez: "novecento", n: 142, frase: "Gli artisti Dada ritagliano foto, lettere e pezzi di giornale e li incollano insieme."},
       {lez: "etruschi-e-romani", n: 98, j: 2, frase: "Il mosaico si fa con piccoli pezzi di pietra, vetro o terracotta, le tessere, fissati nella malta."},
       {lez: "gotico", n: 30, frase: "Le vetrate sono fatte di tanti pezzi di vetro colorato tenuti insieme da strisce di piombo."},
       {lez: "postimpressionismo", n: 8, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
@@ -197,7 +197,7 @@ window.OPERAZIONI = [
       {lez: "cinquecento", n: 53, frase: "dentro una forma piramidale che dà equilibrio e armonia"},
       {lez: "cinquecento", n: 235, frase: "La Rotonda è perfettamente simmetrica"},
       {lez: "quattrocento", n: 71, frase: "Piero le dispone per creare simmetrie tra una parete e l’altra."},
-      {lez: "novecento", n: 50, frase: "Cerca l'equilibrio perfetto."}
+      {lez: "novecento", n: 132, frase: "Cerca l'equilibrio perfetto."}
     ],
     laboratori: [{id: "seconde-fiori-in-orbita"}, {id: "studio-arte-greca"}]
   },
@@ -206,7 +206,7 @@ window.OPERAZIONI = [
     spiegazione: "Scegliere cose che esistono già, metterle insieme e conservarle: oggetti trovati, immagini, opere di altri. La scelta stessa diventa un gesto artistico.",
     domanda: "Un oggetto trovato può diventare arte? Che cosa cambia quando qualcuno lo sceglie e lo conserva?",
     esempi: [
-      {lez: "novecento", n: 118, frase: "Marcel Duchamp prende oggetti già fatti e li mette in un museo"},
+      {lez: "novecento", n: 141, frase: "Marcel Duchamp prende oggetti già fatti e li mette in un museo"},
       {lez: "preistoria", n: 72, j: 2, frase: "Forse è il primo oggetto raccolto perché assomigliava a una faccia.", verifica: "La slide stessa dice «forse»: è un’ipotesi."},
       {lez: "ottocento", n: 41, frase: "Monet colleziona stampe giapponesi: le appende in tutta la casa."},
       {lez: "etruschi-e-romani", n: 8, j: 1, frase: "i Romani cominciarono ad apprezzare la pittura e la scultura greche e a collezionarle", verifica: "L’immagine è un dipinto dell’Ottocento che immagina i collezionisti romani: dirlo in classe."},
@@ -231,7 +231,7 @@ window.OPERAZIONI = [
     domanda: "Che cosa succede a un oggetto quotidiano se lo mettiamo da solo, al centro, sotto una luce?",
     esempi: [
       {lez: "cinquecento", n: 28, frase: "Cristo è isolato al centro e le linee del soffitto e degli arazzi convergono verso il suo volto."},
-      {lez: "novecento", n: 118, j: 0, frase: "una ruota di bicicletta su uno sgabello", verifica: "Isolare l’oggetto dal suo uso è un’interpretazione del ready-made: la slide parla di scelta dell’artista."},
+      {lez: "novecento", n: 141, j: 0, frase: "una ruota di bicicletta su uno sgabello", verifica: "Isolare l’oggetto dal suo uso è un’interpretazione del ready-made: la slide parla di scelta dell’artista."},
       {lez: "arte-paleocristiana", n: 72, frase: "L’interno è coperto da migliaia di metri quadrati di mosaici a fondo oro", verifica: "Il fondo oro separa le figure dallo spazio reale, ma la slide non lo dice."}
     ],
     laboratori: []
@@ -242,11 +242,11 @@ window.OPERAZIONI = [
     domanda: "Una figura deformata può essere più vera di una figura corretta?",
     esempi: [
       {lez: "novecento", n: 65, frase: "Le figure sono deformate, i colori accesi e senza ombre."},
-      {lez: "novecento", n: 101, frase: "nei «Tre danzatori», le figure erano deformate e angosciate"},
-      {lez: "novecento", n: 111, frase: "Il corpo sembra deformato dal vento e dalla velocità."},
+      {lez: "novecento", n: 78, frase: "nei «Tre danzatori», le figure erano deformate e angosciate"},
+      {lez: "novecento", n: 93, frase: "Il corpo sembra deformato dal vento e dalla velocità."},
       {lez: "cinquecento", n: 221, frase: "Nella Madonna dal collo lungo le figure sono allungate in modo innaturale"},
       {lez: "cinquecento", n: 218, frase: "Nascono figure allungate, leggere oppure contorte e cariche di tensione"},
-      {lez: "novecento", n: 24, j: 2, frase: "Kirchner esagera i colori fino a farli diventare quasi violenti.", verifica: "Qui si esagera il colore, non la forma."}
+      {lez: "novecento", n: 32, j: 2, frase: "Kirchner esagera i colori fino a farli diventare quasi violenti.", verifica: "Qui si esagera il colore, non la forma."}
     ],
     laboratori: []
   },

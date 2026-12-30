@@ -103,7 +103,7 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-paleocristiana", n: 38, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 59, j: 2, frase: "Lo scheletro sul sarcofago, particolare."},
       {lez: "ottocento", n: 18, frase: "Courbet dipinge il funerale di una persona del suo paese, Ornans."},
-      {lez: "novecento", n: 75, frase: "Picasso ritrae ancora l'amico morto, con colori più freddi."},
+      {lez: "novecento", n: 47, frase: "Picasso ritrae ancora l'amico morto, con colori più freddi."},
       {lez: "dopoguerra", n: 38, frase: "Col tempo uno dei due rimarrà indietro."}
     ],
     confronti: [
@@ -168,13 +168,13 @@ window.GRANDI_DOMANDE = [
       {lez: "barocco", n: 105, frase: "La regina Maria Antonietta lancia la moda."},
       {lez: "neoclassicismo", n: 14, frase: "Ingres sceglie una linea elegante, non un corpo vero."},
       {lez: "ottocento", n: 7, frase: "Qui piacevano quadri perfetti e lisci, con angeli, santi e storie antiche."},
-      {lez: "novecento", n: 6, frase: "Il suo viso è verde, giallo e rosa: non sono i colori veri della pelle!"},
-      {lez: "novecento", n: 87, frase: "Le maschere lo colpiscono moltissimo: sono semplici e potenti."},
-      {lez: "novecento", n: 112, frase: "Marinetti scrive che un'automobile da corsa è più bella della Vittoria di Samotracia"},
+      {lez: "novecento", n: 9, frase: "Il suo viso è verde, giallo e rosa: non sono i colori veri della pelle!"},
+      {lez: "novecento", n: 60, frase: "Le maschere lo colpiscono moltissimo: sono semplici e potenti."},
+      {lez: "novecento", n: 94, frase: "Marinetti scrive che un'automobile da corsa è più bella della Vittoria di Samotracia"},
       {lez: "dopoguerra", n: 44, frase: "La bellezza antica e gli stracci di oggi stanno insieme."}
     ],
     confronti: [
-      {a: {lez: "quattrocento", n: 103, j: 1}, b: {lez: "novecento", n: 6, j: 1}, guida: "Due volti di donna, due modi di usare il colore: che cosa ha scelto ogni pittore?"},
+      {a: {lez: "quattrocento", n: 103, j: 1}, b: {lez: "novecento", n: 9, j: 1}, guida: "Due volti di donna, due modi di usare il colore: che cosa ha scelto ogni pittore?"},
       {a: {lez: "arte-greca", n: 98, j: 0}, b: {lez: "neoclassicismo", n: 14, j: 0}, guida: "Un corpo misurato e un corpo allungato: che cosa succede quando un artista cambia le proporzioni?"},
       {a: {lez: "ottocento", n: 7, j: 0}, b: {lez: "barocco", n: 66, j: 0}, guida: "Un quadro da Salon e un quadro rifiutato, tutti e due con angeli: che cosa cambia?"}
     ],
@@ -229,8 +229,8 @@ window.GRANDI_DOMANDE = [
       {lez: "quattrocento", n: 5, frase: "Per secoli i monumenti antichi di Roma furono smontati per costruire case e chiese."},
       {lez: "cinquecento", n: 132, j: 1, frase: "Dopo il Concilio di Trento molti nudi del Giudizio furono coperti con drappi dipinti, le cosiddette «braghe»."},
       {lez: "barocco", n: 66, frase: "Questo dipinto è andato distrutto nel 1945."},
-      {lez: "novecento", n: 25, frase: "Organizzano a Monaco una mostra per prendere in giro l'arte moderna: la chiamano «Arte degenerata»."},
-      {lez: "novecento", n: 26, frase: "Dai musei vengono tolte migliaia di opere"},
+      {lez: "novecento", n: 17, frase: "Organizzano a Monaco una mostra per prendere in giro l'arte moderna: la chiamano «Arte degenerata»."},
+      {lez: "novecento", n: 18, frase: "Dai musei vengono tolte migliaia di opere"},
       {lez: "ottocento", n: 16, frase: "Gustave Courbet, Gli spaccapietre, 1849. Distrutto nel 1945"},
       {lez: "cinquecento", n: 65, frase: "un uomo scavalcò la balaustra e colpì la Pietà con un martello"},
       {lez: "dopoguerra", n: 64, frase: "si fa fotografare mentre lascia cadere un vaso antico di 2000 anni, che si rompe a terra"},
@@ -264,7 +264,7 @@ window.GRANDI_DOMANDE = [
       {lez: "neoclassicismo", n: 17, frase: "Il materasso sembra morbido, ma è di marmo."},
       {lez: "ottocento", n: 51, frase: "Dietro di lei c'è un grande specchio: vediamo la sala piena di gente e le luci."},
       {lez: "postimpressionismo", n: 8, frase: "Il colore si forma nell'occhio di chi guarda."},
-      {lez: "novecento", n: 60, frase: "Gli oggetti sono semplificati e visti un po' dall'alto, un po' di lato."},
+      {lez: "novecento", n: 82, frase: "Gli oggetti sono semplificati e visti un po' dall'alto, un po' di lato."},
       {lez: "preistoria", n: 2, frase: "l’evoluzione non è una fila ordinata, ma un grande albero con tanti rami", epoca: "novecento", verifica: "L’immagine è moderna e non è datata nella slide: l’epoca «Novecento» è da confermare."},
       {lez: "dopoguerra", n: 66, frase: "Eliasson crea un enorme sole artificiale con luci e nebbia"}
     ],
@@ -292,14 +292,14 @@ window.GRANDI_DOMANDE = [
       {lez: "gotico", n: 61, frase: "Luigi IX la fa costruire per custodire reliquie molto preziose", verifica: "Le reliquie sono preziose per i cristiani: presentarle come testimonianza di una cultura."},
       {lez: "quattrocento", n: 32, frase: "Ghiberti lavorò alle due porte per quasi cinquant’anni, aiutato da una grande bottega."},
       {lez: "barocco", n: 10, j: 2, frase: "Una delle stanze più famose è decorata con pannelli neri e oro in stile cinese"},
-      {lez: "novecento", n: 118, frase: "Marcel Duchamp prende oggetti già fatti e li mette in un museo"},
+      {lez: "novecento", n: 141, frase: "Marcel Duchamp prende oggetti già fatti e li mette in un museo"},
       {lez: "dopoguerra", n: 19, frase: "Warhol ci fa pensare al valore delle cose"},
       {lez: "dopoguerra", n: 39, frase: "Il mucchio all'inizio pesa 79 kg, il peso del compagno dell'artista."},
       {lez: "dopoguerra", n: 51, frase: "Hirst copre un teschio di platino con 8.601 diamanti."},
       {lez: "dopoguerra", n: 63, frase: "L'opera è l'idea, non la banana."}
     ],
     confronti: [
-      {a: {lez: "preistoria", n: 72, j: 2}, b: {lez: "novecento", n: 118, j: 0}, guida: "Un sasso raccolto e una ruota scelta: nessuno dei due è stato scolpito. Che cosa li rende speciali?"},
+      {a: {lez: "preistoria", n: 72, j: 2}, b: {lez: "novecento", n: 141, j: 0}, guida: "Un sasso raccolto e una ruota scelta: nessuno dei due è stato scolpito. Che cosa li rende speciali?"},
       {a: {lez: "egitto", n: 121, j: 0}, b: {lez: "dopoguerra", n: 51, j: 0}, guida: "Oro e diamanti intorno a un volto: a che cosa serve la materia preziosa?"},
       {a: {lez: "arte-paleocristiana", n: 117, j: 1}, b: {lez: "dopoguerra", n: 39, j: 0}, guida: "Una copertina d’oro e un mucchio di caramelle: quale valore si vede e quale va raccontato?"}
     ],
@@ -322,16 +322,16 @@ window.GRANDI_DOMANDE = [
       {lez: "quattrocento", n: 1, frase: "Città ideale, pittore dell’Italia centrale, circa 1480-1490."},
       {lez: "cinquecento", n: 224, frase: "Giuseppe Arcimboldo compone ritratti con frutta, verdura, fiori, pesci."},
       {lez: "neoclassicismo", n: 14, frase: "Ingres dipinge una donna di un Oriente immaginario."},
-      {lez: "novecento", n: 31, j: 1, frase: "Kandinskij ama le fiabe russe."},
+      {lez: "novecento", n: 106, j: 1, frase: "Kandinskij ama le fiabe russe."},
       {lez: "postimpressionismo", n: 69, frase: "È un mito antico, ma Redon lo trasforma in un sogno"},
-      {lez: "novecento", n: 91, frase: "Gli artisti dipingono i sogni e l'inconscio."},
-      {lez: "novecento", n: 92, frase: "crea paesaggi fantastici con rocce che sembrano vive"},
+      {lez: "novecento", n: 143, frase: "Gli artisti dipingono i sogni e l'inconscio."},
+      {lez: "novecento", n: 149, frase: "crea paesaggi fantastici con rocce che sembrano vive"},
       {lez: "dopoguerra", n: 60, frase: "Sembra allegro, ma alcuni personaggi hanno denti aguzzi"},
       {lez: "dopoguerra", n: 65, frase: "Il museo diventa paesaggio."}
     ],
     confronti: [
       {a: {lez: "preistoria", n: 83, j: 0}, b: {lez: "etruschi", n: 28, j: 0}, guida: "Due creature che non esistono: quali parti vengono da animali veri?"},
-      {a: {lez: "quattrocento", n: 1, j: 0}, b: {lez: "novecento", n: 92, j: 0}, guida: "Una città perfetta e un paesaggio impossibile: in quale dei due c’è una regola?"},
+      {a: {lez: "quattrocento", n: 1, j: 0}, b: {lez: "novecento", n: 149, j: 0}, guida: "Una città perfetta e un paesaggio impossibile: in quale dei due c’è una regola?"},
       {a: {lez: "gotico", n: 41, j: 0}, b: {lez: "dopoguerra", n: 60, j: 0}, guida: "Mostri di pietra e personaggi colorati: fanno paura, fanno ridere, o tutte e due le cose?"}
     ],
     laboratori: [{id: "prime-creature"}, {id: "pinocchio-humument", verifica: "Da una pagina di libro nasce una storia nuova: spiegare il legame con i mondi inventati."}],
@@ -355,14 +355,14 @@ window.GRANDI_DOMANDE = [
       {lez: "barocco", n: 84, frase: "Bernini mette la scena in una cappella come su un palcoscenico, con raggi dorati e luce che scende da una finestra nascosta."},
       {lez: "postimpressionismo", n: 64, frase: "Il cielo e il fiordo si muovono in onde."},
       {lez: "novecento", n: 12, frase: "Uno suona il violino, un altro il flauto, gli altri cantano o ascoltano."},
-      {lez: "novecento", n: 36, frase: "Non c'è niente da riconoscere: solo macchie e segni che danzano sul foglio."},
-      {lez: "novecento", n: 111, frase: "Non è una persona ferma: è il movimento stesso."},
+      {lez: "novecento", n: 111, frase: "Non c'è niente da riconoscere: solo macchie e segni che danzano sul foglio."},
+      {lez: "novecento", n: 93, frase: "Non è una persona ferma: è il movimento stesso."},
       {lez: "dopoguerra", n: 11, frase: "Vuole che chi guarda si avvicini e si senta avvolto dal colore, come in una preghiera."}
     ],
     confronti: [
       {a: {lez: "arte-paleocristiana", n: 94, j: 0}, b: {lez: "gotico", n: 64, j: 0}, guida: "Due edifici pieni di luce: da dove entra e che cosa fa allo spazio?"},
       {a: {lez: "arte-paleocristiana", n: 145, j: 0}, b: {lez: "barocco", n: 84, j: 0}, guida: "Geometrie senza figure e una scena di teatro: due culture, due modi di parlare del sacro. Che cosa si nota per primo?"},
-      {a: {lez: "novecento", n: 12, j: 0}, b: {lez: "novecento", n: 36, j: 0}, guida: "In quale immagine si sente di più un ritmo: con le figure o senza?"}
+      {a: {lez: "novecento", n: 12, j: 0}, b: {lez: "novecento", n: 111, j: 0}, guida: "In quale immagine si sente di più un ritmo: con le figure o senza?"}
     ],
     laboratori: [{id: "studio-novecento"}, {id: "prime-nefertari", verifica: "Si lavora sulle stelle del soffitto della tomba: ricordare il significato del cielo per gli Egizi."}],
     spunti: [
@@ -384,14 +384,14 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi-e-romani", n: 102, frase: "morirono oltre duemila persone, ma la città si è conservata quasi intatta"},
       {lez: "quattrocento", n: 8, frase: "Nel 1506 a Roma, in una vigna, viene trovato un gruppo di statue antiche: il Laocoonte."},
       {lez: "neoclassicismo", n: 27, frase: "Una fila di monaci cammina tra le tombe verso una chiesa in rovina."},
-      {lez: "novecento", n: 96, frase: "Le foto delle rovine fanno il giro del mondo."},
+      {lez: "novecento", n: 70, frase: "Le foto delle rovine fanno il giro del mondo."},
       {lez: "dopoguerra", n: 42, frase: "L'albero cresce, ma in quel punto resta segnato."},
       {lez: "dopoguerra", n: 37, frase: "Il corpo diventa parte del paesaggio."},
       {lez: "dopoguerra", n: 43, frase: "Ognuna conserva l'impronta delle mani che l'hanno modellata."}
     ],
     confronti: [
       {a: {lez: "preistoria", n: 62, j: 0}, b: {lez: "dopoguerra", n: 43, j: 0}, guida: "Impronte di mani lontane migliaia di anni: che cosa si capisce di chi le ha lasciate?"},
-      {a: {lez: "etruschi-e-romani", n: 102, j: 0}, b: {lez: "novecento", n: 96, j: 0}, guida: "Una città coperta dalla cenere e una distrutta dalle bombe: che cosa è rimasto dell’una e dell’altra?"},
+      {a: {lez: "etruschi-e-romani", n: 102, j: 0}, b: {lez: "novecento", n: 70, j: 0}, guida: "Una città coperta dalla cenere e una distrutta dalle bombe: che cosa è rimasto dell’una e dell’altra?"},
       {a: {lez: "arte-greca", n: 100, j: 0}, b: {lez: "quattrocento", n: 8, j: 0}, guida: "Statue ritrovate per caso, in mare e in una vigna: che cosa cambia quando tornano alla luce?"}
     ],
     laboratori: [{id: "studio-preistoria"}, {id: "studio-sumeri"}],
