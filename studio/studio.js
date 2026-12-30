@@ -113,7 +113,7 @@ function compare(id,n,i){
  const ok=k=>Object.prototype.hasOwnProperty.call(byId,k)&&db[k];
  const other=notes[id]?.other||lessons.find(l=>l.id!==id&&db[l.id]).id;
  const a={k:id,n:n||notes[id]?.steps[0]||1,j:i||0};
- const b=ok(parts[4])?{k:parts[4],n:+parts[5]||1,j:+parts[6]||0}:{k:other,n:id==='arte-greca'?72:notes[other]?.steps[1]||1,j:0};
+ const b=ok(parts[4])?{k:parts[4],n:+parts[5]||1,j:+parts[6]||0}:{k:other,n:id==='arte-greca'?74:notes[other]?.steps[1]||1,j:0};
  window.Confronto.apri({main,db,lessons,jump,a,b,studente:mode.value==='studente',vista:par.get('vista'),sinc:par.get('sinc')==='1',scala:par.get('scala')==='1',
   condividi:(titolo,scelte)=>{const o={titolo,scelte,gruppo:read('arte-ultima')||''},apri=()=>window.Condividi.apri(o);if(window.Condividi)return apri();const s=document.createElement('script');s.src='/condividi.js';s.onload=apri;document.head.append(s)}});
 }
@@ -124,7 +124,7 @@ function render(){
  if(page==='cerca'){search(id);main.focus({preventScroll:true});scrollTo(0,0);if(!$('#query').value)$('#query').focus();return}
  if(!db||!notes){datiStudio();return}
  if(id&&!notes[id]&&page==='ripasso')main.innerHTML=`${picker(id,page)}<h1>${title(id)}</h1><p>Per questa lezione il ripasso non è ancora pronto.</p>${tabs(id)}`;
- else if(page==='confronto')compare(id||'arte-greca',id?+num:85,+idx);
+ else if(page==='confronto')compare(id||'arte-greca',id?+num:87,+idx);
  else if(id&&page==='leggi'){const p=+num?{id,n:+num}:window.PUNTO_STUDIO(id,K);lesson(p.id,p.n||1)}
  else if(id&&page==='ripasso')review(id);
  else if(id&&page==='laboratorio')lab(id);

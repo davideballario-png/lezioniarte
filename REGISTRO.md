@@ -8,6 +8,18 @@
 
 ## Cronologia
 
+### 30 dicembre 2026 · Claude Code (Opus 5.6) · Partenone, tempio etrusco e ordini architettonici in 3D
+
+- **Obiettivo:** richiesta del docente: Partenone e tempio etrusco in Blender «come prima»; portare nel formato dei modelli 3D il suo file «Ordini architettonici» e inserirlo in Arte greca.
+- **Slide nuove:** Arte greca 17 «Entra nel Partenone» e 27 «Gli ordini in 3D» (121 slide); Etruschi 7 «Entra nel tempio etrusco» (39 slide). Testi, domande e otto traduzioni. Nessun contenuto tolto.
+- **Partenone:** «Oggi» (rovine) e «In origine» (tetto, colori, statua di Atena, fregio), spaccato, interno in cui si cammina, pianta. **Tempio etrusco:** schema di Vitruvio, si apre «In origine»; «Oggi» mostra le fondamenta.
+- **Ordini:** quattro viste: colonne, capitelli, abaco ed echino colorati, fusti e basi; il cursore «Smonta» separa i pezzi. Solidi del docente alleggeriti, luce ricalcolata, senza muro né pavimento. Il `.blend` originale (54 MB) resta in `lezioni/arte-greca/models/`, escluso dal sito.
+- **File:** `edificio-3d.js` (dodici superfici nuove, pezzi da smontare, viste per versione), `edificio-3d.css`, `pagina3d.js`, tre `<nome>-3d.html/js` con `modelli/*.bin`, anteprime e crediti; negli Etruschi `WIDGETS.tempio3d` in `index.html`.
+- **Rimandi:** RINUMERATE e `VERSIONE_SLIDE` 2 per le due lezioni; catalogo, operazioni, domande, percorsi, unità, Studio, indice, ricerca, immagini, offline; illustrazione della slide 42 in `lim.js`.
+- **Prove:** 13 verifiche `.mjs`; `lim.py` in tre parti, 0 anomalie nelle sedici lezioni. Viste dei tre modelli; dentro le lezioni a 1366 × 768 con testo aperto, telefono e arabo in tema scuro (ordini e tempio etrusco); frecce e percorsi a piedi in Partenone e tempio etrusco; negli Etruschi testo acceso e spento senza ricaricare il modello. Sul PC del docente (Intel HD 520, 1920 × 1080) circa 60 immagini al secondo. Santa Costanza e Stonehenge ricontrollati dopo le modifiche al visore. Non provati il pannello vero e Chromium 108.
+- **Aperto (docente):** le versioni «In origine» sono ipotesi; misure principali quelle comunemente riportate, il resto approssimato; sculture semplificate, metope non scolpite; traduzioni non rilette da madrelingua.
+- **Stato:** pubblicato con il commit che contiene questa voce; conferma nella sezione in alto.
+
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Stonehenge, Cheope e Pantheon in Blender, Santa Costanza con mosaico e sarcofago, modelli fluidi
 
 - **Obiettivo:** richiesta del docente: frecce per camminare solo a destra, nessuno scatto, Stonehenge, piramide di Cheope e Pantheon in Blender come Santa Sofia, mosaico della cupola e sarcofago al centro in Santa Costanza. Comprende la pubblicazione dei modelli senza sfondo (voce sotto).

@@ -82,7 +82,7 @@ window.OPERAZIONI = [
       {lez: "dopoguerra", n: 19, frase: "Duecento banconote da un dollaro, tutte uguali, una accanto all'altra."},
       {lez: "dopoguerra", n: 38, frase: "Félix González-Torres appende due orologi uguali, uno accanto all'altro, sincronizzati."},
       {lez: "ottocento", n: 30, j: 1, frase: "Anche i covoni di grano diventano una serie."},
-      {lez: "etruschi", n: 27, j: 1, frase: "Guarda il pelo della lupa: è fatto di riccioli tutti uguali."},
+      {lez: "etruschi", n: 28, j: 1, frase: "Guarda il pelo della lupa: è fatto di riccioli tutti uguali."},
       {lez: "preistoria", n: 38, j: 1, frase: "Una fila di cavalli, grotta di Lascaux.", verifica: "La slide mostra una fila di cavalli ma non parla di ripetizione voluta: associazione interpretativa."}
     ],
     laboratori: [
@@ -148,11 +148,11 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "barocco", n: 79, frase: "Bernini scolpisce il momento esatto della trasformazione."},
       {lez: "barocco", n: 80, frase: "Apollo e Dafne, le mani diventano rami."},
-      {lez: "etruschi", n: 25, frase: "Così il vaso diventa un ritratto del morto."},
+      {lez: "etruschi", n: 26, frase: "Così il vaso diventa un ritratto del morto."},
       {lez: "novecento", n: 49, frase: "Le curve diventano linee dritte, orizzontali e verticali."},
       {lez: "novecento", n: 93, frase: "Dipinge bagnanti sulla spiaggia trasformate in strane sculture, fatte di ossa e di sassi."},
       {lez: "preistoria", n: 84, j: 1, frase: "L’artista americano Jeff Koons ha trasformato le Veneri preistoriche in grandi sculture di acciaio lucido", epoca: "novecento"},
-      {lez: "arte-greca", n: 37, frase: "La leggenda ci insegna che gli artisti greci osservavano la natura e la trasformavano in forme ordinate e regolari."},
+      {lez: "arte-greca", n: 39, frase: "La leggenda ci insegna che gli artisti greci osservavano la natura e la trasformavano in forme ordinate e regolari."},
       {lez: "cinquecento", n: 30, frase: "L'Ultima Cena di Leonardo è così famosa che viene copiata e trasformata di continuo", verifica: "Le trasformazioni sono di altri autori, in epoche successive: indicarlo in classe."}
     ],
     laboratori: [{id: "prime-raup"}, {id: "prime-kb-animazione"}, {id: "studio-arte-paleocristiana"}]
@@ -191,8 +191,8 @@ window.OPERAZIONI = [
     spiegazione: "Distribuire pesi, forme e colori perché nessuna parte prevalga del tutto: con la simmetria, con proporzioni misurate, con una posa che bilancia il corpo.",
     domanda: "Un’opera perfettamente equilibrata è sempre la più interessante?",
     esempi: [
-      {lez: "arte-greca", n: 93, frase: "Spalle e fianchi si inclinano in direzioni opposte: questo equilibrio incrociato si chiama chiasmo"},
-      {lez: "arte-greca", n: 95, frase: "Policleto scrisse un trattato, il Canone, con le regole delle proporzioni perfette"},
+      {lez: "arte-greca", n: 95, frase: "Spalle e fianchi si inclinano in direzioni opposte: questo equilibrio incrociato si chiama chiasmo"},
+      {lez: "arte-greca", n: 97, frase: "Policleto scrisse un trattato, il Canone, con le regole delle proporzioni perfette"},
       {lez: "quattrocento", n: 40, frase: "Questa posa naturale si chiama contrapposto e viene dalla scultura greca."},
       {lez: "cinquecento", n: 53, frase: "dentro una forma piramidale che dà equilibrio e armonia"},
       {lez: "cinquecento", n: 235, frase: "La Rotonda è perfettamente simmetrica"},
@@ -210,7 +210,7 @@ window.OPERAZIONI = [
       {lez: "preistoria", n: 72, j: 2, frase: "Forse è il primo oggetto raccolto perché assomigliava a una faccia.", verifica: "La slide stessa dice «forse»: è un’ipotesi."},
       {lez: "ottocento", n: 34, frase: "Monet colleziona stampe giapponesi: le appende in tutta la casa."},
       {lez: "etruschi-e-romani", n: 8, j: 1, frase: "i Romani cominciarono ad apprezzare la pittura e la scultura greche e a collezionarle", verifica: "L’immagine è un dipinto dell’Ottocento che immagina i collezionisti romani: dirlo in classe."},
-      {lez: "arte-greca", n: 31, frase: "La sua nutrice raccolse in un cesto i piccoli oggetti che lei amava e lo portò sulla sua tomba.", verifica: "È una leggenda raccontata da Vitruvio, e chi raccoglie non è un artista."}
+      {lez: "arte-greca", n: 33, frase: "La sua nutrice raccolse in un cesto i piccoli oggetti che lei amava e lo portò sulla sua tomba.", verifica: "È una leggenda raccontata da Vitruvio, e chi raccoglie non è un artista."}
     ],
     laboratori: []
   },
@@ -261,7 +261,7 @@ window.OPERAZIONI = [
       {lez: "preistoria", n: 59, j: 1, frase: "Gli artisti hanno raschiato la parete per renderla più chiara"},
       {lez: "preistoria", n: 87, frase: "ci sono oltre 140.000 figure incise su più di 2.000 rocce dall’antico popolo dei Camuni"},
       {lez: "sumeri", n: 54, frase: "Il sigillo è una piccola pietra incisa."},
-      {lez: "etruschi", n: 10, frase: "Dentro, le stanze sono scavate nel tufo, una pietra tenera, e imitano le case dei vivi"}
+      {lez: "etruschi", n: 11, frase: "Dentro, le stanze sono scavate nel tufo, una pietra tenera, e imitano le case dei vivi"}
     ],
     laboratori: [{id: "seconde-notan", verifica: "Nel Notan si ritaglia una forma dal quadrato e la si ribalta: è anche un’operazione di sottrazione."}]
   }

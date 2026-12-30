@@ -218,7 +218,7 @@
     "invito": "Distingui una tua preferenza da un’affermazione sull’aspetto antico. Che cosa occorrerebbe per controllare la seconda?",
     "apertura": [
       "arte-greca",
-      48,
+      50,
       0,
       "Una kore nella lezione di arte greca · particolare"
     ],
@@ -237,13 +237,13 @@
     ],
     "dettaglio": [
       "arte-greca",
-      50,
+      52,
       1,
       "Esempio didattico · dettaglio di una kore. Identificazione da verificare."
     ],
     "ricostruzione": [
       "arte-greca",
-      51,
+      53,
       1,
       "Ricostruzione moderna a colori · esempio distinto, attribuzione da verificare."
     ],
@@ -268,7 +268,7 @@
     "futuro": "Nel 3026 qualcuno trova la maglia sbiadita di una squadra. Dove cercheresti tracce del colore iniziale? Indica una prova che potrebbe farti cambiare ricostruzione.",
     "confronto": [
       "arte-greca",
-      51,
+      53,
       1,
       "Ricostruzione moderna di una kore · proposta cromatica",
       "Nella documentazione di Xi’an cerca le tracce di colore sulle figure in terracotta. Sembrano distribuite nello stesso modo su abiti e volti?",
@@ -294,9 +294,9 @@
     ],
     "raccolta": "Riunite tre soluzioni diverse compatibili con le stesse tracce. Quale informazione aiuterebbe a scegliere fra le tre?",
     "immagini": {
-      "arte-greca/48/0": "img/s233_1.webp",
-      "arte-greca/51/1": "img/s236_2.webp",
-      "arte-greca/50/1": "img/s235_2.webp"
+      "arte-greca/50/0": "img/s233_1.webp",
+      "arte-greca/53/1": "img/s236_2.webp",
+      "arte-greca/52/1": "img/s235_2.webp"
     }
   }
 }

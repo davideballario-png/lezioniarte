@@ -1,0 +1,10 @@
+Crediti dei modelli 3D di Arte greca.
+
+Partenone (partenone-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Marmi, legno, oro e colori sono superfici disegnate dal programma: non ci sono fotografie.
+Le misure principali (lunghezza, larghezza, colonne, statua) sono quelle comunemente riportate: il modello non è un rilievo.
+«Oggi» mostra le rovine in modo semplificato. «In origine» è una ricostruzione ipotetica: tetto, colori, interno e statue sono semplificati. Le sculture sono sagome, non copie.
+
+Ordini architettonici (ordini-3d)
+Modello Blender fornito dal docente («Ordini architettonici.blend»), con le colonne, i capitelli, i capitelli smontati, i fusti e le basi.
+Per il sito i solidi sono stati alleggeriti e la luce è stata calcolata di nuovo. Lo sfondo, il pavimento e le scritte dell’originale non ci sono.

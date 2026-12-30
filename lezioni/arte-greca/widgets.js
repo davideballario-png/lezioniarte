@@ -124,6 +124,9 @@ W.vid = (f, m) => {
 };
 }
 
+/* modelli Blender con il visore comune (partenone-3d.js, ordini-3d.js) */
+W.partenone3d = pagina3D('partenone-3d.html', 'Partenone · modello 3D');
+W.ordini3d = pagina3D('ordini-3d.html', 'Ordini architettonici · modello 3D');
 // Il modello contiene già le texture e il visore WebGL.
 W.francois = f => {
   f.dataset.modello = 'francois';

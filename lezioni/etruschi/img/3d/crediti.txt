@@ -1,0 +1,5 @@
+Crediti del modello 3D del tempio etrusco.
+
+Modello nuovo, costruito con Blender per LezioniArte. Tufo, intonaco, legno e terracotta sono superfici disegnate dal programma: non ci sono fotografie.
+Non riproduce un tempio preciso. Segue lo schema descritto dall’architetto romano Vitruvio: podio, scalinata davanti, portico con due file di quattro colonne, tre celle.
+Misure, colori, statue e decorazioni sono un’ipotesi semplificata. «Oggi» mostra come possono apparire le fondamenta.

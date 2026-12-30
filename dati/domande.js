@@ -95,9 +95,9 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "preistoria", n: 86, frase: "Forse segnavano una tomba o ricordavano gli antenati."},
       {lez: "egitto", n: 158, j: 1, frase: "La maschera d’oro di Tutankhamon."},
-      {lez: "arte-greca", n: 46, frase: "Erano monumenti funebri che ricordavano giovani morti."},
-      {lez: "etruschi", n: 25, frase: "Così il vaso diventa un ritratto del morto."},
-      {lez: "etruschi", n: 26, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
+      {lez: "arte-greca", n: 48, frase: "Erano monumenti funebri che ricordavano giovani morti."},
+      {lez: "etruschi", n: 26, frase: "Così il vaso diventa un ritratto del morto."},
+      {lez: "etruschi", n: 27, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
       {lez: "etruschi-e-romani", n: 71, frase: "le famiglie nobili facevano fare maschere di cera sul volto dei morti, per conservarne il ricordo"},
       {lez: "etruschi-e-romani", n: 17, frase: "sulle mummie si metteva un ritratto dipinto su una tavoletta di legno: il volto del defunto, che ci guarda con grandi occhi"},
       {lez: "arte-paleocristiana", n: 38, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
@@ -108,7 +108,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "egitto", n: 158, j: 1}, b: {lez: "etruschi-e-romani", n: 17, j: 0}, guida: "Una maschera d’oro e un volto dipinto, lontani più di mille anni: quale sembra più vicino a una persona vera?"},
-      {a: {lez: "etruschi", n: 25, j: 0}, b: {lez: "etruschi-e-romani", n: 71, j: 0}, guida: "Un volto semplificato e un volto pieno di rughe: che cosa vuole conservare ciascuno?"},
+      {a: {lez: "etruschi", n: 26, j: 0}, b: {lez: "etruschi-e-romani", n: 71, j: 0}, guida: "Un volto semplificato e un volto pieno di rughe: che cosa vuole conservare ciascuno?"},
       {a: {lez: "ottocento", n: 15, j: 0}, b: {lez: "dopoguerra", n: 38, j: 0}, guida: "Una folla dipinta e due orologi: in quale opera si vede la persona che manca?"}
     ],
     laboratori: [
@@ -160,8 +160,8 @@ window.GRANDI_DOMANDE = [
     soglia: "Un corpo misurato con i numeri, una schiena troppo lunga, un viso verde. Alcune di queste opere piacquero subito, altre furono rifiutate o prese in giro.",
     tappe: [
       {lez: "preistoria", n: 71, frase: "Le Veneri sono piccole statuine femminili del Paleolitico.", verifica: "Il nome «Veneri» è moderno: non sappiamo se per chi le fece fossero immagini di bellezza."},
-      {lez: "arte-greca", n: 47, frase: "Era un’immagine ideale di giovinezza e di bellezza."},
-      {lez: "arte-greca", n: 96, frase: "Per i Greci la bellezza nasceva dall’ordine e dalla misura."},
+      {lez: "arte-greca", n: 49, frase: "Era un’immagine ideale di giovinezza e di bellezza."},
+      {lez: "arte-greca", n: 98, frase: "Per i Greci la bellezza nasceva dall’ordine e dalla misura."},
       {lez: "quattrocento", n: 103, j: 1, frase: "Non è il ritratto di una persona vera, ma un’idea di bellezza."},
       {lez: "cinquecento", n: 9, frase: "Leonardo cerca le proporzioni matematiche che rendono perfetto il corpo umano"},
       {lez: "barocco", n: 66, frase: "Ai preti il quadro non piacque e fu rifiutato."},
@@ -175,7 +175,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "quattrocento", n: 103, j: 1}, b: {lez: "novecento", n: 6, j: 1}, guida: "Due volti di donna, due modi di usare il colore: che cosa ha scelto ogni pittore?"},
-      {a: {lez: "arte-greca", n: 96, j: 0}, b: {lez: "neoclassicismo", n: 15, j: 0}, guida: "Un corpo misurato e un corpo allungato: che cosa succede quando un artista cambia le proporzioni?"},
+      {a: {lez: "arte-greca", n: 98, j: 0}, b: {lez: "neoclassicismo", n: 15, j: 0}, guida: "Un corpo misurato e un corpo allungato: che cosa succede quando un artista cambia le proporzioni?"},
       {a: {lez: "ottocento", n: 7, j: 0}, b: {lez: "barocco", n: 66, j: 0}, guida: "Un quadro da Salon e un quadro rifiutato, tutti e due con angeli: che cosa cambia?"}
     ],
     laboratori: [
@@ -196,7 +196,7 @@ window.GRANDI_DOMANDE = [
       {lez: "sumeri", n: 12, frase: "il suo viaggio per scoprire il segreto della vita eterna"},
       {lez: "egitto", n: 5, frase: "Nel Libro dei morti il dio Anubi pesa il cuore del defunto."},
       {lez: "egitto", n: 168, j: 7, frase: "Nella tomba la partita ha un significato: chi vince supera le prove dell’aldilà."},
-      {lez: "etruschi", n: 13, frase: "è un banchetto, una grande festa con cibo, vino e musica"},
+      {lez: "etruschi", n: 14, frase: "è un banchetto, una grande festa con cibo, vino e musica"},
       {lez: "arte-greca", n: 5, frase: "Forse rappresenta il passaggio dalla vita alla morte, un salto verso l’ignoto."},
       {lez: "arte-paleocristiana", n: 48, frase: "le anime dei defunti si dissetano all’acqua della vita eterna", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 76, frase: "Accanto, Maria e San Giovanni piangono."},
@@ -207,7 +207,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 51, frase: "Da secoli i pittori dipingono teschi nelle «vanitas», quadri che ricordano che la vita passa."}
     ],
     confronti: [
-      {a: {lez: "etruschi", n: 13, j: 0}, b: {lez: "arte-greca", n: 5, j: 0}, guida: "Due pitture fatte per una tomba: perché una festa? Perché un tuffo?"},
+      {a: {lez: "etruschi", n: 14, j: 0}, b: {lez: "arte-greca", n: 5, j: 0}, guida: "Due pitture fatte per una tomba: perché una festa? Perché un tuffo?"},
       {a: {lez: "egitto", n: 5, j: 0}, b: {lez: "cinquecento", n: 125, j: 0}, guida: "Due culture immaginano un giudizio dopo la morte: chi giudica, e come si capisce il risultato?"},
       {a: {lez: "dopoguerra", n: 51, j: 1}, b: {lez: "dopoguerra", n: 51, j: 0}, guida: "Due teschi, uno dipinto e uno coperto di diamanti: dicono la stessa cosa?"}
     ],
@@ -317,7 +317,7 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "preistoria", n: 83, frase: "con il corpo di un uomo e la testa di un leone delle caverne"},
       {lez: "sumeri", n: 33, frase: "Spesso uniscono parti di animali diversi e di esseri umani."},
-      {lez: "etruschi", n: 27, frase: "ha il corpo di leone, una testa di capra sulla schiena e la coda a forma di serpente"},
+      {lez: "etruschi", n: 28, frase: "ha il corpo di leone, una testa di capra sulla schiena e la coda a forma di serpente"},
       {lez: "gotico", n: 41, frase: "Draghi, demoni, animali strani e facce buffe: le cattedrali gotiche sono piene di doccioni."},
       {lez: "quattrocento", n: 1, frase: "Città ideale, pittore dell’Italia centrale, circa 1480-1490."},
       {lez: "cinquecento", n: 224, frase: "Giuseppe Arcimboldo compone ritratti con frutta, verdura, fiori, pesci."},
@@ -330,7 +330,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 65, frase: "Il museo diventa paesaggio."}
     ],
     confronti: [
-      {a: {lez: "preistoria", n: 83, j: 0}, b: {lez: "etruschi", n: 27, j: 0}, guida: "Due creature che non esistono: quali parti vengono da animali veri?"},
+      {a: {lez: "preistoria", n: 83, j: 0}, b: {lez: "etruschi", n: 28, j: 0}, guida: "Due creature che non esistono: quali parti vengono da animali veri?"},
       {a: {lez: "quattrocento", n: 1, j: 0}, b: {lez: "novecento", n: 92, j: 0}, guida: "Una città perfetta e un paesaggio impossibile: in quale dei due c’è una regola?"},
       {a: {lez: "gotico", n: 41, j: 0}, b: {lez: "dopoguerra", n: 60, j: 0}, guida: "Mostri di pietra e personaggi colorati: fanno paura, fanno ridere, o tutte e due le cose?"}
     ],
@@ -380,7 +380,7 @@ window.GRANDI_DOMANDE = [
       {lez: "preistoria", n: 87, frase: "ci sono oltre 140.000 figure incise su più di 2.000 rocce dall’antico popolo dei Camuni"},
       {lez: "sumeri", n: 5, j: 3, frase: "Tavolette nella terra"},
       {lez: "egitto", n: 164, frase: "la trovò completamente vuota: il corredo funerario era stato tutto saccheggiato"},
-      {lez: "arte-greca", n: 98, frase: "all’inizio pensò di aver trovato un corpo umano"},
+      {lez: "arte-greca", n: 100, frase: "all’inizio pensò di aver trovato un corpo umano"},
       {lez: "etruschi-e-romani", n: 102, frase: "morirono oltre duemila persone, ma la città si è conservata quasi intatta"},
       {lez: "quattrocento", n: 8, frase: "Nel 1506 a Roma, in una vigna, viene trovato un gruppo di statue antiche: il Laocoonte."},
       {lez: "neoclassicismo", n: 22, frase: "Una fila di monaci cammina tra le tombe verso una chiesa in rovina."},
@@ -392,7 +392,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "preistoria", n: 62, j: 0}, b: {lez: "dopoguerra", n: 43, j: 0}, guida: "Impronte di mani lontane migliaia di anni: che cosa si capisce di chi le ha lasciate?"},
       {a: {lez: "etruschi-e-romani", n: 102, j: 0}, b: {lez: "novecento", n: 96, j: 0}, guida: "Una città coperta dalla cenere e una distrutta dalle bombe: che cosa è rimasto dell’una e dell’altra?"},
-      {a: {lez: "arte-greca", n: 98, j: 0}, b: {lez: "quattrocento", n: 8, j: 0}, guida: "Statue ritrovate per caso, in mare e in una vigna: che cosa cambia quando tornano alla luce?"}
+      {a: {lez: "arte-greca", n: 100, j: 0}, b: {lez: "quattrocento", n: 8, j: 0}, guida: "Statue ritrovate per caso, in mare e in una vigna: che cosa cambia quando tornano alla luce?"}
     ],
     laboratori: [{id: "studio-preistoria"}, {id: "studio-sumeri"}],
     spunti: [

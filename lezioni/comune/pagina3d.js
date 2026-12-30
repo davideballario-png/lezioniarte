@@ -1,9 +1,9 @@
 /* Modelli 3D a tutta finestra dentro una lezione: la pagina <nome>-3d.html (visore arte-paleocristiana/edificio-3d.js) in un riquadro.
-   Usato da Preistoria, Egitto e Romani. Il titolo e i tasti delle versioni stanno a destra, lontano dal testo della lezione. */
+   Usato da Preistoria, Egitto, Arte greca, Etruschi e Romani. Il titolo e i tasti delle versioni stanno a destra, lontano dal testo della lezione. */
 window.pagina3D = (file, titolo, alto = 120) => f => {
   f.dataset.modello = file.replace('.html', '');
   f.style.cssText += ';background:none;border:0;box-shadow:none';
-  const css = `h1{left:auto!important;right:56px!important;top:${alto}px!important;text-align:right}#vers{right:56px!important;top:64px!important}#load{left:auto!important;right:56px!important;top:${alto + 70}px!important}#note{right:56px!important;top:64px!important}`;
+  const css = `h1{left:auto!important;right:56px!important;top:${alto}px!important;text-align:right}#vers{right:56px!important;top:64px!important;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 72px)}@media(max-width:600px){#vers button{padding:0 9px}body:has(#vers button:nth-child(3)) h1{top:${alto + 40}px!important}}#load{left:auto!important;right:56px!important;top:${alto + 70}px!important}#note{right:56px!important;top:64px!important}`;
   let fr = null;
   return {
     enter() {
@@ -18,4 +18,4 @@ window.pagina3D = (file, titolo, alto = 120) => f => {
     resize() {}
   };
 };
-{ const c = document.createElement('style'); c.textContent = 'html:root body:is(.dentro3d,.fondo3d) #tp#tp#tp{--velo:light-dark(rgba(248,243,234,.96),rgba(36,29,24,.96));background:var(--velo)!important;box-shadow:0 0 0 12px var(--velo)!important;border-radius:2px}.lim body.prato3d #limViews button{color:#fff!important;filter:drop-shadow(0 1px 2px #0009)}html:root body:has(.slide.on [data-modello$="-3d"]) #fontiTasto{bottom:62px}'; document.head.append(c); }
+{ const c = document.createElement('style'); c.textContent = 'html:root body:is(.dentro3d,.fondo3d) #tp#tp#tp{--velo:light-dark(rgba(248,243,234,.96),rgba(36,29,24,.96));background:var(--velo)!important;box-shadow:0 0 0 12px var(--velo)!important;border-radius:2px}.lim body.prato3d #limViews button{color:#fff!important;filter:drop-shadow(0 1px 2px #0009)}html:root body:has(:is(.slide.on,.slide:only-child) [data-modello$="-3d"]) #fontiTasto{bottom:62px}'; document.head.append(c); }

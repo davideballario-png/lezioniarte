@@ -67,21 +67,21 @@ window.LEZIONI = [
     id: "arte-greca", unita: true, classe: "prima",
     titolo: "Arte greca",
     domanda: "Come si scolpisce il movimento nel bronzo?",
-    testo: "La Tomba del Tuffatore, il Vaso François in 3D, la pittura e la scultura greca, l’Acropoli e il tempio, gli ordini architettonici e il capitello corinzio, i kouroi e le korai, i grandi bronzi, il Discobolo, i Bronzi di Riace e il Laocoonte.",
+    testo: "La Tomba del Tuffatore, il Vaso François in 3D, la pittura e la scultura greca, l’Acropoli, il Partenone e gli ordini architettonici in 3D, il capitello corinzio, i kouroi e le korai, i grandi bronzi, il Discobolo, i Bronzi di Riace e il Laocoonte.",
     linea: [0, 0.5],
     cartella: "lezioni/arte-greca/",
     copertina: "lezioni/arte-greca/img/s195_1.webp",
-    info: ["119 slide"],
+    info: ["121 slide"],
   },
   {
     id: "etruschi", classe: "prima", indirizzo: "#",
     titolo: "Etruschi",
     domanda: "Che cosa raccontano le tombe sulla vita quotidiana?",
-    testo: "Chi erano gli Etruschi, il tempio etrusco, le necropoli e le tombe dipinte, l’arco, i vasi e i riti funerari, la scultura.",
+    testo: "Chi erano gli Etruschi, il tempio etrusco in 3D, le necropoli e le tombe dipinte, l’arco, i vasi e i riti funerari, la scultura.",
     linea: [0, 0.67],
     cartella: "lezioni/etruschi/",
     copertina: "lezioni/etruschi/img/e000_cdc5d3.webp",
-    info: ["38 slide", "Testi in 7 lingue"],
+    info: ["39 slide", "Testi in 7 lingue"],
   },
   {
     // Cartella con il vecchio nome: contiene solo i Romani (gli Etruschi hanno la loro lezione).
@@ -229,6 +229,10 @@ window.numSlide = (id, n) => {
    2) nuova slide 22 «L’antica basilica di San Pietro»; Bisanzio e Santa Sofia (61-92) dopo Galla Placidia (49-80). */
 /* 23/12/2026: Ottocento e Novecento divise in quattro lezioni. "lezione/numero" = la slide è passata a un'altra lezione. */
 window.RINUMERATE = {
+  /* 30/12/2026: modelli 3D «Entra nel Partenone» (17) e «Gli ordini in 3D» (27) */
+  "arte-greca": [ {}, { 17: 18, 18: 19, 19: 20, 20: 21, 21: 22, 22: 23, 23: 24, 24: 25, 25: 26, 26: 28, 27: 29, 28: 30, 29: 31, 30: 32, 31: 33, 32: 34, 33: 35, 34: 36, 35: 37, 36: 38, 37: 39, 38: 40, 39: 41, 40: 42, 41: 43, 42: 44, 43: 45, 44: 46, 45: 47, 46: 48, 47: 49, 48: 50, 49: 51, 50: 52, 51: 53, 52: 54, 53: 55, 54: 56, 55: 57, 56: 58, 57: 59, 58: 60, 59: 61, 60: 62, 61: 63, 62: 64, 63: 65, 64: 66, 65: 67, 66: 68, 67: 69, 68: 70, 69: 71, 70: 72, 71: 73, 72: 74, 73: 75, 74: 76, 75: 77, 76: 78, 77: 79, 78: 80, 79: 81, 80: 82, 81: 83, 82: 84, 83: 85, 84: 86, 85: 87, 86: 88, 87: 89, 88: 90, 89: 91, 90: 92, 91: 93, 92: 94, 93: 95, 94: 96, 95: 97, 96: 98, 97: 99, 98: 100, 99: 101, 100: 102, 101: 103, 102: 104, 103: 105, 104: 106, 105: 107, 106: 108, 107: 109, 108: 110, 109: 111, 110: 112, 111: 113, 112: 114, 113: 115, 114: 116, 115: 117, 116: 118, 117: 119, 118: 120, 119: 121 } ],
+  /* 30/12/2026: modello 3D «Entra nel tempio etrusco» (7) */
+  "etruschi": [ {}, { 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 20: 21, 21: 22, 22: 23, 23: 24, 24: 25, 25: 26, 26: 27, 27: 28, 28: 29, 29: 30, 30: 31, 31: 32, 32: 33, 33: 34, 34: 35, 35: 36, 36: 37, 37: 38, 38: 39 } ],
   /* 29/12/2026: Romani nell’ordine del libro (unità 4, pp. 74-95), undici deviazioni, 24 slide nuove */
   "etruschi-e-romani": [ {}, { 2: 3, 3: 4, 4: 5, 5: 8, 8: 22, 9: 24, 10: 25, 11: 30, 12: 31, 13: 32, 14: 35, 15: 37, 16: 9, 17: 38, 18: 39, 19: 40, 20: 41, 21: 42, 22: 46, 23: 47, 24: 44, 25: 45, 26: 48, 27: 49, 28: 50, 29: 51, 30: 52, 31: 60, 32: 56, 33: 57, 34: 59, 35: 61, 36: 62, 37: 67, 38: 64, 39: 65, 40: 66, 41: 68, 42: 103, 43: 69, 44: 70, 45: 71, 46: 72, 47: 73, 48: 74, 49: 75, 50: 77, 51: 82, 52: 79, 53: 80, 54: 81, 55: 92, 56: 100, 57: 93, 58: 27, 59: 101, 60: 97, 61: 98, 62: 10, 63: 11, 64: 12, 65: 13, 66: 14, 67: 15, 68: 16, 69: 17, 70: 18, 71: 19, 72: 20, 73: 85, 74: 86, 75: 87, 76: 88, 77: 89, 78: 90, 79: 91 },
   /* 30/12/2026: «Entra nel Pantheon» (66), modello 3D */

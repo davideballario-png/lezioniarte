@@ -183,7 +183,7 @@
           "img/s195_1.webp",
           "L’Acropoli di Atene oggi"
         ],
-        "40": [
+        "42": [
           "img/s282_1.webp",
           "I Bronzi di Riace"
         ]
