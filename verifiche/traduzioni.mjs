@@ -85,11 +85,11 @@ export function testi(l) {
   if (existsSync(base(l) + 'domande.js')) { const c = contesto([[base(l) + 'domande.js']]); for (const r of c.DOMANDE || []) (r?.[1]?.it || []).forEach(q => add('domande', q, LINGUE.filter(g => r[1][g]?.length))); }
   for (const f of ['widgets-lezione.js', 'widgets-scena.js', 'widgets.js', 'app.js']) if (existsSync(base(l) + f)) for (const x of frasi(leggi(base(l) + f))) add('attività', x);
   // modelli Blender con il visore edificio-3d.js: testi dei comandi e descrizione di ogni edificio
-  if (existsSync(base(l) + 'edificio-3d.js')) {
-    const v = leggi(base(l) + 'edificio-3d.js'); for (const m of v.matchAll(/data-it="([^"$]+)"|'(?:est|spa|int|pia|x|y|z|punto|fw|bw)','([^']{3,})'|nodo\('lt','([^']+)'\)/g)) add('attività', m[1] ?? m[2] ?? m[3]);
+  if (readdirSync(base(l)).some(f => /-3d\.js$/.test(f))) {
+    const v = leggi(base('arte-paleocristiana') + 'edificio-3d.js'); for (const m of v.matchAll(/data-it="([^"$]+)"|(?:'(?:x|y|z|punto|fw|bw|lf|rt)',|\b(?:est|spa|int|pia):)'([A-Z][^']{3,})'|nodo\('lt','([^']+)'\)/g)) add('attività', m[1] ?? m[2] ?? m[3]);
     for (const f of readdirSync(base(l)).filter(f => /-3d\.js$/.test(f) && f !== 'edificio-3d.js')) {
       const c = contesto([[base(l) + f, '']]), E = c.EDIFICIO; if (!E) continue;
-      [E.titolo, E.sotto, ...(E.versioni || []).flatMap(x => [x.n, x.s]), ...E.piani.map(x => x.n), ...Object.keys(E.punti), ...Object.values(E.etichette).flat().map(x => x[0]), ...E.misure.flat(), ...E.note].forEach(x => /\p{L}{3}/u.test(x) && add('attività', x));
+      [E.titolo, E.sotto, ...(E.versioni || []).flatMap(x => [x.n, x.s]), ...E.piani.map(x => x.n), ...Object.keys(E.punti), ...Object.values(E.etichette).flat().map(x => x[0]), ...E.misure.flat(), ...E.note, ...Object.values(E.nomi || {}), ...(E.giorni || []).map(x => x.n), ...(E.testi || [])].forEach(x => /\p{L}{3}/u.test(x) && add('attività', x));
     }
   }
   for (const x of COMPOSTE[l] || []) if (!voci.has(x)) voci.set(x, {tipo: 'attività', gia: new Set()});

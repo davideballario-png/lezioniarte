@@ -268,7 +268,7 @@ html #stage .slide .leaf.piena .pic .m img{object-fit:cover!important}
 @media (max-width:600px){#qbtn{left:62px!important}.embc{display:none}.emb{bottom:44px}.embb{bottom:6px}}
 
 /* animazioni 3D impaginate come immagini */
-.leaf .pic.app{border-radius:4px;overflow:hidden;background:#17120d}.leaf .pic.app.intera{background:none;border-radius:0}.leaf .pic.app iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.leaf .pic.app{border-radius:4px;overflow:hidden;background:#17120d}.leaf .pic.app:is(.intera,.modello){background:none;border-radius:0}.leaf .pic.app iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 </style>
 <script>/* Compatibilità con browser vecchi (es. LIM con Chrome precedente al 2024).
    Le lezioni usano light-dark() per i colori (Chrome 123+) e color-mix() (Chrome 111+).
@@ -346,7 +346,7 @@ html #stage .slide .leaf.piena .pic .m img{object-fit:cover!important}
 <script src="/lezioni/comune/lingue.js?v=5bdb1ada" data-lingue="en,fr,es,bn,ary,ar,zh,wo"></script>
 <script src="/lezioni/comune/domande.js?v=dcbe6ed3"></script>
 <link rel="stylesheet" href="/editoriale.css?v=29882cc4">
-<link rel="stylesheet" href="/lezioni/comune/lim.css?v=9993f890">
+<link rel="stylesheet" href="/lezioni/comune/lim.css?v=c7a3827f">
 <script src="/lezioni/comune/lettore.js?v=be778f23"></script>
 </head>
 <body>
@@ -563,7 +563,7 @@ function drawLeaf(root, l, o, numbered){
     var v=el("video"); v.src=lf.src; v.poster=lf.poster||""; v.controls=true; v.playsInline=true; v.preload="metadata"; v.setAttribute("playsinline","");
     p2.appendChild(v); p2.addEventListener("pointerdown",stopNav); p2.addEventListener("pointerup",stopNav); d.appendChild(p2);
   } else if(lf.t==="app"){ /* animazione 3D in una pagina a parte, impaginata come un'immagine */
-    var p3=el("div","pic app"+(lf.intera?" intera":"")); p3.style.width=o.w+"px"; p3.style.height=o.h+"px"; p3.style.cursor="default";
+    var p3=el("div","pic app"+(lf.intera?" intera":"")+(/ziqqurat/.test(lf.src)?" modello":"")); p3.style.width=o.w+"px"; p3.style.height=o.h+"px"; p3.style.cursor="default";
     var fr=el("iframe"); Lettore.iframe(fr,lf.src); fr.title=lf.titolo||lf.cap[0]; fr.setAttribute("allow","fullscreen"); fr.allowFullscreen=true; fr.loading="eager";
     p3.appendChild(fr); p3.addEventListener("pointerdown",stopNav); p3.addEventListener("pointerup",stopNav); d.appendChild(p3);
   } else if(lf.t==="quote"){

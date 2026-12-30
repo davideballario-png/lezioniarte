@@ -5,7 +5,7 @@ import {OrbitControls} from '/lezioni/preistoria/vendor/jsm/controls/OrbitContro
 
 const M = window.MODELLO, $ = id => document.getElementById(id), R = window.Riquadro;
 let canvas = $('c');
-const CIELO = 0xd9d3c5, piano = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.01);
+const piano = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.01);
 let renderer, scene, camera, controlli, sole, pezzi = [], sporco = true, vista = -1;
 /* M.tempi: viste affiancate da sinistra a destra (com'era, ritrovata, oggi). tagli: dove cadono le linee verticali, da 0 a 1.
    La prima fascia può mostrare anche l'altra ipotesi. */
@@ -21,7 +21,7 @@ const file = (n, tipo) => insisti(() => fetch('modelli/' + n).then(r => r.ok ? r
 async function disegnatore() {
   for (const [ms, opz] of [[0, {antialias: true, powerPreference: 'low-power'}], [500, {antialias: true}], [1500, {antialias: false}], [2500, {antialias: false}]]) {
     if (ms) { await attendi(ms); const n = canvas.cloneNode(false); canvas.replaceWith(n); canvas = n; }
-    try { return new THREE.WebGLRenderer({canvas, ...opz}); } catch (e) { /* si riprova */ }
+    try { return new THREE.WebGLRenderer({canvas, alpha: true, ...opz}); } catch (e) { /* si riprova */ }
   }
   throw new Error('la scheda grafica non risponde');
 }
@@ -41,17 +41,23 @@ function materiale(m, tex, liscio, taglia) {
   mat.customProgramCacheKey = () => 'muro';
   return mat;
 }
-function cielo() {
-  const g = new THREE.SphereGeometry(3000, 24, 12);
-  return new THREE.Mesh(g, new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: {a: {value: new THREE.Color(CIELO)}, b: {value: new THREE.Color(0x7f9fc4)}},
-    vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: 'varying vec3 p; uniform vec3 a, b; void main(){ gl_FragColor = vec4(mix(a, b, smoothstep(0., .55, p.y)), 1.); \n#include <colorspace_fragment>\n }'}));
+/* M.sfuma [raggio pieno, raggio nullo, quota piena, quota nulla]: ciò che sta intorno all'edificio svanisce nella scheda, senza un bordo tagliato */
+function sfuma(mat) {
+  const base = mat.onBeforeCompile, [a, b, c = -1e4, d = -2e4] = M.sfuma;
+  mat.transparent = true;
+  mat.onBeforeCompile = s => {
+    base.call(mat, s); s.uniforms.uSf = {value: new THREE.Vector4(a, b, c, d)};
+    s.vertexShader = 'varying vec3 vSf;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSf = position;');
+    s.fragmentShader = 'uniform vec4 uSf; varying vec3 vSf;\n' + s.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
+      gl_FragColor.a *= (1. - smoothstep(uSf.x, uSf.y, length(vSf.xy))) * smoothstep(uSf.w, uSf.z, vSf.z); if (gl_FragColor.a < .01) discard;`);
+  };
+  const era = mat.customProgramCacheKey(); mat.customProgramCacheKey = () => era + 'sfuma';
+  return mat;
 }
 function misura() {
   const w = innerWidth, h = innerHeight; if (!w || !h) return;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w * h > 1500000 ? 1.25 : 2));
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.2 ? 46 : 34; camera.updateProjectionMatrix(); sporco = true; if (vista >= 0) segna();
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.2 ? 46 : 34; /* il modello sta tra la spiegazione e i tasti */ const su = $('cap').offsetHeight * .6, k = (M.scala || 1) * Math.max(.7, Math.min(1, (h - su - $('bar').offsetHeight * .8) / h)); camera.setViewOffset(w * k, h * k, -w * (1 - k) / 2, -su, w, h); sporco = true; if (vista >= 0) segna();
 }
 // lontano: di quanto allontanarsi se il riquadro è più alto che largo (telefono)
 function inquadra(dove, mira, lontano) {
@@ -152,8 +158,8 @@ async function avvia() {
   renderer = await disegnatore();
   renderer.localClippingEnabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-  scene = new THREE.Scene(); scene.add(cielo());
-  const grande = M.lim[1]; scene.fog = new THREE.Fog(CIELO, grande * .55, grande * 2);
+  renderer.setClearColor(0, 0); // nessuno sfondo: si vede quello della scheda
+  scene = new THREE.Scene(); const grande = M.lim[1];
   camera = new THREE.PerspectiveCamera(34, 1.6, 1, 6000);
   scene.add(new THREE.HemisphereLight(0xdfe9f7, 0x9c7f58, 1.15));
   sole = new THREE.DirectionalLight(0xfff0d8, 3.4); const q = grande * .42; sole.position.set(q * 1.05, q * .95, q * .22); sole.castShadow = true; sole.shadow.mapSize.set(2048, 2048);
@@ -167,21 +173,26 @@ async function avvia() {
     const t = await insisti(() => L.loadAsync('modelli/' + n)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); tex[n] = t;
   }));
   const mondo = new THREE.Group(); mondo.rotation.x = -Math.PI / 2; scene.add(mondo); // Blender ha l'asse Z in alto
-  const mats = {};
+  const mats = {}, ombra = new THREE.ShadowMaterial({opacity: .28});
   for (const g of dati.g) {
     const q16 = new Uint16Array(bin, g.p, g.nv * 3), pos = new Float32Array(g.nv * 3);
     for (let i = 0; i < pos.length; i++) pos[i] = g.lo[i % 3] + q16[i] / 65535 * g.sz[i % 3];
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setIndex(new THREE.BufferAttribute(g.u4 ? new Uint32Array(bin, g.i, g.nt) : new Uint16Array(bin, g.i, g.nt), 1)); geo.computeVertexNormals();
     const suolo = /^(Terreno|Suolo|Piazza|Lastricato|Recinto|Tetti del recinto|Muri di recinto|Acqua)/.test(g.o), taglia = !suolo && !g.o.startsWith('Sezione');
-    const k = g.m + g.smooth + taglia, mesh = new THREE.Mesh(geo, mats[k] = mats[k] || materiale(dati.mat[g.m], tex, g.smooth, taglia));
-    mesh.castShadow = !/^(Terreno|Suolo|Piazza|Lastricato|Acqua)/.test(g.o); mesh.receiveShadow = true; mondo.add(mesh); pezzi.push({g, mesh});
-    if (/^(Terreno|Suolo)/.test(g.o)) { // la pianura continua fino all'orizzonte
-      const p = new THREE.Mesh(new THREE.CircleGeometry(2900, 48), mesh.material); p.position.z = g.o === 'Terreno attuale' ? -1 : -.4; p.receiveShadow = false; mondo.add(p); pezzi.push({g, mesh: p});
+    const svanisce = !!M.sfuma && /^(Terreno|Recinto|Tetti del recinto|Muri di recinto|Lastricato|Roccia|Fondo)/.test(g.o), k = g.m + g.smooth + taglia + svanisce;
+    if (!mats[k]) { mats[k] = materiale(dati.mat[g.m], tex, g.smooth, taglia); if (svanisce) sfuma(mats[k]); }
+    const mesh = new THREE.Mesh(geo, mats[k]);
+    mesh.castShadow = !svanisce && !/^(Terreno|Suolo|Piazza|Lastricato|Acqua)/.test(g.o); mesh.receiveShadow = true; mondo.add(mesh); pezzi.push({g, mesh});
+    if (/^(Terreno|Suolo|Sabbia|Piazza)/.test(g.o) && g.sz[2] < 5) { // il suolo piatto non si disegna: resta solo l'ombra dell'edificio
+      mesh.visible = false; mondo.remove(mesh); pezzi.pop();
+      if (g.o === 'Sabbia') continue;
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(g.sz[0], g.sz[1]), ombra); p.position.set(g.lo[0] + g.sz[0] / 2, g.lo[1] + g.sz[1] / 2, g.lo[2] + g.sz[2] - .02);
+      p.receiveShadow = true; mondo.add(p); pezzi.push({g, mesh: p});
     }
   }
   misura(); addEventListener('resize', misura); R.viste(i => mostra(i));
-  creaManiglie(); creaEtichette(); mostra(0, true); $('avviso').hidden = true;
+  creaManiglie(); creaEtichette(); mostra(0, true); misura(); document.fonts?.ready.then(misura); $('avviso').hidden = true;
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); R.ripiego('scheda grafica interrotta'); });
   canvas.addEventListener('webglcontextrestored', () => location.reload());
   (function giro() { requestAnimationFrame(giro); if (sporco && R.visibile()) { sporco = false; disegna(); } })();

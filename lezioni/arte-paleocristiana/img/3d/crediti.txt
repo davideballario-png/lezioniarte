@@ -8,9 +8,10 @@ cervi.webp: «Mausoleo di galla placidia, int., cervi alla fonte di sx 01», Sai
 porfido.webp: «0 Sarcofago di Costantina - Museo Pio-Clementino - Vatican (1)», Jean-Pol GRANDMONT, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:0_Sarcofago_di_Costantina_-_Museo_Pio-Clementino_-_Vatican_(1).JPG
 uccelli.webp: «20251008 mosaics», Wombatjpw, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20251008_mosaics.jpg
 vendemmia.webp: «RomaSCostanzaMosaici02b», Wombatjpw, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RomaSCostanzaMosaici02b.jpg
-cupola, apostoli, tralci-oro, cerchi, rami, legge, chiavi: ritagli di immagini già presenti nella lezione, provenienza non documentata.
+cupola (Galla Placidia), apostoli, tralci-oro, cerchi, rami, legge, chiavi: ritagli di immagini già presenti nella lezione, provenienza non documentata.
 
 Pianta di Galla Placidia: misure dal rilievo di M. Incerti e altri, Archeologia e Calcolatori 29, 2018, https://iadi.archcalc.cnr.it/volume/j/29/a/16. Le altezze sono approssimate.
+costanza-cupola.webp: mosaico perduto della cupola di Santa Costanza, dal disegno di Francesco Bartoli, «Mosaico della cupola di S. Costanza, 1620 - Archivio Accademia delle Scienze Torino, Millon 48 13 261», Public domain, https://commons.wikimedia.org/wiki/File:Mosaico_della_cupola_di_S._Costanza,_1620_-_Archivio_Accademia_delle_Scienze_Torino,_Millon_48_13_261.jpg. Il disegno mostra metà della cupola: qui è ripetuta due volte. I colori sono ipotetici.
 Santa Costanza: geometrico e croci sono disegni nuovi, non fotografie. Il portico esterno è un’ipotesi.
 Cappella Palatina, cupola: img/aq_cupola.webp, «Main mosaic ceiling, Aachen Cathedral, Germany», Jebulon, CC0, https://commons.wikimedia.org/wiki/File:Main_mosaic_ceiling,_Aachen_Cathedral,_Germany.jpg
 Cappella Palatina, misure: voci di Wikipedia «Aachener Dom» (tedesco), «Palatine Chapel, Aachen» (inglese) e «Cappella Palatina (Aquisgrana)» (italiano). Ciò che le voci non dicono è approssimato a occhio dalle fotografie.

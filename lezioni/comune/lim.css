@@ -385,7 +385,7 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 }
 .lim .lt-modello:not(.fs-host,.fs-alternativa) .btn[aria-pressed=true]{background:var(--cobalto,#254e87);color:white}
 .lim .lt-modello:not(.fs-host,.fs-alternativa) :is(.m3c,.hgt){z-index:1}
-.lim body:has(.slide.on .lt-modello :is(.g3v,.hgv,iframe)) :is(#limHome,.homel,#cnt,#ucnt,#lib,#book,#limViews button){
+.lim body:is(.dentro3d,:has(.slide.on .lt-modello :is(.g3v,.hgv,iframe:not([data-chiaro])))) :is(#limHome,#museoCap,.homel,#cnt,#ucnt,#lib,#book,#limViews button){
  color:white!important;text-shadow:0 1px 4px #000;filter:drop-shadow(0 1px 2px #0009)
 }
 /* Visita da museo (museo.js): capitolo accanto al contatore, tacche dei capitoli,

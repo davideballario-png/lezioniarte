@@ -1,0 +1,90 @@
+/* Comandi di tutti i modelli 3D aperti in una pagina propria: nessuno sfondo, stessi caratteri, colori e tasti della lezione.
+   Il tema lo mette scheda3d.js (data-theme sempre scritto), così non serve light-dark() e va bene anche per Chrome 108 e 109. */
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(/fonts/jost-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(/fonts/jost-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(/fonts/jost-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(/fonts/jost-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Source Serif 4';font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format('woff2')}
+/* --velo: quasi opaco. Una base del tutto opaca sopra il disegno 3D può lasciare un riquadro vuoto riflesso più in basso (Chromium) */
+:root{color-scheme:light;--bg:#ebe3d5;--velo:rgba(235,227,213,.96);--paper:#f8f3ea;--ink:#221a14;--mut:#685749;--line:#cbbda9;--blu:#194281;--cobalto:#254e87;--och:#b23f1c;--tx:var(--ink);
+ --fut:"Futura","Futura PT","Jost",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;--tasto:clamp(15px,1.25vw,24px)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17120f;--velo:rgba(23,18,15,.96);--paper:#241d18;--ink:#f0e7d9;--mut:#cbbfb1;--line:#493c32;--blu:#aed0ff;--och:#ea7a4b}
+html,body{background:transparent!important;color:var(--ink)!important;font-family:var(--fut)!important}
+:root.sola,:root.sola body,:root:fullscreen,:root:fullscreen body{background:var(--bg)!important}
+:root:-webkit-full-screen,:root:-webkit-full-screen body{background:var(--bg)!important}
+
+/* tasti: solo testo sul colore della scheda (si leggono anche quando il modello passa dietro); quello scelto è un rettangolo cobalto, come nella striscia delle lingue */
+button,select,summary{font:500 var(--tasto)/1.15 var(--fut)!important;min-height:44px!important;padding:0 .75em!important;border:0!important;border-radius:0!important;
+ background:var(--velo)!important;box-shadow:none!important;color:var(--ink)!important;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+button:hover,summary:hover{color:var(--och)!important}
+button:is([aria-pressed=true],.on){background:var(--cobalto)!important;color:#fff!important}
+button:disabled{opacity:.35}
+:is(button,select,summary,input,a,[tabindex]):focus-visible{outline:2px solid var(--och)!important;outline-offset:-2px}
+select{appearance:auto;border-bottom:1px solid var(--line)!important}select option{background:var(--paper);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;margin:0;cursor:pointer;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat!important}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border:0;border-radius:50%;background:var(--och)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--och)}
+label,output,.ctx{font:400 var(--tasto)/1.2 var(--fut);color:var(--ink)}
+.seg,#vers{background:none!important;border-radius:0!important;padding:0!important;gap:0!important}
+
+/* titolo e spiegazione: come le didascalie */
+h1{font:500 var(--tasto)/1.2 var(--fut)!important;letter-spacing:0!important;color:var(--ink)!important;text-shadow:none!important}
+h1 small{font:400 .86em/1.3 var(--fut)!important;letter-spacing:0!important;color:var(--mut)!important;margin-top:2px!important}
+/* nomi delle parti */
+:is(.lb,.etichetta){font:500 clamp(14px,1.15vw,22px)/1.2 var(--fut)!important;background:var(--velo)!important;color:var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:3px 8px!important}
+.lb.q{color:var(--och)!important}
+/* note */
+#note,details[open] article{opacity:.98;background:var(--paper)!important;color:var(--ink)!important;border-radius:0!important;box-shadow:none!important;font:400 clamp(16px,1.2vw,22px)/1.4 var(--fut)}
+#note h2{font:460 clamp(22px,2vw,34px)/1.1 var(--serif)!important;letter-spacing:-.03em;color:var(--blu)}
+#note dd{color:var(--ink)!important;font-weight:500!important}:is(#note,article) a{color:var(--blu)!important}
+
+/* edifici (Santa Sofia, Santa Costanza, Galla Placidia, Aquisgrana) */
+#app>#bar{background:none!important;padding:4px 60px 10px 18px!important;gap:2px 22px!important}
+#app>#bar .ctx{gap:4px 12px!important}#app>#bar :is(.ctx[data-c=est],.aiuto){color:var(--mut);font-size:clamp(14px,1.05vw,20px)}
+#app>#bar .end{gap:0!important}
+#app #load{color:var(--mut)!important}#app #load i{height:2px!important;background:var(--line)!important}#app #load b{background:var(--och)!important}
+/* dentro l'edificio la scena riempie la finestra: il titolo sta su una piccola base */
+#v:is(.dark,.pieno) h1{background:var(--velo);padding:6px 10px}#v:is(.dark,.pieno) #vers{background:var(--velo)!important}
+
+/* riquadri (ziqqurat, Karnak, piramidi, Cheope, altezze, Nefertari) */
+#stage>#cap{left:0!important;top:0!important;max-width:min(760px,100%)!important;padding:0 6px 3px 0!important;background:var(--velo)!important;border-radius:0!important;color:var(--mut);font:400 clamp(14px,1.9vw,22px)/1.3 var(--fut)!important}
+#stage>#cap b{color:var(--ink)!important;font-weight:500}
+#stage>#bar{left:0!important;right:0!important;bottom:0!important;gap:0!important;align-items:flex-end!important}
+#stage #viste{gap:0!important;flex-wrap:wrap;overflow:visible!important}
+#stage #bar button{height:44px!important;min-width:44px!important;font-size:clamp(14px,1.9vw,21px)!important;padding:0 .6em!important}
+#stage #bar button svg{width:22px;height:22px;stroke-width:1.7}
+#stage>#avviso{color:var(--mut);font:400 16px var(--fut)}
+.etichetta{min-height:34px!important}.etichetta::after{width:1px!important;margin-left:0!important;background:var(--ink)!important;box-shadow:none!important}
+:is(.etichetta.sinistra,.etichetta.destra)::after{width:26px!important;height:1px!important;margin:0!important}
+.maniglia::before{left:21px!important;width:1px!important;background:var(--ink)!important;box-shadow:none!important}
+.maniglia svg{border:0!important;background:var(--och)!important;stroke:#fff!important;stroke-width:2!important;box-shadow:none!important;padding:9px!important}
+@media(max-width:420px){.viste #rest,.viste #fs{position:static!important}#stage:has(.viste) #cap{max-width:100%!important}#stage #bar button{padding:0 .45em!important}}
+
+/* San Pietro */
+body>header{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+body>header p{font:400 clamp(13px,1vw,18px)/1.35 var(--fut)!important;color:var(--mut)!important}
+body>nav{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;gap:0!important}
+#cutbox{background:none!important;box-shadow:none!important;padding:0!important}
+:root.dentro body>header{background:var(--velo)!important;padding:8px 12px!important}
+/* Vaso François */
+body>header>small{font:400 clamp(13px,1vw,18px)/1.3 var(--fut)!important;letter-spacing:0!important;color:var(--mut)!important}
+body>nav a{color:inherit}#caricando{color:var(--mut)!important;font:400 16px var(--fut)!important}
+body>header[hidden]{display:none}
+@media(max-width:640px){#app>#bar{padding:2px 10px 6px!important}#app>#bar button,body>nav button{padding:0 .5em!important}#app>#bar .ctx[data-c=est]{display:none}}
+@media(forced-colors:active){button:is([aria-pressed=true],.on){outline:2px solid}}
+body>nav{left:50%!important;transform:translateX(-50%);max-width:calc(100vw - 220px)!important;justify-content:center;width:max-content}
+@media(max-width:640px){body>nav{max-width:96vw!important}}
+
+/* frecce per camminare: a croce, a destra, accanto ai comandi della lezione */
+#frecce{position:absolute;right:76px;bottom:14px;z-index:3;display:grid;grid-template:repeat(2,56px)/repeat(3,56px);gap:4px;touch-action:none}
+#frecce[hidden]{display:none}
+#frecce button{width:56px;height:56px;padding:0!important;font-size:26px!important;user-select:none;-webkit-user-select:none;touch-action:none}
+#frecce #fw{grid-area:1/2}#frecce #lf{grid-area:2/1}#frecce #bw{grid-area:2/2}#frecce #rt{grid-area:2/3}
+#frecce button:active{background:var(--cobalto)!important;color:#fff!important}
+:root.sola #frecce{right:18px}
+@media(max-width:640px){#frecce{right:44px;grid-template:repeat(2,48px)/repeat(3,48px)}#frecce button{width:48px;height:48px}}
+
+/* Stonehenge: che cosa fa il sole */
+#solet{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;width:max-content;max-width:min(62ch,calc(100% - 500px));padding:6px 12px;background:var(--velo);text-align:center;font:400 clamp(14px,1.1vw,21px)/1.35 var(--fut);color:var(--ink);pointer-events:none}
+#solet[hidden]{display:none}#solet b{font-weight:500}
+@media(max-width:900px){#solet{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:4px}#v.dark #solet{right:206px}}

@@ -487,30 +487,8 @@ W.rosa = f => {
   return { enter: auto, leave: () => clearTimeout(tm) };
 };
 
-/* ---------- Stonehenge e il solstizio ---------- */
-W.solstice = f => {
-  const N = ['N'];
-  f.innerHTML = `<div class="wb hgw"><div class="hgv"><div class="mload">Carico il diorama…</div><span class="hgl hgn">N</span></div>
-    <span class="hgl hgt"></span><div class="hgc"><div class="wbtns"><button class="btn" data-st="1" aria-pressed="true">Com’è oggi</button><button class="btn" data-st="0" aria-pressed="false">Ricostruiscilo</button>
-    <span class="hgs"></span><button class="btn" data-day="0" aria-pressed="true">21 giugno</button><button class="btn" data-day="1" aria-pressed="false">21 dicembre</button><button class="btn" data-sun="s">Alba, 21 giugno</button><button class="btn" data-sun="w">Tramonto, 21 dicembre</button></div>
-    <p class="wnote msg"></p><p class="wnote hgr"></p></div></div>`;
-  const host = f.querySelector('.hgv'), msg = f.querySelector('.msg'), hr = f.querySelector('.hgr'); let v = null, want = false;
-  const onHit = n => { hr.innerHTML = n === 'il prato' ? 'Il raggio di sole arriva sul prato.' : 'Il raggio di sole tocca <b>' + n + '</b>.'; };
-  const dirName = a => ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'][Math.round(a / 45) % 8];
-  const onSun = (a, e, t, d) => { const S1 = d === 0 && t < .07, S2 = d === 1 && t > .93;
-    msg.innerHTML = S1 ? '<b>Alba del 21 giugno, il giorno più lungo.</b> Il sole sorge a nord-est, appena a sinistra della Pietra del tallone: il raggio corre lungo il viale, passa tra le pietre del cerchio e arriva fino al centro.'
-      : S2 ? '<b>Tramonto del 21 dicembre, il giorno più corto.</b> Il sole tramonta a sud-ovest, dalla parte opposta, sullo stesso asse: il raggio passa nella fessura del Grande Trilite e arriva al centro. Se il monumento è in rovina, il trilite caduto lo blocca.'
-      : d === 0 ? `<b>21 giugno:</b> il sole sorge a nord-est, sale alto verso sud e tramonta a nord-ovest. Ora è a <b>${dirName(a)}</b>. Trascina il sole lungo i puntini.`
-      : `<b>21 dicembre:</b> il sole sorge a sud-est, resta basso verso sud e tramonta a sud-ovest. Ora è a <b>${dirName(a)}</b>. Trascina il sole lungo i puntini.`;
-    f.querySelectorAll('[data-sun]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sun === 's' ? S1 : S2));
-    f.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.day === d)); };
-  const mk = () => { if (v) return; if (!window.HENGE) { if (!mk.on) { mk.on = 1; const s = document.createElement('script'); s.type = 'module'; s.src = 'stonehenge.js'; document.head.append(s); } return; } host.querySelector('.mload').remove(); v = HENGE.mount(host, { labels: [...host.querySelectorAll('.hgn')], onSun, onHit }); if (want) v.start(); };
-  addEventListener('henge-ready', () => want && mk());
-  f.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { if (!v) return; v.setState(+b.dataset.st); b.textContent = b.dataset.st === '0' ? 'Ricostruiscilo' : 'Com’è oggi'; f.querySelectorAll('[data-st]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-  f.querySelectorAll('[data-sun]').forEach(b => b.onclick = () => v && (b.dataset.sun === 's' ? v.setSun(0, 0, 0) : v.setSun(1, 1, 1)));
-  f.querySelectorAll('[data-day]').forEach(b => b.onclick = () => v && v.setDay(+b.dataset.day));
-  return { enter: () => { want = true; mk(); v && v.start(); }, leave: () => { want = false; v && v.stop(); }, resize: () => v && v.resize() };
-};
+/* ---------- Stonehenge e il solstizio: modello Blender con il visore comune (stonehenge-3d.js) ---------- */
+W.solstice = f => window.pagina3D('stonehenge-3d.html', 'Stonehenge e il percorso del sole · modello 3D')(f); // chiamata solo in Preistoria: le lezioni che usano questo file per altre attività non caricano pagina3d.js
 
 /* ---------- glossario a carte ---------- */
 W.gloss = f => {

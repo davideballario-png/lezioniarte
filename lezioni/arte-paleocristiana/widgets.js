@@ -418,7 +418,7 @@ const pagina3D = (file, titolo, css) => f => {
       if (fr) return;
       oss = new MutationObserver(() => { try { segui(); } catch (e) {} }); oss.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
       fr = document.createElement('iframe');
-      fr.title = titolo; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
+      fr.title = titolo; fr.dataset.chiaro = ''; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
       fr.style.cssText = 'display:block;width:100%;height:100%;border:0;border-radius:8px';
       fr.onload = () => { try { const d = fr.contentDocument, st = d.createElement('style'); st.textContent = css; d.head.append(st); segui(); } catch (e) {} };
       fr.src = file; f.append(fr);
@@ -431,9 +431,9 @@ W.spietro3d = pagina3D('san-pietro-3d.html', 'Antica basilica di San Pietro · m
 W.sofia3d = pagina3D('santa-sofia-3d.html', 'Santa Sofia · modello 3D interattivo',
   'h1{left:auto!important;right:56px!important;top:112px!important;text-align:right}#vers{right:56px!important;top:64px!important}' +
   '#load{left:auto!important;right:56px!important;top:210px!important}#note{right:56px!important;top:64px!important}');
-{ const c = document.createElement('style'); c.textContent = 'html:root body.dentro3d #tp#tp#tp{background:var(--paper)!important;box-shadow:0 0 0 12px var(--paper)!important;border-radius:2px}'; document.head.append(c); }
+{ const c = document.createElement('style'); c.textContent = 'html:root body.dentro3d #tp#tp#tp{--velo:light-dark(rgba(248,243,234,.96),rgba(36,29,24,.96));background:var(--velo)!important;box-shadow:0 0 0 12px var(--velo)!important;border-radius:2px}'; document.head.append(c); }
 /* Costanza, Galla Placidia e Aquisgrana: modelli Blender con lo stesso visore di Santa Sofia (edificio-3d.js) */
-const EDIF = su => `h1{font-size:28px!important;left:auto!important;right:56px!important;top:${su}px!important;text-align:right}#vers{right:56px!important;top:64px!important}#load{left:auto!important;right:56px!important;top:${su + 70}px!important}#note{right:56px!important;top:64px!important}`;
+const EDIF = su => `h1{left:auto!important;right:56px!important;top:${su}px!important;text-align:right}#vers{right:56px!important;top:64px!important}#load{left:auto!important;right:56px!important;top:${su + 70}px!important}#note{right:56px!important;top:64px!important}`;
 W.costanza3d = pagina3D('santa-costanza-3d.html', 'Mausoleo di Santa Costanza · modello 3D', EDIF(120));
 W.galla3d = pagina3D('galla-placidia-3d.html', 'Mausoleo di Galla Placidia · modello 3D', EDIF(64));
 W.aquisgrana3d = pagina3D('cappella-palatina-3d.html', 'Cappella Palatina di Aquisgrana · modello 3D', EDIF(64));

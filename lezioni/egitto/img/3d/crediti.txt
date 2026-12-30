@@ -1,0 +1,6 @@
+Crediti del modello 3D della Piramide di Cheope.
+
+Modello nuovo, costruito con Blender per LezioniArte. Pietra e sabbia sono superfici disegnate dal programma: non ci sono fotografie.
+Le misure principali (base, altezza, corridoi, Grande galleria, camere) sono quelle comunemente riportate. Il resto è approssimato: il modello non è un rilievo.
+«In origine» è una ricostruzione ipotetica: il rivestimento di calcare è documentato, la punta dorata è un’ipotesi.
+Le luci nei corridoi sono aggiunte per vedere.

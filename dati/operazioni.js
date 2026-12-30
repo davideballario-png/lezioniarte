@@ -52,7 +52,7 @@ window.OPERAZIONI = [
       {lez: "egitto", n: 57, frase: "Davanti a ciascuno c’è una statua gigantesca di Ramses II nelle vesti del dio Osiride."},
       {lez: "sumeri", n: 46, frase: "il re si riconosce perché è la figura più grande"},
       {lez: "sumeri", n: 42, frase: "Gli occhi sono enormi, fatti di conchiglia e lapislazzuli."},
-      {lez: "etruschi-e-romani", n: 89, j: 2, frase: "Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
+      {lez: "etruschi-e-romani", n: 90, j: 2, frase: "Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
       {lez: "cinquecento", n: 221, frase: "la mano in primo piano diventa enorme"},
       {lez: "preistoria", n: 97, frase: "sette torri di massi enormi, impilati uno sull’altro e dipinti con colori fluorescenti", epoca: "novecento"}
     ],
@@ -66,7 +66,7 @@ window.OPERAZIONI = [
       {lez: "preistoria", n: 77, j: 2, frase: "La Venere di Brassempouy, invece, è una minuscola testa d’avorio"},
       {lez: "quattrocento", n: 85, frase: "I tondi intorno allo specchio sono larghi meno di un centimetro!"},
       {lez: "quattrocento", n: 95, frase: "Dietro le colonne si vede una città con un fiume, ponti e minuscole persone."},
-      {lez: "etruschi-e-romani", n: 98, frase: "È fatto con più di un milione di tessere minuscole."},
+      {lez: "etruschi-e-romani", n: 99, frase: "È fatto con più di un milione di tessere minuscole."},
       {lez: "quattrocento", n: 89, frase: "Anche nelle miniature dei libri si trovano interni simili.", verifica: "La miniatura è una pittura di libri: «miniatura» non significa di per sé «piccola». Controllare che l’esempio sia adatto."},
       {lez: "arte-paleocristiana", n: 134, frase: "Prova anche tu a disegnare l’iniziale del tuo nome come un miniaturista.", verifica: "Stessa ambiguità di «miniatura»: il capolettera è piccolo rispetto al libro? Da valutare."}
     ],
@@ -166,7 +166,7 @@ window.OPERAZIONI = [
       {lez: "novecento", n: 62, j: 1, frase: "il viso è spezzato in tante faccette, come uno specchio rotto"},
       {lez: "novecento", n: 71, frase: "Qui il toro e il cavallo sono scomposti in forme taglienti."},
       {lez: "preistoria", n: 48, frase: "pezzi di parete dipinta sono appesi come sculture", epoca: "novecento", verifica: "È l’allestimento di Lascaux IV (2016) con copie della grotta: chiarire che non è un’operazione degli artisti preistorici."},
-      {lez: "etruschi-e-romani", n: 86, j: 1, frase: "Nel cortile dei Musei Capitolini ci sono pezzi enormi: una testa, una mano con il dito alzato, un piede, un ginocchio.", verifica: "Il colosso è in frammenti perché è andato perduto, non per scelta dell’artista."}
+      {lez: "etruschi-e-romani", n: 87, j: 1, frase: "Nel cortile dei Musei Capitolini ci sono pezzi enormi: una testa, una mano con il dito alzato, un piede, un ginocchio.", verifica: "Il colosso è in frammenti perché è andato perduto, non per scelta dell’artista."}
     ],
     laboratori: [{id: "studio-etruschi-e-romani", verifica: "Nel mosaico si ritagliano tessere: frammentare per poi ricomporre."}]
   },
@@ -177,7 +177,7 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "novecento", n: 79, j: 1, frase: "Il mandolino, lo spartito e la tromba sono scomposti e ricomposti."},
       {lez: "novecento", n: 119, frase: "Gli artisti Dada ritagliano foto, lettere e pezzi di giornale e li incollano insieme."},
-      {lez: "etruschi-e-romani", n: 97, j: 2, frase: "Il mosaico si fa con piccoli pezzi di pietra, vetro o terracotta, le tessere, fissati nella malta."},
+      {lez: "etruschi-e-romani", n: 98, j: 2, frase: "Il mosaico si fa con piccoli pezzi di pietra, vetro o terracotta, le tessere, fissati nella malta."},
       {lez: "gotico", n: 30, frase: "Le vetrate sono fatte di tanti pezzi di vetro colorato tenuti insieme da strisce di piombo."},
       {lez: "postimpressionismo", n: 36, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
       {lez: "preistoria", n: 83, j: 3, frase: "Ricomposti, formano una statuetta alta circa 30 centimetri", verifica: "A ricomporre sono gli studiosi, non l’artista: distinguere in classe."},

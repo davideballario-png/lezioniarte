@@ -26,7 +26,7 @@ h1 small{display:block;font:500 16px/1.3 "Alegreya Sans",sans-serif;margin-top:4
 #load{position:absolute;left:20px;top:112px;width:min(280px,70vw);color:var(--tx);z-index:2}#load i{display:block;height:6px;background:#8886;margin-top:6px}#load b{display:block;height:100%;width:0;background:var(--por)}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;font-weight:500;font-size:14.5px;line-height:1.2;padding:2px 7px;background:#fffaf0e8;color:#2b1017;border-radius:3px;will-change:transform}
 .lb.q{background:none;font-weight:700;color:#7a1f2b;padding:0 3px;background:#efe6d6}
-</style></head><body><div id="app"><div id="v"><h1>Santa Sofia<small id="sub">Costantinopoli, VI secolo</small></h1><div id="load"><span id="lt">Carico il modello…</span><i><b id="lb"></b></i></div><div class="seg" id="vers"><button data-v="2" aria-pressed="true">Chiesa</button><button data-v="1" aria-pressed="false">Moschea</button></div><div id="labs"></div></div>
+</style></head><body><div id="app"><div id="v"><h1>Santa Sofia<small id="sub">Costantinopoli, VI secolo</small></h1><div id="load"><span id="lt">Carico il modello…</span><i><b id="lb"></b></i></div><div class="seg" id="vers"><button data-v="2" aria-pressed="true">Chiesa</button><button data-v="1" aria-pressed="false">Moschea</button></div><div id="labs"></div><div id="frecce" hidden><button id="fw" aria-label="Avanza">↑</button><button id="lf" aria-label="Gira a sinistra">←</button><button id="rt" aria-label="Gira a destra">→</button><button id="bw" aria-label="Indietreggia">↓</button></div></div>
 <style>
 #bar{background:var(--por);padding:10px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .seg{display:flex;flex:none;max-width:100%;gap:2px;background:#0004;border-radius:6px;padding:3px}
@@ -46,10 +46,11 @@ output{min-width:4.2em;font-variant-numeric:tabular-nums}
 #note h2{font:400 28px/1.1 Forum,serif;margin:0 0 12px}#note dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0 0 16px}#note dd{margin:0;font-weight:700;color:var(--gold);text-align:right}#note p{margin:0 0 12px}#note .b{position:sticky;top:0;float:right}
 @media(max-width:640px){#modi{width:100%}#modi button{flex:1;padding:0 4px;font-size:16px}#bar{gap:8px 12px;padding-block:8px}.seg button{padding:0 10px}.end{margin-left:0}.lb{font-size:13px}.ctx[data-c=spa]{flex-basis:300px}.end .b{padding:0 11px;font-size:16px}#vers{right:10px}#vers button{padding:0 9px;font-size:15px}#sub{font-size:14px}}
 </style>
+<link rel="stylesheet" href="/lezioni/comune/scheda3d.css?v=5d8c4234"><script src="/lezioni/comune/scheda3d.js?v=2cd9f35c"></script>
 <div id="bar"><div class="seg" id="modi"><button data-m="est" aria-pressed="true">Esterno</button><button data-m="spa" aria-pressed="false">Spaccato</button><button data-m="int" aria-pressed="false">Interno</button><button data-m="pia" aria-pressed="false">Pianta</button></div>
 <div class="ctx" data-c="est"><span>Trascina per ruotare, rotella o due dita per avvicinarti.</span></div>
 <div class="ctx" data-c="spa" hidden><div class="seg" id="assi"><button data-a="z" aria-pressed="true">Longitudinale</button><button data-a="x" aria-pressed="false">Trasversale</button><button data-a="y" aria-pressed="false">Orizzontale</button></div><label for="pos">Taglio<input id="pos" type="range" min="-34" max="34" step="0.1" value="0"><output id="po">0 m</output></label></div>
-<div class="ctx" data-c="int" hidden><select id="punto" aria-label="Punto di vista"></select><button class="b" id="fw" aria-label="Avanza">↑</button><button class="b" id="bw" aria-label="Indietreggia">↓</button><span style="flex:1 1 180px;font-size:15px">Trascina per guardare, W A S D per camminare.</span></div>
+<div class="ctx" data-c="int" hidden><select id="punto" aria-label="Punto di vista"></select></div>
 <div class="ctx" data-c="pia" hidden><div class="seg" id="piani"><button data-p="4.4" aria-pressed="true">Piano terra</button><button data-p="16" aria-pressed="false">Gallerie</button></div></div>
 <div class="end"><button class="b" id="png" hidden>Salva PNG</button><button class="b" id="et" aria-pressed="false">Etichette</button><button class="b" id="inf">Misure e note</button></div></div></div>
 <aside id="note" hidden><button class="b" id="chi">Chiudi</button><h2>Misure e note</h2><dl><dt>Diametro della cupola</dt><dd>circa 31 m</dd><dt>Altezza della cupola dal pavimento</dt><dd>55,6 m</dd><dt>Finestre alla base della cupola</dt><dd>40</dd><dt>Pianta, misure pubblicate</dt><dd>circa 82 × 73 m</dd><dt>Pianta di questo modello, con narteci e abside</dt><dd>98 × 70 m</dd><dt>Colonne dell'edificio reale</dt><dd>104</dd><dt>Minareti (aggiunti in età ottomana)</dt><dd>4</dd></dl>
@@ -65,10 +66,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 {
-const T=THREE,$=i=>document.getElementById(i),{PI,sin,cos,sqrt,min,max,abs,hypot,atan2}=Math,D=PI/180,V3=(x,y,z)=>new T.Vector3(x,y,z);
+const E_={spa:1},T=THREE,$=i=>document.getElementById(i),{PI,sin,cos,sqrt,min,max,abs,hypot,atan2}=Math,D=PI/180,V3=(x,y,z)=>new T.Vector3(x,y,z);
 const box=$('v'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=new T.WebGLRenderer({antialias:true,stencil:true,alpha:true,powerPreference:'high-performance'});
-R.localClippingEnabled=true;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.setClearColor(0,0);R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
+R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.setClearColor(0,0);R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
 box.prepend(R.domElement);
 const sc=new T.Scene,cam=new T.PerspectiveCamera(38,1,.15,900),ort=new T.OrthographicCamera(-60,60,50,-50,1,300);
 const SUN=V3(.35,.6,.72).normalize(),sun=new T.DirectionalLight(0xffedcc,5.5);
@@ -80,11 +81,11 @@ const NT=(()=>{const n=64,q=n-1,d=new Uint8Array(n*n*n*2);let sd=7;const rnd=()=
  const a=F(8),b=F(16),c=F(32);for(let i=0;i<a.length;i++){d[i*2]=255*(a[i]*.55+b[i]*.28+c[i]*.17);d[i*2+1]=255*b[i]}
  const t=new T.Data3DTexture(d,n,n,n);t.format=T.RGFormat;t.wrapS=t.wrapT=t.wrapR=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t})();
 const LP=[[0,5.4,0,6.2],[-11,5.2,-9,2],[-11,5.2,9,2],[11,5.2,-9,2],[8,5.6,5.5,2],[-23,5.2,0,2.8],[23,5.2,0,2.8]].map(a=>new T.Vector4(...a));
-const U={uP:{value:1},uG:{value:1},uFlat:{value:0},uCh:{value:1},uEnv:{value:0},uN:{value:NT},uL:{value:LP},uS:{value:SUN}};
+const U={uP:{value:1},uG:{value:1},uFlat:{value:0},uCh:{value:1},uEnv:{value:0},uN:{value:NT},uL:{value:LP},uS:{value:SUN},uC:{value:new T.Vector4(0,0,0,1)}};
 
 /* ---------- materiali procedurali ---------- */
 const GL=`
-varying vec3 vW,vWN,vB;varying float vM;uniform float uP,uG,uFlat;
+varying vec3 vW,vWN,vB;varying float vM;uniform float uP,uG,uFlat;uniform vec4 uC;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 uniform float uCh,uEnv;uniform mediump sampler3D uN;uniform vec4 uL[7];uniform vec3 uS;
 float ns(vec3 p){return texture(uN,p/16.).g;}float fb(vec3 p){return texture(uN,p/8.).r;}
@@ -139,10 +140,10 @@ vec3 alb(int m,vec3 p,vec3 n,out float ro,out float me){ro=.85;me=0.;
  return vec3(.5);}`;
 function mat(map){const o={side:map?T.DoubleSide:T.FrontSide};if(map)Object.assign(o,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  const m=new T.MeshStandardMaterial(o);if(map)m.defines={...m.defines,DEC:1};
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uT:{value:map||null}});
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uT:{value:map||null}});m.userData.t=map;
  s.vertexShader='attribute float mt;attribute vec3 bk;varying vec3 vW,vWN,vB;varying float vM;\n#ifdef DEC\nattribute vec2 tuv;varying vec2 vT;\n#endif\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=position;vWN=normal;vM=mt;vB=bk;\n#ifdef DEC\nvT=tuv;\n#endif');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n#ifdef DEC\nvarying vec2 vT;uniform sampler2D uT;\n#endif\n'+GL)
- .replace('#include <map_fragment>',`float RO,ME;
+ .replace('#include <map_fragment>',`if(dot(vW,uC.xyz)+uC.w<0.)discard;float RO,ME;
 #ifdef DEC
 vec4 tx=texture2D(uT,vT);diffuseColor=vec4(tx.rgb,tx.a);RO=.55;ME=.0;
 #else
@@ -166,12 +167,15 @@ reflectedLight.indirectSpecular+=bE*.02;
 }`)
  .replace('#include <emissivemap_fragment>','\n#ifndef DEC\nif(int(vM+.5)==13)totalEmissiveRadiance=vec3(2.6,1.6,.7)*(uG>1.5?.6:1.);\n#endif\n');};
  m.customProgramCacheKey=()=>map?'d':'m';return m;}
-const M0=mat(),Mc=mat();Mc.clippingPlanes=[plane];
+const M0=mat();
+/* materiale minimo, che rispetta il taglio: serve per la profondità e per il riempimento della sezione */
+const liscio=o=>new T.ShaderMaterial({uniforms:{uC:U.uC},colorWrite:false,vertexShader:'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec4 uC;varying vec3 w;void main(){if(dot(w,uC.xyz)+uC.w<0.)discard;gl_FragColor=vec4(1.);}',...o});
+
 const capU={c:{value:new T.Color(0x7c3427)},k:{value:1}};
 const capM=new T.ShaderMaterial({uniforms:capU,side:T.DoubleSide,stencilWrite:true,stencilRef:0,stencilFunc:T.NotEqualStencilFunc,vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
  fragmentShader:'uniform vec3 c;uniform float k;varying vec3 w;void main(){float s=(w.x+w.y+w.z)*2.2;float a=fwidth(s);float l=1.-smoothstep(.06,.06+a,abs(fract(s)-.5));vec3 o=mix(c,c*1.5+.02,l*k*clamp(.4/a,0.,1.)*.5);gl_FragColor=vec4(o,1.);\n#include <colorspace_fragment>\n}'});
 const cap=new T.Mesh(new T.PlaneGeometry(400,400),capM);cap.renderOrder=2;cap.visible=false;sc.add(cap);
-const stM=(side,op)=>new T.MeshBasicMaterial({side,colorWrite:false,depthWrite:false,depthTest:false,stencilWrite:true,stencilFunc:T.AlwaysStencilFunc,stencilFail:op,stencilZFail:op,stencilZPass:op,clippingPlanes:[plane]});
+const stM=(side,op)=>liscio({side,depthWrite:false,depthTest:false,stencilWrite:true,stencilFunc:T.AlwaysStencilFunc,stencilFail:op,stencilZFail:op,stencilZPass:op});
 
 /* ---------- cielo e terreno ---------- */
 const sky=new T.Mesh(new T.SphereGeometry(700,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -211,7 +215,7 @@ function mkShafts(){const P=[],F=[];const pr=(c,w,h,n)=>{const f=SUN.x*n[0]+SUN.
  for(let i=0;i<40;i++){const a=(i+.5)*2*PI/40;pr([15*cos(a),41.4,15*sin(a)],.6,2.6,[cos(a),sin(a)])}
  for(let i=-3;i<=3;i++)pr([i*3.25,25.2,16.4],.8,4,[0,1]);for(let i=-2;i<=2;i++)pr([i*3.3,31.2,16.4],.85,3.4,[0,1]);
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('f',new T.Float32BufferAttribute(F,1));
- const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,blending:T.CustomBlending||T.AdditiveBlending,clipping:true,vertexShader:'#include <clipping_planes_pars_vertex>\nattribute float f;varying float v;void main(){v=f;vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}',fragmentShader:'#include <clipping_planes_pars_fragment>\nvarying float v;void main(){\n#include <clipping_planes_fragment>\ngl_FragColor=vec4(vec3(1.,.86,.62)*.07*(1.-v)*(1.-v*.5),0.);}'}));m.renderOrder=6;m.frustumCulled=false;shafts.add(m);shafts.m=m.material}
+ const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,blending:T.CustomBlending||T.AdditiveBlending,uniforms:{uC:U.uC},vertexShader:'attribute float f;varying float v;varying vec3 w;void main(){v=f;w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec4 uC;varying float v;varying vec3 w;void main(){if(dot(w,uC.xyz)+uC.w<0.)discard;gl_FragColor=vec4(vec3(1.,.86,.62)*.07*(1.-v)*(1.-v*.5),0.);}'}));m.renderOrder=6;m.frustumCulled=false;shafts.add(m);shafts.m=m.material}
 /* ---------- linee della pianta ---------- */
 {const lm=new T.LineDashedMaterial({color:0x8c2433,dashSize:1,gapSize:.7,depthTest:false,toneMapped:false}),so=new T.LineBasicMaterial({color:0x7a1f2b,depthTest:false,toneMapped:false});
 const L=(p,m)=>{const l=new T.Line(new T.BufferGeometry().setFromPoints(p.map(a=>V3(a[0],0,a[1]))),m);l.computeLineDistances();l.renderOrder=9;lines.add(l)};
@@ -233,38 +237,53 @@ let ver=2,mode='est',ax='z',piano=4.4,showL=false,lk={est:false,spa:true,int:fal
 const O={est:{t:V3(-3,19,0),y:-2.52+PI/2+.0,p:.27,d:165},z:{t:V3(-4,26,0),y:PI/2,p:.13,d:108},x:{t:V3(0,26,0),y:PI,p:.12,d:112},y:{t:V3(-3,6,0),y:PI*.68,p:.85,d:140}};O.est.y=PI*.64;
 const eye={p:V3(),yaw:0,pit:0,fov:68},pv={x:-7,z:1,s:1};let an=null;
 const key=()=>mode=='est'?'est':mode=='spa'?ax:null;
-function goP(k){const a=PV[k];eye.p.set(a[0],a[1],a[2]);eye.yaw=atan2(a[4],a[3]);eye.pit=a[5];eye.fov=68;dirty=3}
+function goP(k){salto=true;const a=PV[k];eye.p.set(a[0],a[1],a[2]);eye.yaw=atan2(a[4],a[3]);eye.pit=a[5];eye.fov=68;dirty=3}
 const asp=()=>box.clientWidth/max(1,box.clientHeight);
 function setCam(){const a=asp();if(mode=='pia'){const h=max(55,65/a)/pv.s;ort.left=-h*a;ort.right=h*a;ort.top=h;ort.bottom=-h;ort.position.set(pv.x,150,pv.z);ort.up.set(0,0,-1);ort.lookAt(pv.x,0,pv.z);ort.updateProjectionMatrix();return ort}
- cam.aspect=a;if(mode=='int'){cam.fov=a<1?min(88,eye.fov+14):eye.fov;cam.near=.12;cam.position.copy(eye.p);const c=cos(eye.pit);cam.up.set(0,1,0);cam.lookAt(eye.p.x+c*cos(eye.yaw),eye.p.y+sin(eye.pit),eye.p.z+c*sin(eye.yaw))}
- else{const o=O[key()],d=o.d*max(1,1.45/a);cam.fov=38;cam.near=1;const c=cos(o.p);cam.position.set(o.t.x+d*c*cos(o.y),max(.6,o.t.y+d*sin(o.p)),o.t.z+d*c*sin(o.y));cam.lookAt(o.t)}
- cam.updateProjectionMatrix();return cam}
-function apply(){const s=mode=='spa',p=mode=='pia',i=mode=='int';box.classList.toggle('dark',i);
+ cam.aspect=a;if(mode=='int'){cam.fov=a<1?min(88,oc.fov*50+14):oc.fov*50;cam.near=.12;cam.position.copy(oc.p);const c=cos(oc.pit);cam.up.set(0,1,0);cam.lookAt(oc.p.x+c*cos(oc.yaw),oc.p.y+sin(oc.pit),oc.p.z+c*sin(oc.yaw))}
+ else{const o=vo.k==key()?vo:O[key()],d=o.d*max(1,1.45/a);cam.fov=38;cam.near=1;const c=cos(o.p);cam.position.set(o.t.x+d*c*cos(o.y),max(.6,o.t.y+d*sin(o.p)),o.t.z+d*c*sin(o.y));cam.lookAt(o.t)}
+ {const W=box.clientWidth,H=box.clientHeight;if(mode!='int'&&Scheda3D.testo())cam.setViewOffset(W*.86,H*.86,-W*.13,-H*.07,W,H);else cam.clearViewOffset()}cam.updateProjectionMatrix();return cam}
+function apply(){const s=mode=='spa',p=mode=='pia',i=mode=='int';box.classList.toggle('dark',i);$('frecce').hidden=!i;try{if(parent!==window)parent.document.body.classList.toggle('dentro3d',i&&ready)}catch(e){}
  for(const e of document.querySelectorAll('[data-c]'))e.hidden=e.dataset.c!=mode;const pr=(q,f)=>document.querySelectorAll(q).forEach(b=>b.setAttribute('aria-pressed',f(b)));
  pr('#vers button',b=>+b.dataset.v==ver);$('sub').textContent=ver==2?'Costantinopoli, VI secolo':'Istanbul, dopo il 1453';
  pr('#modi button',b=>b.dataset.m==mode);pr('#assi button',b=>b.dataset.a==ax);pr('#piani button',b=>+b.dataset.p==piano);showL=lk[mode];$('et').setAttribute('aria-pressed',showL);
  const on=s||p,c=p?piano+.013:cut[ax];if(on){const k=p?'y':ax;if(k=='z'){plane.normal.set(0,0,-1);plane.constant=c}else if(k=='x'){plane.normal.set(1,0,0);plane.constant=-c}else{plane.normal.set(0,-1,0);plane.constant=c}
   cap.position.set(0,0,0);cap.position[k]=c;cap.lookAt(cap.position.clone().sub(plane.normal))}
  if(s){const r=$('pos');const[lo,hi]={z:[-36,36],x:[-53,43],y:[1,55]}[ax];r.min=lo;r.max=hi;r.value=c;$('po').textContent=c.toFixed(1).replace('.',',').replace('-0,0','0,0')+' m'}
- const bg=getComputedStyle($('sub')).color.match(/\d+/)[0]>128;const set=m=>{if(!!m.clippingPlanes!=on)m.needsUpdate=true;m.clippingPlanes=on?[plane]:null};deco.children.forEach(m=>set(m.material));if(shafts.m)set(shafts.m);
- for(const c of chunks){const v=!c.g||c.g==ver,hit=on&&v&&plane.intersectsBox(c.b);let q=v;if(on&&v&&!hit)q=plane.distanceToPoint(c.b.min)>=0;c.me.visible=q;c.me.material=hit?Mc:M0;c.x.visible=c.y.visible=hit}
- U.uCh.value=ver==2?1:0;U.uEnv.value=p||mode=='est'?0:s?.75:1;cap.visible=on;sky.visible=i;ground.visible=mode=='est';deco.visible=!p&&ver==1;shafts.visible=i||s&&ax!='y';lines.visible=p;lines.position.y=p?piano+.3:0;
+ const bg=getComputedStyle($('sub')).color.match(/\d+/)[0]>128;if(on)U.uC.value.set(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant);else U.uC.value.set(0,0,0,1);
+ for(const c of chunks){const v=!c.g||c.g==ver,hit=on&&v&&plane.intersectsBox(c.b);let q=v;if(on&&v&&!hit)q=plane.distanceToPoint(c.b.min)>=0;c.me.visible=q;c.x.visible=c.y.visible=hit}
+ U.uCh.value=ver==2?1:0;U.uEnv.value=p||mode=='est'?0:s?.75:1;cap.visible=on;sky.visible=false;ground.visible=mode=='est';deco.visible=!p&&ver==1;shafts.visible=i||s&&ax!='y';lines.visible=p;lines.position.y=p?piano+.3:0;
  capU.c.value.set(p?(bg?0xd9b7a6:0x2b1017):0x7c3427);capU.k.value=p?0:1;
  if(i){U.uP.value=.86;U.uG.value=1;R.toneMappingExposure=3.1;sun.intensity=4.2}else if(s){U.uP.value=.52;U.uG.value=1.75;R.toneMappingExposure=1.3;sun.intensity=3}else if(p){U.uP.value=.25;U.uG.value=2.6;R.toneMappingExposure=1.45;sun.intensity=0}else{U.uP.value=1;U.uG.value=1;R.toneMappingExposure=.72;sun.intensity=5.5}
  U.uFlat.value=p?.35:0;mkLab();dirty=3}
 let labs=[];function mkLab(){const no=ver==2?/^(Minar|Minbar|Mihrab|Loggia|Serafino)/:/^(Ambone|Altare|Templon|Synthronon)/;const l=!showL||!ready?[]:LAB[mode=='spa'?ax:mode=='pia'?(piano<10?'p5':'p16'):mode].filter(a=>!no.test(a[0])).map(a=>ver==2&&/serafino/.test(a[0])?['Pennacchio',...a.slice(1)]:a);$('labs').innerHTML='';labs=l.map(a=>{const e=document.createElement('div'),q=a[1]=='q';e.className='lb'+(q?' q':'');e.textContent=a[0];$('labs').append(e);return{e,w:e.offsetWidth,h:e.offsetHeight,p:q?V3(a[2],piano,a[3]):V3(a[1],mode=='pia'?piano:mode=='spa'&&ax=='y'?0:a[2],mode=='pia'?a[3]:a[3])}})}
 const tv=V3();function putLab(c){const W=box.clientWidth,H=box.clientHeight,used=[[0,0,260,mode=='pia'?84:100],[W-200,0,W,72]];for(const l of labs){tv.copy(l.p);let ok=!(mode=='spa'&&ax!='y'&&plane.distanceToPoint(tv)<0);tv.project(c);const x=(tv.x+1)/2*W-l.w/2,y=(1-tv.y)/2*H-l.h/2;ok=ok&&tv.z<1&&x>2&&y>2&&x+l.w<W-2&&y+l.h<H-2&&!used.some(u=>x<u[2]+3&&x+l.w>u[0]-3&&y<u[3]+2&&y+l.h>u[1]-2);l.e.style.visibility=ok?'visible':'hidden';if(ok){used.push([x,y,x+l.w,y+l.h]);l.e.style.transform=`translate(${x|0}px,${y|0}px)`}}}
-const PR=min(devicePixelRatio||1,1.75);let q=1,now=1,ema=16,cnt=0,idle=0;function size(k=1){now=k;R.setPixelRatio(PR*k);R.setSize(box.clientWidth,box.clientHeight);dirty=max(dirty,1)}
+const PR=min(devicePixelRatio||1,1.75);let q=1,qm=1,now=1,ema=16,cnt=0,idle=0;function size(k=1){now=k;R.setPixelRatio(PR*k);R.setSize(box.clientWidth,box.clientHeight);dirty=max(dirty,1)}
 const ro=new ResizeObserver(()=>{size();if(ready)draw()});ro.observe(box);
-function draw(){const c=setCam();if(R.shadowMap.needsUpdate)for(const k of chunks)k.v=k.me.visible,k.me.visible=!k.g||k.g==ver;if(R.shadowMap.needsUpdate){R.render(sc,c);for(const k of chunks)k.me.visible=k.v}R.render(sc,c);putLab(c)}
+/* movimento morbido: la vista mostrata insegue quella voluta */
+const oc={p:V3(),yaw:0,pit:0,fov:1.4},vo={k:0,t:V3(),y:0,p:0,d:1};let salto=true;
+function insegui(dt){const f=calm||salto?1:1-Math.exp(-dt*16);let r=0;const v=(a,k,b)=>{const e=b-a[k];a[k]+=e*f;r+=abs(e)};
+ if(mode=='int'){v(oc.p,'x',eye.p.x);v(oc.p,'y',eye.p.y);v(oc.p,'z',eye.p.z);v(oc,'yaw',eye.yaw);v(oc,'pit',eye.pit);v(oc,'fov',eye.fov/50);}
+ else if(mode!='pia'){const k=key(),o=O[k];if(vo.k!=k){vo.k=k;vo.t.copy(o.t);vo.y=o.y;vo.p=o.p;vo.d=o.d}v(vo.t,'x',o.t.x);v(vo.t,'y',o.t.y);v(vo.t,'z',o.t.z);v(vo,'y',o.y);v(vo,'p',o.p);v(vo,'d',o.d)}
+ salto=false;return r>.004}
+/* prima i blocchi vicini: quelli nascosti dietro non si colorano */
+function draw(){const c=setCam();for(const k of chunks)k.me.renderOrder=3+min(.9,k.b.distanceToPoint(c.position)/400);if(R.shadowMap.needsUpdate)for(const k of chunks)k.v=k.me.visible,k.me.visible=!k.g||k.g==ver;if(R.shadowMap.needsUpdate){R.render(sc,c);for(const k of chunks)k.me.visible=k.v}R.render(sc,c);putLab(c)}
+/* tutto ciò che costa tempo si fa durante il caricamento: programmi, immagini, ombre, una prova di ogni vista */
+async function prepara(){const m0=mode,l0={...lk},att=()=>new Promise(r=>setTimeout(r,0));R.domElement.style.visibility='hidden';
+ await R.compileAsync(sc,cam);for(const t of deco.children){const u=t.material.userData.t;if(u?.image){R.initTexture(u);await att()}}
+ R.shadowMap.needsUpdate=true;size(.3);for(const m of['int','spa','pia','est']){if(m=='spa'&&!E_.spa)continue;mode=m;apply();insegui(1);for(const c of chunks)c.me.frustumCulled=false;draw();await att()}
+ for(const c of chunks)c.me.frustumCulled=true;
+ /* quanto costa un'immagine piena: si legge un punto per aspettare davvero la scheda grafica */
+ const G=R.getContext(),p=new Uint8Array(4),fine=()=>G.readPixels(0,0,1,1,G.RGBA,G.UNSIGNED_BYTE,p);mode='int';apply();size(1);draw();fine();const t0=performance.now();for(let i=0;i<2;i++){draw();fine()}const t=(performance.now()-t0)/2;
+ qm=min(1,max(.4,sqrt(15/t)));q=qm;window.__costo=[t,q];mode=m0;lk=l0;salto=true;apply();insegui(1);R.domElement.style.visibility=''}
 const keys=new Set;let last=0;
 function walk(f,s){const c=cos(eye.yaw),n=sin(eye.yaw),x=eye.p.x+c*f-n*s,z=eye.p.z+n*f+c*s;eye.p.x=min(41,max(-52.5,x));eye.p.z=min(33,max(-33,z));dirty=2}
-function loop(t){requestAnimationFrame(loop);if(!ready||window.__stop)return;const el=t-last,dt=min(.05,el/1e3);last=t;const mv=dirty>1||keys.size;
- if(mv){idle=0;if(cnt++>1&&el<3000){ema+=(el-ema)*.2;if(cnt%(ema>50?2:8)==0){if(ema>24&&q>.45){q=max(.45,q*(ema>50?.65:.8));ema=min(ema,60)}else if(ema<13&&q<1)q=min(1,q*1.1)}}if(abs(now-q)>.02)size(q)}else{if(++idle>8)cnt=0;if(now<1&&idle>8){size(1);dirty=1}}
+function loop(t){requestAnimationFrame(loop);if(!ready||window.__stop)return;const el=t-last,dt=min(.05,el/1e3);last=t;if((dirty||keys.size)&&insegui(dt))dirty=max(dirty,2);const mv=dirty>1||keys.size;
+ if(mv){idle=0;if(cnt++>2&&el<400){ema+=(el-ema)*.12;if(cnt%14==0){if(ema>21&&q>.4)q=max(.4,q*.86);else if(ema<17.2&&q<qm)q=min(qm,q*1.05)}}if(now-q>.03||q-now>.12)size(q)}else{if(++idle>14)cnt=0;if(now<1&&idle==14){size(1);dirty=1}}
  if(mode=='int'&&keys.size){const v=7*dt,h=k=>keys.has(k);walk(((h('w')||h('arrowup'))-(h('s')||h('arrowdown')))*v,(h('d')-h('a'))*v);eye.yaw+=(h('arrowright')-h('arrowleft'))*1.3*dt}
  if(dirty>0){dirty--;draw()}}
 /* ---------- input ---------- */
-const pt=new Map;let pd=0;box.addEventListener('pointerdown',e=>{if(e.target.closest('#note,#vers'))return;box.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY,e.button]);pd=0});
+const pt=new Map;let pd=0;box.addEventListener('pointerdown',e=>{if(e.target.closest('#note,#vers,#frecce'))return;box.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY,e.button]);pd=0});
 for(const n of['pointerup','pointercancel'])box.addEventListener(n,e=>{pt.delete(e.pointerId);pd=0});
 box.addEventListener('contextmenu',e=>e.preventDefault());
 const zoom=f=>{if(mode=='int')eye.fov=min(90,max(25,eye.fov*f));else if(mode=='pia')pv.s=min(8,max(.7,pv.s/f));else{const o=O[key()];o.d=min(300,max(18,o.d*f))}dirty=3};
@@ -276,16 +295,16 @@ box.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;
 box.addEventListener('wheel',e=>{if(e.target.closest('#note'))return;e.preventDefault();zoom(Math.exp(max(-80,min(80,e.deltaY))*.0014))},{passive:false});
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k=='escape')$('note').hidden=true;if(/INPUT|SELECT/.test(e.target.tagName))return;if(mode=='int'&&/^(w|a|s|d|arrow\w+)$/.test(k)){keys.add(k);dirty=2;e.preventDefault()}});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
-for(const[i,k]of[['fw','w'],['bw','s']]){const b=$(i);b.onpointerdown=()=>keys.add(k);for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>keys.delete(k));b.onclick=e=>{if(!e.detail)walk(k=='w'?1:-1,0)}}
+for(const[i,k]of[['fw','w'],['bw','s'],['lf','arrowleft'],['rt','arrowright']]){const b=$(i);b.onpointerdown=()=>keys.add(k);for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>keys.delete(k));b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail){if(k.length>1)eye.yaw+=k=='arrowright'?.3:-.3;else walk(k=='w'?1:-1,0);dirty=3}}}
 const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){f(b.dataset);apply()}});
 on('modi',d=>mode=d.m);on('vers',d=>{ver=+d.v;R.shadowMap.needsUpdate=true});on('assi',d=>ax=d.a);on('piani',d=>piano=+d.p);$('pos').oninput=e=>{cut[ax]=+e.target.value+.013;apply()};
 $('punto').onchange=e=>goP(e.target.value);$('et').onclick=()=>{lk[mode]=!lk[mode];apply()};$('inf').onclick=()=>$('note').hidden=!$('note').hidden;if(self==top){$('png').hidden=false;$('png').onclick=()=>{size(1);draw();R.domElement.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Santa_Sofia.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})}}
 $('chi').onclick=()=>$('note').hidden=true;
 /* ---------- avvio ---------- */
-goP(Object.keys(PV)[0]);apply();
+goP(Object.keys(PV)[0]);apply();Scheda3D.segui(()=>{dirty=max(dirty,2)});
 (async()=>{let b;try{b=await load()}catch(e){$('lt').textContent='Il modello non si è caricato. Ricarica la pagina.';console.error(e);return}
- const md=build(b);mkShafts();R.shadowMap.needsUpdate=true;$('lb').style.width='90%';await R.compileAsync(sc,cam);ready=true;apply();draw();$('load').remove();
+ const md=build(b);mkShafts();R.shadowMap.needsUpdate=true;$('lb').style.width='90%';await prepara();ready=true;apply();draw();$('load').remove();
  window.__go=(m,o={})=>{mode=m;if(o.a)ax=o.a;if(o.p)piano=o.p;if(o.v)goP(o.v);if(o.ver){ver=o.ver;R.shadowMap.needsUpdate=true}apply();draw()};
- setTimeout(async()=>{const h=new T.Scene,g=chunks[0].me.geometry;h.add(new T.Mesh(g,Mc));R.compileAsync(h,cam,sc);try{await Promise.race([document.fonts.load('700 80px "Aref Ruqaa"','محمد'),new Promise(r=>setTimeout(r,3000))])}catch(e){}decor(md);apply();window.__rdy=1},window.__stop?0:250);requestAnimationFrame(loop);})();
+ setTimeout(async()=>{const h=new T.Scene,g=chunks[0].me.geometry;try{await Promise.race([document.fonts.load('700 80px "Aref Ruqaa"','محمد'),new Promise(r=>setTimeout(r,3000))])}catch(e){}decor(md);apply();window.__t=()=>{const G=R.getContext(),p=new Uint8Array(4),f=()=>{draw();G.readPixels(0,0,1,1,G.RGBA,G.UNSIGNED_BYTE,p)};f();const t=performance.now();for(let i=0;i<4;i++)f();const i=R.info.render;return[((performance.now()-t)/4).toFixed(1),'disegni',i.calls,'triangoli',i.triangles,'q',q.toFixed(2)].join(' ')};window.__rdy=1},window.__stop?0:250);requestAnimationFrame(loop);})();
 }
 </script></body></html>

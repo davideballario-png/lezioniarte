@@ -1,0 +1,6 @@
+Crediti del modello 3D del Pantheon.
+
+Modello nuovo, costruito con Blender per LezioniArte. Marmi, mattoni e bronzo sono superfici disegnate dal programma: non ci sono fotografie.
+iscrizione.webp: il testo dell’iscrizione sulla facciata, riscritto al computer. Non è una copia delle lettere antiche.
+Le misure principali (diametro, altezza, oculo, colonne, cassettoni) sono quelle comunemente riportate. Nicchie, edicole, marmi e capitelli sono semplificati: il modello non è un rilievo.
+«In origine» è una ricostruzione ipotetica.

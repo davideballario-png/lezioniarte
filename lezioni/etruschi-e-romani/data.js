@@ -1077,9 +1077,9 @@ const SYM = [["s192_5.webp", "Chi-Rho", "Le lettere greche X e P, iniziali di Ch
 /* ---------- I Romani nell'ordine del libro (Unità 4, pp. 74-95) ----------
    PERCORSO: capitoli e titoli delle slide; { dev, s } è una deviazione, si apre dalla slide che la precede con il tasto giallo.
    Le slide si cercano per titolo tra quelle di S e tra le NUOVE. app.js ricava l'ordine da qui. */
-window.VERSIONE_SLIDE = 2;
+window.VERSIONE_SLIDE = 3;
 /* le stesse in dati/lezioni.js (controlla verifiche/lezioni.mjs) */
-window.DEVIAZIONI = [{"da": 2, "dal": 3, "al": 7, "t": "Enea, i colli, gli dèi e i popoli italici"}, {"da": 9, "dal": 10, "al": 20, "t": "Un impero sul Mediterraneo"}, {"da": 23, "dal": 24, "al": 25, "t": "Vitruvio e il capitello corinzio"}, {"da": 30, "dal": 31, "al": 31, "t": "L’Arco di Tito"}, {"da": 45, "dal": 46, "al": 52, "t": "Augusta Taurinorum"}, {"da": 59, "dal": 60, "al": 62, "t": "Terme e spettacoli"}, {"da": 66, "dal": 67, "al": 68, "t": "La basilica romana"}, {"da": 72, "dal": 73, "al": 73, "t": "Facce da monete"}, {"da": 78, "dal": 79, "al": 81, "t": "La Colonna di Marco Aurelio"}, {"da": 84, "dal": 85, "al": 91, "t": "Costantino"}, {"da": 96, "dal": 97, "al": 98, "t": "Il mosaico"}];
+window.DEVIAZIONI = [{"da": 2, "dal": 3, "al": 7, "t": "Enea, i colli, gli dèi e i popoli italici"}, {"da": 9, "dal": 10, "al": 20, "t": "Un impero sul Mediterraneo"}, {"da": 23, "dal": 24, "al": 25, "t": "Vitruvio e il capitello corinzio"}, {"da": 30, "dal": 31, "al": 31, "t": "L’Arco di Tito"}, {"da": 45, "dal": 46, "al": 52, "t": "Augusta Taurinorum"}, {"da": 59, "dal": 60, "al": 62, "t": "Terme e spettacoli"}, {"da": 67, "dal": 68, "al": 69, "t": "La basilica romana"}, {"da": 73, "dal": 74, "al": 74, "t": "Facce da monete"}, {"da": 79, "dal": 80, "al": 82, "t": "La Colonna di Marco Aurelio"}, {"da": 85, "dal": 86, "al": 92, "t": "Costantino"}, {"da": 97, "dal": 98, "al": 99, "t": "Il mosaico"}];
 const PERCORSO = [
   { t: "La civiltà romana", s: ["Roma: le origini", "Le date di Roma",
     { dev: "Enea, i colli, gli dèi e i popoli italici", s: ["Enea fugge da Troia", "I sette colli", "Gli dèi di Roma", "I popoli dell’Italia antica", "I Taurini"] },
@@ -1097,7 +1097,7 @@ const PERCORSO = [
     "La domus", "L’insula"] },
   { t: "Il teatro e l’anfiteatro", s: ["Teatro e anfiteatro", "Il teatro", "L’anfiteatro", "Il Colosseo in tre passi", "Gladiatori",
     { dev: "Terme e spettacoli", s: ["Terme e spettacoli", "Corse di carri", "Le terme"] }] },
-  { t: "Il Pantheon", s: ["Un tempio rotondo", "Il Pantheon", "La cupola del Pantheon", "Una sfera perfetta",
+  { t: "Il Pantheon", s: ["Un tempio rotondo", "Il Pantheon", "La cupola del Pantheon", "Entra nel Pantheon", "Una sfera perfetta",
     { dev: "La basilica romana", s: ["Pantheon e basiliche", "La basilica"] }] },
   { t: "Il ritratto romano", s: ["Il ritratto romano", "Il ritratto verista", "Ideale e carattere", "Un volto per tutti",
     { dev: "Facce da monete", s: ["Facce da monete"] }] },
@@ -1116,6 +1116,7 @@ const RITOCCHI = {
 };
 
 const NUOVE = [
+{ "h": "Entra nel Pantheon", "bp": "p. 86", "p": "Fuori si vede un tempio con le colonne. Dentro si apre una grande sala rotonda. Entra con le frecce, poi alza lo sguardo: la luce arriva solo dall’oculo. Con lo spaccato puoi misurare quanto è spesso il muro. Perché in alto la cupola diventa più sottile?", "th": "img/3d/anteprima-pantheon.webp", "m": [{ "w": "pantheon3d", "fill": 1, "th": "s121_1.webp" }] },
 { "h": "Le date di Roma", "bp": "pp. 74-75", "p": "Più di mille anni in una linea. Roma comincia come piccola città governata dai re, diventa una Repubblica e poi un Impero. Tocca le date: sopra trovi gli avvenimenti, sotto le opere che vedremo. Quale opera è più vicina alla nascita dell’Impero?", "m": [{ "w": "tempo", "fill": 1, "th": "s119_1.webp" }] },
 { "h": "I luoghi della lezione", "bp": "pp. 74-75", "p": "Le opere di questa lezione non sono solo a Roma. I Romani costruirono archi, ponti, teatri e acquedotti in tutto l’impero, dalla Spagna alla Turchia. Tocca i punti sulla carta: quale luogo è più vicino a noi?", "m": [{ "w": "hmap", "id": "luoghi", "fill": 1, "th": "s097_1.webp" }] },
 { "h": "Che cosa cambia: l’architettura", "bp": "p. 75", "lay": [[0, 1], [2, 3]], "p": "I Greci costruivano con colonne e architravi. Gli edifici più importanti erano i templi, da ammirare soprattutto da fuori. I Romani usano l’arco: possono coprire spazi più larghi e sovrapporre più piani. Costruiscono anche edifici utili a tutti. Nel Pantheon lo spazio più sorprendente è quello interno.", "m": [

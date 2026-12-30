@@ -42,6 +42,8 @@ const tasti = f => f.addEventListener('keydown', e => { const g = e.target.close
 const scrivi = (p, n, d) => { p.innerHTML = `<b>${n}</b> <span>${d}</span>`; };
 
 /* ---------- le date di Roma: avvenimenti sopra, opere sotto ---------- */
+/* modello Blender con il visore comune (pantheon-3d.js) */
+W.pantheon3d = pagina3D('pantheon-3d.html', 'Pantheon · modello 3D');
 W.tempo = f => {
   const D = DATE, S1 = D.map((d, i) => i).filter(i => !D[i].o), S2 = D.map((d, i) => i).filter(i => D[i].o); let sc = 0; nudo(f);
   const anno = d => d.e || (d.a < 0 ? -d.a + ' a.C.' : d.a + ' d.C.');

@@ -105,7 +105,7 @@ const modello3d = (nome, titolo) => f => {
 };
 W.karnak3d = modello3d('karnak', 'Il Tempio di Amon a Karnak');
 W.piramidi3d = modello3d('piramidi', 'Dalla mastaba alla piramide');
-W.cheope3d = modello3d('cheope', 'Dentro la piramide di Cheope');
+W.cheope3d = pagina3D('cheope-3d.html', 'Dentro la piramide di Cheope · modello 3D'); // visore degli edifici (cheope-3d.js)
 W.altezze3d = modello3d('altezze', 'Altezze a confronto');
 W.nefertari3d = modello3d('nefertari', 'La tomba di Nefertari');
 

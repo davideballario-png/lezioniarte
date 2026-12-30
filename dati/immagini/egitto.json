@@ -1,4 +1,4 @@
-{"lezione": "egitto", "aggiornato": "2026-12-28", "immagini": {
+{"lezione": "egitto", "aggiornato": "2026-12-30", "immagini": {
 "img/s001_1.webp": {"slide":[1],"didascalia":"Maschera d’oro di Tutankhamon, particolare del volto.","stato":"non-documentata"},
 "img/nilo.webp": {"slide":[2],"didascalia":"Il Nilo e il suo delta visti dal satellite","stato":"documentata","titolo":"Nile River and delta from orbit","url":"https://commons.wikimedia.org/wiki/File:Nile_River_and_delta_from_orbit.jpg","autore":"Jacques Descloitres, MODIS Rapid Response Team, NASA/sh","licenza":"pubblico dominio","verificata":"2026-12-28"},
 "img/sennedjem.webp": {"slide":[3],"didascalia":"Sennedjem ara i campi dell’aldilà, pittura della sua tomba a Deir el-Medina, XIII secolo a.C.","stato":"documentata","titolo":"Maler der Grabkammer des Sennudem 001","url":"https://commons.wikimedia.org/wiki/File:Maler_der_Grabkammer_des_Sennudem_001.jpg","autore":"Painter of the burial chamber of Sennedjem","licenza":"pubblico dominio","verificata":"2026-12-28"},
@@ -21,8 +21,8 @@
 "img/djoser.webp": {"slide":[16],"didascalia":"Piramide a gradoni di Djoser, circa 2650 a.C. Saqqara","stato":"documentata","titolo":"Sakkara 01","url":"https://commons.wikimedia.org/wiki/File:Sakkara_01.jpg","autore":"Olaf Tausch","licenza":"CC BY 3.0","verificata":"2026-12-28"},
 "img/romboidale.webp": {"slide":[16],"didascalia":"Piramide romboidale del faraone Snefru, circa 2600 a.C. Dahshur","stato":"documentata","titolo":"Bent Pyramid 曲折金字塔 - panoramio","url":"https://commons.wikimedia.org/wiki/File:Bent_Pyramid_%E6%9B%B2%E6%8A%98%E9%87%91%E5%AD%97%E5%A1%94_-_panoramio.jpg","autore":"lienyuan lee","licenza":"CC BY 3.0","verificata":"2026-12-28"},
 "img/s168_1.webp": {"slide":[17],"didascalia":"Operai trascinano i blocchi di pietra su una rampa, illustrazione.","stato":"non-documentata"},
-"img/s156_1_r.webp": {"slide":[18],"didascalia":"Spaccato della piramide di Cheope.","stato":"non-documentata"},
-"img/galleria.webp": {"slide":[18],"didascalia":"La Grande galleria nella piramide di Cheope","stato":"documentata","titolo":"Great Pyramid of Giza Grand Gallery","url":"https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_Grand_Gallery.jpg","autore":"Keith Adler","licenza":"CC BY-SA 4.0","verificata":"2026-12-28"},
+"img/s156_1_r.webp": {"slide":[17],"didascalia":"Spaccato della piramide di Cheope.","stato":"non-documentata"},
+"img/galleria.webp": {"slide":[17],"didascalia":"La Grande galleria nella piramide di Cheope","stato":"documentata","titolo":"Great Pyramid of Giza Grand Gallery","url":"https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_Grand_Gallery.jpg","autore":"Keith Adler","licenza":"CC BY-SA 4.0","verificata":"2026-12-28"},
 "img/s153_1.webp": {"slide":[20],"didascalia":"La Sfinge e la piramide di Chefren.","stato":"non-documentata"},
 "img/s154_1.webp": {"slide":[20],"didascalia":"La Sfinge di Giza.","stato":"non-documentata"},
 "img/s189_1_r.webp": {"slide":[20],"didascalia":"La Sfinge di Giza.","stato":"non-documentata"},

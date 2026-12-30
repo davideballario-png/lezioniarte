@@ -127,12 +127,13 @@ W.vid = (f, m) => {
 // Il modello contiene già le texture e il visore WebGL.
 W.francois = f => {
   f.dataset.modello = 'francois';
+  f.style.cssText += ';background:none;border:0;box-shadow:none';
   let frame;
   return {
     enter() {
       if (frame) return;
       frame = document.createElement('iframe');
-      frame.title = 'Vaso François · modello 3D interattivo';
+      frame.title = 'Vaso François · modello 3D interattivo'; frame.dataset.chiaro = '';
       frame.style.cssText = 'display:block;width:100%;height:100%;border:0';
       frame.src = 'vaso-francois.html';
       f.append(frame);

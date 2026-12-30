@@ -8,6 +8,27 @@
 
 ## Cronologia
 
+### 30 dicembre 2026 · Claude Code (Opus 5.6) · Stonehenge, Cheope e Pantheon in Blender, Santa Costanza con mosaico e sarcofago, modelli fluidi
+
+- **Obiettivo:** richiesta del docente: frecce per camminare solo a destra, nessuno scatto, Stonehenge, piramide di Cheope e Pantheon in Blender come Santa Sofia, mosaico della cupola e sarcofago al centro in Santa Costanza. Comprende la pubblicazione dei modelli senza sfondo (voce sotto).
+- **Modelli nuovi:** Stonehenge (Preistoria 95), Cheope (Egitto 18), Pantheon (Romani, nuova slide 66 «Entra nel Pantheon»: la lezione ha 104 slide). Hanno «Oggi» e «In origine», spaccato o percorso del sole, interno in cui si cammina, pianta, misure e note. Le due foto della slide 18 dell’Egitto sono passate alla 17.
+- **Santa Costanza:** si apre «In origine»: cupola con il mosaico perduto, ripreso da un disegno di Francesco Bartoli (metà cupola ripetuta due volte, colori ipotetici), e sarcofago al centro. «Oggi» mostra la cupola bianca e la copia nella nicchia.
+- **Fluidità:** un solo programma grafico per tutte le viste, tutto preparato durante il caricamento, movimento smorzato, qualità ridotta solo in movimento. Sul PC del docente (Intel HD 520, 1920 × 1080) sette modelli su sette a circa 60 immagini al secondo; prima il cambio di vista si bloccava anche per alcuni secondi.
+- **File:** `edificio-3d.js`, `santa-sofia-3d.html`, `scheda3d.css`, nuovo `lezioni/comune/pagina3d.js`, tre `<nome>-3d.html/js` con `modelli/*.bin` e `img/3d/crediti.txt`. Non più usati ma conservati: `preistoria/stonehenge.js` ed `egitto/modelli/cheope*`. I `.blend` sono sul Desktop del docente.
+- **Rimandi:** RINUMERATE, `VERSIONE_SLIDE` 3 dei Romani, deviazioni, catalogo, domande, operazioni, percorsi, indice, ricerca, immagini, offline, otto traduzioni.
+- **Prove:** 13 verifiche `.mjs`; `lim.py` in tre parti, 0 anomalie nelle sedici lezioni (aveva trovato un errore in sette lezioni che usano le attività della Preistoria, corretto). Viste dei quattro modelli a 1366 × 768; dentro le lezioni Stonehenge, Cheope e Pantheon con testo aperto, tasto cubo e chiusura; Stonehenge anche in arabo e sul telefono, Stonehenge e Cheope in tema scuro; frecce provate su Pantheon, Stonehenge, Cheope e Santa Sofia; undici deviazioni dei Romani. La «Luce reale» di San Pietro si accende, ma su questo PC si affina molto lentamente. Non provati il pannello vero e Chromium 108.
+- **Aperto (docente):** le versioni «In origine» sono ipotesi; misure principali quelle comunemente riportate, il resto approssimato; traduzioni non rilette da madrelingua. In movimento l’immagine è un po’ meno nitida, da ferma torna piena.
+- **Stato:** pubblicato.
+
+### 30 dicembre 2026 · Claude Code (Opus 5.6) · Modelli 3D senza sfondo, comandi come nella presentazione
+
+- **Obiettivo:** richiesta del docente: nessuno sfondo nei modelli 3D (si vede quello della scheda), comandi coerenti con il resto, dieci anteprime da guardare.
+- **Risultato:** tolti cielo, terreno, nebbia e fondi colorati da tredici pagine: Santa Costanza, Galla Placidia, Aquisgrana, Santa Sofia, San Pietro, Vaso François, ziqqurat di Ur e di Babilonia, Karnak, piramidi, Cheope, altezze, Nefertari. Resta solo l'ombra. Tasti di solo testo in Jost, scelto in cobalto, cursori sottili, angoli vivi, tema chiaro e scuro seguiti dalla lezione. Con il testo aperto il modello si sposta a destra.
+- **File:** nuovi `lezioni/comune/scheda3d.css` e `scheda3d.js`, caricati da ogni pagina `*-3d.html`; `riquadro-modello.js` (`sfuma` e `scala` in `window.MODELLO`), `edificio-3d.js`, `lim.css`, `widgets.js`.
+- **Da sapere:** nelle ziqqurat il recinto schematico intorno alla torre svanisce, perché il bordo tagliato sembrava uno sfondo. Le animazioni video dei Sumeri (sigillo, Ishtar, mattone) hanno ancora i comandi di prima.
+- **Prove:** 13 verifiche `.mjs`; modelli visti a 1366 × 768, quasi tutti nei due temi; telefono e arabo su due modelli. Il resto delle prove è nella voce sopra.
+- **Stato:** approvato dal docente e pubblicato insieme alla voce sopra.
+
 ### 29 dicembre 2026 · Claude Code (Opus 5.6) · Santa Costanza, Galla Placidia e Aquisgrana rifatti in Blender come Santa Sofia
 
 - **Obiettivo:** richiesta del docente: rifare in Blender i modelli 3D di Galla Placidia, Santa Costanza e Aquisgrana con la qualità di quello di Santa Sofia, poi pubblicare.

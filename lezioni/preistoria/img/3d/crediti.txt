@@ -1,0 +1,6 @@
+Crediti del modello 3D di Stonehenge.
+
+Modello nuovo, costruito con Blender per LezioniArte. Pietra ed erba sono superfici disegnate dal programma: non ci sono fotografie.
+Le misure principali (diametro del cerchio, triliti, buche di Aubrey, distanza della Pietra del tallone) sono quelle comunemente riportate. Posizione, forma e numero di alcune pietre sono approssimati: il modello non è un rilievo.
+«In origine» è una ricostruzione ipotetica: non è certo che il monumento sia mai stato completato.
+La posizione del sole è calcolata per la latitudine di Stonehenge.
