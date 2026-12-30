@@ -53,13 +53,13 @@ html:is(.home,.interna){--pan:clamp(236px,20vw,400px);--pp:clamp(16px,1.5vw,30px
  .home #strumentiTasto:before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:1px;background:var(--mut);transition:top .3s,bottom .3s}
  .con-strumenti #strumentiTasto:before{top:0;bottom:0;background:var(--line)}
  .home .top .thb{margin-left:0}
- .pn{border-left:1px solid var(--line)}
+ :not(button)>.pn{border-left:1px solid var(--line)}
  .pannello .pt{display:none}
 }
 .home main{position:relative}
 .pannello{flex:none;width:0;overflow:hidden;visibility:hidden;background:var(--bg);color:var(--ink);transition:width .38s cubic-bezier(.22,.65,.3,1),visibility 0s .38s}
 .con-strumenti .pannello{width:var(--pan);visibility:visible;transition:width .38s cubic-bezier(.22,.65,.3,1),visibility 0s}
-.pn{width:var(--pan);height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:0 var(--pp) clamp(8px,1.4vh,18px)}
+:not(button)>.pn{width:var(--pan);height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:0 var(--pp) clamp(8px,1.4vh,18px)}
 .pt{flex:none;display:flex;align-items:center;justify-content:space-between;padding:clamp(6px,1.2vh,16px) 0 clamp(2px,.6vh,8px)}
 .pt h2{margin:0;font:500 clamp(21px,1.75vw,34px)/1.1 var(--serif);letter-spacing:-.025em}
 .pt button{width:40px;height:40px;margin-right:-10px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;touch-action:manipulation}

@@ -178,6 +178,8 @@ W.crediti=(box)=>{
     el("button",{cls:"wbtn",onclick:()=>goSlide(0)},"‹ Ricomincia"),
     el("small",{},"Immagini: dalla presentazione dell'insegnante. Le opere dell'Ottocento sono di pubblico dominio; per le fotografie moderne, le mappe e le immagini di Naruto valgono i diritti dei rispettivi autori. Mappa del mondo: Natural Earth (pubblico dominio). Carattere: Jost (SIL Open Font License).")));
 };
+/* modello 3D: torre-eiffel-3d.html nel visore comune (pagina3d.js) */
+W.torre3d=pagina3D("torre-eiffel-3d.html","Torre Eiffel · modello 3D");
 /* Mappe nello stile della Preistoria */
 {
 const XY={"Parigi":[48.857,2.352],"Ornans":[47.105,6.144],"Livorno":[43.548,10.31],"Maremma":[42.75,11.1],"Firenze":[43.77,11.255],"Milano":[45.464,9.19],"Le Havre":[49.494,0.108],"Rouen":[49.443,1.099],"Londra":[51.507,-0.128],"Giverny":[49.075,1.534],"Aix-en-Provence":[43.529,5.447],"Arles":[43.677,4.63],"Saint-Rémy-de-Provence":[43.789,4.832],"Auvers-sur-Oise":[49.071,2.17],"Pont-Aven":[47.855,-3.747],"Tahiti":[-17.65,-149.43],"Grande Jatte":[48.889,2.27],"Oslo":[59.913,10.752],"Tokyo":[35.68,139.76]};
@@ -193,5 +195,5 @@ W.mappa=(f,m)=>{
 };
 }
 
-Object.keys(W).forEach(k=>{if(_W0.has(k)||k==="mappa")return;const fn=W[k];W[k]=(f,m,s)=>{const a=fn(f,m,s||{})||{};const sz=()=>[f.clientWidth,f.clientHeight];return Object.assign({},a,{resize:()=>a.resize&&a.resize(...sz()),enter:()=>{a.enter&&a.enter(...sz());a.resize&&a.resize(...sz());}});};});
+Object.keys(W).forEach(k=>{if(_W0.has(k)||k==="mappa"||k==="torre3d")return;const fn=W[k];W[k]=(f,m,s)=>{const a=fn(f,m,s||{})||{};const sz=()=>[f.clientWidth,f.clientHeight];return Object.assign({},a,{resize:()=>a.resize&&a.resize(...sz()),enter:()=>{a.enter&&a.enter(...sz());a.resize&&a.resize(...sz());}});};});
 }

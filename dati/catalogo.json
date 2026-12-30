@@ -1050,7 +1050,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 17,
+    "slide": 48,
     "file": "img/o029_760942.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1146,7 +1146,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 45,
+    "slide": 50,
     "file": "img/o149_c35b22.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1198,7 +1198,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 50,
+    "slide": 64,
     "file": "img/o080_539276.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1641,7 +1641,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 24
+    "slide": 42
   },
   {
     "id": "vita-degas",
@@ -1658,7 +1658,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 49
+    "slide": 57
   },
   {
     "id": "vita-cezanne",
@@ -1675,7 +1675,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 7
+    "slide": 19
   },
   {
     "id": "vita-monet",
@@ -1692,7 +1692,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 27
+    "slide": 26
   },
   {
     "id": "vita-rodin",
@@ -1709,7 +1709,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 55
+    "slide": 66
   },
   {
     "id": "vita-renoir",
@@ -1726,7 +1726,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 42
+    "slide": 48
   },
   {
     "id": "vita-gauguin",
@@ -1760,7 +1760,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 11
+    "slide": 37
   },
   {
     "id": "vita-seurat",
@@ -1777,7 +1777,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 35
+    "slide": 7
   },
   {
     "id": "vita-munch",
@@ -1794,7 +1794,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 47
+    "slide": 61
   },
   {
     "id": "vita-lautrec",
@@ -1811,7 +1811,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 44
+    "slide": 23
   },
   {
     "id": "periodo-arte-accademica-salon",
@@ -1879,7 +1879,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 6
+    "slide": 5
   },
   {
     "id": "periodo-simbolismo",
@@ -1896,7 +1896,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "postimpressionismo",
-    "slide": 52
+    "slide": 65
   },
   {
     "id": "periodo-fauves",

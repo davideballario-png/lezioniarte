@@ -8,6 +8,20 @@
 
 ## Cronologia
 
+### 30 dicembre 2026 · Claude Code (Opus 5.6) · Impressionismo e Postimpressionismo nell’ordine del libro, Torre Eiffel in 3D
+
+- **Obiettivo:** richiesta del docente: le due presentazioni restano due e ciascuna segue il libro (unità 13, pp. 365-407); gli approfondimenti diventano deviazioni; modello della Torre Eiffel.
+- **Realismo e Impressionismo:** 79 slide, 54 sul percorso e 25 in cinque deviazioni: 5 Salon e Accademia; 24 Monet: treni, Giverny e ninfee; 27 Manet e il Giappone; 33 altre opere di Renoir; 38 Degas: ballerine, teatro e caffè (numeri mostrati). Capitoli nuovi: Morisot, La fotografia, Cassatt, Eiffel. 15 slide nuove.
+- **Postimpressionismo e Decadentismo:** 77 slide, 56 sul percorso e 21 in quattro deviazioni: Seurat: studi e circo; Una montagna, due pittori; Gauguin: Bretagna, Giappone e Tahiti; Van Gogh: fiori, Giappone e disegni. Capitoli nuovi: Divisionismo, Art Nouveau, Gaudí, Klimt. 14 slide nuove.
+- **Torre Eiffel (slide 72, mostrata 47):** cinque momenti (1887, aprile e agosto 1888, 1889, oggi), «Da sotto» in cui si cammina, «Smonta», etichette, misure e note, palazzo di sei piani per il confronto.
+- **Pagine del libro:** in alto compare «Libro p. N» nelle slide trattate dal libro (`lib` in `data.js`).
+- **Corretti anche:** nomi e tondi schiacciati nella slide «I protagonisti» (la regola `.pn` di `editoriale.css` valeva anche lì, pure nel Neoclassicismo); colonne di «Misure e note» che si sovrapponevano nei modelli 3D.
+- **Immagini:** 41 nuove da Wikimedia Commons, autore e licenza in `dati/immagini/`. Nelle cinque copertine nuove lo sfondo della foto è prolungato a sinistra per il titolo.
+- **Rimandi:** RINUMERATE, `VERSIONE_SLIDE` 3 e 2, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, otto traduzioni.
+- **Prove:** 13 verifiche `.mjs`; `lim.py` in tre parti, 0 anomalie (nella ripetizione finale il Postimpressionismo ha superato una volta il tempo di apertura con il computer sotto carico; ripetuto da solo due volte, passa); circa 60 slide viste a 1366 × 768, alcune con testo, in tema scuro, in arabo e sul telefono; indice e tasto giallo; torre in tutte le viste; gli altri nove modelli del visore riaperti senza errori. Non provati il pannello vero e Chromium 108.
+- **Aperto (docente):** Accademia, Realismo, Munch e Simbolismo non sono in questa unità e sono rimasti; il libro dà 324 m per la torre, dal 2022 sono 330; traduzioni non rilette da madrelingua.
+- **Stato:** finito in locale, non ancora pubblicato. Prossimo passo: commit e push su `main`, poi controllo online.
+
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Ordini in 3D: ogni capitello da solo
 
 - **Obiettivo:** richiesta del docente: nella slide 27 di Arte greca scegliere i capitelli uno per volta e vederli singolarmente.

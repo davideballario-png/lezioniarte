@@ -140,6 +140,7 @@ function rinumera(pos) {
     if (typeof v === 'string') {   // la slide è passata a un'altra lezione
       const [id, k] = v.split('/');
       pos.id = id; pos.hash = '#slide-' + k; pos.r = 1;
+      rinumera(pos);   // anche la nuova lezione può essere stata rinumerata
       return true;
     }
     if (v) pos.hash = pos.hash.replace(/\d+$/, v);

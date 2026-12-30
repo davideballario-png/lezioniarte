@@ -211,7 +211,7 @@ W.crediti=(box)=>{
 };
 /* Mappe nello stile della Preistoria */
 {
-const XY={"Parigi":[48.857,2.352],"Ornans":[47.105,6.144],"Livorno":[43.548,10.31],"Maremma":[42.75,11.1],"Firenze":[43.77,11.255],"Milano":[45.464,9.19],"Le Havre":[49.494,0.108],"Rouen":[49.443,1.099],"Londra":[51.507,-0.128],"Giverny":[49.075,1.534],"Aix-en-Provence":[43.529,5.447],"Arles":[43.677,4.63],"Saint-Rémy-de-Provence":[43.789,4.832],"Auvers-sur-Oise":[49.071,2.17],"Pont-Aven":[47.855,-3.747],"Tahiti":[-17.65,-149.43],"Grande Jatte":[48.889,2.27],"Oslo":[59.913,10.752],"Tokyo":[35.68,139.76]};
+const XY={"Parigi":[48.857,2.352],"Ornans":[47.105,6.144],"Livorno":[43.548,10.31],"Maremma":[42.75,11.1],"Firenze":[43.77,11.255],"Milano":[45.464,9.19],"Le Havre":[49.494,0.108],"Rouen":[49.443,1.099],"Londra":[51.507,-0.128],"Giverny":[49.075,1.534],"Aix-en-Provence":[43.529,5.447],"Arles":[43.677,4.63],"Saint-Rémy-de-Provence":[43.789,4.832],"Auvers-sur-Oise":[49.071,2.17],"Pont-Aven":[47.855,-3.747],"Tahiti":[-17.65,-149.43],"Grande Jatte":[48.889,2.27],"Oslo":[59.913,10.752],"Tokyo":[35.68,139.76],"Volpedo":[44.889,8.985],"Torino":[45.07,7.687],"Nuenen":[51.476,5.553],"Barcellona":[41.387,2.17],"Vienna":[48.208,16.373],"Bruxelles":[50.847,4.352]};
 const V={mondo:{id:"mondo",label:"Mondo",b:[-170,-58,190,80]},europa:{id:"europa",label:"Europa",b:[-11,35,30,62]},francia:{id:"francia",label:"Francia e Italia",b:[-5,41,13.5,51.8]},parigi:{id:"parigi",label:"Parigi e dintorni",b:[0,48.3,3.6,49.7]}};
 const base=W.worldmap;
 W.mappa=(f,m)=>{

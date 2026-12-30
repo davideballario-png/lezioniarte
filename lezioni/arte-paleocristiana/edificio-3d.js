@@ -1,4 +1,4 @@
-/* Visore dei modelli 3D costruiti in Blender (Santa Costanza, Galla Placidia, Cappella Palatina, Pantheon, Cheope, Stonehenge), lo stesso di Santa Sofia: esterno, spaccato pieno, interno, pianta.
+/* Visore dei modelli 3D costruiti in Blender (Santa Costanza, Galla Placidia, Cappella Palatina, Pantheon, Cheope, Stonehenge, Torre Eiffel), lo stesso di Santa Sofia: esterno, spaccato pieno, interno, pianta.
    I solidi e la luce sono calcolati in Blender (modelli/<nome>.bin); ogni pagina descrive il suo edificio in window.EDIFICIO (vedi santa-costanza-3d.js). */
 {
 const E3=window.EDIFICIO,MD=E3.modi||['est','spa','int','pia'],E_={spa:MD.includes('spa')},NOMI={est:'Esterno',spa:'Spaccato',int:'Interno',pia:'Pianta',...E3.nomi},T=THREE,$=i=>document.getElementById(i),{PI,sin,cos,sqrt,min,max,abs,hypot,atan2}=Math,D=PI/180,V3=(x,y,z)=>new T.Vector3(x,y,z);
@@ -101,6 +101,7 @@ vec3 alb(int m,vec3 p,vec3 n,out float ro,out float me){ro=.85;me=0.;
  if(m==39){ro=.7;vec2 z=vec2(q.x/.62,fract(q.y/.72+.02));float x=abs(fract(z.x)-.5),aw=fwidth(z.x)*1.5+.01,w=1.-smoothstep(.1,.5,aw);vec3 cr=vec3(.76,.66,.48),ro_=vec3(.48,.14,.09),ne=vec3(.10,.075,.065);float pe=smoothstep(aw,-aw,abs(length(vec2(x,(z.y-.34)*.9))-.26)-.035),fo=smoothstep(aw,-aw,x-.13*sin(clamp((z.y-.22)/.5,0.,1.)*3.1416));vec3 c=mix(cr,ne,pe*w);c=mix(c,ro_,fo*w);c=mix(c,ro_,step(.84,z.y));c=mix(c,ne,step(.955,z.y)+step(z.y,.045));return mix(c,vec3(.52,.33,.23),(1.-w)*.5)*(.86+.24*g);}
  if(m==40){vec3 c=mix(vec3(.50,.23,.13),vec3(.66,.35,.21),f*.6+g*.4);return c;}
  if(m==41){ro=.8;return mix(vec3(.46,.42,.35),vec3(.60,.56,.48),f*.7+g*.3);}
+ if(m==44){ro=.62;vec3 c=mix(mix(vec3(.30,.215,.14),vec3(.40,.295,.19),f*.7+g*.3),mix(vec3(.34,.115,.07),vec3(.45,.17,.10),f*.7+g*.3),uK);return c;}
  return vec3(.5);}`;
 function mat(map){const o={side:map?T.DoubleSide:T.FrontSide};if(map)Object.assign(o,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  const m=new T.MeshStandardMaterial(o);if(map)m.defines={...m.defines,DEC:1};
@@ -152,7 +153,7 @@ async function load(){$('lb').style.width='35%';const r=await fetch('modelli/'+E
  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
 let dati=[];
 /* E3.singoli = ['Tutti', a sinistra, al centro, a destra]: ogni pezzo sa a quale gruppo appartiene (c.s); i pezzi larghi del gruppo E3.dividi si tagliano in tre, gli altri (c.s = -1) spariscono quando si guarda un pezzo solo */
-const lato=x=>x<-1.3?1:x>1.3?3:2,mio=c=>!solo||!c.s||c.s==solo;let solo=0;
+const lato=x=>x<-1.3?1:x>1.3?3:2,mio=c=>!(VE().via&&VE().via.includes(c.i))&&(!solo||!c.s||c.s==solo);let solo=0;
 function separa(ix,pos,A){for(const c of[...chunks]){const b=c.b;if(b.max.x-b.min.x<4){c.s=lato((b.min.x+b.max.x)/2);continue}if(c.g!=E3.dividi){c.s=-1;continue}const o=c.me.geometry.index.array,P=[,[],[],[]];for(let i=0;i<o.length;i+=3)P[lato(pos[o[i]*3])].push(o[i],o[i+1],o[i+2]);
  for(const s of[1,2,3]){const g=new T.BufferGeometry;for(const k in A)g.setAttribute(k,A[k]);g.setIndex(new T.BufferAttribute(new Uint32Array(P[s]),1));const B=new T.Box3,v=V3();for(const i of P[s])B.expandByPoint(v.fromArray(pos,i*3));g.boundingBox=B;g.boundingSphere=B.getBoundingSphere(new T.Sphere);
   const n=s==1?c:{g:c.g,me:c.me.clone(),x:c.x.clone(),y:c.y.clone()};for(const q of[n.me,n.x,n.y]){q.geometry=g;if(s>1)sc.add(q)}n.b=B;n.s=s;if(s>1)chunks.push(n)}}}
@@ -164,7 +165,7 @@ function build(b){const nb=new DataView(b.buffer,b.byteOffset).getUint32(0,true)
  const at=(a,n)=>new T.InterleavedBufferAttribute(new T.InterleavedBuffer(a,4),n,0,false),nrm=at(nor,3),bka=at(bk,3);nrm.normalized=bka.normalized=true;const A={position:new T.BufferAttribute(pos,3),normal:nrm,mt:at(mt,1),bk:bka};
  const sa=stM(T.BackSide,T.IncrementWrapStencilOp),sb=stM(T.FrontSide,T.DecrementWrapStencilOp);let p=0;
  for(let c=0;c<nc;c++){const h=H.subarray(c*8,c*8+8),n=h[1],g=new T.BufferGeometry;for(const k in A)g.setAttribute(k,A[k]);g.setIndex(new T.BufferAttribute(ix.subarray(p,p+n),1));p+=n;g.boundingBox=new T.Box3(V3(h[2],h[3],h[4]),V3(h[5],h[6],h[7]));g.boundingSphere=g.boundingBox.getBoundingSphere(new T.Sphere);
-  const me=new T.Mesh(g,M0),x=new T.Mesh(g,sa),y=new T.Mesh(g,sb);me.castShadow=me.receiveShadow=true;me.renderOrder=3;x.renderOrder=y.renderOrder=1;x.visible=y.visible=false;for(const q of[me,x,y]){q.matrixAutoUpdate=false;sc.add(q)}chunks.push({g:h[0],me,x,y,b:g.boundingBox})}if(E3.singoli)separa(ix,pos,A);const n0=o+m*3;dati=JSON.parse(new TextDecoder().decode(b.subarray(n0)));
+  const me=new T.Mesh(g,M0),x=new T.Mesh(g,sa),y=new T.Mesh(g,sb);me.castShadow=me.receiveShadow=true;me.renderOrder=3;x.renderOrder=y.renderOrder=1;x.visible=y.visible=false;for(const q of[me,x,y]){q.matrixAutoUpdate=false;sc.add(q)}chunks.push({i:c,g:h[0],me,x,y,b:g.boundingBox})}if(E3.singoli)separa(ix,pos,A);const n0=o+m*3;dati=JSON.parse(new TextDecoder().decode(b.subarray(n0)));
  return{pos,nor,mt,bk,nv}}
 /* ---------- mosaici: fotografie vere sulle superfici, con la luce già calcolata ---------- */
 const TL=new T.TextureLoader;
@@ -190,17 +191,17 @@ E3.linee?.({L:p=>L(p,lm),arc,dim});lines.visible=false}
 const LAB=E3.etichette,PV=E3.punti;
 $('punto').innerHTML=Object.keys(PV).map(k=>`<option value="${k}" data-it="${k}">${k}</option>`).join('');
 /* ---------- stato e camera ---------- */
-const VE=()=>E3.versioni?.[ver-1]||{},geo=()=>VE().g||ver,apro={k:0};let aprT=0,aprV=null;
+const VE=()=>E3.versioni?.[ver-1]||{},geo=()=>VE().g||ver,apro={k:0},CH=E3.montato?0:1;let aprT=0,aprV=null;
 let ver=E3.versione||1,mode='est',ax=E3.asse||'z',piano=E3.piani[0].y,showL=false,lk={est:!!E3.nomiSubito,spa:true,int:false,pia:true},cut={z:.013,x:.013,y:E3.piani[0].y+.013,...E3.taglio},dirty=3,ready=false;
 const O=Object.fromEntries(Object.entries(E3.viste).map(([k,v])=>[k,{t:V3(...v.t),y:v.y*PI,p:v.p,d:v.d}]));
 const eye={p:V3(),yaw:0,pit:0,fov:68},pv={x:E3.centro[0],z:E3.centro[1],s:1};let an=null;
 let testo=null;try{testo=parent!==window?parent.document.getElementById('tp'):null}catch(e){}
-/* modelli da smontare: E3.pezzi = {numero del pezzo: alzata in metri}; ogni versione può avere gruppo (g), vista, colori e apertura iniziale */
+/* modelli da smontare: E3.pezzi = {numero del pezzo: alzata in metri} (E3.montato: il file ha i pezzi già al loro posto); ogni versione può avere gruppo (g), vista, colori, apertura iniziale e pezzi nascosti (via) */
 const piede=()=>{ground.position.y=(solo?VE().appoggio:null)??E3.suolo??-.3};
 function inquadra(){const v=VE(),w=v.vista;if(!w)return;const o=O.est,s=solo&&v.soli?.[solo-1];o.t.set(...(s?[s[0],s[1],0]:w.t));o.y=w.y*PI;o.p=w.p;o.d=s?s[2]:w.d;dirty=3}
 function scegli(n){solo=n;inquadra();piede();R.shadowMap.needsUpdate=true}
 function scelta(){const v=VE();inquadra();piede();if(E3.pezzi){const c=v.apri!=null;$('smonta').hidden=!c;$('girare').hidden=c;aprT=v.apri||0;$('apri').value=aprT;U.uK.value=v.colori?1:0}posa();dirty=3}
-function muovi(){if(!E3.pezzi||apro.k==aprV)return;aprV=apro.k;for(const i in E3.pezzi){const c=chunks[i],m=c.me;m.position.y=E3.pezzi[i]*(apro.k-1);m.updateMatrix();m.updateMatrixWorld(true)}R.shadowMap.needsUpdate=true}
+function muovi(){if(!E3.pezzi||apro.k==aprV)return;aprV=apro.k;for(const i in E3.pezzi){const c=chunks[i],m=c.me;m.position.y=E3.pezzi[i]*(apro.k-CH);m.updateMatrix();m.updateMatrixWorld(true)}R.shadowMap.needsUpdate=true}
 const key=()=>mode=='est'?'est':mode=='spa'?ax:null;
 /* gli occhi alla quota giusta anche quando cambia la versione */
 function posa(){if(E3.aperto&&E3.cammina){const h=E3.cammina(eye.p.x,eye.p.z,eye.p.y,ver);if(h!=null)eye.p.y=h}}
@@ -224,8 +225,8 @@ function apply(){const s=mode=='spa',p=mode=='pia',i=mode=='int';if(testo){const
  capU.c.value.set(p?(bg?0xd9b7a6:0x2b1017):0x7c3427);capU.k.value=p?0:1;
  const l=E3.luce[mode];U.uP.value=l[0];U.uG.value=l[1];R.toneMappingExposure=l[2];sun.intensity=l[3];
  U.uFlat.value=p?.35:0;E3.alSole?.(mode,ver);mkLab();dirty=3}
-let labs=[],largo=200;function mkLab(){largo=max(200,$('vers').offsetWidth+64);const l=!showL||!ready?[]:LAB[mode=='spa'?ax:mode=='pia'?'p'+E3.piani.findIndex(p=>p.y==piano):mode].filter(a=>(!a[4]||a[4]==ver)&&(!solo||lato(a[1])==solo));$('labs').innerHTML='';labs=l.map(a=>{const e=document.createElement('div'),q=a[1]=='q';e.className='lb'+(q?' q':'');nodo(e,a[0]);$('labs').append(e);return{e,a:a[5],w:e.offsetWidth,h:e.offsetHeight,p:q?V3(a[2],piano,a[3]):V3(a[1],mode=='pia'?piano:mode=='spa'&&ax=='y'?cut.y:a[2],a[3])}})}
-const tv=V3();function putLab(c){const W=box.clientWidth,H=box.clientHeight,used=[[0,0,260,mode=='pia'?84:100],[W-largo,0,W,72]];for(const l of labs){tv.copy(l.p);if(l.a)tv.y+=l.a*(apro.k-1);let ok=!(mode=='spa'&&ax!='y'&&plane.distanceToPoint(tv)<0);tv.project(c);const x=(tv.x+1)/2*W-l.w/2,y=(1-tv.y)/2*H-l.h/2;ok=ok&&tv.z<1&&x>2&&y>2&&x+l.w<W-2&&y+l.h<H-2&&!used.some(u=>x<u[2]+3&&x+l.w>u[0]-3&&y<u[3]+2&&y+l.h>u[1]-2);l.e.style.visibility=ok?'visible':'hidden';if(ok){used.push([x,y,x+l.w,y+l.h]);l.e.style.transform=`translate(${x|0}px,${y|0}px)`}}}
+let labs=[],largo=200;function mkLab(){largo=max(200,$('vers').offsetWidth+64);const l=!showL||!ready?[]:LAB[mode=='spa'?ax:mode=='pia'?'p'+E3.piani.findIndex(p=>p.y==piano):mode].filter(a=>(!a[4]||[].concat(a[4]).includes(ver))&&(!solo||lato(a[1])==solo));$('labs').innerHTML='';labs=l.map(a=>{const e=document.createElement('div'),q=a[1]=='q';e.className='lb'+(q?' q':'');nodo(e,a[0]);$('labs').append(e);return{e,a:a[5],w:e.offsetWidth,h:e.offsetHeight,p:q?V3(a[2],piano,a[3]):V3(a[1],mode=='pia'?piano:mode=='spa'&&ax=='y'?cut.y:a[2],a[3])}})}
+const tv=V3();function putLab(c){const W=box.clientWidth,H=box.clientHeight,used=[[0,0,260,mode=='pia'?84:100],[W-largo,0,W,72]];for(const l of labs){tv.copy(l.p);if(l.a)tv.y+=l.a*(apro.k-CH);let ok=!(mode=='spa'&&ax!='y'&&plane.distanceToPoint(tv)<0);tv.project(c);const x=(tv.x+1)/2*W-l.w/2,y=(1-tv.y)/2*H-l.h/2;ok=ok&&tv.z<1&&x>2&&y>2&&x+l.w<W-2&&y+l.h<H-2&&!used.some(u=>x<u[2]+3&&x+l.w>u[0]-3&&y<u[3]+2&&y+l.h>u[1]-2);l.e.style.visibility=ok?'visible':'hidden';if(ok){used.push([x,y,x+l.w,y+l.h]);l.e.style.transform=`translate(${x|0}px,${y|0}px)`}}}
 if(E3.giorni)E3.avviaSole={T,sc,sun,SUN,R,box,cam,nodo,U,$,V3,vedi:()=>mode,ridisegna:(o)=>{if(o)R.shadowMap.needsUpdate=true;dirty=max(dirty,3)},chunks,versione:()=>ver,mete:v=>goP(v),modo:m=>{mode=m;apply()},pronto:()=>ready};
 const PR=min(devicePixelRatio||1,1.75);let q=1,qm=1,now=1,ema=16,cnt=0,idle=0;function size(k=1){now=k;R.setPixelRatio(PR*k);R.setSize(box.clientWidth,box.clientHeight);dirty=max(dirty,1)}
 const ro=new ResizeObserver(()=>{size();if(ready)draw()});ro.observe(box);

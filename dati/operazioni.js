@@ -107,10 +107,10 @@ window.OPERAZIONI = [
     domanda: "Perché un artista dovrebbe nascondere qualcosa proprio dentro l’opera che vuole mostrarci?",
     esempi: [
       {lez: "barocco", n: 84, frase: "con raggi dorati e luce che scende da una finestra nascosta"},
-      {lez: "postimpressionismo", n: 34, frase: "Un angelo con le ali gialle si nasconde tra i fiori."},
+      {lez: "postimpressionismo", n: 36, frase: "Un angelo con le ali gialle si nasconde tra i fiori."},
       {lez: "dopoguerra", n: 5, frase: "In questi quadri compaiono volti, animali e segni magici, nascosti tra colori forti e linee nere."},
       {lez: "arte-paleocristiana", n: 44, frase: "La sua forma, con la barra di traverso, ricorda anche una croce nascosta."},
-      {lez: "postimpressionismo", n: 8, frase: "Le forme geometriche nascoste nel quadro", verifica: "Qui le forme «nascoste» sono messe in evidenza dall’analisi: controllare che si tratti di una scelta dell’artista."}
+      {lez: "postimpressionismo", n: 20, frase: "Le forme geometriche nascoste nel quadro", verifica: "Qui le forme «nascoste» sono messe in evidenza dall’analisi: controllare che si tratti di una scelta dell’artista."}
     ],
     laboratori: [{id: "pinocchio-humument", verifica: "Nella consegna si copre tutto il resto della pagina: è un modo di nascondere, ma il laboratorio è pensato per cancellare e ricomporre."}]
   },
@@ -179,7 +179,7 @@ window.OPERAZIONI = [
       {lez: "novecento", n: 119, frase: "Gli artisti Dada ritagliano foto, lettere e pezzi di giornale e li incollano insieme."},
       {lez: "etruschi-e-romani", n: 98, j: 2, frase: "Il mosaico si fa con piccoli pezzi di pietra, vetro o terracotta, le tessere, fissati nella malta."},
       {lez: "gotico", n: 30, frase: "Le vetrate sono fatte di tanti pezzi di vetro colorato tenuti insieme da strisce di piombo."},
-      {lez: "postimpressionismo", n: 36, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
+      {lez: "postimpressionismo", n: 8, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
       {lez: "preistoria", n: 83, j: 3, frase: "Ricomposti, formano una statuetta alta circa 30 centimetri", verifica: "A ricomporre sono gli studiosi, non l’artista: distinguere in classe."},
       {lez: "sumeri", n: 56, frase: "è stata ricomposta con i frammenti ritrovati negli scavi di Babilonia", verifica: "Ricomposizione moderna, in museo: distinguere in classe."},
       {lez: "cinquecento", n: 65, frase: "I restauratori raccolsero quasi tutti i frammenti e ricomposero la statua.", verifica: "Ricomposizione dei restauratori dopo un danno: distinguere in classe."}

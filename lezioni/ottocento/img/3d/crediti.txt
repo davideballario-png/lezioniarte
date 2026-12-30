@@ -1,0 +1,7 @@
+Crediti del modello 3D di Realismo e Impressionismo.
+
+Torre Eiffel (torre-eiffel-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Il ferro e la pietra sono superfici disegnate dal programma: non ci sono fotografie.
+Le misure principali (altezza, lato della base, quota dei piani) sono quelle comunemente riportate: il modello non è un rilievo.
+Le travi sono semplificate e molte meno di quelle vere. Le fasi del cantiere seguono le fotografie del 1887-1889 presenti nella lezione. I colori sono indicativi.
+Il palazzo di sei piani e le persone sono inventati: servono solo a capire le dimensioni.

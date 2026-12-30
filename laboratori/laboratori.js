@@ -843,7 +843,7 @@ window.LABORATORI = [
     titolo: "Prova tu: il puntinismo",
     classe: "terza",
     lezione: "postimpressionismo",
-    slide: 37,
+    slide: 9,
     opera: "Georges Seurat",
     operazione: "Punto e colore",
     consegna: "Sposta il cursore per avvicinarti o allontanarti dal quadro. Da vicino vedi i puntini; da lontano i colori si mescolano.",
