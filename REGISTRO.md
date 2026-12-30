@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **30 dicembre 2026**, commit `c39c724`, deploy Netlify `6b350d3bccfa62e935c11e72`, https://lezioniarte.netlify.app
-- Contenuto: Partenone, tempio etrusco e ordini architettonici in 3D; Arte greca a 121 slide, Etruschi a 39.
-- Controlli online: otto pagine a 1366 × 768 (home, Arte greca 17, 27 e 87, Etruschi 7 e 8, Romani 66, Arte paleocristiana 32), cinque modelli aperti fino in fondo, nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **30 dicembre 2026**, commit `ba14b4e`, deploy Netlify `6b35133775251b94469bd66b`, https://lezioniarte.netlify.app
+- Contenuto: ordini architettonici in 3D (Arte greca 27), ogni ordine si può guardare da solo.
+- Controlli online: slide 27 a 1366 × 768, tasti Dorico, Ionico, Corinzio e Tutti funzionanti nella seconda vista, nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
 
@@ -13,7 +13,7 @@
 - **Obiettivo:** richiesta del docente: nella slide 27 di Arte greca scegliere i capitelli uno per volta e vederli singolarmente.
 - **Risultato:** tasti «Tutti, Dorico, Ionico, Corinzio», oppure un tocco sul capitello. Vale in tutte e quattro le viste, anche con «Smonta», che ora c’è anche sul telefono. «Tutti» torna ai tre ordini.
 - **File:** `edificio-3d.js` (`singoli`, `dividi`, `soli`, `appoggio`), `ordini-3d.js`, `scheda3d.css`, otto traduzioni di «Tutti».
-- **Prove:** scelta con tasti e tocco, testo aperto, telefono in arabo e tema scuro; Partenone e Pantheon ricontrollati; 13 verifiche `.mjs`. `lim.py` non ripetuto. Non provati il pannello vero e Chromium 108.
+- **Prove:** scelta con tasti e tocco, testo aperto, telefono in arabo e tema scuro; Partenone e Pantheon ricontrollati; 13 verifiche `.mjs`. `lim.py` in tre parti, dopo la pubblicazione: 0 anomalie. Non provati il pannello vero e Chromium 108.
 - **Stato:** pubblicato.
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Partenone, tempio etrusco e ordini architettonici in 3D
