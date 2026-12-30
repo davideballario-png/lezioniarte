@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **29 dicembre 2026**, commit `e2020b8`, deploy Netlify `6b342b76f438958f4fbe6f30`, https://lezioniarte.netlify.app
-- Contenuto: modelli 3D di Santa Costanza, Galla Placidia e Cappella Palatina rifatti in Blender; Arte paleocristiana a 147 slide.
-- Controlli online: nove pagine a 1366 × 768 (home, Prima, sette slide della Paleocristiana con i quattro modelli aperti), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **30 dicembre 2026**, commit `2493984`, deploy Netlify `6b34f817ca310a4e0e9b52d0`, https://lezioniarte.netlify.app
+- Contenuto: modelli 3D senza sfondo e fluidi; Stonehenge, Cheope e Pantheon in Blender; Santa Costanza con mosaico e sarcofago; Romani a 104 slide.
+- Controlli online: nove pagine a 1366 × 768 (home e otto slide, cinque modelli aperti fino in fondo), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
 
