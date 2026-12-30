@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **30 dicembre 2026**, commit `2493984`, deploy Netlify `6b34f817ca310a4e0e9b52d0`, https://lezioniarte.netlify.app
-- Contenuto: modelli 3D senza sfondo e fluidi; Stonehenge, Cheope e Pantheon in Blender; Santa Costanza con mosaico e sarcofago; Romani a 104 slide.
-- Controlli online: nove pagine a 1366 × 768 (home e otto slide, cinque modelli aperti fino in fondo), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **30 dicembre 2026**, commit `c39c724`, deploy Netlify `6b350d3bccfa62e935c11e72`, https://lezioniarte.netlify.app
+- Contenuto: Partenone, tempio etrusco e ordini architettonici in 3D; Arte greca a 121 slide, Etruschi a 39.
+- Controlli online: otto pagine a 1366 × 768 (home, Arte greca 17, 27 e 87, Etruschi 7 e 8, Romani 66, Arte paleocristiana 32), cinque modelli aperti fino in fondo, nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
 
@@ -18,7 +18,7 @@
 - **Rimandi:** RINUMERATE e `VERSIONE_SLIDE` 2 per le due lezioni; catalogo, operazioni, domande, percorsi, unità, Studio, indice, ricerca, immagini, offline; illustrazione della slide 42 in `lim.js`.
 - **Prove:** 13 verifiche `.mjs`; `lim.py` in tre parti, 0 anomalie nelle sedici lezioni. Viste dei tre modelli; dentro le lezioni a 1366 × 768 con testo aperto, telefono e arabo in tema scuro (ordini e tempio etrusco); frecce e percorsi a piedi in Partenone e tempio etrusco; negli Etruschi testo acceso e spento senza ricaricare il modello. Sul PC del docente (Intel HD 520, 1920 × 1080) circa 60 immagini al secondo. Santa Costanza e Stonehenge ricontrollati dopo le modifiche al visore. Non provati il pannello vero e Chromium 108.
 - **Aperto (docente):** le versioni «In origine» sono ipotesi; misure principali quelle comunemente riportate, il resto approssimato; sculture semplificate, metope non scolpite; traduzioni non rilette da madrelingua.
-- **Stato:** pubblicato con il commit che contiene questa voce; conferma nella sezione in alto.
+- **Stato:** pubblicato.
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Stonehenge, Cheope e Pantheon in Blender, Santa Costanza con mosaico e sarcofago, modelli fluidi
 
