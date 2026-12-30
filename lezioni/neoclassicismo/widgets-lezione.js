@@ -169,7 +169,7 @@ W.crediti=(box)=>{
 };
 /* Mappe nello stile della Preistoria */
 {
-const XY={"Parigi": [48.857, 2.352], "Roma": [41.9, 12.49], "Milano": [45.464, 9.19], "Dresda": [51.05, 13.738], "Londra": [51.507, -0.128], "Flatford": [51.959, 1.02], "Marocco": [34.02, -6.84]};
+const XY={"Parigi": [48.857, 2.352], "Roma": [41.9, 12.49], "Milano": [45.464, 9.19], "Dresda": [51.05, 13.738], "Londra": [51.507, -0.128], "Flatford": [51.959, 1.02], "Marocco": [34.02, -6.84], "Vienna": [48.208, 16.373], "Algeri": [36.754, 3.059], "Tokyo": [35.68, 139.76]};
 const V={europa:{id:"europa",label:"Europa",b:[-11,33,30,60]},mondo:{id:"mondo",label:"Mondo",b:[-170,-58,190,80]}};
 const base=W.worldmap;
 W.mappa=(f,m)=>{

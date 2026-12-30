@@ -270,7 +270,7 @@ function renderLib(n) {
   const L = S[n].lib, el = $('#lib');
   el.classList.toggle('none', !L);
   el.innerHTML = L ? `<span class="lt">Libro</span>` + L.map(p => typeof IMGS !== 'undefined' && !IMGS[bookFile(p)] ? `<span class="pp">p. ${p}</span>` : `<button data-bp="${p}" aria-label="p. ${p} · apri la pagina del libro"><img src="${imgSrc(bookFile(p))}" alt=""><b>p. ${p}</b></button>`).join('')
-    : `<span class="no">Sul libro non c’è</span>`;
+    : S[n].lib === 0 ? '' : `<span class="no">Sul libro non c’è</span>`;   // lib: 0 = pagina non indicata
 }
 $('#lib').addEventListener('click', e => {
   const b = e.target.closest('[data-bp]'); if (!b) return; e.stopPropagation();

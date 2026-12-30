@@ -65,7 +65,7 @@ W.ritratti=(box)=>{
   const items=PORTRAITS.map(([n,f,sid],k)=>el("button",{style:{"--k":k},onclick:()=>goId(sid)},el("div",{cls:"pi",style:{backgroundImage:`url("${thumb(f)}")`}}),el("div",{cls:"pn"},n),el("div",{cls:"pm"},mvOf(sid))));
   wrap.append(...items);
   return {resize:(Wd,Hd)=>{ const n=items.length, g=10, small=Wd<560||Hd<320, tiny=small&&Wd<360, lab=tiny?40:small?62:50, minW=tiny?60:small?76:0; let best=0,bc=0;
-    for(let c=2;c<=n;c++){ const cw=(Wd-g*(c-1))/c; if(cw<minW) break; const r=Math.ceil(n/c); const s=Math.min(cw-8,((Hd-g*(r-1))/r-lab)/1.18); if(s>best){best=s;bc=c} }
+    for(let c=2;c<=n;c++){ const cw=(Wd-g*c)/c; if(cw<minW) break; const r=Math.ceil(n/c); const s=Math.min(cw-8,((Hd-g*r)/r-lab)/1.18); if(s>best){best=s;bc=c} }
     best=Math.max(36,Math.min(best,170)); const cw=Math.max(best+8,minW);
     wrap.classList.toggle("sm",small); wrap.classList.toggle("nomv",tiny);
     items.forEach(b=>{b.style.width=cw+"px";b.style.margin=(g/2)+"px";const p=$(".pi",b);p.style.width=best+"px";p.style.height=(best*1.18)+"px"});
@@ -182,7 +182,7 @@ W.crediti=(box)=>{
 W.torre3d=pagina3D("torre-eiffel-3d.html","Torre Eiffel · modello 3D");
 /* Mappe nello stile della Preistoria */
 {
-const XY={"Parigi":[48.857,2.352],"Ornans":[47.105,6.144],"Livorno":[43.548,10.31],"Maremma":[42.75,11.1],"Firenze":[43.77,11.255],"Milano":[45.464,9.19],"Le Havre":[49.494,0.108],"Rouen":[49.443,1.099],"Londra":[51.507,-0.128],"Giverny":[49.075,1.534],"Aix-en-Provence":[43.529,5.447],"Arles":[43.677,4.63],"Saint-Rémy-de-Provence":[43.789,4.832],"Auvers-sur-Oise":[49.071,2.17],"Pont-Aven":[47.855,-3.747],"Tahiti":[-17.65,-149.43],"Grande Jatte":[48.889,2.27],"Oslo":[59.913,10.752],"Tokyo":[35.68,139.76]};
+const XY={"Parigi":[48.857,2.352],"Ornans":[47.105,6.144],"Livorno":[43.548,10.31],"Maremma":[42.75,11.1],"Firenze":[43.77,11.255],"Milano":[45.464,9.19],"Le Havre":[49.494,0.108],"Rouen":[49.443,1.099],"Londra":[51.507,-0.128],"Giverny":[49.075,1.534],"Aix-en-Provence":[43.529,5.447],"Arles":[43.677,4.63],"Saint-Rémy-de-Provence":[43.789,4.832],"Auvers-sur-Oise":[49.071,2.17],"Pont-Aven":[47.855,-3.747],"Tahiti":[-17.65,-149.43],"Grande Jatte":[48.889,2.27],"Oslo":[59.913,10.752],"Tokyo":[35.68,139.76],"Barbizon":[48.445,2.605],"Portoferraio":[42.815,10.33]};
 const V={mondo:{id:"mondo",label:"Mondo",b:[-170,-58,190,80]},europa:{id:"europa",label:"Europa",b:[-11,35,30,62]},francia:{id:"francia",label:"Francia e Italia",b:[-5,41,13.5,51.8]},parigi:{id:"parigi",label:"Parigi e dintorni",b:[0,48.3,3.6,49.7]}};
 const base=W.worldmap;
 W.mappa=(f,m)=>{

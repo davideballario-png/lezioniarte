@@ -141,26 +141,26 @@ window.LEZIONI = [
     info: ["116 slide"],
   },
   {
-    id: "neoclassicismo", classe: "terza",
+    id: "neoclassicismo", classe: "terza", deviazioni: [{ da: 25, dal: 26, al: 29 }, { da: 30, dal: 31, al: 31 }, { da: 33, dal: 34, al: 38 }, { da: 43, dal: 44, al: 45 }],
     titolo: "Neoclassicismo e Romanticismo",
-    sottotitolo: "Da Canova a Hayez",
+    sottotitolo: "Da Canova a Hokusai",
     domanda: "Meglio la bellezza calma o il sentimento?",
-    testo: "La calma delle statue antiche e la forza delle emozioni: David, Canova, Friedrich, Turner, Delacroix e Hayez.",
+    testo: "La calma delle statue antiche e la forza delle emozioni: David, Canova, Friedrich, Constable, Turner, Hayez, Delacroix, Géricault e la Grande Onda di Hokusai.",
     linea: [2, 0.22],
     cartella: "lezioni/neoclassicismo/",
     copertina: "lezioni/neoclassicismo/img/r024_210156.webp",
-    info: ["42 slide"],
+    info: ["54 slide"],
   },
   {
-    id: "ottocento", classe: "terza", deviazioni: [{ da: 5, dal: 6, al: 10 }, { da: 29, dal: 30, al: 41 }, { da: 44, dal: 45, al: 45 }, { da: 51, dal: 52, al: 55 }, { da: 60, dal: 61, al: 63 }],
+    id: "ottocento", classe: "terza", deviazioni: [{ da: 5, dal: 6, al: 10 }, { da: 16, dal: 17, al: 18 }, { da: 26, dal: 27, al: 29 }, { da: 36, dal: 37, al: 48 }, { da: 51, dal: 52, al: 52 }, { da: 58, dal: 59, al: 62 }, { da: 67, dal: 68, al: 70 }],
     titolo: "Realismo e Impressionismo",
-    sottotitolo: "Da Courbet alla Torre Eiffel",
+    sottotitolo: "Da Millet alla Torre Eiffel",
     domanda: "Di che colore è un’ombra al sole?",
-    testo: "I realisti dipingono la vita vera, gli impressionisti la luce di un momento. Monet, Manet, Morisot, Renoir, Degas, Cassatt, la fotografia, le sculture di Rodin e la Torre Eiffel in 3D.",
+    testo: "I realisti dipingono la vita vera, gli impressionisti la luce di un momento. Millet, Courbet, i Macchiaioli, Monet, Manet, Morisot, Renoir, Degas, Cassatt, la fotografia, le sculture di Rodin e la Torre Eiffel in 3D.",
     linea: [2, 0.42],
     cartella: "lezioni/ottocento/",
     copertina: "lezioni/ottocento/img/o103_0c9461.webp",
-    info: ["79 slide"],
+    info: ["86 slide"],
   },
   {
     id: "postimpressionismo", classe: "terza", deviazioni: [{ da: 11, dal: 12, al: 15 }, { da: 21, dal: 22, al: 22 }, { da: 30, dal: 31, al: 36 }, { da: 43, dal: 44, al: 53 }],
@@ -257,7 +257,11 @@ window.RINUMERATE = {
     {"58":61,"59":64,"60":65,"61":66,"62":67,"63":68,"64":69,"65":70,"66":71,"67":73,"68":74,"69":75,"70":76,"71":77,"72":78,"73":79,"74":80,"75":81,"76":82,"77":83,"78":84,"79":85,"80":86,"81":87,"82":88,"83":89,"84":90,"85":91,"86":92,"87":93,"88":94,"89":95,"90":96,"91":97,"92":98,"93":99,"94":100,"95":101,"96":102,"97":103,"98":104,"99":105,"100":106,"101":107,"102":108,"103":109,"104":110,"105":112,"106":113,"107":114,"108":115,"109":116}],
   "ottocento": [ {}, { 107: 60, 108: 61, 109: 62, 110: 63, 111: 64, 106: "postimpressionismo/5", 60: "postimpressionismo/6", 61: "postimpressionismo/7", 62: "postimpressionismo/8", 63: "postimpressionismo/9", 64: "postimpressionismo/10", 65: "postimpressionismo/11", 66: "postimpressionismo/12", 67: "postimpressionismo/13", 68: "postimpressionismo/14", 69: "postimpressionismo/15", 70: "postimpressionismo/16", 71: "postimpressionismo/17", 72: "postimpressionismo/18", 73: "postimpressionismo/19", 74: "postimpressionismo/20", 75: "postimpressionismo/21", 76: "postimpressionismo/22", 77: "postimpressionismo/23", 78: "postimpressionismo/24", 79: "postimpressionismo/25", 80: "postimpressionismo/26", 81: "postimpressionismo/27", 82: "postimpressionismo/28", 83: "postimpressionismo/29", 84: "postimpressionismo/30", 85: "postimpressionismo/31", 86: "postimpressionismo/32", 87: "postimpressionismo/33", 88: "postimpressionismo/34", 89: "postimpressionismo/35", 90: "postimpressionismo/36", 91: "postimpressionismo/37", 92: "postimpressionismo/38", 93: "postimpressionismo/39", 94: "postimpressionismo/40", 95: "postimpressionismo/41", 96: "postimpressionismo/42", 97: "postimpressionismo/43", 98: "postimpressionismo/44", 99: "postimpressionismo/45", 100: "postimpressionismo/46", 101: "postimpressionismo/47", 102: "postimpressionismo/48", 103: "postimpressionismo/49", 104: "postimpressionismo/50", 105: "postimpressionismo/51" },
     /* 30/12/2026: ordine del libro (unità 13, pp. 365-407), cinque deviazioni, 15 slide nuove */
-    { 24: 42, 25: 44, 26: 45, 27: 26, 42: 48, 43: 52, 44: 49, 45: 50, 46: 53, 47: 54, 48: 55, 49: 57, 50: 61, 51: 58, 52: 62, 53: 60, 54: 63, 55: 66, 56: 69, 57: 67, 58: 68, 59: 75, 60: 25, 61: 76, 62: 77, 63: 78, 64: 79 } ],
+    { 24: 42, 25: 44, 26: 45, 27: 26, 42: 48, 43: 52, 44: 49, 45: 50, 46: 53, 47: 54, 48: 55, 49: 57, 50: 61, 51: 58, 52: 62, 53: 60, 54: 63, 55: 66, 56: 69, 57: 67, 58: 68, 59: 75, 60: 25, 61: 76, 62: 77, 63: 78, 64: 79 },
+    /* 30/12/2026: unità 12 del libro (pp. 356-359): Millet e Signorini, sette deviazioni, 7 slide nuove */
+    { 12: 15, 13: 16, 14: 17, 15: 18, 16: 19, 17: 20, 18: 22, 19: 27, 20: 28, 21: 29, 22: 26, 23: 30, 24: 31, 25: 32, 26: 33, 27: 34, 28: 35, 29: 36, 30: 37, 31: 38, 32: 39, 33: 40, 34: 41, 35: 42, 36: 43, 37: 44, 38: 45, 39: 46, 40: 47, 41: 48, 42: 49, 43: 50, 44: 51, 45: 52, 46: 53, 47: 54, 48: 55, 49: 56, 50: 57, 51: 58, 52: 59, 53: 60, 54: 61, 55: 62, 56: 63, 57: 64, 58: 65, 59: 66, 60: 67, 61: 68, 62: 69, 63: 70, 64: 71, 65: 72, 66: 73, 67: 74, 68: 75, 69: 76, 70: 77, 71: 78, 72: 79, 73: 80, 74: 81, 75: 82, 76: 83, 77: 84, 78: 85, 79: 86 } ],
+  /* 30/12/2026: Romanticismo nell’ordine del libro (unità 12, pp. 339-355), quattro deviazioni, 12 slide nuove */
+  "neoclassicismo": [ {}, { 5: 20, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10, 12: 11, 13: 12, 14: 13, 15: 14, 16: 15, 17: 16, 18: 17, 20: 24, 21: 26, 22: 27, 23: 28, 24: 29, 25: 23, 26: 34, 27: 35, 28: 36, 29: 37, 30: 38, 32: 47, 33: 43, 34: 44, 35: 45, 36: 39, 37: 40, 38: 21, 39: 51, 40: 52, 41: 53, 42: 54 } ],
   /* 30/12/2026: ordine del libro (unità 13, pp. 365-407), quattro deviazioni, 14 slide nuove */
   "postimpressionismo": [ {}, { 5: 6, 6: 5, 7: 19, 8: 20, 9: 21, 10: 22, 11: 37, 12: 44, 13: 45, 14: 46, 15: 47, 16: 40, 17: 48, 18: 49, 19: 42, 20: 50, 21: 41, 22: 51, 23: 52, 24: 39, 25: 43, 26: 53, 28: 31, 29: 32, 30: 33, 31: 34, 32: 29, 33: 35, 34: 36, 35: 7, 36: 8, 37: 9, 38: 12, 39: 13, 40: 10, 41: 14, 42: 15, 43: 11, 44: 23, 45: 24, 46: 25, 47: 61, 48: 62, 49: 63, 50: 64, 51: 72, 52: 65, 53: 66, 54: 67, 55: 68, 56: 69, 57: 70, 58: 71, 59: 73, 60: 74, 61: 75, 62: 76, 63: 77 } ],
   "novecento": [ {}, { 3: "postimpressionismo/52", 4: "postimpressionismo/53", 5: "postimpressionismo/54", 6: "postimpressionismo/55", 7: "postimpressionismo/56", 8: "postimpressionismo/57", 9: "postimpressionismo/58", 10: 3, 11: 4, 12: 5, 13: 6, 14: 7, 15: 8, 16: 9, 17: 10, 18: 11, 19: 12, 20: 13, 21: 14, 22: 15, 23: 16, 24: 17, 25: 18, 26: 19, 27: 20, 28: 21, 29: 22, 30: 23, 31: 24, 32: 25, 33: 26, 34: 27, 35: 28, 36: 29, 37: 30, 38: 31, 39: 32, 40: 33, 41: 34, 42: 35, 43: 36, 44: 37, 45: 38, 46: 39, 47: 40, 48: 41, 49: 42, 50: 43, 51: 44, 52: 45, 53: 46, 54: 47, 55: 48, 56: 49, 57: 50, 58: 51, 59: 52, 60: 53, 61: 54, 62: 55, 63: 56, 64: 57, 65: 58, 66: 59, 67: 60, 68: 61, 69: 62, 70: 63, 71: 64, 72: 65, 73: 66, 74: 67, 75: 68, 76: 69, 77: 70, 78: 71, 79: 72, 80: 73, 81: 74, 82: 75, 83: 76, 84: 77, 85: 78, 86: 79, 87: 80, 88: 81, 89: 82, 90: 83, 91: 84, 92: 85, 93: 86, 94: 87, 95: 88, 96: 89, 97: 90, 98: 91, 99: 92, 100: 93, 101: 94, 102: 95, 103: 96, 104: 97, 105: 98, 106: 99, 107: 100, 108: 101, 109: 102, 110: 103, 111: 104, 112: 105, 113: 106, 114: 107, 115: 108, 116: 109, 117: 110, 118: 111, 119: 112, 120: 113, 121: 114, 122: 115, 123: 116, 124: 117, 125: 118, 126: 119, 192: 120, 193: 121, 194: 122, 195: 123, 196: 124, 127: "dopoguerra/3", 128: "dopoguerra/4", 129: "dopoguerra/5", 130: "dopoguerra/6", 131: "dopoguerra/7", 132: "dopoguerra/8", 133: "dopoguerra/9", 134: "dopoguerra/10", 135: "dopoguerra/11", 136: "dopoguerra/12", 137: "dopoguerra/13", 138: "dopoguerra/14", 139: "dopoguerra/15", 140: "dopoguerra/16", 141: "dopoguerra/17", 142: "dopoguerra/18", 143: "dopoguerra/19", 144: "dopoguerra/20", 145: "dopoguerra/21", 146: "dopoguerra/22", 147: "dopoguerra/23", 148: "dopoguerra/24", 149: "dopoguerra/25", 150: "dopoguerra/26", 151: "dopoguerra/27", 152: "dopoguerra/28", 153: "dopoguerra/29", 154: "dopoguerra/30", 155: "dopoguerra/31", 156: "dopoguerra/32", 157: "dopoguerra/33", 158: "dopoguerra/34", 159: "dopoguerra/35", 160: "dopoguerra/36", 161: "dopoguerra/37", 162: "dopoguerra/38", 163: "dopoguerra/39", 164: "dopoguerra/40", 165: "dopoguerra/41", 166: "dopoguerra/42", 167: "dopoguerra/43", 168: "dopoguerra/44", 169: "dopoguerra/45", 170: "dopoguerra/46", 171: "dopoguerra/47", 172: "dopoguerra/48", 173: "dopoguerra/49", 174: "dopoguerra/50", 175: "dopoguerra/51", 176: "dopoguerra/52", 177: "dopoguerra/53", 178: "dopoguerra/54", 179: "dopoguerra/55", 180: "dopoguerra/56", 181: "dopoguerra/57", 182: "dopoguerra/58", 183: "dopoguerra/59", 184: "dopoguerra/60", 185: "dopoguerra/61", 186: "dopoguerra/62", 187: "dopoguerra/63", 188: "dopoguerra/64", 189: "dopoguerra/65", 190: "dopoguerra/66", 191: "dopoguerra/67" } ],

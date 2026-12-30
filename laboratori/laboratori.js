@@ -890,7 +890,7 @@ window.LABORATORI = [
     titolo: "Due ore dello stesso giorno",
     classe: "terza",
     lezione: "ottocento",
-    slide: 30,
+    slide: 37,
     opera: "I covoni",
     operazione: "Colore e luce",
     consegna: "Ripeti due volte la stessa veduta. Dipingi il mattino e il tramonto. Cambia anche il colore delle ombre.",

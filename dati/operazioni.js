@@ -81,7 +81,7 @@ window.OPERAZIONI = [
       {lez: "novecento", n: 114, frase: "Le zampe, la coda e il guinzaglio sono ripetuti tante volte: come in una foto mossa, vediamo il movimento."},
       {lez: "dopoguerra", n: 19, frase: "Duecento banconote da un dollaro, tutte uguali, una accanto all'altra."},
       {lez: "dopoguerra", n: 38, frase: "Félix González-Torres appende due orologi uguali, uno accanto all'altro, sincronizzati."},
-      {lez: "ottocento", n: 30, j: 1, frase: "Anche i covoni di grano diventano una serie."},
+      {lez: "ottocento", n: 37, j: 1, frase: "Anche i covoni di grano diventano una serie."},
       {lez: "etruschi", n: 28, j: 1, frase: "Guarda il pelo della lupa: è fatto di riccioli tutti uguali."},
       {lez: "preistoria", n: 38, j: 1, frase: "Una fila di cavalli, grotta di Lascaux.", verifica: "La slide mostra una fila di cavalli ma non parla di ripetizione voluta: associazione interpretativa."}
     ],
@@ -208,7 +208,7 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "novecento", n: 118, frase: "Marcel Duchamp prende oggetti già fatti e li mette in un museo"},
       {lez: "preistoria", n: 72, j: 2, frase: "Forse è il primo oggetto raccolto perché assomigliava a una faccia.", verifica: "La slide stessa dice «forse»: è un’ipotesi."},
-      {lez: "ottocento", n: 34, frase: "Monet colleziona stampe giapponesi: le appende in tutta la casa."},
+      {lez: "ottocento", n: 41, frase: "Monet colleziona stampe giapponesi: le appende in tutta la casa."},
       {lez: "etruschi-e-romani", n: 8, j: 1, frase: "i Romani cominciarono ad apprezzare la pittura e la scultura greche e a collezionarle", verifica: "L’immagine è un dipinto dell’Ottocento che immagina i collezionisti romani: dirlo in classe."},
       {lez: "arte-greca", n: 33, frase: "La sua nutrice raccolse in un cesto i piccoli oggetti che lei amava e lo portò sulla sua tomba.", verifica: "È una leggenda raccontata da Vitruvio, e chi raccoglie non è un artista."}
     ],

@@ -1114,7 +1114,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 28,
+    "slide": 35,
     "file": "img/o103_0c9461.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1146,7 +1146,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 50,
+    "slide": 57,
     "file": "img/o149_c35b22.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1590,7 +1590,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 12
+    "slide": 15
   },
   {
     "id": "vita-fattori",
@@ -1607,7 +1607,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 16
+    "slide": 19
   },
   {
     "id": "vita-lega",
@@ -1624,7 +1624,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 19
+    "slide": 27
   },
   {
     "id": "vita-manet",
@@ -1641,7 +1641,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 42
+    "slide": 49
   },
   {
     "id": "vita-degas",
@@ -1658,7 +1658,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 57
+    "slide": 64
   },
   {
     "id": "vita-cezanne",
@@ -1692,7 +1692,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 26
+    "slide": 33
   },
   {
     "id": "vita-rodin",
@@ -1709,7 +1709,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 66
+    "slide": 73
   },
   {
     "id": "vita-renoir",
@@ -1726,7 +1726,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 48
+    "slide": 55
   },
   {
     "id": "vita-gauguin",
@@ -1845,7 +1845,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 12
+    "slide": 15
   },
   {
     "id": "periodo-impressionismo",
@@ -1862,7 +1862,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "ottocento",
-    "slide": 28
+    "slide": 35
   },
   {
     "id": "periodo-postimpressionismo",
@@ -2508,7 +2508,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 7,
+    "slide": 6,
     "file": "img/r007_1a14af.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2540,7 +2540,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 16,
+    "slide": 15,
     "file": "img/r013_15c78c.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2572,7 +2572,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 20,
+    "slide": 24,
     "file": "img/r024_210156.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2604,7 +2604,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 28,
+    "slide": 36,
     "file": "img/r027_d8ecf3.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2636,7 +2636,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 32,
+    "slide": 47,
     "file": "img/r033_abc404.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2668,7 +2668,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 33,
+    "slide": 43,
     "file": "img/r034_d6b81f.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2700,7 +2700,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 36,
+    "slide": 39,
     "file": "img/r040_36ebf5.webp",
     "immagine": 0,
     "tecnica": null,

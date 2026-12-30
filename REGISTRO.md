@@ -2,11 +2,23 @@
 
 ## Ultima pubblicazione confermata
 
-- **30 dicembre 2026**, commit `ba14b4e`, deploy Netlify `6b35133775251b94469bd66b`, https://lezioniarte.netlify.app
-- Contenuto: ordini architettonici in 3D (Arte greca 27), ogni ordine si può guardare da solo.
-- Controlli online: slide 27 a 1366 × 768, tasti Dorico, Ionico, Corinzio e Tutti funzionanti nella seconda vista, nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **30 dicembre 2026**, commit `16480b7`, deploy Netlify `6b3576e1abd968e443e83ce1`, https://lezioniarte.netlify.app
+- Contenuto: Realismo e Impressionismo, Postimpressionismo e Decadentismo nell’ordine del libro, con deviazioni e pagine; Torre Eiffel in 3D.
+- Controlli online: otto slide delle due lezioni a 1366 × 768 (protagonisti, copertina, deviazioni, Torre Eiffel in 3D, Quarto Stato, Klimt), nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
 
 ## Cronologia
+
+### 30 dicembre 2026 · Claude Code (Opus 5.6) · Romanticismo e Realismo nell’ordine del libro
+
+- **Obiettivo:** richiesta del docente: adattare le due presentazioni, che restano separate, all’ordine dell’unità 12 (pp. 339-363). Il Romanticismo sta in Neoclassicismo e Romanticismo, il Realismo in Realismo e Impressionismo.
+- **Neoclassicismo e Romanticismo:** 54 slide, 42 sul percorso e 12 in quattro deviazioni (numeri mostrati): 25 Friedrich: solitudine, rovine e boschi; 26 Constable: la campagna inglese; 28 Turner: tempeste, naufragi e vulcani; 33 Delacroix: Sardanapalo e il Marocco. Ordine: Friedrich, Constable, Turner, Hayez, Delacroix, Géricault, Hokusai. 12 slide nuove.
+- **Realismo e Impressionismo:** 86 slide, 56 sul percorso e 30 in sette deviazioni; nuove: 11 Courbet: il granaio e il funerale; 19 Silvestro Lega: la calma delle case. Capitoli nuovi: Millet e Signorini, prima e dopo Courbet e Fattori. 7 slide nuove. Torre Eiffel ora 48 e 3D 49 (posizioni 78 e 79).
+- **Pagine del libro:** nella parte sul Neoclassicismo non compare nessuna indicazione (`lib: 0`), perché l’unità 11 non è stata fornita.
+- **Immagini:** 24 nuove da Wikimedia Commons, autore e licenza in `dati/immagini/`. Copertine di Millet e Signorini composte con lo sfondo sfocato della stessa immagine.
+- **Rimandi:** RINUMERATE, `VERSIONE_SLIDE` 2 e 4, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, otto traduzioni.
+- **Prove:** 13 verifiche `.mjs`; `lim.py` in quattro parti: 0 anomalie, salvo gli Etruschi (non modificati) falliti una volta con il computer sotto carico e passati due volte da soli. Slide nuove viste a 1366 × 768 con e senza testo; alcune in arabo, in tema scuro e sul telefono; indice. Non provati il pannello vero e Chromium 108.
+- **Aperto (docente):** unità 11 da confrontare; il libro dice che gli Spaccapietre andarono distrutti nel 1943, la slide 1945; il file di «Soldati francesi del ’59» è piccolo (600 pixel); traduzioni non rilette da madrelingua.
+- **Stato:** solo locale, da pubblicare.
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Impressionismo e Postimpressionismo nell’ordine del libro, Torre Eiffel in 3D
 
@@ -20,7 +32,7 @@
 - **Rimandi:** RINUMERATE, `VERSIONE_SLIDE` 3 e 2, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, otto traduzioni.
 - **Prove:** 13 verifiche `.mjs`; `lim.py` in tre parti, 0 anomalie (nella ripetizione finale il Postimpressionismo ha superato una volta il tempo di apertura con il computer sotto carico; ripetuto da solo due volte, passa); circa 60 slide viste a 1366 × 768, alcune con testo, in tema scuro, in arabo e sul telefono; indice e tasto giallo; torre in tutte le viste; gli altri nove modelli del visore riaperti senza errori. Non provati il pannello vero e Chromium 108.
 - **Aperto (docente):** Accademia, Realismo, Munch e Simbolismo non sono in questa unità e sono rimasti; il libro dà 324 m per la torre, dal 2022 sono 330; traduzioni non rilette da madrelingua.
-- **Stato:** finito in locale, non ancora pubblicato. Prossimo passo: commit e push su `main`, poi controllo online.
+- **Stato:** pubblicato.
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Ordini in 3D: ogni capitello da solo
 
