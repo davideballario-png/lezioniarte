@@ -9,6 +9,15 @@
 
 ## Cronologia
 
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Preistoria: tre deviazioni
+
+- **Obiettivo:** richiesta del docente: la marcia del progresso e le opere contemporanee diventano deviazioni, il resto non cambia. Liberare spazio sul disco.
+- **Risultato:** nessuna slide spostata, tolta o riscritta: 107 slide, 100 sul percorso e 7 in tre deviazioni (numeri mostrati): 4 La marcia del progresso (posizioni 5-8, con le parodie); 79 Le Veneri di Jeff Koons (84-85); 90 Pietre colorate nel deserto (97). Restano sul percorso la slide 2, che apre la lezione, e «Un albero, non una fila», che la corregge.
+- **File:** `window.DEVIAZIONI` in `lezioni/preistoria/data.js`, uguale in `dati/lezioni.js`; versioni ed elenco offline aggiornati.
+- **Prove:** 14 controlli `.mjs` superati; tre deviazioni provate al tocco (avanti, tasto giallo, ritorno); schermate guardate a 1366 × 768 con tema chiaro; prova LIM su Preistoria, Barocco e Sumeri: 0 anomalie. Non provati: pannello reale, Chromium 108.
+- **Disco C:** da 217 MB a 4,4 GB liberi, togliendo solo file temporanei delle sessioni di Claude. Sorgenti Blender e script salvati prima in `.lavoro/archivio` (D:, fuori dal sito).
+- **Stato:** in pubblicazione.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Cinquecento nell’ordine del libro
 
 - **Obiettivo:** richiesta del docente: adattare il Cinquecento all’unità 9 «Tardo Rinascimento» (pp. 228-271), come le altre lezioni.

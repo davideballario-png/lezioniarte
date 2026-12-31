@@ -2,6 +2,9 @@
 /* Contenuti della lezione. m = immagini o widget della slide; hs = punti da toccare [x%, y%, titolo, testo] */
 const CH = ["Da dove veniamo", "Il tempo profondo", "Vivere nella preistoria", "L’arte della preistoria", "Altamira", "Lascaux", "Chauvet", "Le Veneri", "Dalle stele ai megaliti"];
 
+/* deviazioni (tasto giallo): uguali in dati/lezioni.js */
+window.DEVIAZIONI = [{ da: 4, dal: 5, al: 8, t: "La marcia del progresso" }, { da: 83, dal: 84, al: 85, t: "Le Veneri di Jeff Koons" }, { da: 96, dal: 97, al: 97, t: "Pietre colorate nel deserto" }];
+
 const S = [
 {"lib":[3],"cover":1,"ch":0,"h":"Preistoria","p":"Da dove veniamo? Un viaggio di milioni di anni: dalle scimmie alle prime capanne, fino alle grotte dipinte e ai cerchi di pietra.","m":[{"f":"n/cover_venere.webp","c":"Venere di Willendorf, la testa. Circa 30.000 anni fa, Museo di Storia Naturale di Vienna.","i":"Questa piccola statuina di pietra, alta solo 11 centimetri, è stata scolpita circa 30.000 anni fa. Non ha occhi, naso né bocca: la testa è coperta da sette giri di piccoli rilievi, forse trecce, forse un berretto intrecciato. La incontreremo di nuovo nel capitolo sulle Veneri."}],"chip":"Che cos’è questa statuina?","op":"50% 40%"},
 

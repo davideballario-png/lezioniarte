@@ -33,7 +33,7 @@ window.CLASSI = [
 
 window.LEZIONI = [
   {
-    id: "preistoria", unita: true, classe: "prima",
+    id: "preistoria", unita: true, classe: "prima", deviazioni: [{ da: 4, dal: 5, al: 8 }, { da: 83, dal: 84, al: 85 }, { da: 96, dal: 97, al: 97 }],
     titolo: "Preistoria",
     domanda: "Perché dipingere nel buio di una grotta?",
     testo: "Da dove veniamo, quanto dura la preistoria, le prime capanne, le grotte di Altamira, Lascaux e Chauvet, le Veneri, i megaliti e Göbekli Tepe.",
