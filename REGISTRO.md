@@ -2,10 +2,10 @@
 
 ## Ultima pubblicazione confermata
 
-- **30 dicembre 2026** (23:00 UTC), commit `208f3a2`, deploy Netlify `6b358d002951360dac4cae28`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Avanguardie nell’ordine del libro (unità 14), con 41 slide nuove, deviazioni, pagine e tre animazioni.
-- Controlli online: quindici slide aperte con numeri e pagine giusti; cinque immagini hanno risposto 503.
-- **Attenzione ai consumi:** dopo la pubblicazione il sito ha risposto per un periodo 503 «usage_exceeded» (limite di consumo dell’account Netlify); il 31 dicembre la home risponde di nuovo 200. Evitare prove ripetute sul sito pubblico e ricontrollare le cinque immagini di Avanguardie.
+- **31 dicembre 2026** (09:47 UTC), commit `fe660fe`, deploy Netlify `6b3624ac7c7c599a9a3bf9dc`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Neoclassicismo e Dopoguerra nell’ordine del libro, sette modelli 3D, tasto blu dei richiami, impaginazione uniforme.
+- Controlli online: home raggiungibile (200); cinque file (richiami, dati di Dopoguerra e Neoclassicismo, pagine 3D di Pompidou e Colosseo) identici a quelli locali. Slide non riaperte online col browser, per non consumare.
+- **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
 
@@ -20,7 +20,7 @@
 - **Prove:** tutti i 14 controlli `.mjs` superati; prova LIM col browser sulle 16 lezioni (in quattro parti) con 0 anomalie; tutte le slide riviste con il testo a 1366 × 768; richiami provati andata e ritorno col tocco; modelli 3D aperti senza errori, anche a 390 × 780 e 1920 × 1080. Corretti anche la larghezza delle animazioni accanto alle immagini (`lettore.js`) e il riquadro 3D sul telefono (`pagina3d.js`). Restano scritte fitte su alcune mappe piccole (Romani 38, Etruschi 2, Cinquecento 3, Sumeri 36), che si possono ingrandire. Non provati: pannello reale, Chromium 108
 - **Aperto (docente):** immagini da fornire per 30 segnaposto del Dopoguerra e 18 di Avanguardie (`img/n_L_*.webp`, con la pagina del libro); pagine del libro non fotografate: 476, 482, 484, 486, 488, 496, 498, 500; Spaccapietre: 1943 nel libro, 1945 nella slide; traduzioni non rilette da madrelingua.
 - **Problema aperto:** disco C: del PC quasi pieno (circa 150 MB liberi): va liberato spazio.
-- **Stato:** lavoro completo, salvato in un solo commit su `main`; pubblicazione da confermare su Netlify. Il 31/12/2026 il sito ha risposto per un periodo 503 `usage_exceeded` (limite d’uso Netlify), poi di nuovo 200: controllare i consumi dell’account
+- **Stato:** pubblicato (`fe660fe`), confermato da Netlify. Il 31/12/2026 il sito ha risposto per un periodo 503 `usage_exceeded` (limite d’uso Netlify), poi di nuovo 200: controllare i consumi dell’account
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Avanguardie nell’ordine del libro
 
