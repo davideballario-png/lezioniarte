@@ -9,6 +9,14 @@
 
 ## Cronologia
 
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Canone di Policleto: un ottavo
+
+- **Obiettivo:** scelta del docente: tenere la misura del libro (testa = 1/8 del corpo).
+- **Risultato:** corretta la slide «Il canone» di Arte greca (113) in italiano e nelle 8 traduzioni; aggiornati indice e ricerca. La misura non compare altrove.
+- **Prove:** 14 controlli `.mjs` superati. Slide non riaperta nel browser: cambia una sola parola.
+- **Aperto (docente):** foto di p. 68 per gli Etruschi. Il disco C: del PC è pieno (0 MB liberi).
+- **Stato:** inviato a `main`, conferma Netlify da registrare.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Arte greca nell’ordine del libro
 
 - **Obiettivo:** richiesta del docente: adattare Arte greca all’unità 3 «Mondo greco» (pp. 32-63), come le altre lezioni.
@@ -19,7 +27,7 @@
 - **Rimandi:** `VERSIONE_SLIDE` 3, `RINUMERATE`, indice, catalogo, domande, operazioni, percorsi, unità didattiche, laboratori, richiami, ricerca, offline, otto lingue.
 - **Prove:** 14 controlli `.mjs` superati; tutte le slide viste a 1366 × 768 con il testo; le nuove anche in tema scuro e arabo e sul telefono (campione); attività e 16 deviazioni provate al tocco. Prova LIM col browser sulle 16 lezioni: 0 anomalie. Non provati: pannello reale, Chromium 108.
 - **Differenze dal libro:** il rettangolo aureo del Partenone è presentato come idea discussa; il canone di Policleto è 1/8 nel libro, 1/7 in una slide precedente; Partenone 447-432 a.C. (statua e tetto 438); i quadri di von Klenze e Werner sono dichiarati dipinti.
-- **Aperto (docente):** scegliere quale misura del canone tenere; traduzioni non rilette da madrelingua; manca ancora la foto di p. 68 per gli Etruschi.
+- **Aperto (docente):** traduzioni non rilette da madrelingua; manca ancora la foto di p. 68 per gli Etruschi.
 - **Stato:** pubblicato (`5a03628`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Etruschi nell’ordine del libro
