@@ -24,7 +24,11 @@ const byte = f => statSync(join(root, f)).size;
 
 // risorse comuni usate da tutte le lezioni, anche se caricate dagli script
 const COMUNI_SEMPRE = [...tracciati].filter(f => /^(lezioni\/comune\/|fonts\/)/.test(f) && !ESCLUSI.test(f))
-  .concat(['firma.png', 'icone/icona.svg', 'laboratori/laboratori.js', 'manifest.webmanifest', 'fonti/fonti.js', 'fonti/fonti.css', 'dati/fonti.json', 'dati/richiami.js'].filter(f => tracciati.has(f)));
+  .concat(['firma.png', 'icone/icona.svg', 'laboratori/laboratori.js', 'manifest.webmanifest', 'fonti/fonti.js', 'fonti/fonti.css', 'dati/fonti.json', 'dati/richiami.js', 'dati/kora.js'].filter(f => tracciati.has(f)));
+
+// opere del percorso Kora di ogni lezione (dati/kora.js), anche se stanno in un'altra lezione
+const finestra = {}; new Function('window', readFileSync(join(root, 'dati/kora.js'), 'utf8'))(finestra);
+const operedikora = id => finestra.KORA.tappe.filter(t => t.lez.includes(id)).flatMap(t => [t.o, t.a]).filter(Boolean).flatMap(x => [x.im, ...(x.rotolo || [])]).filter(Boolean).map(f => f.slice(1));
 
 function riferimenti(html, base) {
   const out = new Map();
@@ -48,7 +52,7 @@ for (const l of LEZ) {
   const video = propri.filter(f => VIDEO.test(f));
   const file = propri.filter(f => !VIDEO.test(f));
   // versioni (?v=) e risorse comuni richiamate dalle pagine HTML della lezione
-  const query = new Map(), comuni = new Set([...COMUNI_SEMPRE, `dati/immagini/${l.id}.json`].filter(f => tracciati.has(f)));
+  const query = new Map(), comuni = new Set([...COMUNI_SEMPRE, `dati/immagini/${l.id}.json`, ...operedikora(posix.basename(base)).filter(f => !f.startsWith(base + '/'))].filter(f => tracciati.has(f)));
   for (const h of file.filter(f => f.endsWith('.html'))) {
     for (const [f, q] of riferimenti(readFileSync(join(root, h), 'utf8'), posix.dirname(h))) {
       if (!tracciati.has(f)) continue;

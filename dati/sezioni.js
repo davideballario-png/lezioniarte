@@ -70,6 +70,9 @@ window.SEZIONI = ["1A", "1B", "1C", "1G", "2A", "2B", "3A", "3B", "3D"];
       if (m === "docente") SS("arte-visita", null);
       LS("arte-modo", m === "studente" ? "studente" : "docente");
     },
+    /* interfaccia delle slide: "am" (il sito di sempre) o "kora" (lezioni/comune/kora.js). Chi arriva da un collegamento per studenti vede AM. */
+    interfaccia: function () { return !ARTE.inVisita() && LS("arte-interfaccia") === "kora" ? "kora" : "am"; },
+    impostaInterfaccia: function (i) { LS("arte-interfaccia", i === "kora" ? "kora" : "am"); },
     /* chiave di salvataggio dell'avanzamento: separata per sezione quando lo studente arriva da un collegamento */
     chiave: function (base) { var g = ARTE.gruppoVisita(); return g ? base.replace(/^studio-/, "studio-" + g + "-") : base; },
     /* indirizzo completo per gli studenti: percorso del sito ("/lezioni/egitto/"), gruppo ("2B" o "2"), hash ("#slide-4") */

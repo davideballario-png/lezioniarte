@@ -50,7 +50,8 @@ const strumenti = document.createElement('nav');
 strumenti.className = 'strumenti';
 strumenti.setAttribute('aria-label','Strumenti per la lezione');
 strumenti.innerHTML = `${window.STRUMENTI_HTML}
-<label>Modalità <select id="modo"><option value="docente">Docente</option><option value="studente">Studente</option></select></label>`;
+<label>Modalità <select id="modo"><option value="docente">Docente</option><option value="studente">Studente</option></select></label>
+<label title="Come si presentano le slide delle lezioni">Interfaccia slide <select id="interfaccia"><option value="am">AM</option><option value="kora">Kora</option></select></label>`;
 document.querySelector('.intro').after(strumenti);
 const modo = strumenti.querySelector('select');
 modo.value = isStudente() ? 'studente' : 'docente';
@@ -58,6 +59,8 @@ modo.onchange = () => {
   if (A) A.impostaModo(modo.value); else try { localStorage.setItem('arte-modo',modo.value); } catch {}
   aggiorna();
 };
+const faccia = strumenti.querySelector('#interfaccia');  // AM o Kora: cambia solo le slide (lezioni/comune/kora.js)
+if (A) { faccia.value = A.interfaccia(); faccia.onchange = () => A.impostaInterfaccia(faccia.value); }
 const barra = document.createElement('div');
 barra.className = 'ripresa';
 document.querySelector('.intro').after(barra);

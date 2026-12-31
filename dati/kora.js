@@ -1,0 +1,106 @@
+/* Modalità Kora: le tappe della catena e i laboratori, dal «Metodo Kora 7» del docente.
+   La usa solo lezioni/comune/kora.js, nelle presentazioni aperte con l'interfaccia Kora.
+   - lez: lezioni in cui compare la tappa; q: domanda della tappa; ind: primo indizio; passa: passaggio alla tappa dopo.
+   - lab: consegna (c), sul banco (l), scelta (s), minuti (min). Senza lab la consegna è ancora da scrivere:
+     il docente può scrivere la propria, che resta sul suo dispositivo.
+   - o: opera, a: opera di un'altra cultura. im: immagine, d: domanda per guardare, t e r: titolo e racconto.
+   - prova: accostamento proposto per completare la tappa, non presente nel metodo (da confermare dal docente).
+   - fine: domanda che resta aperta alla fine del laboratorio.
+   Le note «Per chi insegna» e il peso NON stanno qui: il sito è pubblico e li vedrebbero anche gli alunni.
+   Crediti delle immagini di /img/kora/: img/kora/crediti.txt. */
+(() => {
+  const L = (lez, f) => '/lezioni/' + lez + '/img/' + f + '.webp', K = f => '/img/kora/' + f + '.webp';
+  const rotolo = [1, 2, 3, 4, 5, 6].map(n => K('qingming-' + n));
+  const qingming = {im: K('qingming-ponte'), rotolo, t: 'Lungo il fiume durante la festa di Qingming',
+    r: 'Attribuito a Zhang Zeduan, Cina, XII secolo. Un rotolo lungo più di cinque metri. Si srotola da destra a sinistra e si guarda un tratto alla volta: decide chi guarda quando andare avanti.'};
+  window.KORA = {
+    madre: 'Perché gli esseri umani hanno bisogno di immagini?',
+    tappe: [
+      {id: 'preistoria', nome: 'Preistoria', lez: ['preistoria'], q: 'Perché lasciare una traccia?', ind: 'Una mano, un profilo ripetuto.',
+        passa: 'Di tracce ce ne sono molte. Qualcuno comincia a decidere quali contano.',
+        lab: {min: 90, c: 'Fai muovere il branco spostando soltanto le teste.', l: 'In coppia: una striscia di carta avana, cinque piccoli profili di testa animale, carboncino, colla.', s: 'Prova due versioni opposte. Poi incollane una.', s2: 'Mostra dov’era prima un profilo che hai spostato.'},
+        o: {im: L('preistoria', 'b_leonesse'), d: 'Quali sguardi si collegano?', t: 'I leoni di Chauvet', r: 'Grotta di Chauvet, Francia, circa 36.000 anni fa. Pigmenti su roccia. Il significato resta discusso.', slide: 'preistoria/#slide-58'},
+        a: {im: L('sumeri', 's6150_20c31e'), d: 'Che cosa cambia se nella scena c’è un re?', t: 'La caccia ai leoni di Assurbanipal', r: 'Rilievi assiri dal palazzo di Ninive, 645-635 a.C. La caccia al leone era lo sport dei re.', slide: 'sumeri/#76'},
+        tri: ['Far sentire un branco che si muove: è un’ipotesi nostra.', 'Una parete, il carbone, la luce di una fiamma.', 'Profili sovrapposti e sguardi nella stessa direzione.'],
+        fine: 'Un’immagine ferma può farci aspettare qualcosa che deve ancora accadere?'},
+      {id: 'mesopotamia', nome: 'Mesopotamia', lez: ['sumeri'], q: 'Chi decide quali tracce restano?', ind: 'Una fila di figure su un rilievo.',
+        passa: 'Chi comanda vuole restare sulla terra. C’è chi vuole continuare anche dopo.',
+        lab: {c: 'Disegna le caselle in modo che si capisca dove si è al sicuro, senza scrivere niente.', l: 'Progettate il tabellone. Poi giocateci.', s: 'Prova due versioni opposte. Poi scegline una.'},
+        o: {im: K('gioco-ur'), d: 'Dove si è al sicuro, qui?', t: 'Il Gioco reale di Ur', r: 'Cimitero reale di Ur, circa 2600-2400 a.C. Londra, British Museum. Le regole usate oggi sono una ricostruzione, basata su una tavoletta molto più tarda del tabellone.', slide: 'sumeri/#53'},
+        a: {im: K('patolli'), d: 'Come si capisce che è un gioco?', t: 'Il patolli', r: 'Un gioco degli Aztechi, disegnato nel Codice Magliabechiano, Messico, XVI secolo. Accanto ai giocatori c’è il dio Macuilxochitl.'}},
+      {id: 'egitto', nome: 'Egitto', lez: ['egitto'], q: 'Che cosa vorremmo continuasse?', ind: 'Un gesto quotidiano in una tomba.',
+        passa: 'Per continuare, una figura ripete la stessa posa. I Greci prendono quella posa e la cambiano.',
+        lab: {min: 120, c: 'Scegli che cosa mettere accanto a un oggetto che ha smesso di funzionare.', l: 'Un vassoio basso di cartone, carta di colore pieno, forbici, colla. Al centro, l’immagine di un oggetto fuori uso.', s: 'Che cosa, in quale misura, a quale distanza?', s2: 'Prova due versioni opposte. Poi scegline una.'},
+        o: {im: K('nebamun'), d: 'Quante azioni conti? Dove sono i pesci? Che cosa fa il gatto?', t: 'Nebamun nella palude', r: 'Pittura dalla tomba di Nebamun, Tebe, circa 1350 a.C. Londra, British Museum. Stava in una tomba.'},
+        a: {im: K('casa-nayarit'), d: 'Che cosa fanno le persone nella casa?', t: 'Casa in ceramica', r: 'Nayarit, Messico occidentale, 100-300 d.C. New York, Metropolitan Museum of Art. Anche questi modelli venivano messi nelle tombe. Tra Egitto e Nayarit non c’è stato contatto.'},
+        fine: 'Perché mettere così tanta vita nel luogo destinato a un morto?'},
+      {id: 'grecia', nome: 'Grecia', lez: ['arte-greca'], q: 'Chi decide che cosa è bello?', ind: 'La superficie di una statua.',
+        passa: 'Il corpo ideale non assomiglia a nessuno. A Roma molti vogliono essere riconosciuti.',
+        lab: {min: 90, c: 'Completa il colore della figura lasciando intatte le tracce che trovi.', l: 'Una sagoma con tre tracce di colore, uguale per tutti, e un foglio di carta da lucido. Le tracce sono inventate per il laboratorio.', s: 'Un colore unico, una fascia o un motivo?', s2: 'Puoi lasciare zone irrisolte.'},
+        o: {im: L('arte-greca', 's226_1'), d: 'Trovi qualche traccia?', t: 'Kouros di Anavyssos', r: 'Grecia, circa 530 a.C. Oggi è chiaro. Le statue greche erano dipinte: le tracce documentano il colore, le ricostruzioni contengono ipotesi.', slide: 'arte-greca/#slide-22'},
+        a: {im: L('etruschi', 'n_volto_b0c335'), d: 'Dove vedi ancora il colore?', t: 'Un soldato dell’esercito di terracotta', r: 'Mausoleo del primo imperatore Qin, Xi’an, Cina, III secolo a.C. Le statue erano dipinte. Quando escono dalla terra il colore si stacca in pochi minuti.', slide: 'etruschi/#48'},
+        fine: 'Quando diciamo che una statua è più bella bianca, quanto conta averla sempre vista così?'},
+      {id: 'roma', nome: 'Roma', lez: ['etruschi-e-romani'], q: 'Chi può decidere come sarà ricordato?', ind: 'Uno sguardo in un ritratto ufficiale.',
+        passa: 'Un volto si può ritrarre. Ciò in cui si crede, no.',
+        o: {im: L('etruschi-e-romani', 's133_1'), t: 'Augusto di Prima Porta', r: 'Particolare, inizio del I secolo d.C. Città del Vaticano, Musei Vaticani.', slide: 'etruschi-e-romani/#slide-84'},
+        a: {prova: 1, im: K('ritratto-moche'), t: 'Vaso ritratto', r: 'Cultura Moche, costa nord del Perù, circa 200-550 d.C. Cleveland Museum of Art. Questi vasi ritraggono soprattutto uomini importanti. I loro nomi non si conoscono.'}},
+      {id: 'paleocristiano', nome: 'Paleocristiano', lez: ['arte-paleocristiana'], q: 'Come si mostra l’invisibile?', ind: 'Un segno che sostituisce una figura.',
+        passa: 'Se si può dare forma all’invisibile, si può darla anche alla paura.',
+        o: {im: K('stele-pesci'), t: 'Stele di Licinia Amias', r: 'Roma, inizio del III secolo. Museo Nazionale Romano. Due pesci e un’ancora. La scritta in greco dice «pesce dei viventi».', slide: 'arte-paleocristiana/#slide-37'},
+        a: {prova: 1, im: K('impronte'), cr: 'Jl FilpoC, CC BY-SA 4.0', t: 'Le impronte del Buddha', r: 'Rilievo in pietra da Amaravati, India, I secolo a.C. circa. Londra, British Museum. Il Buddha non si vede: ci sono le sue impronte.'}},
+      {id: 'romanico', nome: 'Romanico', lez: ['gotico'], q: 'Che forma diamo alla paura?', ind: 'Una creatura sulla soglia.',
+        passa: 'La pietra pesa e protegge. Qualcuno prova ad aprirla alla luce.',
+        o: {prova: 1, im: K('leone-zeno'), cr: 'Zairon, CC BY-SA 4.0', t: 'Leone del portale di San Zeno', r: 'Verona, basilica di San Zeno, XII secolo. Regge una colonna davanti alla porta della chiesa.'},
+        a: {prova: 1, im: K('guardiano-tang'), t: 'Guardiano di tomba', r: 'Cina, dinastia Tang, inizio dell’VIII secolo. Cleveland Museum of Art. Stava all’ingresso di una tomba per allontanare gli spiriti maligni.'}},
+      {id: 'gotico', nome: 'Gotico', lez: ['gotico'], q: 'Perché superare un limite?', ind: 'La luce che attraversa la parete.',
+        passa: 'Dopo aver guardato in alto, si torna a terra: da dove guardo?',
+        o: {im: L('gotico', 'g091_81adb7'), t: 'Sainte-Chapelle', r: 'La cappella alta, Parigi, 1248.', slide: 'gotico/#slide-1'},
+        a: {prova: 1, im: K('jali'), cr: 'SnehaGurumukhi, CC BY-SA 4.0', t: 'Finestra di pietra traforata', r: 'Moschea di Sidi Saiyyed, Ahmedabad, India, XVI secolo. La pietra è intagliata e lascia passare la luce.'}},
+      {id: 'rinascimento', nome: 'Rinascimento', lez: ['quattrocento', 'cinquecento'], q: 'Dove dobbiamo stare per capire?', ind: 'Il posto assegnato allo spettatore.',
+        passa: 'Se un punto di vista costruisce lo spazio, può anche ingannare.',
+        lab: {min: 120, c: 'Ricalca il cortile sul foglio trasparente dal posto che hai scelto.', l: 'Un pannello trasparente, acetati, pennarelli. Una veduta senza persone, oppure scatole e piccoli edifici di cartone.', s: 'A coppie: uno ricalca, l’altro segna la posizione su una pianta.', s2: 'Scambiatevi il foglio. Trovate il punto esatto del compagno.'},
+        o: {im: L('quattrocento', 'i033'), d: 'Dove ci invita a stare il pittore?', t: 'Trinità', r: 'Masaccio, circa 1426-1428. Firenze, Santa Maria Novella.', slide: 'quattrocento/#slide-62'},
+        a: Object.assign({d: 'E qui, dove siamo?'}, qingming),
+        fine: 'Due persone possono disegnare la stessa cosa in modi incompatibili e avere entrambe ragione?'},
+      {id: 'barocco', nome: 'Barocco', lez: ['barocco'], q: 'Possiamo fidarci degli occhi?', ind: 'Un soffitto che sembra aprirsi.',
+        passa: 'Un’immagine così convincente può anche insegnare come comportarsi.',
+        o: {im: L('barocco', 'b117_17f9ff'), t: 'Gloria di Sant’Ignazio', r: 'Andrea Pozzo, chiesa di Sant’Ignazio, Roma. Colonne e archi sono dipinti su una volta.', slide: 'barocco/#slide-46'},
+        a: {prova: 1, im: K('cupola-isfahan'), cr: 'Phillip Maiwald, CC BY-SA 3.0', t: 'Cupola della moschea dello sceicco Lotfollah', r: 'Isfahan, Iran, inizio del XVII secolo. I motivi rimpiccioliscono verso il centro.'}},
+      {id: 'neoclassicismo', nome: 'Neoclassicismo', lez: ['neoclassicismo'], q: 'Quanto costa essere esemplari?', ind: 'Il gesto di chi resta in disparte.',
+        passa: 'L’eroe controlla ciò che sente. Altri guardano ciò che non si controlla.',
+        o: {im: L('neoclassicismo', 'r007_1a14af'), t: 'Il giuramento degli Orazi', r: 'Jacques-Louis David, 1784. Parigi, Museo del Louvre.', slide: 'neoclassicismo/#slide-32'}},
+      {id: 'romanticismo', nome: 'Romanticismo', lez: ['neoclassicismo'], q: 'Perché ci attira ciò che ci spaventa?', ind: 'Una figura davanti alla vastità.',
+        passa: 'Dalla vastità si torna alla strada: chi è rimasto fuori dal quadro?',
+        o: {im: L('neoclassicismo', 'r024_210156'), t: 'Viandante sul mare di nebbia', r: 'Caspar David Friedrich, circa 1818. Amburgo, Hamburger Kunsthalle.', slide: 'neoclassicismo/#slide-55'},
+        a: {prova: 1, im: L('neoclassicismo', 'n_onda_7916ca'), t: 'La Grande Onda di Kanagawa', r: 'Katsushika Hokusai, Giappone, circa 1830-1831. Xilografia a colori.', slide: 'neoclassicismo/#slide-80'}},
+      {id: 'realismo', nome: 'Realismo', lez: ['ottocento'], q: 'Chi merita di essere visto?', ind: 'La misura di un corpo al lavoro.',
+        passa: 'Scelto chi guardare, resta da capire se lo vediamo tutti allo stesso modo.',
+        o: {im: L('ottocento', 'o088_9776a6'), t: 'Gli spaccapietre', r: 'Gustave Courbet, 1849. Il quadro è andato distrutto nel 1945.', slide: 'ottocento/#slide-16'},
+        a: {prova: 1, im: K('totomi'), t: 'Nelle montagne della provincia di Totomi', r: 'Katsushika Hokusai, Giappone, circa 1830. Xilografia a colori, dalla serie Trentasei vedute del monte Fuji.'}},
+      {id: 'impressionismo', nome: 'Impressionismo', lez: ['ottocento'], q: 'Vediamo tutti lo stesso mondo?', ind: 'Un luogo in due luci diverse.',
+        passa: 'Se ogni sguardo cambia il mondo, un quadro può tenerne insieme più d’uno.',
+        o: {im: L('ottocento', 'o104_592a5a'), t: 'La serie della cattedrale di Rouen', r: 'Claude Monet, 1892-1894.', slide: 'ottocento/#slide-36'},
+        a: {prova: 1, im: L('neoclassicismo', 'n_fujirosso_676a06'), t: 'Il Fuji rosso', r: 'Katsushika Hokusai, Giappone, circa 1830-1832. Xilografia a colori. Hokusai ritrae lo stesso vulcano in molte vedute diverse.', slide: 'neoclassicismo/#slide-81'}},
+      {id: 'cubismo', nome: 'Cubismo', lez: ['novecento'], q: 'Possono convivere più verità?', ind: 'Un oggetto visto da più lati.',
+        passa: 'Più verità possono stare anche dentro una persona sola.',
+        o: {im: L('novecento', 'n220_093c9c'), t: 'Ragazza con mandolino', r: 'Pablo Picasso, 1910. New York, Museum of Modern Art.', slide: 'novecento/#slide-52'},
+        a: {prova: 1, im: K('chilkat'), t: 'Mantello da cerimonia Chilkat', r: 'Popolo Tlingit, costa nord-occidentale dell’America, fine del XIX secolo. Lana di capra delle nevi e corteccia di cedro. Cleveland Museum of Art.'}},
+      {id: 'surrealismo', nome: 'Surrealismo', lez: ['novecento'], q: 'Quanto ci conosciamo?', ind: 'Un incontro impossibile.',
+        passa: 'Se non conosciamo i nostri desideri, qualcuno può venderceli.',
+        o: {im: L('novecento', 'n015_3f7bd7'), t: 'La persistenza della memoria', r: 'Salvador Dalí, 1931. New York, Museum of Modern Art.', slide: 'novecento/#slide-143'},
+        a: {prova: 1, im: K('cammello'), t: 'Cammello composito con il suo guardiano', r: 'Iran, terzo quarto del XVI secolo. New York, Metropolitan Museum of Art. Guarda da vicino di che cosa è fatto il corpo.'}},
+      {id: 'pop-art', nome: 'Pop Art', lez: ['dopoguerra'], q: 'Siamo ciò che compriamo?', ind: 'Un prodotto ripetuto in serie.',
+        passa: 'Se le immagini vendono, conta chi le mette davanti a noi.',
+        lab: {min: 120, c: 'Inventa una bevanda energetica che dichiari sul fronte almeno un effetto indesiderato.', l: 'Un rettangolo di carta che avvolge un cilindro, lettere ritagliate, pennarelli, campiture adesive. Prodotti immaginari, effetti anche impossibili.', s: 'Dove metti la promessa? Dove il suo prezzo? In quale scala?', s2: 'Prova due versioni opposte. Poi scegline una.'},
+        o: {im: L('dopoguerra', 'n_L_zuppa_bdab9e'), libro: 473, d: 'Quale parola arriva per prima?', t: 'Campbell’s Soup Cans', r: 'Andy Warhol, 1962. Trentadue barattoli, uno per ogni gusto.', slide: 'dopoguerra/#slide-34'},
+        a: {t: 'Dusasa II', r: 'El Anatsui, Ghana e Nigeria, 2007. New York, Metropolitan Museum of Art.', link: 'https://www.metmuseum.org/search-results?q=Dusasa+II', manca: 'L’opera è protetta da diritto d’autore. Si guarda sul sito del museo.'},
+        fine: 'Si può dire la verità e riuscire ugualmente a ingannare qualcuno?'},
+      {id: 'oggi', nome: 'Oggi', lez: ['dopoguerra'], q: 'Chi sceglie ciò che vediamo?', ind: 'Il bordo di una fotografia tagliata.',
+        passa: 'La risposta successiva è il lavoro della classe.',
+        lab: {c: 'Disegna un’immagine che fermi chi fa scorrere la striscia.', l: 'Un riquadro di carta uguale per tutti, senza nome. I riquadri scorrono dentro una finestra di cartone.', s: 'Che cosa metti? In quale scala? Con quale contrasto?', s2: 'Prova due versioni opposte. Poi scegline una.'},
+        o: Object.assign({d: 'Chi decide quando andare avanti?'}, qingming),
+        a: {t: 'Un’opera di oggi sullo schermo', r: '', manca: 'L’opera è ancora da scegliere.', docente: 1},
+        fine: 'Chi sceglie ciò che vediamo? E che cosa è sparito?'}
+    ]
+  };
+})();

@@ -2,12 +2,24 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 15:21 UTC), commit `8f309e5`, deploy Netlify `6b36729cb1cf3af1075c4017`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Preistoria con tre deviazioni (marcia del progresso, Jeff Koons, Seven Magic Mountains).
-- Controlli online: dati e pagina della Preistoria ed elenco delle lezioni identici a quelli locali (tre file). Slide non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 16:53 UTC), commit `7f75cb5`, deploy Netlify `6b3688279460e2b35c636ad9`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: galleria dei modellini, guida «Come funziona il sito», sedici Grandi domande, stessa interfaccia per mappe, linee del tempo e modelli 3D.
+- Controlli online: nove file identici a quelli locali; galleria, guida e domande rispondono. Pagine non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
+
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Interfaccia Kora per le slide
+
+- **Obiettivo:** richiesta del docente: un menu per cambiare interfaccia. AM è il sito com’è ora; Kora è una prova sulle sole slide, basata su «Metodo Kora 7».
+- **Menu:** accanto a «Indice» in ogni lezione e, in Strumenti, «Interfaccia slide». Si parte da AM, che resta invariata salvo il nuovo menu nella barra. I collegamenti per gli studenti aprono sempre AM, senza menu.
+- **Percorso Kora** (`lezioni/comune/kora.js`, `dati/kora.js`): 18 tappe con domanda, passaggio e quattro parti (Limite, Scelta, Incontro, Domanda). L’opera e la domanda arrivano solo dopo il lavoro della classe. Sette tappe hanno il laboratorio del metodo; nelle altre undici il docente può scrivere la propria consegna, salvata sul dispositivo. Le foto dei lavori restano in memoria: non si salvano e non si inviano.
+- **Slide:** tre tempi sotto ogni immagine: Silenzio, «Che cosa vedi che ti fa dire questo?», Il racconto. Etruschi e Postimpressionismo non hanno una tappa nel metodo: usano solo i tre tempi.
+- **Immagini:** 15 opere nuove in `img/kora/`, di pubblico dominio, CC0 o CC BY-SA, con i crediti; il rotolo di Qingming è intero e si scorre da destra.
+- **Non messi online:** il PDF, le note «Per chi insegna» e il peso.
+- **Prove:** 18 tappe percorse per intero a 1366 × 768 (chiaro o scuro), quattro sul telefono; menu, foto, consegna del docente, tasto T, studenti e ritorno ad AM provati al tocco; un campione di circa dieci slide per lezione in Kora, senza testi coperti; 16 controlli `.mjs` superati; prova LIM sulle 16 lezioni in AM: 0 anomalie. Non provati: pannello reale, Chromium 108.
+- **Aperto (docente):** confermare i dieci accostamenti proposti da Claude (`prova: 1`) e l’opera del Romanico; scegliere l’opera non europea del Neoclassicismo e l’opera di oggi sullo schermo; immagini di Campbell’s Soup Cans (ora segnaposto) e Dusasa II (diritti riservati, solo collegamento). Kora è solo in italiano.
+- **Stato:** in pubblicazione, conferma di Netlify da registrare.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Revisione del sito, galleria 3D, guida, Grandi domande
 
@@ -19,7 +31,7 @@
 - **Difetti corretti:** 50 miniature mancanti (46 Cinquecento, 4 Arte greca); segnaposto del libro nella linea del Novecento; parole nuove tradotte in otto lingue e 216 voci superate tolte dai file `lingue/`.
 - **Prove:** tutte le 1853 slide aperte a 1366 × 768 (nessun errore, nessuna immagine mancante); 29 pagine interne in tre formati, nessun collegamento interno rotto; tre percorsi della guida provati dall’inizio alla fine; rotazione da tastiera su 39 modelli; 15 controlli `.mjs` superati; prova LIM sulle 16 lezioni superata (Egitto e la parte finale al secondo tentativo, da soli: al primo il PC era sotto carico). Non provati: pannello reale, Chromium 108.
 - **Aperto (docente):** rileggere i testi nuovi delle quattro domande. Traduzioni non rilette da madrelingua. Restano da avere le foto delle pp. 68 (Etruschi), 220-223 (Quattrocento), 268-269 (Cinquecento).
-- **Stato:** in pubblicazione.
+- **Stato:** pubblicato (`7f75cb5`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Preistoria: tre deviazioni
 

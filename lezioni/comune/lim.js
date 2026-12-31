@@ -385,7 +385,7 @@ window.componiSlide = function(ratios, canTile) {
   const classic = root.classList.contains('lim-classic');
   const visible = classic ? document.getElementById('tbtn').classList.contains('on') : !tp.hidden;
   const W = innerWidth, H = innerHeight;
-  const top = 54, bottom = 10, space = H-top-bottom;
+  const top = 54, bottom = root.classList.contains('kora') ? 64 : 10, space = H-top-bottom;
   const gap = Math.min(20, Math.max(10, Math.round(W*.012)));
   const mobile = W < 740 || W < H*.85;
   const px = v => Math.round(v)+'px';
@@ -513,7 +513,7 @@ window.allineaSlide = function(section) {
   if (!cover) didascaliaInLinea(section);
   const x = Math.min(...bounds.map(r=>r.x)), y = Math.min(...bounds.map(r=>r.y));
   const right = Math.max(...bounds.map(r=>r.right)), bottom = Math.max(...bounds.map(r=>r.bottom));
-  const W = body.clientWidth, H = innerHeight;
+  const W = body.clientWidth, H = innerHeight - (document.documentElement.classList.contains('kora') ? 54 : 0);  // in Kora, sopra la striscia dei tempi
   const gap = parseFloat(body.style.getPropertyValue('--tile-gap'));
   const set = (key,n) => body.style.setProperty(key,Math.round(n)+'px');
   if (panel.dataset.form==='side') {

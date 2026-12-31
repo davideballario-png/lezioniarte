@@ -545,3 +545,17 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 
 /* Telefono: sotto le copertine il testo non tocca il bordo dello schermo. */
 @media(max-width:739px){.lim body #tp[data-form=band] #tx{box-sizing:border-box;padding-inline:max(0px,16px - var(--tx-left,16px))}}
+
+/* menu dell'interfaccia (AM / Kora) accanto all'indice: museo.js */
+#interfacciaMenu{position:relative;font:500 13px var(--fut)}
+#interfacciaMenu>button{display:flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
+#interfacciaMenu svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6}
+#interfacciaMenu>div{position:absolute;top:calc(100% + 6px);right:0;z-index:60;width:max-content;background:var(--bg);border:1px solid var(--line)}
+#interfacciaMenu>div[hidden]{display:none}
+#interfacciaMenu>div button{display:grid;gap:2px;width:100%;min-height:58px;padding:10px 20px 10px 16px;border:0;border-left:4px solid transparent;background:none;color:var(--ink);text-align:start;font:400 15px/1.2 var(--fut);cursor:pointer}
+#interfacciaMenu>div button+button{border-top:1px solid var(--line)}
+#interfacciaMenu>div button[aria-pressed=true]{border-left-color:var(--och,#b23f1c)}
+#interfacciaMenu b{font:500 20px/1.1 var(--fut)}
+#interfacciaMenu button:focus-visible{outline:2px solid var(--och,#b23f1c);outline-offset:2px}
+html.museo-quiete #interfacciaMenu>div{display:none}
+.lim body.lim-titolo #interfacciaMenu>button{color:white!important;text-shadow:0 1px 5px #000}

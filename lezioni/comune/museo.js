@@ -410,6 +410,26 @@
     window.Museo.M = M; window.Museo.avviso = avviso;
     if (percorso) { const s = d.createElement('script'); s.src = '/lezioni/comune/percorso.js'; d.head.append(s); }
     if (/[?&](?:guida|galleria)=/.test(location.search)) { const s = d.createElement('script'); s.src = '/lezioni/comune/guida.js'; d.head.append(s); }  // guida dal vivo, ritorno alla galleria
+    /* ---------- interfaccia delle slide: menu AM / Kora accanto all'indice; kora.js solo con Kora ---------- */
+    if (ARTE?.interfaccia && !ARTE.inVisita()) {
+      const quale = ARTE.interfaccia(), im = d.createElement('div');
+      im.id = 'interfacciaMenu';
+      im.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" title="Cambia interfaccia" aria-label="Interfaccia: ' + (quale === 'kora' ? 'Kora' : 'AM') + '. Cambia"><span translate="no">' + (quale === 'kora' ? 'Kora' : 'AM') + '</span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></button>' +
+        '<div hidden><button type="button" data-i="am" aria-pressed="' + (quale === 'am') + '"><b translate="no">AM</b><span>Il sito di sempre</span></button><button type="button" data-i="kora" aria-pressed="' + (quale === 'kora') + '"><b translate="no">Kora</b><span>Prima si fa, poi si guarda</span></button></div>';
+      const tasto = im.firstChild, voci = im.lastChild, apri = si => { voci.hidden = !si; tasto.setAttribute('aria-expanded', String(si)); };
+      ferma(im); $('idxb').before(im);
+      tasto.onclick = () => apri(voci.hidden);
+      voci.onclick = e => {
+        const i = e.target.closest('button')?.dataset.i; if (!i) return;
+        if (i === quale) { apri(false); return; }
+        ARTE.impostaInterfaccia(i);
+        try { if (i === 'kora') sessionStorage.setItem('arte-kora-apri', '1'); } catch (x) {}  // si comincia dal percorso della tappa
+        location.reload();
+      };
+      addEventListener('pointerdown', e => { if (!voci.hidden && !im.contains(e.target)) apri(false); }, true);
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !voci.hidden) { e.stopImmediatePropagation(); apri(false); tasto.focus(); } }, true);
+      if (quale === 'kora') { const s = d.createElement('script'); s.src = '/lezioni/comune/kora.js'; d.head.append(s); }
+    }
     /* ---------- fonti e crediti (/dati/fonti.json): tasto «Fonti» solo nelle slide di opere documentate ---------- */
     const sf = d.createElement('script'); sf.src = '/fonti/fonti.js';
     sf.onload = () => window.Fonti?.lezione(M, lezione); d.head.append(sf);
