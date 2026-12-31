@@ -134,13 +134,13 @@ window.GRANDI_DOMANDE = [
       {lez: "gotico", n: 103, frase: "Cimabue pensava di essere il pittore migliore, ma ora tutti parlano di Giotto."},
       {lez: "quattrocento", n: 100, j: 1, frase: "“Johannes de eyck fuit hic 1434”, cioè “Jan van Eyck è stato qui, 1434”"},
       {lez: "quattrocento", n: 58, frase: "Era dall’antichità che non si faceva una statua equestre così grande."},
-      {lez: "cinquecento", n: 58, frase: "È l'unica opera che abbia firmato"},
-      {lez: "cinquecento", n: 197, frase: "È sepolto nel Pantheon, l'antico tempio romano con la grande cupola, dove riposano grandi artisti e sovrani."},
+      {lez: "cinquecento", n: 66, frase: "È l'unica opera che abbia firmato"},
+      {lez: "cinquecento", n: 193, frase: "È sepolto nel Pantheon, l'antico tempio romano con la grande cupola, dove riposano grandi artisti e sovrani."},
       {lez: "dopoguerra", n: 35, frase: "Forse Warhol vuole ricordarci che anche la fama svanisce."},
       {lez: "dopoguerra", n: 88, frase: "È un luogo della memoria che sembra fragile, pronto a bruciare."}
     ],
     confronti: [
-      {a: {lez: "arte-paleocristiana", n: 120, j: 2}, b: {lez: "cinquecento", n: 58, j: 0}, guida: "Due artisti mettono il proprio nome in un’opera religiosa: dove si trova, e quanto si vede?"},
+      {a: {lez: "arte-paleocristiana", n: 120, j: 2}, b: {lez: "cinquecento", n: 66, j: 0}, guida: "Due artisti mettono il proprio nome in un’opera religiosa: dove si trova, e quanto si vede?"},
       {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "quattrocento", n: 58, j: 0}, guida: "Un imperatore e un condottiero: come si racconta la loro storia a chi passa nella piazza?"},
       {a: {lez: "egitto", n: 16, j: 0}, b: {lez: "dopoguerra", n: 88, j: 0}, guida: "Pietra e legno, enorme e fragile: quale materiale sembra adatto a custodire un ricordo?"}
     ],
@@ -163,7 +163,7 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-greca", n: 26, frase: "Era un’immagine ideale di giovinezza e di bellezza."},
       {lez: "arte-greca", n: 114, frase: "Per i Greci la bellezza nasceva dall’ordine e dalla misura."},
       {lez: "quattrocento", n: 140, j: 1, frase: "Non è il ritratto di una persona vera, ma un’idea di bellezza."},
-      {lez: "cinquecento", n: 9, frase: "Leonardo cerca le proporzioni matematiche che rendono perfetto il corpo umano"},
+      {lez: "cinquecento", n: 18, frase: "Leonardo cerca le proporzioni matematiche che rendono perfetto il corpo umano"},
       {lez: "barocco", n: 66, frase: "Ai preti il quadro non piacque e fu rifiutato."},
       {lez: "barocco", n: 105, frase: "La regina Maria Antonietta lancia la moda."},
       {lez: "neoclassicismo", n: 43, frase: "Ingres sceglie una linea elegante, non un corpo vero."},
@@ -200,7 +200,7 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-greca", n: 74, frase: "Forse rappresenta il passaggio dalla vita alla morte, un salto verso l’ignoto."},
       {lez: "arte-paleocristiana", n: 48, frase: "le anime dei defunti si dissetano all’acqua della vita eterna", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 93, frase: "Accanto, Maria e San Giovanni piangono."},
-      {lez: "cinquecento", n: 125, frase: "i salvati salgono in cielo, i dannati precipitano", verifica: "Racconto della tradizione cristiana: presentarlo come testimonianza di una cultura."},
+      {lez: "cinquecento", n: 134, frase: "i salvati salgono in cielo, i dannati precipitano", verifica: "Racconto della tradizione cristiana: presentarlo come testimonianza di una cultura."},
       {lez: "neoclassicismo", n: 58, frase: "I romantici amano le rovine gotiche perché parlano del tempo che passa."},
       {lez: "postimpressionismo", n: 64, frase: "Una figura si tiene la testa tra le mani e urla.", verifica: "La slide non dice che l’urlo riguardi la morte: usarlo come immagine della paura in generale."},
       {lez: "dopoguerra", n: 92, frase: "Il titolo dice che è impossibile, per chi è vivo, pensare davvero alla morte."},
@@ -208,7 +208,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "etruschi", n: 20, j: 0}, b: {lez: "arte-greca", n: 74, j: 0}, guida: "Due pitture fatte per una tomba: perché una festa? Perché un tuffo?"},
-      {a: {lez: "egitto", n: 5, j: 0}, b: {lez: "cinquecento", n: 125, j: 0}, guida: "Due culture immaginano un giudizio dopo la morte: chi giudica, e come si capisce il risultato?"},
+      {a: {lez: "egitto", n: 5, j: 0}, b: {lez: "cinquecento", n: 134, j: 0}, guida: "Due culture immaginano un giudizio dopo la morte: chi giudica, e come si capisce il risultato?"},
       {a: {lez: "dopoguerra", n: 93, j: 1}, b: {lez: "dopoguerra", n: 93, j: 0}, guida: "Due teschi, uno dipinto e uno coperto di diamanti: dicono la stessa cosa?"}
     ],
     laboratori: [
@@ -227,19 +227,19 @@ window.GRANDI_DOMANDE = [
     soglia: "Immagini smontate, coperte, rifiutate, derise, colpite. Dietro ogni gesto c’è un motivo diverso: prova a cercarlo prima di leggere.",
     tappe: [
       {lez: "quattrocento", n: 8, frase: "Per secoli i monumenti antichi di Roma furono smontati per costruire case e chiese."},
-      {lez: "cinquecento", n: 132, j: 1, frase: "Dopo il Concilio di Trento molti nudi del Giudizio furono coperti con drappi dipinti, le cosiddette «braghe»."},
+      {lez: "cinquecento", n: 142, j: 1, frase: "Dopo il Concilio di Trento molti nudi del Giudizio furono coperti con drappi dipinti, le cosiddette «braghe»."},
       {lez: "barocco", n: 66, frase: "Questo dipinto è andato distrutto nel 1945."},
       {lez: "novecento", n: 17, frase: "Organizzano a Monaco una mostra per prendere in giro l'arte moderna: la chiamano «Arte degenerata»."},
       {lez: "novecento", n: 18, frase: "Dai musei vengono tolte migliaia di opere"},
       {lez: "ottocento", n: 16, frase: "Gustave Courbet, Gli spaccapietre, 1849. Distrutto nel 1945"},
-      {lez: "cinquecento", n: 65, frase: "un uomo scavalcò la balaustra e colpì la Pietà con un martello"},
+      {lez: "cinquecento", n: 73, frase: "un uomo scavalcò la balaustra e colpì la Pietà con un martello"},
       {lez: "dopoguerra", n: 106, frase: "si fa fotografare mentre lascia cadere un vaso antico di 2000 anni, che si rompe a terra"},
       {lez: "dopoguerra", n: 105, frase: "Viene venduta per 120.000 dollari, e un artista la mangia davanti a tutti!"},
       {lez: "arte-paleocristiana", n: 106, frase: "durante la preghiera alcuni mosaici con figure vengono coperti da teli bianchi", verifica: "Qui le immagini non sono distrutte ma coperte per un momento: chiarire la differenza e presentare l’uso con rispetto."}
     ],
     confronti: [
-      {a: {lez: "cinquecento", n: 132, j: 1}, b: {lez: "arte-paleocristiana", n: 106, j: 0}, guida: "Coprire con la pittura e coprire con un telo: che cosa cambia per l’opera?"},
-      {a: {lez: "cinquecento", n: 65, j: 0}, b: {lez: "dopoguerra", n: 106, j: 0}, guida: "Un uomo colpisce una statua, un artista lascia cadere un vaso: i due gesti si possono paragonare?"},
+      {a: {lez: "cinquecento", n: 142, j: 1}, b: {lez: "arte-paleocristiana", n: 106, j: 0}, guida: "Coprire con la pittura e coprire con un telo: che cosa cambia per l’opera?"},
+      {a: {lez: "cinquecento", n: 73, j: 0}, b: {lez: "dopoguerra", n: 106, j: 0}, guida: "Un uomo colpisce una statua, un artista lascia cadere un vaso: i due gesti si possono paragonare?"},
       {a: {lez: "barocco", n: 66, j: 0}, b: {lez: "ottocento", n: 16, j: 0}, guida: "Due quadri che non esistono più: che cosa resta quando resta solo una fotografia?"}
     ],
     laboratori: [{id: "pinocchio-humument", verifica: "Si coprono le parole di una pagina per farne nascere un’altra storia: collegarlo all’idea che cancellare può anche creare."}],
@@ -259,7 +259,7 @@ window.GRANDI_DOMANDE = [
       {lez: "quattrocento", n: 62, frase: "Sembra di vedere una vera cappella scavata nel muro."},
       {lez: "quattrocento", n: 74, frase: "Sembra una statua di bronzo, ma è un affresco."},
       {lez: "quattrocento", n: 101, frase: "Nello specchio vediamo la stanza al contrario"},
-      {lez: "cinquecento", n: 224, frase: "girati sottosopra, il cesto di frutta diventa un volto"},
+      {lez: "cinquecento", n: 268, frase: "girati sottosopra, il cesto di frutta diventa un volto"},
       {lez: "barocco", n: 46, frase: "Andrea Pozzo dipinge sulla volta piatta di una chiesa colonne e archi che non esistono."},
       {lez: "neoclassicismo", n: 28, frase: "Il materasso sembra morbido, ma è di marmo."},
       {lez: "ottocento", n: 51, frase: "Dietro di lei c'è un grande specchio: vediamo la sala piena di gente e le luci."},
@@ -320,7 +320,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi", n: 39, frase: "ha il corpo di leone, una testa di capra sulla schiena e la coda a forma di serpente"},
       {lez: "gotico", n: 42, frase: "Draghi, demoni, animali strani e facce buffe: le cattedrali gotiche sono piene di doccioni."},
       {lez: "quattrocento", n: 1, frase: "Città ideale, pittore dell’Italia centrale, circa 1480-1490."},
-      {lez: "cinquecento", n: 224, frase: "Giuseppe Arcimboldo compone ritratti con frutta, verdura, fiori, pesci."},
+      {lez: "cinquecento", n: 268, frase: "Giuseppe Arcimboldo compone ritratti con frutta, verdura, fiori, pesci."},
       {lez: "neoclassicismo", n: 43, frase: "Ingres dipinge una donna di un Oriente immaginario."},
       {lez: "novecento", n: 106, j: 1, frase: "Kandinskij ama le fiabe russe."},
       {lez: "postimpressionismo", n: 69, frase: "È un mito antico, ma Redon lo trasforma in un sogno"},

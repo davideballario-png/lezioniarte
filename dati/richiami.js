@@ -5,7 +5,7 @@
 window.RICHIAMI = {
   "arte-greca": [
     [50, 50, "Vitruvio", "etruschi-e-romani", 24, "Vitruvio"],
-    [52, 52, "L’Uomo vitruviano", "cinquecento", 9, "Le proporzioni ideali"],
+    [52, 52, "L’Uomo vitruviano", "cinquecento", 18, "Le proporzioni ideali"],
     [19, 19, "Kouros e statue egizie", "egitto", 77, "La statua di Micerino"],
     [86, 86, "Gli occhi", "arte-greca", 100, "L’Auriga di Delfi"],
     [126, 126, "Il chiasmo", "arte-greca", 110, "Il Doriforo di Policleto"],
@@ -22,27 +22,33 @@ window.RICHIAMI = {
   "barocco": [
     [20, 20, "Simili e diversi", "barocco", 12, "San Lorenzo: una chiesa nascosta"],
     [52, 52, "La cupola", "quattrocento", 39, "La cupola in 3D"],
-    [76, 76, "Caravaggio guarda Michelangelo", "cinquecento", 53, "La Pietà vaticana"],
+    [76, 76, "Caravaggio guarda Michelangelo", "cinquecento", 60, "La Pietà vaticana"],
     [82, 82, "Era già successo", "arte-greca", 160, "Il Laocoonte"],
-    [83, 83, "Tre David", "cinquecento", 72, "Il David"],
+    [83, 83, "Tre David", "cinquecento", 80, "Il David"],
     [100, 100, "La camera ottica", "neoclassicismo", 13, "La camera ottica"],
     [108, 108, "Gli ordini delle parrucche", "arte-greca", 48, "I tre ordini"]
   ],
   "cinquecento": [
-    [9, 10, "Le proporzioni ideali", "arte-greca", 52, "L’Uomo vitruviano"],
-    [36, 37, "Linea o sfumato?", "quattrocento", 140, "Il volto ideale"],
-    [58, 60, "Panneggi e firma", "cinquecento", 13, "L'Annunciazione"],
-    [79, 81, "Quattro David a confronto", "quattrocento", 52, "Il David di bronzo"],
-    [110, 114, "La Creazione di Adamo", "arte-greca", 160, "Il Laocoonte"],
-    [115, 118, "Eva e il peccato originale", "quattrocento", 111, "Adamo ed Eva"],
-    [124, 131, "Il Giudizio universale", "gotico", 121, "La Cappella degli Scrovegni"],
-    [132, 134, "Corpi e censure", "cinquecento", 49, "Battaglia dei centauri"],
-    [135, 139, "La Basilica di San Pietro", "quattrocento", 38, "La cupola più grande"],
-    [154, 158, "La Deposizione", "cinquecento", 53, "La Pietà vaticana"],
-    [201, 201, "Verso il cielo", "cinquecento", 191, "La Trasfigurazione"],
-    [205, 207, "La Pala Pesaro", "quattrocento", 81, "La Pala di Brera"],
-    [219, 220, "Due Deposizioni", "cinquecento", 154, "La Deposizione"],
-    [235, 236, "La Rotonda di Palladio", "etruschi-e-romani", 65, "Il Pantheon"]
+    [18, 19, "Le proporzioni ideali", "arte-greca", 52, "L’Uomo vitruviano"],
+    [42, 43, "Linea o sfumato?", "quattrocento", 140, "Il volto ideale"],
+    [66, 68, "Panneggi e firma", "cinquecento", 11, "L'Annunciazione"],
+    [87, 89, "Quattro David a confronto", "quattrocento", 52, "Il David di bronzo"],
+    [128, 132, "La Creazione di Adamo", "arte-greca", 160, "Il Laocoonte"],
+    [119, 122, "Eva e il peccato originale", "quattrocento", 111, "Adamo ed Eva"],
+    [135, 141, "Il Giudizio universale", "gotico", 121, "La Cappella degli Scrovegni"],
+    [142, 144, "Corpi e censure", "cinquecento", 54, "Battaglia dei centauri"],
+    [145, 150, "La Basilica di San Pietro", "quattrocento", 38, "La cupola più grande"],
+    [165, 169, "La Deposizione", "cinquecento", 60, "La Pietà vaticana"],
+    [214, 214, "Verso il cielo", "cinquecento", 208, "La Trasfigurazione"],
+    [223, 225, "La Pala Pesaro", "quattrocento", 81, "La Pala di Brera"],
+    [259, 259, "Due Deposizioni", "cinquecento", 165, "La Deposizione"],
+    [260, 260, "Due Deposizioni", "cinquecento", 165, "La Deposizione"],
+    [247, 248, "La Rotonda di Palladio", "etruschi-e-romani", 65, "Il Pantheon"],
+    [251, 251, "Il Teatro Olimpico", "etruschi-e-romani", 56, "Il teatro"],
+    [252, 252, "Strade che ingannano", "quattrocento", 129, "Sembra o è?"],
+    [275, 275, "Da dove viene questa forma?", "sumeri", 70, "La ziqqurat di Babilonia"],
+    [255, 256, "Le Nozze di Cana", "cinquecento", 41, "La Gioconda"],
+    [265, 265, "L’Ultima Cena di Tintoretto", "cinquecento", 31, "L'Ultima Cena di Leonardo"]
   ],
   "etruschi": [
     [9, 11, "Il tempio etrusco", "arte-greca", 140, "Il Partenone"],
@@ -72,14 +78,14 @@ window.RICHIAMI = {
     [20, 20, "Due modi di fare un giardino", "barocco", 34, "La Reggia di Venaria"],
     [22, 22, "Il Colosseo di Piranesi", "etruschi-e-romani", 59, "Entra nel Colosseo"],
     [31, 31, "Ercole e Lica", "arte-greca", 160, "Il Laocoonte"],
-    [36, 36, "Cronaca o eroe?", "cinquecento", 53, "La Pietà vaticana"],
+    [36, 36, "Cronaca o eroe?", "cinquecento", 60, "La Pietà vaticana"],
     [37, 37, "Bonaparte, eroe a cavallo", "etruschi-e-romani", 86, "Marco Aurelio a cavallo"],
     [40, 40, "Napoleone come un dio", "arte-greca", 95, "Zeus o Poseidone?"],
-    [42, 42, "Un modello del Rinascimento", "cinquecento", 159, "La Scuola di Atene"]
+    [42, 42, "Un modello del Rinascimento", "cinquecento", 170, "La Scuola di Atene"]
   ],
   "ottocento": [
     [47, 47, "Le grandi Ninfee", "ottocento", 45, "Le ninfee"],
-    [50, 50, "Colazione sull'erba", "cinquecento", 228, "Amor sacro e Amor profano"],
+    [50, 50, "Colazione sull'erba", "cinquecento", 240, "Amor sacro e Amor profano"],
     [74, 74, "La Porta dell'Inferno", "quattrocento", 26, "La Porta del Paradiso"],
     [76, 76, "Il Pensatore", "ottocento", 74, "La Porta dell'Inferno"]
   ],
@@ -103,12 +109,12 @@ window.RICHIAMI = {
     [53, 53, "Il contrapposto", "arte-greca", 112, "Il chiasmo"],
     [59, 59, "Il modello antico", "etruschi-e-romani", 86, "Marco Aurelio a cavallo"],
     [70, 70, "Giotto e Masaccio", "gotico", 121, "La Cappella degli Scrovegni"],
-    [112, 112, "Due Ultime Cene", "cinquecento", 28, "L'Ultima Cena di Leonardo"],
+    [112, 112, "Due Ultime Cene", "cinquecento", 31, "L'Ultima Cena di Leonardo"],
     [135, 135, "Una posa antica", "quattrocento", 53, "Il contrapposto"],
     [139, 139, "Eva e Venere", "quattrocento", 67, "La cacciata dal Paradiso"],
     [142, 142, "Venere oggi", "quattrocento", 134, "La nascita di Venere"],
     [83, 83, "Tremila anni di profili", "egitto", 168, "Il viaggio di Nefertari"],
-    [132, 132, "Tre tempietti rotondi", "cinquecento", 146, "Lo Sposalizio della Vergine"],
+    [132, 132, "Tre tempietti rotondi", "cinquecento", 157, "Lo Sposalizio della Vergine"],
     [109, 109, "Specchi che ingannano", "quattrocento", 101, "Lo specchio"]
   ],
   "novecento": [

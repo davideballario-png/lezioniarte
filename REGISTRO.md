@@ -9,6 +9,18 @@
 
 ## Cronologia
 
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Cinquecento nell’ordine del libro
+
+- **Obiettivo:** richiesta del docente: adattare il Cinquecento all’unità 9 «Tardo Rinascimento» (pp. 228-271), come le altre lezioni.
+- **Risultato:** 281 slide (erano 238), 128 sul percorso e 153 in ventisei deviazioni (numeri mostrati): 8 Nella bottega del Verrocchio; 10 Il ritratto di Ginevra; 14 I paesaggi uno per uno; 21 L’Ultima Cena copiata e trasformata; 26 Leonardo sul lettino di Freud; 27 La Battaglia dei centauri; 29 Il Compianto di Giotto; 39 La storia della Pietà; 40 Il David da vicino; 41 Il canone del Doriforo; 44 Il Tondo Doni da vicino; 47 La sfida di Palazzo Vecchio; 50 Il conclave; 52 Le storie della Genesi; 55 Una mano famosissima; 57 Dentro il Giudizio universale; 63 San Pietro e il Campidoglio; 66 Lo Sposalizio da vicino; 69 Da dove viene la Deposizione; 73 La Scuola di Atene da vicino; 74 La Stanza della Segnatura; 78 Altri capolavori di Raffaello; 84 La Basilica dei Frari; 87 L’Assunta; 111 Rosso Fiorentino e Parmigianino; 118 L’Acqua e Vertumno. Nessuna slide vecchia è stata tolta. Capitoli nuovi: Giorgione, Palladio, Veronese, Bruegel, «Riconosco, confronto e creo».
+- **Attività nuove** (`lezioni/cinquecento/widgets-lezione.js`): linee nascoste (Cena di Leonardo, Scuola di Atene, Cena di Tintoretto), confronti Quattrocento-Cinquecento e fra le due Cene, Pietà in tre passi, prospettiva aerea, tonale o timbrica, serliana, pianta della Rotonda, tavolozza di Pontormo, quadro da girare, solidi platonici, quiz dei volti.
+- **Modelli 3D nuovi (Blender):** cupola di San Pietro (147) e Teatro Olimpico (253), con misure indicative.
+- **Immagini:** 46 nuove: 42 da Wikimedia Commons con i crediti in `dati/immagini/cinquecento.json`, e 4 riprese da altre lezioni (la cupola di Firenze e il David di Donatello erano e restano senza fonte documentata).
+- **Rimandi:** `VERSIONE_SLIDE` 3, `RINUMERATE`, indice, catalogo, domande, operazioni, percorsi, laboratori, richiami, ricerca, offline, otto lingue.
+- **Prove:** 14 controlli `.mjs` superati; tutte le slide aperte a 1366 × 768 senza e con il testo, le nuove guardate una per una; un campione di 18 in arabo con tema scuro e sul telefono; 26 deviazioni e sei richiami provati, tasti delle attività premuti. Prova LIM sulle 16 lezioni: 0 anomalie. Non provati: pannello reale, Chromium 108.
+- **Aperto (docente):** mancano le foto delle pp. 268-269 del Cinquecento, 220-223 del Quattrocento e 68 degli Etruschi. Traduzioni non rilette da madrelingua. Disco C: quasi pieno.
+- **Stato:** da pubblicare con questo stesso commit.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Quattrocento nell’ordine del libro
 
 - **Obiettivo:** richiesta del docente: adattare il Quattrocento all’unità 8 «Primo Rinascimento», come le altre lezioni. Segue il Cinquecento.

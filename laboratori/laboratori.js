@@ -553,7 +553,7 @@ window.LABORATORI = [
     titolo: "Lo sfumato",
     classe: "seconda",
     lezione: "cinquecento",
-    slide: 104,
+    slide: 111,
     opera: "La volta",
     operazione: "Chiaroscuro e sfumato",
     consegna: "Disegna una sfera con cinque toni. Raccordali senza contorni marcati. Ripeti il passaggio sulla guancia di un volto.",

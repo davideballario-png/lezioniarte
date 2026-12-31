@@ -4,3 +4,13 @@ La Rotonda (rotonda-3d)
 Modello nuovo, costruito con Blender per LezioniArte. Non ci sono fotografie.
 Le misure sono indicative: il modello non è un rilievo.
 Stanze, scale interne, affreschi, stucchi e statue sono semplificati o mancano. I colori sono indicativi.
+
+La cupola di San Pietro (cupola-san-pietro-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Non ci sono fotografie.
+Le misure sono indicative: il modello non è un rilievo. Comincia dal tamburo: la basilica sotto non c'è.
+Mosaici, stucchi e iscrizioni non sono disegnati. Le tappe del cantiere sono approssimative.
+
+Il Teatro Olimpico (teatro-olimpico-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Non ci sono fotografie.
+Le misure sono indicative: il modello non è un rilievo.
+Strade e statue sono meno di quelle vere, le case sono inventate. Il soffitto e le pareti intorno al pubblico sono stati tolti.

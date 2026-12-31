@@ -48,12 +48,12 @@ window.OPERAZIONI = [
     spiegazione: "Rendere una figura o un oggetto più grande del vero, o più grande delle cose intorno. La grandezza attira lo sguardo e comunica importanza, potere, meraviglia.",
     domanda: "Quando una cosa è molto più grande di noi, che cosa proviamo? E chi decide che cosa merita di essere grande?",
     esempi: [
-      {lez: "cinquecento", n: 72, frase: "Michelangelo scolpisce il David, una statua colossale alta più di 5 metri"},
+      {lez: "cinquecento", n: 80, frase: "Michelangelo scolpisce il David, una statua colossale alta più di 5 metri"},
       {lez: "egitto", n: 57, frase: "Davanti a ciascuno c’è una statua gigantesca di Ramses II nelle vesti del dio Osiride."},
       {lez: "sumeri", n: 46, frase: "il re si riconosce perché è la figura più grande"},
       {lez: "sumeri", n: 42, frase: "Gli occhi sono enormi, fatti di conchiglia e lapislazzuli."},
       {lez: "etruschi-e-romani", n: 91, j: 2, frase: "Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
-      {lez: "cinquecento", n: 221, frase: "la mano in primo piano diventa enorme"},
+      {lez: "cinquecento", n: 261, frase: "la mano in primo piano diventa enorme"},
       {lez: "preistoria", n: 97, frase: "sette torri di massi enormi, impilati uno sull’altro e dipinti con colori fluorescenti", epoca: "novecento"}
     ],
     laboratori: []
@@ -119,7 +119,7 @@ window.OPERAZIONI = [
     spiegazione: "Capovolgere un’immagine o guardarla al contrario, come in uno specchio. Un’immagine rovesciata può rivelare un’altra figura o un altro modo di vedere.",
     domanda: "Che cosa cambia se giri un’immagine sottosopra? Prova con un disegno della classe.",
     esempi: [
-      {lez: "cinquecento", n: 224, frase: "Alcuni sono reversibili: girati sottosopra, il cesto di frutta diventa un volto."},
+      {lez: "cinquecento", n: 268, frase: "Alcuni sono reversibili: girati sottosopra, il cesto di frutta diventa un volto."},
       {lez: "barocco", n: 100, frase: "La luce entra dal foro e proietta l'immagine del paesaggio, capovolta."},
       {lez: "quattrocento", n: 101, frase: "Nello specchio vediamo la stanza al contrario"},
       {lez: "gotico", n: 79, frase: "Sembra quasi capovolto: il pieno sopra, il vuoto sotto."},
@@ -132,8 +132,8 @@ window.OPERAZIONI = [
     spiegazione: "Mettere una cosa sopra l’altra: figure, strati di colore, lettere, fasce di racconto. Ciò che sta sotto può restare visibile e dialogare con ciò che sta sopra.",
     domanda: "Che cosa si vede meglio quando due immagini sono una sopra l’altra? Che cosa si perde?",
     esempi: [
-      {lez: "cinquecento", n: 9, frase: "Nell'Uomo vitruviano disegna il corpo in due posizioni sovrapposte"},
-      {lez: "cinquecento", n: 36, frase: "sovrapponendo tante velature di colore quasi trasparente"},
+      {lez: "cinquecento", n: 18, frase: "Nell'Uomo vitruviano disegna il corpo in due posizioni sovrapposte"},
+      {lez: "cinquecento", n: 42, frase: "sovrapponendo tante velature di colore quasi trasparente"},
       {lez: "sumeri", n: 46, frase: "Su entrambi i lati le scene sono divise in tre fasce orizzontali sovrapposte"},
       {lez: "arte-paleocristiana", n: 40, frase: "Due lettere greche intrecciate: X (chi) e P (rho)", verifica: "La slide dice «intrecciate»; la parola «sovrapposte» è nella slide seguente (41), che non ha immagini."},
       {lez: "preistoria", n: 43, frase: "le pareti sono coperte di incisioni e piccole pitture, una sull’altra"},
@@ -153,7 +153,7 @@ window.OPERAZIONI = [
       {lez: "novecento", n: 150, frase: "Dipinge bagnanti sulla spiaggia trasformate in strane sculture, fatte di ossa e di sassi."},
       {lez: "preistoria", n: 84, j: 1, frase: "L’artista americano Jeff Koons ha trasformato le Veneri preistoriche in grandi sculture di acciaio lucido", epoca: "novecento"},
       {lez: "arte-greca", n: 62, frase: "La leggenda ci insegna che gli artisti greci osservavano la natura e la trasformavano in forme ordinate e regolari."},
-      {lez: "cinquecento", n: 30, frase: "L'Ultima Cena di Leonardo è così famosa che viene copiata e trasformata di continuo", verifica: "Le trasformazioni sono di altri autori, in epoche successive: indicarlo in classe."}
+      {lez: "cinquecento", n: 35, frase: "L'Ultima Cena di Leonardo è così famosa che viene copiata e trasformata di continuo", verifica: "Le trasformazioni sono di altri autori, in epoche successive: indicarlo in classe."}
     ],
     laboratori: [{id: "prime-raup"}, {id: "prime-kb-animazione"}, {id: "studio-arte-paleocristiana"}]
   },
@@ -182,7 +182,7 @@ window.OPERAZIONI = [
       {lez: "postimpressionismo", n: 8, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
       {lez: "preistoria", n: 83, j: 3, frase: "Ricomposti, formano una statuetta alta circa 30 centimetri", verifica: "A ricomporre sono gli studiosi, non l’artista: distinguere in classe."},
       {lez: "sumeri", n: 56, frase: "è stata ricomposta con i frammenti ritrovati negli scavi di Babilonia", verifica: "Ricomposizione moderna, in museo: distinguere in classe."},
-      {lez: "cinquecento", n: 65, frase: "I restauratori raccolsero quasi tutti i frammenti e ricomposero la statua.", verifica: "Ricomposizione dei restauratori dopo un danno: distinguere in classe."}
+      {lez: "cinquecento", n: 73, frase: "I restauratori raccolsero quasi tutti i frammenti e ricomposero la statua.", verifica: "Ricomposizione dei restauratori dopo un danno: distinguere in classe."}
     ],
     laboratori: [{id: "pinocchio-humument"}, {id: "studio-etruschi-e-romani"}]
   },
@@ -194,8 +194,8 @@ window.OPERAZIONI = [
       {lez: "arte-greca", n: 112, frase: "Spalle e fianchi si inclinano in direzioni opposte: questo equilibrio incrociato si chiama chiasmo"},
       {lez: "arte-greca", n: 113, frase: "Policleto scrisse un trattato, il Canone, con le regole delle proporzioni perfette"},
       {lez: "quattrocento", n: 53, frase: "Questa posa naturale si chiama contrapposto e viene dalla scultura greca."},
-      {lez: "cinquecento", n: 53, frase: "dentro una forma piramidale che dà equilibrio e armonia"},
-      {lez: "cinquecento", n: 235, frase: "La Rotonda è perfettamente simmetrica"},
+      {lez: "cinquecento", n: 60, frase: "dentro una forma piramidale che dà equilibrio e armonia"},
+      {lez: "cinquecento", n: 247, frase: "La Rotonda è perfettamente simmetrica"},
       {lez: "quattrocento", n: 87, frase: "Piero le dispone per creare simmetrie tra una parete e l’altra."},
       {lez: "novecento", n: 132, frase: "Cerca l'equilibrio perfetto."}
     ],
@@ -230,7 +230,7 @@ window.OPERAZIONI = [
     spiegazione: "Separare una figura o un oggetto da ciò che ha intorno: al centro della scena, su un fondo uniforme, in un luogo nuovo. Ciò che è isolato attira tutta l’attenzione.",
     domanda: "Che cosa succede a un oggetto quotidiano se lo mettiamo da solo, al centro, sotto una luce?",
     esempi: [
-      {lez: "cinquecento", n: 28, frase: "Cristo è isolato al centro e le linee del soffitto e degli arazzi convergono verso il suo volto."},
+      {lez: "cinquecento", n: 31, frase: "Cristo è isolato al centro e le linee del soffitto e degli arazzi convergono verso il suo volto."},
       {lez: "novecento", n: 141, j: 0, frase: "una ruota di bicicletta su uno sgabello", verifica: "Isolare l’oggetto dal suo uso è un’interpretazione del ready-made: la slide parla di scelta dell’artista."},
       {lez: "arte-paleocristiana", n: 72, frase: "L’interno è coperto da migliaia di metri quadrati di mosaici a fondo oro", verifica: "Il fondo oro separa le figure dallo spazio reale, ma la slide non lo dice."}
     ],
@@ -244,8 +244,8 @@ window.OPERAZIONI = [
       {lez: "novecento", n: 65, frase: "Le figure sono deformate, i colori accesi e senza ombre."},
       {lez: "novecento", n: 78, frase: "nei «Tre danzatori», le figure erano deformate e angosciate"},
       {lez: "novecento", n: 93, frase: "Il corpo sembra deformato dal vento e dalla velocità."},
-      {lez: "cinquecento", n: 221, frase: "Nella Madonna dal collo lungo le figure sono allungate in modo innaturale"},
-      {lez: "cinquecento", n: 218, frase: "Nascono figure allungate, leggere oppure contorte e cariche di tensione"},
+      {lez: "cinquecento", n: 261, frase: "Nella Madonna dal collo lungo le figure sono allungate in modo innaturale"},
+      {lez: "cinquecento", n: 257, frase: "Nascono figure allungate, leggere oppure contorte e cariche di tensione"},
       {lez: "novecento", n: 32, j: 2, frase: "Kirchner esagera i colori fino a farli diventare quasi violenti.", verifica: "Qui si esagera il colore, non la forma."}
     ],
     laboratori: []
@@ -256,7 +256,7 @@ window.OPERAZIONI = [
     spiegazione: "Togliere materia per far apparire una forma: scolpire, scavare, incidere, raschiare. La figura nasce da ciò che viene tolto.",
     domanda: "Si può creare qualcosa togliendo invece di aggiungere?",
     esempi: [
-      {lez: "cinquecento", n: 48, frase: "Per lui la scultura si fa «per via di levare», cioè togliendo"},
+      {lez: "cinquecento", n: 53, frase: "Per lui la scultura si fa «per via di levare», cioè togliendo"},
       {lez: "dopoguerra", n: 52, frase: "Scava dentro una trave di legno seguendo gli anelli, e ritrova l'albero giovane che c'era dentro."},
       {lez: "preistoria", n: 59, j: 1, frase: "Gli artisti hanno raschiato la parete per renderla più chiara"},
       {lez: "preistoria", n: 87, frase: "ci sono oltre 140.000 figure incise su più di 2.000 rocce dall’antico popolo dei Camuni"},
