@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 12:57 UTC), commit `f45c031`, deploy Netlify `6b36510e630c2d6dd42a51fa`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Arte greca nell’ordine del libro (`5a03628`) e canone di Policleto corretto a un ottavo (`f45c031`).
-- Controlli online: `data.js` di Arte greca identico a quello locale; home e altri due file controllati alla pubblicazione precedente. Slide non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 14:09 UTC), commit `63780dc`, deploy Netlify `6b3661e36c9f177343bd16e8`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Quattrocento nell’ordine del libro, con cinque capitoli nuovi e il Tempietto in 3D.
+- Controlli online: `data.js`, `tempietto-3d.js`, `tempietto.bin` e una immagine del Quattrocento identici a quelli locali. Slide non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -20,7 +20,7 @@
 - **Rimandi:** `VERSIONE_SLIDE` 3, `RINUMERATE`, indice, catalogo, domande, operazioni, percorsi, laboratori, richiami (tre nuovi), ricerca, offline, otto lingue.
 - **Prove:** 14 controlli `.mjs` superati; tutte le slide aperte a 1366 × 768 senza e con il testo, le nuove guardate una per una; un campione di 16 in arabo con tema scuro e sul telefono; 20 deviazioni e attività provate al tocco. Prova LIM sulle 16 lezioni: 0 anomalie. Non provati: pannello reale, Chromium 108.
 - **Aperto (docente):** il PDF è troncato: mancano le pp. 220-223 (fine di Botticelli, Dürer), quindi Dürer non c’è e le slide sulla Primavera non hanno la pagina. Traduzioni non rilette da madrelingua. Manca ancora la foto di p. 68 per gli Etruschi. Disco C: quasi pieno.
-- **Stato:** in pubblicazione.
+- **Stato:** pubblicato (`63780dc`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Canone di Policleto: un ottavo
 
