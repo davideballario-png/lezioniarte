@@ -17,10 +17,10 @@ function fig(m, i, k) {
 /* ---------- immagini: si scaricano solo quelle della slide corrente e delle vicine ---------- */
 deck.innerHTML = Lettore.differisci(S.map((s, i) => {
   if (s.sec) return `<section class="slide cover sec" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}" loading="lazy"><div class="veil"></div>
-   <div class="ct"><p class="kick">Capitolo ${s.ch + 1}</p><h1>${[...s.h.toUpperCase()].map((c, j) => `<span style="--i:${j}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h1><p>${s.p}</p>
+   <div class="ct"><p class="kick">Capitolo ${s.ch + 1}</p><h1>${[...s.h].map((c, j) => `<span style="--i:${j}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h1><p>${s.p}</p>
    ${s.m[0].c ? `<button class="chip" data-open="0">${esc(s.m[0].c)}</button>` : ''}</div></section>`;
   if (s.cover) return `<section class="slide cover" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}"${s.pos ? ` style="object-position:${s.pos}"` : ''}><div class="veil"></div>
-   <div class="ct"><h1${s.h.includes('\n') ? ' class="ml"' : ''}>${(() => { let j = 0; return s.h.toUpperCase().split('\n').map(l => `<span class="ln">${[...l].map(c => `<span style="--i:${j++}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`).join(''); })()}</h1>
+   <div class="ct"><h1${s.h.includes('\n') ? ' class="ml"' : ''}>${(() => { let j = 0; return s.h.split('\n').map(l => `<span class="ln">${[...l].map(c => `<span style="--i:${j++}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`).join(''); })()}</h1>
    ${s.chip ? `<button class="chip" data-open="0">${esc(s.chip)}</button>` : ''}</div></section>`;
   if (!s.m.length) return `<section class="slide tonly${s.big ? ' big' : ''}" id="s${i}"><div class="txt">${s.h ? `<h2>${esc(s.h)}</h2>` : ''}<p>${s.p || ''}</p></div></section>`;
   return `<section class="slide${s.dark ? ' dark' : ''}" id="s${i}"><div class="media">${s.m.map((m, k) => fig(m, i, k)).join('')}</div><ul class="caps"></ul></section>`;

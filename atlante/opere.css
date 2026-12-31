@@ -2,7 +2,7 @@ body{font:500 16px/1.3 var(--fut);height:100vh;height:100dvh;display:flex;flex-d
 .testata,#vista,#guida,#passi{display:flex;align-items:center;gap:12px}
 .testata{padding:4px 0}
 main a,#tutte,#gruppo{color:var(--blu);text-underline-offset:4px}
-h1,h2,.nome{font:500 clamp(23px,2.4vw,46px)/1.08 var(--serif);margin:0}
+h1,h2,.nome{font:400 clamp(17.02px,1.78vw,34.04px)/1.08 var(--arc);margin:0;text-transform:uppercase}
 .testata h1{margin-right:auto}
 button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;min-height:40px;padding:0 9px;touch-action:manipulation}
 #vista{gap:0;border:1px solid var(--line);border-radius:0}
@@ -30,7 +30,7 @@ dialog::backdrop{background:#100c09b8}
 #chiudi{position:absolute;right:4px;top:3px;font-size:30px;width:44px}
 #gruppo{padding:0;text-decoration:underline}
 #data,#autore{margin:.5em 0;color:var(--mut)}
-#domanda{font:italic 1.25em/1.3 var(--serif);border-top:1px solid var(--line);padding-top:1em}
+#domanda{font:400 1.42em/1.3 var(--serif);border-top:1px solid var(--line);padding-top:1em}
 #passi{margin-top:20px;justify-content:space-between;border-top:1px solid var(--line)}
 #passi button{font-size:24px}
 @media(max-width:740px){

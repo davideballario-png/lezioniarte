@@ -34,7 +34,7 @@
   const st = d.createElement('style');
   st.textContent = `
 #percorsoBar{position:fixed;top:10px;left:150px;z-index:60;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 560px);
- font:500 14px/1.2 system-ui,sans-serif;color:#3a3129;background:rgba(246,240,231,.92);border:1px solid rgba(60,45,30,.18);border-radius:999px;padding:3px 4px 3px 14px;
+ font:500 14px/1.2 Archivo,system-ui,sans-serif;color:#3a3129;background:rgba(246,240,231,.92);border:1px solid rgba(60,45,30,.18);border-radius:999px;padding:3px 4px 3px 14px;
  box-shadow:0 1px 6px rgba(0,0,0,.08);transition:opacity .3s}
 #percorsoBar b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #percorsoBar .pos{white-space:nowrap;opacity:.75;margin:0 4px}
@@ -44,17 +44,17 @@
 #percorsoBar .ha-nota::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#b23f1c;margin-left:6px;vertical-align:middle}
 #percorsoBar .torna{color:#b23f1c;font-weight:600}
 #percorsoNote{position:fixed;top:56px;left:150px;z-index:60;width:min(440px,calc(100vw - 220px));max-height:60vh;overflow:auto;box-sizing:border-box;
- font:400 17px/1.45 Georgia,serif;color:#2b241e;background:rgba(250,246,240,.97);border:1px solid rgba(60,45,30,.18);border-left:4px solid #b23f1c;border-radius:10px;padding:12px 16px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
-#percorsoNote small{display:block;font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+ font:400 17px/1.45 Instrument Serif,Georgia,serif;color:#2b241e;background:rgba(250,246,240,.97);border:1px solid rgba(60,45,30,.18);border-left:4px solid #b23f1c;border-radius:10px;padding:12px 16px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#percorsoNote small{display:block;font:600 12px Archivo,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
 #percorsoNote p{margin:0;white-space:pre-wrap}
 #percorsoLab{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:70px 80px 40px 40px;box-sizing:border-box;background:#efe8dc;color:#2b241e}
 #percorsoLab .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;width:min(1200px,100%)}
 #percorsoLab img{width:100%;max-height:70vh;object-fit:contain;border-radius:8px}
-#percorsoLab small{font:600 15px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-#percorsoLab h2{font:400 clamp(32px,3.6vw,52px)/1.08 Georgia,serif;margin:8px 0 16px}
-#percorsoLab ol,#percorsoLab p{font:400 clamp(20px,2vw,28px)/1.4 Georgia,serif;margin:0 0 18px;padding-left:1.1em}
+#percorsoLab small{font:600 15px Archivo,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.7}
+#percorsoLab h2{font:400 clamp(32px,3.6vw,52px)/1.08 Instrument Serif,Georgia,serif;margin:8px 0 16px}
+#percorsoLab ol,#percorsoLab p{font:400 clamp(20px,2vw,28px)/1.4 Instrument Serif,Georgia,serif;margin:0 0 18px;padding-left:1.1em}
 #percorsoLab p{padding:0}
-#percorsoLab a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#b23f1c;color:#fff;text-decoration:none;font:600 17px system-ui,sans-serif;margin-right:10px}
+#percorsoLab a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#b23f1c;color:#fff;text-decoration:none;font:600 17px Archivo,system-ui,sans-serif;margin-right:10px}
 html[data-theme=dark] #percorsoBar{color:#eadfce;background:rgba(32,27,23,.9);border-color:rgba(255,255,255,.14)}
 html[data-theme=dark] #percorsoNote{color:#efe6d8;background:rgba(36,30,26,.97);border-color:rgba(255,255,255,.14);border-left-color:#e07a52}
 html[data-theme=dark] #percorsoLab{background:#1d1814;color:#efe6d8}

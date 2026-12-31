@@ -1,8 +1,8 @@
 /* Trova un laboratorio: condizioni come pulsanti da accendere, risultati con miniatura e dati essenziali. */
 .tr{padding-bottom:60px}
 .tr-testa{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px;margin:14px 0 0}
-.tr-h1{font:500 clamp(30px,3vw,42px)/1.05 var(--serif);margin:0}
-.tr h2{font:500 clamp(22px,2.2vw,28px)/1.1 var(--serif);margin:18px 0 10px}
+.tr-h1{font:400 clamp(22.2px,2.22vw,31.08px)/1.05 var(--arc);margin:0;text-transform:uppercase}
+.tr h2{font:400 clamp(16.28px,1.63vw,20.72px)/1.1 var(--arc);margin:18px 0 10px;text-transform:uppercase}
 .tr h2 span{font:500 16px var(--fut);color:var(--mut);margin-left:6px}
 .tr-intro{font-size:17px;line-height:1.4;max-width:80ch;margin:0}
 .tr a{color:var(--och)}
@@ -10,7 +10,7 @@
 /* filtri */
 .tr-filtri{display:grid;gap:6px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .tr-gr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 14px;align-items:start}
-.tr-leg{font:500 12.5px var(--fut);letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding-top:12px}
+.tr-leg{font:400 10.75px var(--arc,ArcWide,Archivo,sans-serif);letter-spacing:.03em;text-transform:uppercase;color:var(--mut);padding-top:12px}
 .tr-chips{display:flex;flex-wrap:wrap;gap:6px}
 .tr-chips button{min-height:40px;padding:5px 13px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);font:500 15.5px var(--fut);cursor:pointer;text-align:left}
 .tr-chips button[aria-pressed="true"]{background:var(--och);border-color:var(--och);color:#fff;font-weight:500}
@@ -32,8 +32,8 @@
 .tr-lab{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px;border:1px solid var(--line);border-radius:0;background:var(--card,var(--paper))}
 .tr-pic{display:block;aspect-ratio:1;border-radius:0;overflow:hidden;background:var(--line)}
 .tr-pic img{width:100%;height:100%;object-fit:cover;display:block}
-.tr-tx small{font:500 13px var(--fut);letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
-.tr-tx h3{font:500 21px/1.2 var(--serif);margin:2px 0 6px}
+.tr-tx small{font:400 11.18px var(--arc,ArcWide,Archivo,sans-serif);letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+.tr-tx h3{font:400 15.54px/1.2 var(--arc);margin:2px 0 6px;text-transform:uppercase}
 .tr-tx h3 a{color:var(--ink);text-decoration:none}
 .tr-tx h3 a:hover{color:var(--och)}
 .tr-tx dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0 0 6px;font:500 14.5px/1.35 var(--fut)}

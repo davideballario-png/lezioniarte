@@ -1,7 +1,7 @@
 body{font:16px/1.45 var(--fut);overflow-wrap:anywhere}
 .line,.tools,fieldset{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 h1,h2,h3,p{margin:0}
-h1,h2{font:500 clamp(29px,3vw,42px)/1.12 var(--serif)}
+h1,h2{font:400 clamp(21.46px,2.22vw,31.08px)/1.12 var(--arc);text-transform:uppercase}
 h2{font-size:25px}h3,summary{font:500 18px var(--fut)}
 button,input,select,.tools a{font:500 16px var(--fut);min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:0;padding:6px 12px;max-width:100%;text-decoration:none}
 button,select,summary,input[type=range]{cursor:pointer}
@@ -54,7 +54,7 @@ article{border-top:1px solid var(--line);padding:16px 0}
 #geo circle{fill:var(--och);stroke:var(--paper);stroke-width:3;cursor:pointer}
 #terra{border-bottom:1px solid var(--line);padding-bottom:18px}
 details p{max-width:78ch;margin:12px 0}
-footer{padding:18px 0 30px;font:italic 20px var(--serif)}
+footer{padding:18px 0 30px;font:400 22.8px var(--serif)}
 @media(max-width:800px){
  #traccia{--gutter:94px}.region{font-size:14px;padding:3px}
  #cerca{width:100%}#misura{width:100%}#quando{text-align:left}

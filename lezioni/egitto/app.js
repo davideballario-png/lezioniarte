@@ -17,9 +17,9 @@ function fig(m, i, k) {
 /* ---------- immagini: si scaricano solo quelle della slide corrente e delle vicine ---------- */
 deck.innerHTML = Lettore.differisci(S.map((s, i) => {
   if (s.sec) return `<section class="slide cover sec" id="s${i}">${s.m[0] ? `<img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}"${s.pos ? ` style="object-position:${s.pos}!important"` : ''}>` : ''}<div class="veil"></div>
-   <div class="ct"><p class="kick">${s.kick || 'Capitolo ' + (s.ch + 1)}</p><h1>${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="wd">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.m[0] ? `<button class="chip" data-open="0">${esc(s.m[0].c)}</button>` : ''}</div></section>`;
+   <div class="ct"><p class="kick">${s.kick || 'Capitolo ' + (s.ch + 1)}</p><h1>${(() => { let j = 0; return s.h.split(' ').map(w => `<span class="wd">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.m[0] ? `<button class="chip" data-open="0">${esc(s.m[0].c)}</button>` : ''}</div></section>`;
   if (s.cover) return `<section class="slide cover" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}"><div class="veil"></div>
-   <div class="ct"><h1 style="font-size:min(12.5vw,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .7)).toFixed(2)}vw,210px)">${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1>
+   <div class="ct"><h1 style="font-size:min(17vw,32vh,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .44)).toFixed(2)}vw,300px)">${(() => { let j = 0; return s.h.split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1>
    <button class="chip" data-open="0">${esc(s.m[0].c)}</button></div></section>`;
   /* slide di solo testo: il testo sta sulla slide */
   if (!s.m.length) return `<section class="slide txs" id="s${i}"><div class="txt"><p class="kick">${esc(CH[s.ch])}</p><h2>${esc(s.h)}</h2>${paras(s.p)}</div></section>`;

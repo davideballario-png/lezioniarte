@@ -18,7 +18,7 @@
     nav.setAttribute('aria-label','Materiali della lezione');
     if(!box.classList.contains('ind-pan')) nav.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;grid-column:1/-1';
     const n=slide();
-    const stile=box.classList.contains('ind-pan') ? '' : 'font:500 16px system-ui;color:#fff;background:#873d26;border:0;border-radius:6px;padding:9px 13px;text-decoration:none;cursor:pointer;min-height:40px';
+    const stile=box.classList.contains('ind-pan') ? '' : 'font:500 16px Archivo,system-ui;color:#fff;background:#873d26;border:0;border-radius:6px;padding:9px 13px;text-decoration:none;cursor:pointer;min-height:40px';
     for(const [label,path] of [['Lettura','leggi/'+match[1]+'/'+n],['Ripasso','ripasso/'+match[1]],['Laboratorio','laboratorio/'+match[1]],['Confronta','confronto/'+match[1]+'/'+n+'/0'],['Cerca','cerca']]){
       const a=document.createElement('a');
       a.textContent=label;a.href='/studio/#'+path;

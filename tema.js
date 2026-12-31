@@ -11,3 +11,6 @@
     try { localStorage.setItem('lez-theme', t); } catch (e) {}
   });
 })();
+
+/* Titoli a due voci: maiuscolo largo e corsivo (lezioni/comune/titoli.js). */
+if (!window.Titoli) { const s = document.createElement('script'); s.src = '/lezioni/comune/titoli.js'; document.head.append(s); }

@@ -24,7 +24,7 @@
 
   var css =
     '#qb{position:fixed;z-index:41;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#000;color:#fff;' +
-    'font:700 24px/1 "Futura","Futura PT","Jost",system-ui,sans-serif;padding:0;box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:pointer;touch-action:manipulation;left:76px;bottom:16px}' +
+    'font:700 24px/1 Archivo,system-ui,sans-serif;padding:0;box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:pointer;touch-action:manipulation;left:76px;bottom:16px}' +
     '#qb[aria-pressed=true]{background:#b23f1c;border-color:#b23f1c}#qb:focus-visible{outline:3px solid #ea7a4b;outline-offset:2px}' +
     '#qb::after{content:"";position:absolute;inset:-10px;border-radius:50%}' +
     /* tasto T (tutte le lezioni) più grande, e tasti delle lingue più alti: si toccano col dito */
@@ -33,12 +33,12 @@
     '#tp .langs,#tl{gap:6px!important;flex-wrap:wrap!important}' +
     '#qp{position:fixed;z-index:42;left:16px;bottom:78px;width:min(620px,calc(100vw - 32px));max-height:min(70vh,calc(100vh - 110px));overflow:auto;' +
     'box-sizing:border-box;padding:16px 18px 18px;border-radius:14px;background:#221a14;color:#f4ece0;box-shadow:0 10px 34px rgba(0,0,0,.45);' +
-    'font:400 16px/1.4 "Futura","Futura PT","Jost",system-ui,sans-serif;touch-action:pan-y;-webkit-user-select:text;user-select:text}' +
+    'font:400 16px/1.4 Archivo,system-ui,sans-serif;touch-action:pan-y;-webkit-user-select:text;user-select:text}' +
     '#qp[hidden]{display:none}#qp .qh{display:flex;align-items:center;gap:10px;margin:0 0 10px}' +
-    '#qp .qh b{font:700 22px/1.1 "Futura","Futura PT","Jost",system-ui,sans-serif;flex:1}#qp .qh span{color:#c9b8a3;font-size:15px}' +
+    '#qp .qh b{font:700 22px/1.1 Archivo,system-ui,sans-serif;flex:1}#qp .qh span{color:#c9b8a3;font-size:15px}' +
     '#qp .qx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f4ece0;font:400 26px/1 system-ui,sans-serif;cursor:pointer;padding:0}' +
     '#qp .ql{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}' +
-    '#qp .ql button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#f4ece0;font:500 16px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
+    '#qp .ql button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#f4ece0;font:500 16px/1 Archivo,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
     '#qp .ql button[aria-pressed=true]{background:#b23f1c;border-color:#b23f1c;color:#fff}' +
     '#qp ol{margin:0;padding:0 0 0 1.4em}#qp li{font-size:clamp(19px,1.6vw,30px);line-height:1.35;margin:0 0 .55em}#qp li::marker{color:#ea7a4b;font-weight:700}' +
     '#qp [dir=rtl] ol{padding:0 1.4em 0 0}#qp .qn{color:#c9b8a3;margin:0}' +
@@ -46,7 +46,7 @@
     'html.qflip #tp{visibility:hidden!important}' +
     '#qp.flip{max-height:none;padding-bottom:0;border:2px solid #ea7a4b;display:flex;flex-direction:column}#qp.flip .qbody{flex:1 0 auto}' +
     '#qp .qf{position:sticky;bottom:0;margin:14px -18px 0;padding:12px 18px 16px;background:#221a14;border-top:1px solid rgba(255,255,255,.15)}' +
-    '#qp .qt{display:block;width:100%;min-height:56px;padding:0 18px;border-radius:999px;border:0;background:#b23f1c;color:#fff;font:700 21px/1 "Futura","Futura PT","Jost",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
+    '#qp .qt{display:block;width:100%;min-height:56px;padding:0 18px;border-radius:999px;border:0;background:#b23f1c;color:#fff;font:700 21px/1 Archivo,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
     '#qb.pill{width:auto;min-width:48px;padding:0 18px;border-radius:24px;font-size:19px;white-space:nowrap}' +
     '@keyframes qOut{from{rotate:y 0deg}to{rotate:y 90deg}}@keyframes qIn{from{rotate:y -90deg}to{rotate:y 0deg}}' +
     '.q-out{animation:qOut .17s ease-in forwards}.q-in{animation:qIn .17s ease-out}' +

@@ -431,6 +431,7 @@
       if (quale === 'kora') { const s = d.createElement('script'); s.src = '/lezioni/comune/kora.js'; d.head.append(s); }
     }
     /* ---------- fonti e crediti (/dati/fonti.json): tasto «Fonti» solo nelle slide di opere documentate ---------- */
+    { const s = d.createElement('script'); s.src = '/lezioni/comune/titoli.js'; d.head.append(s); }  // titoli a due voci
     const sf = d.createElement('script'); sf.src = '/fonti/fonti.js';
     sf.onload = () => window.Fonti?.lezione(M, lezione); d.head.append(sf);
   }

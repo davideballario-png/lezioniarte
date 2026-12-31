@@ -12,7 +12,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 
 ## 2. Tecnologie e dipendenze
 
-- HTML, CSS e JavaScript (ES2022 al massimo), senza framework né build. Font locali in `/fonts`: Jost per titoli e comandi, Source Serif 4 per i testi di `editoriale.css`.
+- HTML, CSS e JavaScript (ES2022 al massimo), senza framework né build. Font locali in `/fonts`: ArcWide (Archivo largo) per titoli, titoletti e numeri, Instrument Serif corsivo per seguito dei titoli, frasi grandi, didascalie e copertine, Archivo per i testi. `lezioni/comune/titoli.js` divide i titoli in due voci. I file Jost e Source Serif 4 non sono più usati.
 - three.js è copiato in tre cartelle `vendor/` e serve per i modelli GLB (vedi § 7).
 - `lezioni/comune/geo.js` (1 MB) contiene i contorni del mondo per le mappe SVG.
 - Servizi esterni:

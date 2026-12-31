@@ -23,7 +23,7 @@ const hash = f => createHash('sha1').update(readFileSync(join(root, f))).digest(
 const byte = f => statSync(join(root, f)).size;
 
 // risorse comuni usate da tutte le lezioni, anche se caricate dagli script
-const COMUNI_SEMPRE = [...tracciati].filter(f => /^(lezioni\/comune\/|fonts\/)/.test(f) && !ESCLUSI.test(f))
+const COMUNI_SEMPRE = [...tracciati].filter(f => /^(lezioni\/comune\/|fonts\/)/.test(f) && !ESCLUSI.test(f) && !/^fonts\/(jost|source-serif)/.test(f))
   .concat(['firma.png', 'icone/icona.svg', 'laboratori/laboratori.js', 'manifest.webmanifest', 'fonti/fonti.js', 'fonti/fonti.css', 'dati/fonti.json', 'dati/richiami.js', 'dati/kora.js'].filter(f => tracciati.has(f)));
 
 // opere del percorso Kora di ogni lezione (dati/kora.js), anche se stanno in un'altra lezione

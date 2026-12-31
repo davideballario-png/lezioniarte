@@ -66,7 +66,7 @@ window.__I18NP=[
     ['fillText','strokeText','measureText'].forEach(function(fn){var o=C2[fn];C2[fn]=function(t){var a=[].slice.call(arguments);if(typeof t==='string'){var r=tr(t);if(r!=null)a[0]=r;}return o.apply(this,a);};});
   }catch(e){}
   var css=document.createElement('style');
-  css.textContent=(RTL?'[dir=auto]{unicode-bidi:plaintext}':'')+'body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans SC","Noto Sans Arabic",sans-serif}';
+  css.textContent=(RTL?'[dir=auto]{unicode-bidi:plaintext}':'')+'body{font-family:Archivo,system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans SC","Noto Sans Arabic",sans-serif}';
   function start(){
     (document.head||document.documentElement).appendChild(css);
     walk(document.body);title();inputs();var ic=0,it=setInterval(function(){inputs();if(++ic>20)clearInterval(it);},500);
@@ -84,9 +84,7 @@ window.__I18NP=[
 </script></head><body>
 <title>Il ciottolo di Makapansgat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<link rel="stylesheet" href="/fonts/caratteri.css?v=c89b7a6c">
 <style>
 /* Layout: one-screen tablet app — 3D stage on the left, instruction panel on the right; stage on top in portrait. Deliberately single dark theme (museum vitrine). */
 :root{
@@ -97,15 +95,15 @@ window.__I18NP=[
   --muted:#a89e90;
   --accent:#e3a83c;
   --accent-ink:#1a1407;
-  --display:"Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
-  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Sans Bengali", "PingFang SC", sans-serif;
+  --display:ArcWide, Archivo, system-ui, sans-serif;
+  --body:Archivo, system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Sans Bengali", "PingFang SC", sans-serif;
   color-scheme:dark;
 }
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;overflow:hidden;overscroll-behavior:none}
 .app{height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;gap:12px;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-h1{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0}
+h1{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:18px;letter-spacing:-.01em;margin:0}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 nav a{color:var(--muted);text-decoration:none;padding:12px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:16px;white-space:nowrap;touch-action:manipulation}
 nav a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -117,7 +115,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;
 #veil{position:absolute;background:rgba(255,255,255,.5);touch-action:none;border-radius:10px;outline:2px dashed rgba(255,255,255,.7);outline-offset:-2px}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:17px}
 aside{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto;background:var(--panel);border-radius:14px;padding:18px 18px 0}
-h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:21px;margin:0;line-height:1.1;text-wrap:balance}
 .task{font-size:19px;line-height:1.4;margin:0}
 .task[dir="rtl"]{font-size:21px}
 .lang{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}

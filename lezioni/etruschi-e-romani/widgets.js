@@ -63,12 +63,12 @@ css.textContent = `
 .lte.k-c::after{background:var(--mut)}
 .s8{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px}
 .s8g{flex:1;min-height:0;display:grid;grid-template-columns:30px 1fr 1fr .62fr 1fr 1fr;grid-template-rows:auto 1fr 1fr;column-gap:10px;row-gap:6px;position:relative}
-.s8h{grid-row:1;font:700 clamp(13px,1.15vw,17px)/1.1 var(--fut);text-transform:uppercase;letter-spacing:.08em;color:var(--ink);text-align:center;padding-bottom:6px;border-bottom:2px solid var(--och)}
+.s8h{grid-row:1;font:400 clamp(11.18px,0.99vw,14.62px)/1.1 var(--arc,ArcWide,Archivo,sans-serif);text-transform:uppercase;letter-spacing:.03em;color:var(--ink);text-align:center;padding-bottom:6px;border-bottom:2px solid var(--och)}
 .s8h small{display:block;font:500 .78em var(--fut);letter-spacing:.02em;text-transform:none;color:var(--mut);margin-top:2px}
 .s8band{grid-column:2/7;border-radius:12px;transition:opacity .4s}
 .s8band.r0{grid-row:2;background:color-mix(in srgb,var(--och) 13%,transparent)}
 .s8band.r1{grid-row:3;background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.s8lab{grid-column:1;writing-mode:vertical-rl;transform:rotate(180deg);font:700 12.5px var(--fut);letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--och);align-self:center}
+.s8lab{grid-column:1;writing-mode:vertical-rl;transform:rotate(180deg);font:400 10.75px var(--arc,ArcWide,Archivo,sans-serif);letter-spacing:.03em;text-transform:uppercase;text-align:center;color:var(--och);align-self:center}
 .s8lab.r1{grid-row:3;color:var(--mut)}.s8lab.r0{grid-row:2}
 .s8lab small{font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.85}
 .s8mid{grid-column:4;grid-row:1/4;border-radius:12px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 16%,transparent) 0 6px,color-mix(in srgb,var(--ink) 7%,transparent) 6px 14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);text-align:center;padding:8px 4px;transform-origin:center;position:relative;z-index:1}

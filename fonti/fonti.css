@@ -11,7 +11,7 @@
 .fonti-pannello>summary small{font-size:12px;opacity:.85}
 .fonti-pannello>summary:focus-visible{outline:2px solid var(--fn-acc);outline-offset:2px}
 .fn-corpo{padding:4px 0 10px}
-.fn-corpo h3,#fontiFoglio h3,.fn-pagina h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fn-mut);margin:16px 0 6px;font-weight:600}
+.fn-corpo h3,#fontiFoglio h3,.fn-pagina h3{font-size:11.18px;text-transform:uppercase;letter-spacing:.03em;color:var(--fn-mut);margin:16px 0 6px;font-weight:600;font-family:var(--arc,ArcWide,Archivo,sans-serif)}
 .fn-verifica{margin:4px 0 8px;color:var(--fn-mut);font-size:13px}
 .fn-dati{margin:0;display:grid;gap:6px}
 .fn-riga{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:10px;padding:4px 0;border-bottom:1px solid var(--fn-line)}
@@ -60,7 +60,7 @@ html.museo-quiete #fontiTasto[aria-expanded=false]{opacity:0;transition:opacity 
  background:var(--fn-bg);color:var(--fn-ink);border-right:1px solid var(--fn-line);box-shadow:0 0 40px rgba(0,0,0,.25);font-size:15.5px;line-height:1.45;text-align:left}
 #fontiFoglio[hidden]{display:none}
 #fontiFoglio>header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;background:var(--fn-bg);z-index:1}
-#fontiFoglio>header h2{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--fn-mut);font-weight:600}
+#fontiFoglio>header h2{margin:0;font-size:12.04px;text-transform:uppercase;letter-spacing:.03em;color:var(--fn-mut);font-weight:600;font-family:var(--arc,ArcWide,Archivo,sans-serif)}
 #fontiFoglio .fn-titolo{font-size:22px;margin:10px 0 2px;font-weight:600}
 #fontiFoglio section+section{margin-top:26px;padding-top:12px;border-top:1px solid var(--fn-line)}
 .fn-chiudi{min-width:40px;min-height:40px;border:1px solid var(--fn-line);border-radius:50%;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
@@ -89,7 +89,7 @@ html.museo-quiete #fontiTasto[aria-expanded=false]{opacity:0;transition:opacity 
 .fn-filtri{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .fn-reg{width:100%;border-collapse:collapse;font-size:14.5px}
 .fn-reg th,.fn-reg td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px solid var(--fn-line)}
-.fn-reg th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--fn-mut);font-weight:600}
+.fn-reg th{font-size:10.75px;text-transform:uppercase;letter-spacing:.03em;color:var(--fn-mut);font-weight:600;font-family:var(--arc,ArcWide,Archivo,sans-serif)}
 .fn-reg td small{display:block;color:var(--fn-mut)}
 .fn-pri{font-size:12px;padding:1px 7px;border-radius:0;border:1px solid currentColor;white-space:nowrap}
 .fn-pri-alta{color:light-dark(#a3341a,#ff9b7a)}.fn-pri-media{color:light-dark(#8a5a00,#f0c060)}.fn-pri-bassa{color:var(--fn-mut)}

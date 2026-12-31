@@ -279,7 +279,9 @@ window.Lettore = (() => {
 
   // Il caricamento differito riguarda solo le immagini della presentazione.
   function differisci(markup) {
-    return markup.replace(/(<img\b[^>]*?)\ssrc=/gi, '$1 data-src=');
+    /* «tante»: oltre otto immagini nella stessa slide, didascalie più piccole (lim.css). */
+    return markup.replace(/(<img\b[^>]*?)\ssrc=/gi, '$1 data-src=')
+      .split(/(?=<section\b)/).map(s => (s.match(/class="m[ "]/g) || []).length > 8 ? s.replace('class="media"', 'class="media tante"') : s).join('');
   }
 
   function espandi(box) {

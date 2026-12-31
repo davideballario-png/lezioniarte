@@ -2,12 +2,22 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 16:53 UTC), commit `7f75cb5`, deploy Netlify `6b3688279460e2b35c636ad9`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: galleria dei modellini, guida «Come funziona il sito», sedici Grandi domande, stessa interfaccia per mappe, linee del tempo e modelli 3D.
-- Controlli online: nove file identici a quelli locali; galleria, guida e domande rispondono. Pagine non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 18:54 UTC), commit `f4210bb`, deploy Netlify `6b36a4051f77649041069bdf`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: interfaccia Kora per le slide, con menu AM / Kora.
+- Controlli online: file principali confrontati con quelli locali. Pagine non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
+
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Tre caratteri nuovi in tutto il sito
+
+- **Obiettivo:** richiesta del docente: ArcWide per maiuscole larghe dei titoli, titoletti e numeri; Instrument Serif corsivo per la parte in corsivo dei titoli, frasi grandi, didascalie e copertine; Archivo normale e grassetto per i testi.
+- **File:** `fonts/` (Archivo, che alla larghezza 125% è ArcWide, e Instrument Serif, con le licenze SIL OFL), `fonts/caratteri.css`, `editoriale.css`, `lim.css`, `scheda3d.css`, `mappe.css`, tutte le lezioni, le pagine 3D e le attività. Nessuna pagina chiede più caratteri a Google.
+- **Titoli a due voci** (`lezioni/comune/titoli.js`): il corsivo comincia da solo dopo i due punti o dalla prima preposizione (GROTTA *di Chauvet*). Vale anche per inglese, francese, spagnolo e wolof; non per arabo, bengalese e cinese. I testi nei dati non cambiano.
+- **Copertine** in minuscolo corsivo; **didascalie** più grandi, perché il corsivo è più stretto; nelle slide con più di otto immagini restano piccole.
+- **Conservati:** i file di Jost e Source Serif 4, non più usati e tolti dagli elenchi offline.
+- **Prove:** tutte le slide delle 16 lezioni aperte col testo a 1366 × 768, senza scritte tagliate (corretta una slide dell’Egitto con sedici immagini); 29 pagine interne nel tema scuro; Kora, menu, indice, lingue e telefono provati; prova LIM senza anomalie; 16 controlli `.mjs` superati. Non provato sul pannello Promethean vero né su Chromium 108.
+- **Stato:** in pubblicazione con questo commit; da confermare su Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Interfaccia Kora per le slide
 
@@ -19,7 +29,7 @@
 - **Non messi online:** il PDF, le note «Per chi insegna» e il peso.
 - **Prove:** 18 tappe percorse per intero a 1366 × 768 (chiaro o scuro), quattro sul telefono; menu, foto, consegna del docente, tasto T, studenti e ritorno ad AM provati al tocco; un campione di circa dieci slide per lezione in Kora, senza testi coperti; 16 controlli `.mjs` superati; prova LIM sulle 16 lezioni in AM: 0 anomalie. Non provati: pannello reale, Chromium 108.
 - **Aperto (docente):** confermare i dieci accostamenti proposti da Claude (`prova: 1`) e l’opera del Romanico; scegliere l’opera non europea del Neoclassicismo e l’opera di oggi sullo schermo; immagini di Campbell’s Soup Cans (ora segnaposto) e Dusasa II (diritti riservati, solo collegamento). Kora è solo in italiano.
-- **Stato:** in pubblicazione, conferma di Netlify da registrare.
+- **Stato:** pubblicato (`f4210bb`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Revisione del sito, galleria 3D, guida, Grandi domande
 

@@ -16,12 +16,12 @@
     '.fs-host:fullscreen .fs-on{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;z-index:1;border:0;transform:none!important}' +
     '.fs-host:-webkit-full-screen .fs-on{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;z-index:1;border:0;transform:none!important}' +
     '.fs-x{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2147483647;align-items:center;gap:10px;height:56px;padding:0 26px 0 20px;border:2px solid #fff;border-radius:28px;' +
-    'background:rgba(20,14,10,.88);color:#fff;font:700 20px/1 "Futura","Futura PT","Jost",system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
+    'background:rgba(20,14,10,.88);color:#fff;font:700 20px/1 Archivo,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
     '.fs-x svg{width:20px;height:20px}.fs-x:hover,.fs-x:focus-visible{background:#b23f1c;border-color:#b23f1c}' +
     '.fs-host:fullscreen>.fs-x{display:inline-flex}.fs-host:-webkit-full-screen>.fs-x{display:inline-flex}' +
     /* tasto di schermo.js, a schermo intero di tutta la pagina */
     'html.fs-root #fsb{opacity:1!important;height:48px!important;padding:0 16px!important;gap:8px!important;border-radius:24px!important;background:rgba(20,14,10,.88)!important;color:#fff!important;border:2px solid #fff!important;box-shadow:0 2px 12px rgba(0,0,0,.45)}' +
-    'html.fs-root #fsb::before{content:"Esci";order:2;font:700 17px/1 "Futura","Futura PT","Jost",system-ui,sans-serif}' +
+    'html.fs-root #fsb::before{content:"Esci";order:2;font:700 17px/1 Archivo,system-ui,sans-serif}' +
     'html.fs-root #fsth{right:150px!important}html.fs-root #fsprev{right:192px!important}';
   (d.head || root).appendChild(st);
 

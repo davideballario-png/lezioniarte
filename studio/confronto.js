@@ -570,7 +570,7 @@ window.Confronto = (() => {
         else {
           escluse.push(i ? 'B' : 'A');
           c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(f.x, f.y, f.w, f.h);
-          c.fillStyle = '#ccc'; c.font = '600 15px Jost, system-ui, sans-serif'; c.textAlign = 'center';
+          c.fillStyle = '#ccc'; c.font = '600 15px Archivo, system-ui, sans-serif'; c.textAlign = 'center';
           c.fillText('Immagine non esportabile', f.x + f.w / 2, f.y + f.h / 2);
         }
         c.restore();
@@ -579,7 +579,7 @@ window.Confronto = (() => {
       if (S.visibili) for (const s of S.segni) traccia(c, s, b);
       if (piede) {
         c.fillStyle = '#f0e7d9';
-        c.font = '500 15px Jost, system-ui, sans-serif'; c.textAlign = 'left';
+        c.font = '500 15px Archivo, system-ui, sans-serif'; c.textAlign = 'left';
         const taglia = (t, w) => { if (c.measureText(t).width <= w) return t; while (t.length > 3 && c.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
         c.fillText(taglia(testo[0], b.width - 24), 12, b.height + 24);
         c.fillText(taglia(testo[1], b.width - 24), 12, b.height + 48);

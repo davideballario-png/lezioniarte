@@ -16,10 +16,10 @@ function fig(m, i, k) {
 /* ---------- immagini: si scaricano solo quelle della slide corrente e delle vicine ---------- */
 deck.innerHTML = Lettore.differisci(S.map((s, i) => {
   if (s.sec) return `<section class="slide cover sec" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}" loading="lazy"><div class="veil"></div>
-   <div class="ct"><p class="kick">${esc(s.kick || 'Capitolo ' + (s.ch + 1))}</p><h1 style="font-size:min(12.5vw,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .7)).toFixed(2)}vw,210px)">${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1><p>${s.p}</p>
+   <div class="ct"><p class="kick">${esc(s.kick || 'Capitolo ' + (s.ch + 1))}</p><h1 style="font-size:min(11vw,20vh,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .44)).toFixed(2)}vw,300px)">${(() => { let j = 0; return s.h.split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1><p>${s.p}</p>
    <button class="chip" data-open="0">${esc(s.m[0].c)}</button></div></section>`;
   if (s.cover) return `<section class="slide cover" id="s${i}"><img class="bgi" src="${I(s.m[0].f)}" alt="${esc(s.m[0].c)}" style="object-position:${s.op || '50% 50%'}"><div class="veil"></div>
-   <div class="ct"><h1 style="font-size:min(12.5vw,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .7)).toFixed(2)}vw,210px)">${(() => { let j = 0; return s.h.toUpperCase().split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1>
+   <div class="ct"><h1 style="font-size:min(17vw,32vh,${(86 / (Math.max(...s.h.split(' ').map(w => w.length)) * .44)).toFixed(2)}vw,300px)">${(() => { let j = 0; return s.h.split(' ').map(w => `<span class="cw">${[...w].map(c => `<span style="--i:${j++}">${c}</span>`).join('')}</span>`).join(''); })()}</h1>
    <button class="chip" data-open="0">${esc(s.chip || 'Che cosa sono queste mani?')}</button></div></section>`;
   return `<section class="slide" id="s${i}"><div class="media">${s.m.map((m, k) => fig(m, i, k)).join('')}</div><ul class="caps"></ul></section>`;
 }).join(''));

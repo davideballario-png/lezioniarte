@@ -17,10 +17,10 @@
   var svg = function (p) { return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="2"/></svg>'; };
   var ICON_IN = svg('M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4'), ICON_OUT = svg('M7 3v4H3M17 7h-4V3M13 17v-4h4M3 13h4v4');
   var st = d.createElement('style');
-  st.textContent = '.fsk{position:fixed;bottom:8px;z-index:60;display:flex;align-items:center;justify-content:center;gap:4px;height:36px;min-width:36px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;opacity:.75;font:500 14px "Futura","Futura PT","Jost",system-ui,sans-serif}' +
+  st.textContent = '.fsk{position:fixed;bottom:8px;z-index:60;display:flex;align-items:center;justify-content:center;gap:4px;height:36px;min-width:36px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;opacity:.75;font:500 14px Archivo,system-ui,sans-serif}' +
     '.fsk svg{width:20px;height:20px;flex:none}.fsk:hover{opacity:1}.fsk:focus-visible{outline:3px solid #b23f1c;outline-offset:2px}' +
     '#fsb{right:10px}#fsprev{right:52px;padding:0 10px}#fsprev[hidden]{display:none}body.dk .fsk{color:#f2e9dc}' +
-    '#fsmsg{position:fixed;right:12px;bottom:52px;z-index:61;max-width:300px;padding:10px 14px;border-radius:10px;background:#221a14;color:#f4ece0;font:500 14px/1.4 "Futura","Futura PT","Jost",system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3)}#fsmsg[hidden]{display:none}';
+    '#fsmsg{position:fixed;right:12px;bottom:52px;z-index:61;max-width:300px;padding:10px 14px;border-radius:10px;background:#221a14;color:#f4ece0;font:500 14px/1.4 Archivo,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3)}#fsmsg[hidden]{display:none}';
   d.head.appendChild(st);
   /* LIM: i tocchi vicino al bordo sono imprecisi. I tasti a margine vengono staccati dal bordo
      e ricevono una zona sensibile più grande (invisibile) intorno. */

@@ -1,6 +1,6 @@
 /* Come funziona il sito: tre strade in alto, la scelta si apre sotto senza cambiare pagina */
 .gu{padding-bottom:90px}
-.gu h1{font:500 clamp(32px,3.2vw,48px)/1.05 var(--serif);margin:12px 0 4px}
+.gu h1{font:400 clamp(23.68px,2.37vw,35.52px)/1.05 var(--arc);margin:12px 0 4px;text-transform:uppercase}
 .gu-testa p{font:400 19px/1.4 var(--fut);margin:0 0 14px}
 .gu-tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
 .gu-tre a{height:clamp(260px,calc(100vh - 260px),900px)}
@@ -12,7 +12,7 @@
 .gu-corpo{margin-top:20px;outline:none}
 .gu-passi{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px}
 .gu-passi li{counter-increment:p;border-top:2px solid var(--ink);padding-top:10px;font:400 clamp(17px,1.3vw,24px)/1.4 var(--fut)}
-.gu-passi li::before{content:counter(p);display:block;font:500 clamp(30px,2.8vw,50px)/1 var(--serif);color:var(--och);margin-bottom:6px}
+.gu-passi li::before{content:counter(p);display:block;font:400 clamp(34.2px,3.19vw,57px)/1 var(--serif);color:var(--och);margin-bottom:6px}
 .gu-passi b{font-weight:600}
 .gu-due{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px}
 .gu h3{font:500 clamp(18px,1.4vw,24px)/1.2 var(--fut);margin:0 0 6px;color:var(--mut)}

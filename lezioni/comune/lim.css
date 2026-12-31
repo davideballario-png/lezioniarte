@@ -1,5 +1,5 @@
 /* Area centrale, indipendente dai comandi sovrapposti. */
-html.lim{--didascalia:clamp(12px,1vw,14px);--gap:clamp(10px,1.25vw,24px);--outer:clamp(32px,3.8vw,42px);--offset:0px;--foot:0px}
+html.lim{--didascalia:clamp(16px,1.3vw,21px);--gap:clamp(10px,1.25vw,24px);--outer:clamp(32px,3.8vw,42px);--offset:0px;--foot:0px}
 html.lim body,.lim body #deck .slide,.lim #stage .slide,.lim #stage .cover{background:var(--bg)!important}
 .lim body #deck,.lim body #stage{inset:54px var(--end,0px) calc(10px + var(--foot)) var(--offset)!important;width:auto!important;height:auto!important}
 .lim body #deck .slide{padding:4px var(--outer)!important}
@@ -16,7 +16,7 @@ html.lim body,.lim body #deck .slide,.lim #stage .slide,.lim #stage .cover{backg
 .lim #deck .cover [data-open]{cursor:zoom-in}
 .lim #deck .cell .m,.lim #stage .leaf{border-radius:0;box-shadow:none}
 .lim body:not(.tpo) #deck :is(.fc,.caps,.num),.lim body:not(:has(#tbtn.on)) #stage :is(.leaf>.cap,.mcaps,.leaf>.num){display:none!important}
-.lim #deck :is(.fc,.caps),.lim #stage .leaf>.cap{font-family:var(--fut);color:var(--ink)}
+.lim #deck :is(.fc,.caps),.lim #stage :is(.leaf>.cap,.mcaps,.ccap){font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--ink)}
 /* Il testo è una tessera della composizione, senza barra laterale. */
 html.lim body #tp{
  position:fixed;inset:var(--tx-top,54px) auto auto var(--tx-left,12px)!important;
@@ -41,8 +41,8 @@ html.lim body #tp[data-measure]{height:auto!important;max-height:none!important}
 /* Le nove lingue stanno su una riga anche nella colonna laterale. */
 .lim body #tp[data-form=side]:not([data-dense]) :is(#tl,.langs){gap:0 1px!important}
 .lim body #tp[data-form=side] :is(#tl,.langs) [data-l]{font-size:clamp(11px,.84vw,12px)!important;padding-inline:3px!important}
-.lim body #tp :is(.kick,.ch,.pg){font:500 13px/1.25 var(--fut);color:var(--mut);margin:0 0 5px}
-.lim body #tp h2{color:var(--blu);font:460 clamp(22px,2vw,36px)/1.1 var(--serif);letter-spacing:-.03em;margin:0 0 .4em;text-wrap:pretty}
+.lim body #tp :is(.kick,.ch,.pg){font:400 12px/1.25 var(--arc,ArcWide,Archivo,sans-serif);text-transform:uppercase;color:var(--mut);margin:0 0 5px}
+.lim body #tp h2{color:var(--blu);font:400 clamp(18px,1.62vw,32px)/1.12 var(--arc);letter-spacing:-.02em;margin:0 0 .4em;text-wrap:pretty;text-transform:uppercase}
 .lim body #tp p:not(.kick){font:400 var(--reading,18px)/1.36 var(--fut);color:var(--ink);margin:0 0 .58em}
 .lim body #tp p:last-child{margin-bottom:0}
 .lim body #tp [dir=rtl] :is(h2,p){letter-spacing:normal;line-height:1.55;font-family:"Segoe UI",Arial,sans-serif}
@@ -141,7 +141,7 @@ html.lim{--bg:light-dark(#ebe3d5,#17120f);--paper:light-dark(#f8f3ea,#241d18);
  box-shadow:0 6px 24px #100e0b18;padding:12px 16px
 }
 .lim body #qp :is(.qh span,.qx,.qn){color:var(--mut)}
-.lim body #qp .qh b{color:var(--blu);font:500 23px/1.1 var(--serif)}
+.lim body #qp .qh b{color:var(--blu);font:400 17.02px/1.1 var(--arc);text-transform:uppercase}
 .lim body #qp .ql{gap:2px;margin-bottom:8px}
 .lim body #qp .qh{margin-bottom:5px}
 .lim body #qp .qbody li{font-size:clamp(15px,1.3vw,20px);line-height:1.35;margin-bottom:4px}
@@ -226,12 +226,12 @@ html.lim{--bg:light-dark(#ebe3d5,#17120f);--paper:light-dark(#f8f3ea,#241d18);
 .lim #deck .tavola .foto-verificata>img{object-fit:cover!important;object-position:50% 50%}
 .lim #deck .tavola .fc{
  margin:6px 0 0;text-align:start;text-wrap:pretty;overflow-wrap:anywhere;
- font:400 var(--didascalia)/1.24 var(--fut);color:var(--mut)!important
+ font:400 var(--didascalia)/1.16 "Instrument Serif",Georgia,serif;color:var(--mut)!important
 }
 .lim #deck .tavola .fc:empty{display:none}
 .lim #deck .tavola .fc b,.lim #stage .leaf .cap .t{font-weight:500;color:var(--ink)}
 .lim #deck .tavola .fc b:only-child{color:var(--ink)}
-.lim #stage .leaf .cap{font-family:var(--fut)}
+.lim #stage .leaf .cap{color:var(--mut)}.cap .t.t-vg:after,.ccap .t.t-vg:after{content:","}.cap .t.t-pt:after,.ccap .t.t-pt:after{content:"."}
 .lim #deck .media:not(.tavola) .mrow:not(.mmid):not(:has(.w)){align-items:flex-start}
 .lim #deck .media:has(.cell:only-child) .fc{font-size:var(--didascalia)}
 
@@ -254,7 +254,7 @@ img.lt-manca{opacity:0}
 /* Con il testo aperto la copertina è già spostata: il titolo non si sposta due volte. */
 .lim body.tpo #stage .cover .ttl,.lim body:has(#tbtn.on) #stage .cover .ttl{left:5%!important;right:5%!important}
 .lim #deck .cover .chip{max-width:100%;white-space:normal;text-align:left}
-.lim #deck .cover .ct .kick{color:#fff}
+.lim #deck .cover .ct .kick{color:#fff;font:400 clamp(12px,1vw,18px)/1.3 var(--arc,ArcWide,Archivo,sans-serif);text-transform:uppercase}
 .lim #limViews[hidden]{display:none}
 .lim :is(.m.w,.wdg) .lt-espandi{
  position:absolute;right:10px;bottom:10px;z-index:18;border:1px solid var(--line,#888);
@@ -274,7 +274,7 @@ img.lt-manca{opacity:0}
 }
 
 .lim body #deck .media .cell .fc,.lim body #deck .caps li,.lim body #stage .mcaps{font-size:var(--didascalia)}
-.lim body #stage .leaf .cap{font-size:var(--capfs,13px)}
+.lim body #stage .leaf .cap{font-size:var(--capfs,16px)}
 /* I tasti del modello non finiscono sotto la barra dei comandi. */
 @media(min-width:600px){.lim #deck .slide.hasbg:not(.midbg) .bgw .wbtns{right:52px}}
 /* Didascalie in elenco: stessi colori e stesso allineamento delle altre. */
@@ -333,7 +333,7 @@ img.lt-manca{opacity:0}
  background:var(--bg,#fff);background:color-mix(in srgb,var(--bg,#fff) 88%,transparent);text-align:start;
  white-space:pre-line;touch-action:pan-y
 }
-.lt-testo3d h2{font:500 1.36em/1.1 var(--serif,Georgia);margin:0 0 .4em}
+.lt-testo3d h2{font:400 1.01em/1.1 var(--arc);margin:0 0 .4em;text-transform:uppercase}
 .lt-testo3d p{margin:0 0 .5em}
 .lt-testo3d small{font-size:.8em}
 .lim .lt-modello.lt-senza-testo :is(.wnote,.m3c,.hgl,.stp,.frx),.lim .lt-modello>.lt-testo3d:empty,
@@ -409,7 +409,7 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 #museoTacche i{position:absolute;top:0;width:2px;height:100%;margin-left:-1px;background:var(--bg,#ebe3d5)}
 #museoAvviso{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:stretch;max-width:calc(100vw - 340px);
  border-radius:22px;background:var(--paper,#f8f3ea);color:var(--ink,#221a14);border:1px solid var(--line,#cbbda9);box-shadow:0 2px 10px rgba(0,0,0,.14);
- font:500 15px/1.2 "Futura","Futura PT","Jost",system-ui,sans-serif}
+ font:500 15px/1.2 Archivo,system-ui,sans-serif}
 #museoAvviso[hidden]{display:none}
 #museoAvviso button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:40px;touch-action:manipulation}
 #museoAvviso .museo-azione{padding:0 8px 0 18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -419,7 +419,7 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 .lim #limViews [data-command=solo]{margin-top:9px}
 #museoRipristina{position:fixed;left:14px;bottom:14px;z-index:80;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;
  border:0;border-radius:23px;background:light-dark(rgba(34,26,20,.08),rgba(255,255,255,.14));color:light-dark(#221a14,#fff);
- font:600 16px "Futura","Futura PT","Jost",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+ font:600 16px Archivo,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #museoRipristina svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #museoRipristina[hidden]{display:none}
 #museoRipristina:focus-visible{outline:2px solid #b23f1c}
@@ -427,7 +427,7 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 /* Indice: slide corrente, intervalli dei capitoli, tasti. */
 :is(#idxin,#uidxin) .museo-qui{outline:3px solid var(--blu,#b23f1c);outline-offset:1px}
 :is(#idxin,#uidxin) h3 .museo-int{margin-left:12px;font-size:.7em;font-weight:500;opacity:.65}
-.museo-tasti{margin:28px 0 8px;font:500 14px/1.5 "Futura","Futura PT","Jost",system-ui,sans-serif;opacity:.7}
+.museo-tasti{margin:28px 0 8px;font:500 14px/1.5 Archivo,system-ui,sans-serif;opacity:.7}
 /* Comandi che si ritirano durante l'osservazione: restano utilizzabili, ricompaiono al tocco. */
 :is(#limViews,#limHome,.homel,.right:has(#idxb),.u-right,#lib,#book,#provatu,#labb,.fsk,#museoTacche){transition:opacity .25s ease}
 .museo-quiete body :is(#limViews,.homel,.right:has(#idxb),.u-right,#lib,#book,#provatu,#labb,.fsk){opacity:0!important;transition:opacity .9s ease}
@@ -450,9 +450,9 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 /* ---------- Indice a fasce orizzontali (indice.js) ---------- */
 :is(#idx,#uidx).ind{--ind-bar:50px;--ind-ros:light-dark(#b0401d,#ea7a4b);padding:var(--ind-bar) 0 0!important;background:var(--bg);color:var(--ink);font-family:var(--fut);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:auto}
 :is(#idx,#uidx).ind .ind-barra{position:fixed;top:0;left:0;right:0;z-index:3;height:var(--ind-bar);display:flex;align-items:center;gap:14px;padding:0 112px 0 18px;background:var(--bg)}
-:is(#idx,#uidx).ind .ind-barra strong{font:500 clamp(22px,1.85vw,32px)/1 var(--serif);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#idx,#uidx).ind .ind-barra strong{font:400 clamp(16.28px,1.37vw,23.68px)/1 var(--arc);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 :is(#idx,#uidx).ind .ind-barra small{margin-inline-end:auto;font-size:15px;color:var(--mut,#6c5d4f);white-space:nowrap}
-:is(#idx,#uidx).ind .ind-tasto,.lim body:has(:is(#idx,#uidx).ind:not([hidden])) #idxb{flex:none;min-height:44px;height:44px;padding:0 8px;border:0!important;border-radius:0;background:none!important;box-shadow:none;color:var(--ink)!important;font:500 clamp(18px,1.4vw,25px)/1 var(--serif);letter-spacing:-.01em;cursor:pointer;touch-action:manipulation}
+:is(#idx,#uidx).ind .ind-tasto,.lim body:has(:is(#idx,#uidx).ind:not([hidden])) #idxb{flex:none;min-height:44px;height:44px;padding:0 8px;border:0!important;border-radius:0;background:none!important;box-shadow:none;color:var(--ink)!important;font:400 clamp(13.32px,1.04vw,18.5px)/1 var(--arc);letter-spacing:-.02em;cursor:pointer;touch-action:manipulation;text-transform:uppercase}
 :is(#idx,#uidx).ind .ind-tasto svg{width:18px;height:18px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.6}
 :is(#idx,#uidx).ind .ind-tasto:hover,.lim body:has(:is(#idx,#uidx).ind:not([hidden])) #idxb:hover{color:var(--ind-ros)!important}
 .lim body:has(:is(#idx,#uidx).ind:not([hidden])) :is(.u-right,.right:has(#idxb)){top:3px;right:12px;margin:0}
@@ -473,7 +473,7 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 :is(#idx,#uidx).ind .ind-r h3{position:relative;flex:none;width:20vw;margin:0;overflow:hidden;background:#0b0806;color:#fff;cursor:pointer}
 :is(#idx,#uidx).ind .ind-sfondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 :is(#idx,#uidx).ind .ind-r h3:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0806f2,#0b0806b8 60%,#0b080640);pointer-events:none}
-:is(#idx,#uidx).ind .ind-capo{position:absolute;inset:0;z-index:1;width:100%;padding:0 1.2vw;border:0;background:none;color:#fff;font:500 clamp(17px,min(3.1vh,1.75vw),38px)/1.05 var(--serif);letter-spacing:-.02em;text-align:start;text-wrap:balance;cursor:pointer;touch-action:manipulation}
+:is(#idx,#uidx).ind .ind-capo{position:absolute;inset:0;z-index:1;width:100%;padding:0 1.2vw;border:0;background:none;color:#fff;font:400 clamp(19.38px,min(3.53vh,1.99vw),43.32px)/1.05 var(--serif);letter-spacing:-.01em;text-align:start;text-wrap:balance;cursor:pointer;touch-action:manipulation}
 :is(#idx,#uidx).ind .ind-r.on .ind-capo{color:#ffc3a3}
 :is(#idx,#uidx).ind h3 .museo-int{position:absolute;z-index:1;left:1.2vw;bottom:10px;margin:0;font:400 clamp(14px,2vh,20px)/1.1 var(--fut);letter-spacing:0;opacity:.85;pointer-events:none}
 :is(#idx,#uidx).ind .ind-r:not(.on) .museo-int{display:none}
@@ -483,13 +483,13 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 :is(#idx,#uidx).ind .ind-r .ig>button:after{content:"";position:absolute;inset:auto 0 0;height:64%;background:linear-gradient(#0b080600,#0b08069e 48%,#0b0806ed 82%,#0b0806);pointer-events:none}
 :is(#idx,#uidx).ind .ind-r .ig>button>span{position:absolute;z-index:1;inset:auto 0 0;padding:0 9px 8px;display:flex;gap:7px;align-items:baseline;font:500 clamp(14px,min(2.2vh,1.2vw),23px)/1.12 var(--fut);color:inherit}
 :is(#idx,#uidx).ind .ind-r .ig>button b{min-width:0;font-weight:500;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-:is(#idx,#uidx).ind .ind-r .ig>button .ixn{position:static;flex:none;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:#ffc3a3;font:500 1.2em/1 var(--serif)}
+:is(#idx,#uidx).ind .ind-r .ig>button .ixn{position:static;flex:none;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:#ffc3a3;font:400 0.89em/1 var(--arc);text-transform:uppercase}
 :is(#idx,#uidx).ind .ind-r .ig>button:hover b{color:#ffc3a3}
 :is(#idx,#uidx).ind .ind-r .ig>.ind-piena{background:#254e87}:is(#idx,#uidx).ind .ind-r .ig>.ind-piena:after{content:none}:is(#idx,#uidx).ind .ind-piena>:is(.im,.ti){display:none!important}
 :is(#idx,#uidx).ind .ind-r .ig>.ixdev{min-height:0;background:#efb93a;color:#221a14}:is(#idx,#uidx).ind .ind-r .ig>.ixdev:after{content:none}
 :is(#idx,#uidx).ind .ind-r .ig>.ixdev>span{display:block}:is(#idx,#uidx).ind .ind-r .ig>.ixdev:hover b{color:#221a14;text-decoration:underline}
 :is(#idx,#uidx).ind .ind-r .ig>.ixdev small{display:block;margin-top:3px;font:500 .9em/1.15 var(--fut);opacity:1}
-:is(#idx,#uidx).ind .ind-r .ig>.ind-piu{flex:0 0 clamp(58px,4.6vw,96px);background:var(--card);color:var(--ink);font:500 clamp(17px,2.6vh,28px)/1 var(--serif);text-align:center}
+:is(#idx,#uidx).ind .ind-r .ig>.ind-piu{flex:0 0 clamp(58px,4.6vw,96px);background:var(--card);color:var(--ink);font:400 clamp(12.58px,1.92vh,20.72px)/1 var(--arc);text-align:center;text-transform:uppercase}
 :is(#idx,#uidx).ind .ind-r .ig>.ind-piu:after,:is(#idx,#uidx).ind .ind-piu[hidden]{content:none}:is(#idx,#uidx).ind .ind-r .ig>.ind-piu[hidden]{display:none}
 :is(#idx,#uidx).ind .ind-r .ig>button.museo-qui{outline:0}
 :is(#idx,#uidx).ind .ind-r .ig>button.museo-qui:before{content:"";position:absolute;inset:0;z-index:2;border:4px solid #ffc3a3;pointer-events:none}
@@ -521,7 +521,7 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){:is(#idx,#uidx).ind .ind-r.on{animation:none}}
 
-/* Un solo carattere anche nelle attività: dove le lezioni usavano Helvetica ora c’è Jost, come nel resto del sito. */
+/* Un solo carattere anche nelle attività: dove le lezioni usavano Helvetica ora c’è Archivo, come nel resto del sito. */
 .lim body{--hel:var(--fut);--ff-b:var(--fut);--ff-text:var(--fut),"Nirmala UI","Noto Sans Bengali","Microsoft YaHei","PingFang SC","Noto Sans SC"}
 
 /* Lingue: una sola striscia piena, blu, staccata dal testo. Non va mai a capo: se lo spazio non basta scorre di lato col dito
@@ -559,3 +559,9 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 #interfacciaMenu button:focus-visible{outline:2px solid var(--och,#b23f1c);outline-offset:2px}
 html.museo-quiete #interfacciaMenu>div{display:none}
 .lim body.lim-titolo #interfacciaMenu>button{color:white!important;text-shadow:0 1px 5px #000}
+
+/* Caratteri: ArcWide per titoli, contatori e date; Instrument Serif corsivo per il seguito dei titoli, le didascalie e le copertine; Archivo per i testi. */
+em.due{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.32em;line-height:.9;letter-spacing:-.005em;text-transform:none}
+.lim body :is(#cnt,#ucnt){font-family:var(--arc,ArcWide,Archivo,sans-serif);font-weight:400;letter-spacing:-.01em}
+/* Tante immagini insieme: didascalie più piccole, così le opere restano grandi. */
+.lim #deck .media.tante{--didascalia:clamp(13px,.95vw,15px)}

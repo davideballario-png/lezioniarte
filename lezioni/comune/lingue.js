@@ -136,14 +136,14 @@
     if (titoli.has(h) || !h.querySelector('span[style*="--i"]')) return;
     var c = [].slice.call(h.childNodes), cls = h.children[0].className, sep = cls === 'ln' ? '\n' : cls ? ' ' : '', M = maiuscole[lang];
     if (!M) { M = maiuscole[lang] = {}; for (var k in dati[lang]) M[k.toUpperCase()] = dati[lang][k]; }
-    var it = [].map.call(h.children, function (x) { return x.textContent; }).join(sep).replace(/\u00a0/g, ' ').trim(), tr = M[it]; if (tr == null) return;
+    var it = [].map.call(h.children, function (x) { return x.textContent; }).join(sep).replace(/\u00a0/g, ' ').trim(), tr = M[it.toUpperCase()]; if (tr == null) return;
     var intere = lang === 'bn' || RTL[lang], j = 0, lunga = function (x) { return Math.max.apply(null, x.split(cls === 'ln' ? '\n' : /\s+/).map(function (w) { return w.length; })); };
     titoli.set(h, [c, h.getAttribute('lang'), h.getAttribute('dir')]);
     var r = Math.min(1, lunga(it) / lunga(tr)), pezzo = function (x) { var s = d.createElement('span'); s.style.setProperty('--i', j++); s.textContent = x === ' ' ? '\u00a0' : x; return s; };
     h.textContent = ''; h.lang = lang; if (RTL[lang]) h.dir = 'rtl';
     (cls === 'ln' ? tr.split('\n') : tr.replace(/\n/g, ' ').replace(/ ([?!:;»])/g, '\u00a0$1').split(' ')).forEach(function (w, i) {
       var p = d.createElement('span'); p.className = cls || 'cw'; if (!cls) p.style.display = 'inline-block'; if (r < 1) p.style.fontSize = r.toFixed(3) + 'em';
-      (intere ? [w] : Array.from(w.toUpperCase())).forEach(function (x) { p.appendChild(pezzo(x)); });
+      (intere ? [w] : Array.from(w)).forEach(function (x) { p.appendChild(pezzo(x)); });
       if (i && cls !== 'ln' && cls !== 'cw') h.appendChild(d.createTextNode(cls ? ' ' : '\u00a0 ')); h.appendChild(p);
     });
   }

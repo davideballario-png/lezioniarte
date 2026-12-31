@@ -25,7 +25,7 @@
 #koraTempi{position:fixed;left:0;right:0;bottom:6px;z-index:17;height:52px;display:flex;justify-content:center;gap:clamp(6px,2vw,34px);padding:0 56px;pointer-events:none;transition:opacity .25s}
 #koraTempi button{pointer-events:auto;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink);opacity:.5;font:400 clamp(15px,1.45vw,26px)/1.1 var(--fut);cursor:pointer;border-bottom:3px solid transparent}
 #koraTempi button[aria-pressed=true]{opacity:1;border-color:var(--kora)}
-#koraTempi .dom[aria-pressed=true]{font:400 clamp(18px,2.1vw,38px)/1.1 var(--serif,'Source Serif 4'),Georgia,serif}
+#koraTempi .dom[aria-pressed=true]{font:400 clamp(20.52px,2.39vw,43.32px)/1.1 var(--serif)}
 #koraTempi[hidden]{display:none}
 .kora:not(.kora-t2) body:has(#koraTempi:not([hidden])) #tp{visibility:hidden}
 .museo-solo #koraTempi,.museo-solo #koraApri{display:none}
@@ -37,7 +37,7 @@
 body.lim-titolo.lim-titolo.lim-titolo #limViews button:is(html.kora-su *){color:var(--ink)!important;text-shadow:none!important;filter:none!important}
 #kora .sc{min-height:0;overflow:auto;display:grid;align-content:safe center;justify-items:center;gap:clamp(14px,3.4vh,40px);padding:56px clamp(48px,6vw,110px) 8px;text-align:center;animation:koraIn .45s both}
 @keyframes koraIn{from{opacity:0}}
-#kora h2{margin:0;max-width:20ch;font:400 clamp(34px,min(6.4vw,11.5vh),130px)/1.06 var(--serif,'Source Serif 4'),Georgia,serif;text-wrap:balance}
+#kora h2{margin:0;max-width:20ch;font:400 clamp(38.76px,min(7.3vw,13.11vh),148.2px)/1.06 var(--serif);text-wrap:balance}
 #kora h2.lunga{max-width:26ch;font-size:clamp(28px,min(4.9vw,9vh),100px)}
 #kora p{margin:0;max-width:46ch;font-size:clamp(18px,min(2vw,3.6vh),38px);line-height:1.35;text-wrap:balance}
 #kora .mut{color:var(--mut);font-size:clamp(15px,1.4vw,26px)}
@@ -46,7 +46,7 @@ body.lim-titolo.lim-titolo.lim-titolo #limViews button:is(html.kora-su *){color:
 #kora :is(button,a,textarea):focus-visible,#koraTempi button:focus-visible,#koraApri:focus-visible{outline:3px solid var(--kora);outline-offset:3px}
 #kora .fila{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 #kora .op{align-content:stretch;grid-template-rows:minmax(0,1fr) auto;gap:10px;overflow:hidden;height:100%;box-sizing:border-box}
-#kora .op .q{min-height:1.2em;margin-bottom:8px;font:400 clamp(20px,min(3vw,5.4vh),60px)/1.15 var(--serif,'Source Serif 4'),Georgia,serif;max-width:none}
+#kora .op .q{min-height:1.2em;margin-bottom:8px;font:400 clamp(22.8px,min(3.42vw,6.16vh),68.4px)/1.15 var(--serif);max-width:none}
 #kora .fig{min-height:0;min-width:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
 #kora .fig img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;display:block}
 #kora .rotolo{display:flex;align-items:stretch;width:calc(100% + 2*clamp(48px,6vw,110px));overflow:auto hidden;place-items:unset;-webkit-overflow-scrolling:touch;touch-action:pan-x;cursor:grab}
@@ -54,15 +54,15 @@ body.lim-titolo.lim-titolo.lim-titolo #limViews button:is(html.kora-su *){color:
 #kora .due{width:100%;height:100%;min-height:0;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:clamp(18px,3vw,56px)}
 #kora .due figure{margin:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(5.4em,auto);gap:12px;font-size:clamp(15px,min(1.45vw,2.7vh),28px);line-height:1.3;text-align:start}
 #kora .due figcaption{max-width:44ch;justify-self:center;width:100%}
-#kora .due b{display:block;font:400 1.35em/1.15 var(--serif,'Source Serif 4'),Georgia,serif;margin-bottom:.2em}
+#kora .due b{display:block;font:400 1.54em/1.15 var(--serif);margin-bottom:.2em}
 #kora .due small{color:var(--mut);font-size:.72em}
 #kora .manca{border:1px solid var(--line);width:100%;height:100%;display:grid;align-content:center;justify-items:center;gap:18px;padding:20px;box-sizing:border-box;text-align:center}
-#kora ol,#kora dl{margin:0;padding:0;list-style:none;display:grid;gap:clamp(14px,3vh,36px);text-align:start;font:400 clamp(24px,min(3.5vw,6.4vh),70px)/1.12 var(--serif,'Source Serif 4'),Georgia,serif}
+#kora ol,#kora dl{margin:0;padding:0;list-style:none;display:grid;gap:clamp(14px,3vh,36px);text-align:start;font:400 clamp(27.36px,min(3.99vw,7.3vh),79.8px)/1.12 var(--serif)}
 #kora ol li span{display:block;font:400 .55em/1.35 var(--fut);color:var(--mut);margin-top:.25em}
 #kora .via{visibility:hidden}
 #kora .tappe{display:grid;gap:0;width:min(860px,100%);text-align:start}
 #kora .tappe>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:clamp(10px,2.4vh,24px) 0;border-top:1px solid var(--line)}
-#kora .tappe b{font:400 clamp(32px,min(4.6vw,8vh),86px)/1.05 var(--serif,'Source Serif 4'),Georgia,serif}
+#kora .tappe b{font:400 clamp(36.48px,min(5.24vw,9.12vh),98.04px)/1.05 var(--serif)}
 #kora .tappe form{flex:1 0 100%;display:grid;gap:10px}
 #kora textarea{font:400 22px/1.3 var(--fut);color:inherit;background:transparent;border:1px solid var(--line);padding:10px 12px;min-height:3.2em;resize:vertical}
 #kora .foto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,30%),1fr));gap:10px;width:100%;height:100%;overflow:auto;align-content:center}

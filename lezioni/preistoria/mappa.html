@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mappa della Preistoria · Lezioni di arte</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/caratteri.css?v=c89b7a6c">
 <style>
 /*
 VOICE: una slide di Lezioni di arte, calma e scura, da proiettare in classe.
 IDEA: le mappe «Dove sono state trovate» della lezione sulla Preistoria, riunite in un atlante con quattro schede.
 PICTURE: la mappa a tutta larghezza, punti colorati per tipo, scheda con foto al tocco.
-COLOUR and TYPE: terra bruna, mare ardesia; ocra per le Veneri, giallo per le grotte, azzurro pietra per i megaliti; Jost/Futura e Helvetica.
+COLOUR and TYPE: terra bruna, mare ardesia; ocra per le Veneri, giallo per le grotte, azzurro pietra per i megaliti; Archivo/Futura e Helvetica.
 LAYOUT: schede in alto, filtri, mappa, poi l'elenco con le immagini.
 */
 :root{color-scheme:light dark;
@@ -20,7 +19,7 @@ LAYOUT: schede in alto, filtri, mappa, poi l'elenco con le immagini.
 --sea:light-dark(#c9d3d0,#1c2829);--land:light-dark(#e6dccb,#3a2f26);--coast:light-dark(#b9aa94,#291f1a);
 --bord:light-dark(#c7b69d,#5a4a3c);--grat:light-dark(rgba(60,80,80,.08),rgba(200,220,220,.08));--halo:light-dark(#e6dccb,#2a211b);
 --c-veneri:light-dark(#b23f1c,#ea7a4b);--c-grotte:light-dark(#9a6a00,#f2c14e);--c-megaliti:light-dark(#2d6a8a,#8ec5e0);
---fut:"Futura","Futura PT","Jost",system-ui,sans-serif;--hel:"Helvetica Neue",Helvetica,Arial,sans-serif}
+--arc:ArcWide,Archivo,system-ui,sans-serif;--fut:Archivo,system-ui,sans-serif;--hel:Archivo,Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--hel);overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -30,7 +29,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--hel);ove
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--och)}
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:14px}
-h1{font:600 clamp(28px,4vw,44px)/1.05 var(--fut);margin:0;text-wrap:balance}
+h1{text-transform:uppercase;letter-spacing:-.02em;font:400 clamp(22px,3vw,34px)/1.1 ArcWide,Archivo,sans-serif;margin:0;text-wrap:balance}
 .sub{color:var(--mut);margin:6px 0 0;max-width:62ch;font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 button{font:500 15px/1 var(--fut);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 15px;cursor:pointer}

@@ -6,6 +6,7 @@
 <title>Kiki e Bouba · Lezioni di arte</title>
 <script>try{var t=localStorage.getItem("lez-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts/caratteri.css?v=c89b7a6c">
 <style>
 /*
 VOICE   grafica svizzera: oggettiva, essenziale, solo forme e scritte
@@ -17,7 +18,7 @@ TYPE    Helvetica neretto, allineato a sinistra, forte contrasto di corpo
 :root{--bg:#ebe3d5;--ink:#221a14;--mut:#6c5d4f;--red:#b23f1c;--soft:#e0a58f;--rule:#221a14}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
-body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+body{font-family:Archivo,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg)}
 #stage{width:1600px;height:900px;position:relative;flex:none}
 .s{position:absolute;inset:0;display:none}
@@ -25,17 +26,17 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select
 @keyframes in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.s.on{animation:none}.rv{transition:none!important}}
 /* griglia: margini 80, colonna testo 80–620, area immagine 700–1520 */
-.lab{position:absolute;left:80px;top:72px;font-size:22px;font-weight:700;letter-spacing:.01em}
+.lab{position:absolute;left:80px;top:72px;font-size:20px;font-family:ArcWide,Archivo,sans-serif;font-weight:400;text-transform:uppercase;}
 .lab::before{content:"";display:block;width:60px;height:8px;background:var(--red);margin-bottom:18px}
 .src{position:absolute;left:80px;bottom:64px;font-size:20px;color:var(--mut);max-width:560px;line-height:1.35}
 .txt{position:absolute;left:80px;top:220px;width:560px}
-.h{font-weight:700;font-size:104px;line-height:.92;letter-spacing:-.035em}
-.h2{font-weight:700;font-size:64px;line-height:1;letter-spacing:-.025em}
+.h{font-family:Instrument Serif,Georgia,serif;font-weight:400;font-size:132px;line-height:.9;letter-spacing:-.015em}
+.h2{font-family:Instrument Serif,Georgia,serif;font-weight:400;font-size:80px;line-height:1;letter-spacing:-.01em}
 .p{font-size:30px;line-height:1.3;margin-top:28px;font-weight:400}
 .mut{color:var(--mut)}
 .red{color:var(--red)}
-.names{font-weight:700;font-size:84px;line-height:.98;letter-spacing:-.03em}
-.names small{display:block;font-size:26px;letter-spacing:0;font-weight:400;color:var(--mut);margin:6px 0 18px}
+.names{font-family:Instrument Serif,Georgia,serif;font-weight:400;font-size:104px;line-height:.98;letter-spacing:-.01em}
+.names small{font-family:Archivo,Arial,sans-serif;display:block;font-size:26px;letter-spacing:0;font-weight:400;color:var(--mut);margin:6px 0 18px}
 .q{font-size:30px;margin-top:30px;font-weight:700}
 .art{position:absolute;left:700px;top:120px;width:820px;height:660px;display:flex;align-items:center;justify-content:space-around}
 .fig{display:flex;flex-direction:column;align-items:flex-start;gap:22px;width:340px}
@@ -57,8 +58,8 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select
 .cell svg{margin-bottom:8px}
 .cell b{font-size:26px;font-weight:700;letter-spacing:-.01em}
 .cell small{font-size:18px;color:var(--mut)}
-html[lang=zh] body,html[lang=zh] .bar,html[lang=zh] .idxb,html[lang=zh] .homel,html[lang=zh] .topr{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
-.lng{display:flex;border:1px solid var(--mut);border-radius:999px;overflow:hidden;height:34px}.lng button{border:0;background:var(--bg);color:var(--ink);font:600 14px "Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px;cursor:pointer}.lng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html[lang=zh] body,html[lang=zh] .bar,html[lang=zh] .idxb,html[lang=zh] .homel,html[lang=zh] .topr{font-family:Archivo,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+.lng{display:flex;border:1px solid var(--mut);border-radius:999px;overflow:hidden;height:34px}.lng button{border:0;background:var(--bg);color:var(--ink);font:600 14px Archivo,Arial,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px;cursor:pointer}.lng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .jpk{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP","Helvetica Neue",sans-serif}
 /* kandinsky e colori */
 .row{position:absolute;left:700px;top:260px;display:flex;gap:70px;align-items:flex-end}
@@ -77,23 +78,23 @@ ol li::before{content:counter(n);color:var(--red);min-width:40px}
 :root[data-theme=dark] .fonti li{color:#ccc}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fonti li{color:#ccc}}
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--red);z-index:6;transition:width .3s}
-.bar{position:fixed;left:0;right:0;z-index:5;height:50px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mut);font:500 15px "Helvetica Neue",Helvetica,Arial,sans-serif;gap:8px;padding:0 16px;cursor:pointer}
+.bar{position:fixed;left:0;right:0;z-index:5;height:50px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mut);font:500 15px Archivo,Arial,sans-serif;gap:8px;padding:0 16px;cursor:pointer}
 .bar.top{top:0}.bar.bot{bottom:0}
 .bar:hover{color:var(--red)}.bar svg{width:16px;height:16px}.bar small{opacity:.7}
 .bar:disabled{opacity:.3;cursor:default}
-.homel{position:fixed;top:12px;left:calc(clamp(6px,1vw,18px) + 54px);z-index:30;font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;line-height:30px;padding:0 12px;margin-left:-12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.homel{position:fixed;top:12px;left:calc(clamp(6px,1vw,18px) + 54px);z-index:30;font:700 15px Archivo,Arial,sans-serif;color:var(--ink);text-decoration:none;line-height:30px;padding:0 12px;margin-left:-12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
 .homel:hover{color:var(--red)}
 /* la mano del sito, nello stesso punto di tutte le pagine */
 .mano{position:fixed;top:7px;left:clamp(6px,1vw,18px);z-index:42;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;touch-action:manipulation}
 .mano svg{width:26px;height:26px;fill:#d9582b}.mano:hover,.mano:focus-visible{background:var(--bg)}
 .right{}
-.topr{position:fixed;top:8px;right:max(3vw,16px);z-index:30;display:flex;align-items:center;gap:12px;font:500 14px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--mut)}
-.idxb{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);font:600 14px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.topr{position:fixed;top:8px;right:max(3vw,16px);z-index:30;display:flex;align-items:center;gap:12px;font:500 14px Archivo,Arial,sans-serif;color:var(--mut)}
+.idxb{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);font:600 14px Archivo,Arial,sans-serif;cursor:pointer}
 .idxb:hover{border-color:var(--red);color:var(--red)}
 #idx{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:64px max(4vw,16px) 40px}
 #idx[hidden]{display:none}
 #idx .ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-#idx button{display:flex;flex-direction:column;gap:6px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:600 15px "Helvetica Neue",Helvetica,Arial,sans-serif}
+#idx button{display:flex;flex-direction:column;gap:6px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:600 15px Archivo,Arial,sans-serif}
 #idx button .th{width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--bg);position:relative}
 #idx button .th>div{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none}
 #idx button .th .s{display:block!important;animation:none!important}
@@ -364,6 +365,6 @@ addEventListener('keydown', e => {
 });
 }
 </script>
-<script src="/lezioni/comune/schermo.js?v=7d29d51e"></script>
+<script src="/lezioni/comune/schermo.js?v=4a093eaa"></script>
 </body>
 </html>

@@ -135,11 +135,11 @@
   }
 
   /* ---------- finestra ---------- */
-  var css = '#condividi{border:0;border-radius:14px;padding:0;max-width:min(96vw,980px);width:100%;background:#fffdf9;color:#221a14;box-shadow:0 18px 60px #0008;font:16px/1.4 Jost,system-ui,sans-serif}' +
+  var css = '#condividi{border:0;border-radius:14px;padding:0;max-width:min(96vw,980px);width:100%;background:#fffdf9;color:#221a14;box-shadow:0 18px 60px #0008;font:16px/1.4 Archivo,system-ui,sans-serif}' +
     '#condividi::backdrop{background:#100c09b8}#condividi .cv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;padding:22px 24px;align-items:start}' +
-    '#condividi h2{margin:0 0 4px;font:500 26px/1.15 "Source Serif 4",Georgia,serif}#condividi p{margin:0 0 12px;color:#6c5d4f}' +
+    '#condividi h2{margin:0 0 4px;font:500 26px/1.15 "Instrument Serif",Georgia,serif}#condividi p{margin:0 0 12px;color:#6c5d4f}' +
     '#condividi label{display:block;margin:10px 0 4px;font-weight:600}#condividi select,#condividi input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #d3c6b2;border-radius:8px;background:#fff;color:#221a14}' +
-    '#condividi .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#condividi button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #b23f1c;background:#fff;color:#b23f1c;font:600 16px Jost,system-ui,sans-serif;cursor:pointer}' +
+    '#condividi .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#condividi button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #b23f1c;background:#fff;color:#b23f1c;font:600 16px Archivo,system-ui,sans-serif;cursor:pointer}' +
     '#condividi button.pr{background:#b23f1c;color:#fff}#condividi button:focus-visible,#condividi select:focus-visible,#condividi input:focus-visible{outline:3px solid #ea7a4b;outline-offset:2px}' +
     '#condividi .qr{width:min(42vh,380px);aspect-ratio:1;background:#fff}#condividi .qr svg{width:100%;height:100%;display:block}' +
     '#condividi small{display:block;margin-top:14px;color:#6c5d4f;font-size:13px}#condividi [role=status]{min-height:1.4em;color:#25675e;font-weight:600;margin-top:8px}' +
