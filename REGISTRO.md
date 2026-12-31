@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 12:40 UTC), commit `5a03628`, deploy Netlify `6b364cec63040cc9276abdda`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Arte greca nell’ordine del libro, con sedici deviazioni, attività, Tesoro di Atreo e Teatro di Epidauro in 3D.
-- Controlli online: home raggiungibile (200); tre file di Arte greca identici a quelli locali. Slide non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 12:57 UTC), commit `f45c031`, deploy Netlify `6b36510e630c2d6dd42a51fa`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Arte greca nell’ordine del libro (`5a03628`) e canone di Policleto corretto a un ottavo (`f45c031`).
+- Controlli online: `data.js` di Arte greca identico a quello locale; home e altri due file controllati alla pubblicazione precedente. Slide non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -15,7 +15,7 @@
 - **Risultato:** corretta la slide «Il canone» di Arte greca (113) in italiano e nelle 8 traduzioni; aggiornati indice e ricerca. La misura non compare altrove.
 - **Prove:** 14 controlli `.mjs` superati. Slide non riaperta nel browser: cambia una sola parola.
 - **Aperto (docente):** foto di p. 68 per gli Etruschi. Il disco C: del PC è pieno (0 MB liberi).
-- **Stato:** inviato a `main`, conferma Netlify da registrare.
+- **Stato:** pubblicato (`f45c031`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Arte greca nell’ordine del libro
 
