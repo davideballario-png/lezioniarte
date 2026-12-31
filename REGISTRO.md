@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 15:07 UTC), commit `d8b56e9`, deploy Netlify `6b366f016b0737b544e53aac`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Cinquecento nell’ordine del libro, con cinque capitoli nuovi, la cupola di San Pietro e il Teatro Olimpico in 3D.
-- Controlli online: pagina del Cinquecento, attività, un modello, una immagine, una lingua e indice identici a quelli locali (sette file). Slide non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 15:21 UTC), commit `8f309e5`, deploy Netlify `6b36729cb1cf3af1075c4017`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Preistoria con tre deviazioni (marcia del progresso, Jeff Koons, Seven Magic Mountains).
+- Controlli online: dati e pagina della Preistoria ed elenco delle lezioni identici a quelli locali (tre file). Slide non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -16,7 +16,7 @@
 - **File:** `window.DEVIAZIONI` in `lezioni/preistoria/data.js`, uguale in `dati/lezioni.js`; versioni ed elenco offline aggiornati.
 - **Prove:** 14 controlli `.mjs` superati; tre deviazioni provate al tocco (avanti, tasto giallo, ritorno); schermate guardate a 1366 × 768 con tema chiaro; prova LIM su Preistoria, Barocco e Sumeri: 0 anomalie. Non provati: pannello reale, Chromium 108.
 - **Disco C:** da 217 MB a 4,4 GB liberi, togliendo solo file temporanei delle sessioni di Claude. Sorgenti Blender e script salvati prima in `.lavoro/archivio` (D:, fuori dal sito).
-- **Stato:** in pubblicazione.
+- **Stato:** pubblicato (`8f309e5`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Cinquecento nell’ordine del libro
 
