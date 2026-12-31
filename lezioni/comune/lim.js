@@ -687,7 +687,7 @@ window.stringiFonti = function(section) {
 (() => {
   const unit = location.pathname.split('/')[2];
   const photo = {
-    'arte-greca':['s195_1.webp','s282_1.webp'],
+    'arte-greca':['g_cariatidi.webp','g_paestum.webp','s226_1.webp','g_nike-oggi.webp','g_anfora.webp','g_fregio.webp','g_galata-morente.webp'],
     'egitto':['s001_1.webp','s090_1.webp','s115_1.webp','s155_1.webp','s153_1.webp','s145_1.webp','micerino.webp','s171_2.webp','egizio.webp'],
     'preistoria':['cover_venere.webp','p136.webp'],
     'barocco':['s1_0.webp','s10_0.webp','s120_0.webp','s87_0.webp','s64_0.webp','s122_0.webp','s13_0.webp','s20_0.webp','x_santivocupola_a59d19.webp','s60_0.webp','s77_0.webp','s127_0.webp','s143_0.webp'],

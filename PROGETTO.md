@@ -67,7 +67,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 - Le app autonome si aprono dalle lezioni:
   - Preistoria: `app-pareti.html`, `app-sasso.html`, `mappa.html`;
   - Sumeri: `app-ishtar.html`, `app-mattone.html`, `app-sigillo.html` (filmati da Blender in `video/`), `app-ziqqurat-ur.html`, `app-ziqqurat-babilonia.html` (modelli in `modelli/`, three.js di Preistoria); parti comuni `riquadro*.js` e `riquadro.css`;
-  - Arte greca: `vaso-francois.html`.
+  - Arte greca: `vaso-francois.html`; `partenone-3d.html`, `ordini-3d.html`, `atreo-3d.html`, `epidauro-3d.html` con il visore comune.
   - Arte paleocristiana: `santa-sofia-3d.html` (file unico); `santa-costanza-3d.html`, `galla-placidia-3d.html`, `cappella-palatina-3d.html` con il visore comune `edificio-3d.js` e i solidi di Blender in `modelli/*.bin` (il visore serve anche `arte-greca/partenone-3d.html`, `arte-greca/ordini-3d.html`, `etruschi/tempio-etrusco-3d.html`, `preistoria/stonehenge-3d.html`, `egitto/cheope-3d.html`, `etruschi-e-romani/pantheon-3d.html`);
 - Media pesanti:
   - modelli GLB nella Preistoria (6, 20 MB) e nell'Egitto (1);

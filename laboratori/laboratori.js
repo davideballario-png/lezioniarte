@@ -155,7 +155,7 @@ window.LABORATORI = [
     titolo: "Una storia sul vaso",
     classe: "prima",
     lezione: "arte-greca",
-    slide: 53,
+    slide: 29,
     opera: "Cleobi e Bitone",
     operazione: "Figura e narrazione",
     consegna: "Disegna un vaso simmetrico. Delimita due fasce decorative. Al centro racconta un gesto sportivo con una figura nera.",

@@ -159,7 +159,7 @@
     "futuro": "Immagina che nel 3026 restino un caricatore e una custodia vuota. Che cosa potrebbero capire della giornata di chi li usava? Scegli un oggetto da affiancare ai due e spiega quale equivoco potrebbe evitare.",
     "confronto": [
       "arte-greca",
-      2,
+      71,
       0,
       "Paestum · banchetto dalla Tomba del Tuffatore, V secolo a.C.",
       "Individua chi beve, chi suona e chi si volta. Come si dispongono i corpi rispetto a quelli sulla barca?",
@@ -181,7 +181,7 @@
     ],
     "raccolta": "Accostate due vassoi in cui lo stesso oggetto ha ricevuto compagnie diverse. A che cosa serviranno quelle cose?",
     "immagini": {
-      "arte-greca/2/0": "img/s185_1.webp"
+      "arte-greca/71/0": "img/s185_1.webp"
     }
   },
   "arte-greca": {
@@ -218,7 +218,7 @@
     "invito": "Distingui una tua preferenza da un’affermazione sull’aspetto antico. Che cosa occorrerebbe per controllare la seconda?",
     "apertura": [
       "arte-greca",
-      50,
+      33,
       0,
       "Una kore nella lezione di arte greca · particolare"
     ],
@@ -237,13 +237,13 @@
     ],
     "dettaglio": [
       "arte-greca",
-      52,
+      35,
       1,
       "Esempio didattico · dettaglio di una kore. Identificazione da verificare."
     ],
     "ricostruzione": [
       "arte-greca",
-      53,
+      36,
       1,
       "Ricostruzione moderna a colori · esempio distinto, attribuzione da verificare."
     ],
@@ -268,7 +268,7 @@
     "futuro": "Nel 3026 qualcuno trova la maglia sbiadita di una squadra. Dove cercheresti tracce del colore iniziale? Indica una prova che potrebbe farti cambiare ricostruzione.",
     "confronto": [
       "arte-greca",
-      53,
+      36,
       1,
       "Ricostruzione moderna di una kore · proposta cromatica",
       "Nella documentazione di Xi’an cerca le tracce di colore sulle figure in terracotta. Sembrano distribuite nello stesso modo su abiti e volti?",
@@ -294,9 +294,9 @@
     ],
     "raccolta": "Riunite tre soluzioni diverse compatibili con le stesse tracce. Quale informazione aiuterebbe a scegliere fra le tre?",
     "immagini": {
-      "arte-greca/50/0": "img/s233_1.webp",
-      "arte-greca/53/1": "img/s236_2.webp",
-      "arte-greca/52/1": "img/s235_2.webp"
+      "arte-greca/33/0": "img/s233_1.webp",
+      "arte-greca/36/1": "img/s236_2.webp",
+      "arte-greca/35/1": "img/s235_2.webp"
     }
   }
 }

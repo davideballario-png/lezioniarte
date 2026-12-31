@@ -4,14 +4,14 @@
    I numeri si ricavano dai titoli: dopo aver aggiunto o spostato slide esegui node verifiche/richiami.mjs --aggiorna */
 window.RICHIAMI = {
   "arte-greca": [
-    [30, 30, "Vitruvio", "etruschi-e-romani", 24, "Vitruvio"],
-    [32, 32, "L’Uomo vitruviano", "cinquecento", 9, "Le proporzioni ideali"],
-    [44, 44, "Kouros e statue egizie", "egitto", 77, "La statua di Micerino"],
-    [63, 63, "Gli occhi", "arte-greca", 77, "L’Auriga di Delfi"],
-    [105, 105, "Il chiasmo", "arte-greca", 93, "Il Doriforo di Policleto"],
-    [113, 113, "Il Diadumeno", "arte-greca", 93, "Il Doriforo di Policleto"],
-    [115, 115, "Il Laocoonte", "quattrocento", 8, "La scoperta del Laocoonte"],
-    [121, 121, "Dall’arcaico all’ellenistico", "arte-greca", 43, "Il kouros"]
+    [50, 50, "Vitruvio", "etruschi-e-romani", 24, "Vitruvio"],
+    [52, 52, "L’Uomo vitruviano", "cinquecento", 9, "Le proporzioni ideali"],
+    [19, 19, "Kouros e statue egizie", "egitto", 77, "La statua di Micerino"],
+    [86, 86, "Gli occhi", "arte-greca", 100, "L’Auriga di Delfi"],
+    [126, 126, "Il chiasmo", "arte-greca", 110, "Il Doriforo di Policleto"],
+    [117, 117, "Il Diadumeno", "arte-greca", 110, "Il Doriforo di Policleto"],
+    [160, 160, "Il Laocoonte", "quattrocento", 8, "La scoperta del Laocoonte"],
+    [167, 167, "Dall’arcaico all’ellenistico", "arte-greca", 22, "Il kouros"]
   ],
   "arte-paleocristiana": [
     [66, 66, "Cieli stellati nella storia", "egitto", 172, "Il cielo stellato"],
@@ -23,17 +23,17 @@ window.RICHIAMI = {
     [20, 20, "Simili e diversi", "barocco", 12, "San Lorenzo: una chiesa nascosta"],
     [52, 52, "La cupola", "quattrocento", 25, "La cupola in 3D"],
     [76, 76, "Caravaggio guarda Michelangelo", "cinquecento", 53, "La Pietà vaticana"],
-    [82, 82, "Era già successo", "arte-greca", 115, "Il Laocoonte"],
+    [82, 82, "Era già successo", "arte-greca", 160, "Il Laocoonte"],
     [83, 83, "Tre David", "cinquecento", 72, "Il David"],
     [100, 100, "La camera ottica", "neoclassicismo", 13, "La camera ottica"],
-    [108, 108, "Gli ordini delle parrucche", "arte-greca", 25, "I tre ordini"]
+    [108, 108, "Gli ordini delle parrucche", "arte-greca", 48, "I tre ordini"]
   ],
   "cinquecento": [
-    [9, 10, "Le proporzioni ideali", "arte-greca", 32, "L’Uomo vitruviano"],
+    [9, 10, "Le proporzioni ideali", "arte-greca", 52, "L’Uomo vitruviano"],
     [36, 37, "Linea o sfumato?", "quattrocento", 104, "Il volto ideale"],
     [58, 60, "Panneggi e firma", "cinquecento", 13, "L'Annunciazione"],
     [79, 81, "Quattro David a confronto", "quattrocento", 40, "Il David di bronzo"],
-    [110, 114, "La Creazione di Adamo", "arte-greca", 115, "Il Laocoonte"],
+    [110, 114, "La Creazione di Adamo", "arte-greca", 160, "Il Laocoonte"],
     [115, 118, "Eva e il peccato originale", "quattrocento", 94, "Adamo ed Eva"],
     [124, 131, "Il Giudizio universale", "gotico", 121, "La Cappella degli Scrovegni"],
     [132, 134, "Corpi e censure", "cinquecento", 49, "Battaglia dei centauri"],
@@ -45,20 +45,20 @@ window.RICHIAMI = {
     [235, 236, "La Rotonda di Palladio", "etruschi-e-romani", 65, "Il Pantheon"]
   ],
   "etruschi": [
-    [9, 11, "Il tempio etrusco", "arte-greca", 15, "Il Partenone"],
-    [14, 15, "Gli ordini architettonici", "arte-greca", 25, "I tre ordini"],
+    [9, 11, "Il tempio etrusco", "arte-greca", 140, "Il Partenone"],
+    [14, 15, "Gli ordini architettonici", "arte-greca", 48, "I tre ordini"],
     [23, 24, "La Tomba del Tuffatore", "etruschi", 20, "La Tomba dei Leopardi"],
     [26, 26, "Il canopo", "egitto", 105, "La tomba di Tutankhamon"],
-    [32, 36, "L’Apollo di Veio", "arte-greca", 45, "Il sorriso arcaico"],
-    [40, 43, "Dal volto ideale al ritratto romano", "arte-greca", 93, "Il Doriforo di Policleto"]
+    [32, 36, "L’Apollo di Veio", "arte-greca", 28, "Il sorriso arcaico"],
+    [40, 43, "Dal volto ideale al ritratto romano", "arte-greca", 110, "Il Doriforo di Policleto"]
   ],
   "etruschi-e-romani": [
     [18, 18, "Tutankhamon e il Fayum", "egitto", 96, "La Maschera di Tutankhamon"],
-    [25, 25, "Il capitello corinzio", "arte-greca", 33, "La leggenda del capitello corinzio"],
+    [25, 25, "Il capitello corinzio", "arte-greca", 56, "La leggenda del capitello corinzio"],
     [67, 67, "Entra nel Pantheon", "etruschi-e-romani", 65, "Il Pantheon"],
     [68, 68, "Una sfera perfetta", "arte-paleocristiana", 89, "Santa Sofia"],
     [82, 82, "Rilievi a confronto", "etruschi-e-romani", 77, "La Colonna Traiana"],
-    [84, 84, "Augusto, il primo imperatore", "arte-greca", 93, "Il Doriforo di Policleto"]
+    [84, 84, "Augusto, il primo imperatore", "arte-greca", 110, "Il Doriforo di Policleto"]
   ],
   "gotico": [
     [5, 5, "Come funziona un arco", "etruschi-e-romani", 29, "L’arco"],
@@ -71,10 +71,10 @@ window.RICHIAMI = {
     [13, 13, "La camera ottica", "barocco", 100, "La camera ottica"],
     [20, 20, "Due modi di fare un giardino", "barocco", 34, "La Reggia di Venaria"],
     [22, 22, "Il Colosseo di Piranesi", "etruschi-e-romani", 59, "Entra nel Colosseo"],
-    [31, 31, "Ercole e Lica", "arte-greca", 115, "Il Laocoonte"],
+    [31, 31, "Ercole e Lica", "arte-greca", 160, "Il Laocoonte"],
     [36, 36, "Cronaca o eroe?", "cinquecento", 53, "La Pietà vaticana"],
     [37, 37, "Bonaparte, eroe a cavallo", "etruschi-e-romani", 86, "Marco Aurelio a cavallo"],
-    [40, 40, "Napoleone come un dio", "arte-greca", 72, "Zeus o Poseidone?"],
+    [40, 40, "Napoleone come un dio", "arte-greca", 95, "Zeus o Poseidone?"],
     [42, 42, "Un modello del Rinascimento", "cinquecento", 159, "La Scuola di Atene"]
   ],
   "ottocento": [
@@ -95,12 +95,12 @@ window.RICHIAMI = {
     [85, 85, "Veneri di palloncino", "preistoria", 80, "La Venere di Hohle Fels"]
   ],
   "quattrocento": [
-    [8, 8, "La scoperta del Laocoonte", "arte-greca", 115, "Il Laocoonte"],
-    [12, 12, "Vitruvio e l’architettura antica", "arte-greca", 30, "Vitruvio"],
+    [8, 8, "La scoperta del Laocoonte", "arte-greca", 160, "Il Laocoonte"],
+    [12, 12, "Vitruvio e l’architettura antica", "arte-greca", 50, "Vitruvio"],
     [19, 19, "Un buco nel tetto", "etruschi-e-romani", 66, "La cupola del Pantheon"],
     [21, 21, "Cupole famose", "etruschi-e-romani", 65, "Il Pantheon"],
     [35, 35, "Una porta che ispira", "ottocento", 74, "La Porta dell'Inferno"],
-    [41, 41, "Il contrapposto", "arte-greca", 95, "Il chiasmo"],
+    [41, 41, "Il contrapposto", "arte-greca", 112, "Il chiasmo"],
     [47, 47, "Il modello antico", "etruschi-e-romani", 86, "Marco Aurelio a cavallo"],
     [54, 54, "Giotto e Masaccio", "gotico", 121, "La Cappella degli Scrovegni"],
     [95, 95, "Due Ultime Cene", "cinquecento", 28, "L'Ultima Cena di Leonardo"],

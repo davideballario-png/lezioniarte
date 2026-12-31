@@ -8,3 +8,13 @@ Le misure principali (lunghezza, larghezza, colonne, statua) sono quelle comunem
 Ordini architettonici (ordini-3d)
 Modello Blender fornito dal docente («Ordini architettonici.blend»), con le colonne, i capitelli, i capitelli smontati, i fusti e le basi.
 Per il sito i solidi sono stati alleggeriti e la luce è stata calcolata di nuovo. Lo sfondo, il pavimento e le scritte dell’originale non ci sono.
+
+Tesoro di Atreo (atreo-3d)
+Modello nuovo, costruito con Blender per LezioniArte: nessuna fotografia, tutte le superfici sono disegnate dal programma.
+Le misure principali (corridoio, diametro e altezza della camera, architrave) sono quelle comunemente riportate: il modello non è un rilievo. Il numero dei blocchi è ridotto.
+«In origine» è una ricostruzione ipotetica della facciata: colori, rosette e pannelli sono semplificati.
+
+Teatro di Epidauro (epidauro-3d)
+Modello nuovo, costruito con Blender per LezioniArte: nessuna fotografia, tutte le superfici sono disegnate dal programma.
+File di posti (34 in basso e 21 in alto) e orchestra seguono i dati comunemente riportati; le altre misure sono arrotondate.
+«In origine» è una ricostruzione ipotetica: scena, pannelli, attori e pubblico sono supposti e semplificati.

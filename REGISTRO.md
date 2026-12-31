@@ -9,6 +9,19 @@
 
 ## Cronologia
 
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Arte greca nell’ordine del libro
+
+- **Obiettivo:** richiesta del docente: adattare Arte greca all’unità 3 «Mondo greco» (pp. 32-63), come le altre lezioni.
+- **Risultato:** 170 slide, 96 sul percorso e 74 in sedici deviazioni (numeri mostrati): 22 I dettagli dei kouroi; 23 Cleobi e Bitone; 25 Le statue a colori; 28 Le origini del tempio; 36 Vitruvio; 39 La leggenda del capitello corinzio; 44 Il Vaso François; 45 La Tomba del Tuffatore; 50 Il Discobolo da vicino; 51 Il dio di Capo Artemisio; 52 L’Auriga da vicino; 57 Altre opere di Policleto; 59 La scoperta e il restauro; 63 I Bronzi da vicino; 84 Hermes e Dioniso; 92 La storia del Laocoonte. 51 slide nuove, dieci capitoli, pagine del libro in alto. Le due vecchie copertine di capitolo sono state sostituite.
+- **Attività nuove** (`lezioni/arte-greca/widgets-lezione.js`, `mappa.js`): mappa dei luoghi, linea del tempo, punti da toccare (salto del toro, Porta dei Leoni, Doriforo, Niobidi, Laocoonte), carte delle parole e dei vasi, figure nere e rosse, cantiere e parti del tempio, cera persa, rettangolo aureo, vite del Partenone, «Di che periodo è?», meandro.
+- **Modelli 3D nuovi (Blender):** Tesoro di Atreo (11) e Teatro di Epidauro (149), con «In origine» dichiarato ipotetico.
+- **Immagini:** 52 nuove da Wikimedia Commons, 47 con i crediti in `dati/immagini/arte-greca.json`; le cinque dei vasi nelle carte da girare (cratere, lekythos, rhyton, aryballos, alabastron) non entrano nel registro automatico: sono di pubblico dominio o CC0 (Louvre, Petit Palais, Walters, MET, da Wikimedia Commons).
+- **Rimandi:** `VERSIONE_SLIDE` 3, `RINUMERATE`, indice, catalogo, domande, operazioni, percorsi, unità didattiche, laboratori, richiami, ricerca, offline, otto lingue.
+- **Prove:** 14 controlli `.mjs` superati; tutte le slide viste a 1366 × 768 con il testo; le nuove anche in tema scuro e arabo e sul telefono (campione); attività e 16 deviazioni provate al tocco. Prova LIM col browser sulle 16 lezioni: 0 anomalie. Non provati: pannello reale, Chromium 108.
+- **Differenze dal libro:** il rettangolo aureo del Partenone è presentato come idea discussa; il canone di Policleto è 1/8 nel libro, 1/7 in una slide precedente; Partenone 447-432 a.C. (statua e tetto 438); i quadri di von Klenze e Werner sono dichiarati dipinti.
+- **Aperto (docente):** scegliere quale misura del canone tenere; traduzioni non rilette da madrelingua; manca ancora la foto di p. 68 per gli Etruschi.
+- **Stato:** pronto in locale, da pubblicare.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Etruschi nell’ordine del libro
 
 - **Obiettivo:** richiesta del docente: adattare gli Etruschi all’unità 4 (pp. 65-73), come le altre lezioni.
