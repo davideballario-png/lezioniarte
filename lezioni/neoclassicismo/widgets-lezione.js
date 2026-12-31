@@ -16,48 +16,13 @@ function capHTML(c){ if(!c) return ""; const m=c.match(/^([^,.]+?)([,.])(.*)$/s)
 function goId(id){ if(id in SID) goSlide(SID[id]); }
 const LANGS=[["it","Italiano"],["bn","বাংলা"],["ary","الدارجة"],["ar","العربية"],["zh","中文"],["es","Español"],["wo","Wolof"]];
 const RTL=new Set(["ar","ary"]);
-W.timeline=(box)=>{
-  const D=TL; const span=D.to-D.from;
-  const root=el("div",{cls:"tl"}); box.append(root);
-  let z=1;
-  const top=el("div",{cls:"top"});
-  const zoomOut=el("button",{cls:"wbtn","aria-label":"Allontana"},"−"), zoomIn=el("button",{cls:"wbtn","aria-label":"Avvicina"},"+"), all=el("button",{cls:"wbtn"},"Tutto");
-  top.append(el("span",{cls:"wtxt",style:{flex:"1",minWidth:"220px"}},`La linea va dal ${D.from} al ${D.to}: ${span} anni. Ogni barra grigia è la vita di un artista; ogni pallino è un'opera, colorato come il movimento dell'artista.`),zoomOut,zoomIn,all);
-  const leg=el("div",{cls:"leg"}); D.periods.forEach(p=>leg.append(el("span",{},el("i",{style:{background:p.c}}),p.a===D.from?p.n:`${p.n} (${p.a}–${p.b})`)));
-  const sc=el("div",{cls:"sc","data-noswipe":""}), inner=el("div",{cls:"inner"}); sc.append(inner);
-  const pop=el("div",{cls:"pop card"}); sc.append(pop);
-  root.append(top,leg,sc);
-  const arts=D.artists.slice().sort((a,b)=>a.a-b.a);
-  function draw(){
-    const vw=sc.clientWidth, vh=sc.clientHeight; if(vw<20) return;
-    const L=128, Rp=26; const iw=Math.max(vw,Math.max(vw-L-Rp,640)*z+L+Rp); inner.style.width=iw+"px";
-    const X=y=>L+(y-D.from)/span*(iw-L-Rp);
-    inner.innerHTML=""; pop.style.display="none";
-    // periods
-    D.periods.forEach(p=>inner.append(el("div",{cls:"per",style:{left:X(p.a)+"px",width:(X(p.b)-X(p.a))+"px",background:p.c,opacity:p.a===D.from?.07:.16}})));
-    const ppy=(iw-L-Rp)/span, step=ppy*5>=38?5:ppy*10>=38?10:20; for(let y=Math.ceil(D.from/step)*step;y<=D.to;y+=step) inner.append(el("div",{cls:"tick",style:{left:X(y)+"px"}},el("span",{},String(y))));
-    // events in levels
-    const evTop=20, lvH=26; const lv=[]; let maxLv=0;
-    D.events.forEach(([y,t])=>{ const x=X(y), w=t.length*6.2+40; let l=0; while(lv[l]!==undefined&&lv[l]>x-4) l++; lv[l]=x+w; maxLv=Math.max(maxLv,l);
-      inner.append(el("div",{cls:"ev",style:{left:x+"px",top:(evTop+l*lvH)+"px"}},el("b",{},String(y)),t)); });
-    const y0=evTop+(maxLv+1)*lvH+12; const rowH=Math.max(24,(vh-y0-10)/arts.length);
-    inner.style.height=Math.max(vh-2,y0+rowH*arts.length+10)+"px";
-    arts.forEach((a,r)=>{ const cy=y0+r*rowH+rowH/2;
-      const life=el("div",{cls:"life",title:`${a.n} (${a.a}–${a.b})`,style:{left:X(a.a)+"px",width:(X(a.b)-X(a.a))+"px",top:(cy-5)+"px"},onclick:()=>goId(a.s)},el("span",{},a.n));
-      inner.append(life);
-      const mvi=MV.findIndex(q=>q.c.includes(a.ch)); const col=(D.periods[mvi]||D.periods[0]).c;
-      a.w.forEach(([y,t,sid,f])=>{
-        const d=el("button",{cls:"dot","aria-label":`${t}, ${y}`,style:{left:X(y)+"px",top:cy+"px",background:col}});
-        d.addEventListener("click",e=>{e.stopPropagation(); $$(".dot",inner).forEach(q=>q.classList.remove("on")); d.classList.add("on");
-          pop.innerHTML=""; pop.append(el("img",{src:thumb(f),alt:""}),el("b",{},t),el("small",{},`${a.n} · ${y}`),el("br"),el("button",{cls:"goto",onclick:()=>goId(sid)},"Vai alla slide →"));
-          pop.style.display="block"; const px=Math.min(inner.offsetWidth-240,Math.max(4,X(y)-115)); const py=cy+16+pop.offsetHeight>inner.offsetHeight?cy-16-pop.offsetHeight:cy+16; pop.style.left=px+"px"; pop.style.top=Math.max(4,py)+"px"; inner.append(pop); });
-        inner.append(d); });
-    });
-  }
-  function setZ(nz){ const c=(sc.scrollLeft+sc.clientWidth/2)/Math.max(1,sc.scrollWidth); z=Math.max(1,Math.min(8,nz)); draw(); sc.scrollLeft=c*sc.scrollWidth-sc.clientWidth/2; }
-  zoomIn.onclick=()=>setZ(z*1.6); zoomOut.onclick=()=>setZ(z/1.6); all.onclick=()=>setZ(1);
-  sc.addEventListener("click",()=>{pop.style.display="none";$$(".dot",inner).forEach(q=>q.classList.remove("on"))});
-  return {resize:()=>draw(), enter:()=>draw()};
+W.timeline = f => {
+  /* fasce = movimenti, righe sottili = vite degli artisti (tinta del loro movimento), date = opere e fatti storici */
+  const vite = TL.artists.slice().sort((x, y) => x.a - y.a), mv = a => Math.max(0, TL.periods.findIndex(p => p.n.startsWith((MV.find(q => q.c.includes(a.ch)) || {n: '?'}).n)));
+  return LineaTempo(f, {da: TL.from, a: TL.to, viste: [['Tutto', TL.from, TL.to], ['1725–1790', 1725, 1790], ['1785–1820', 1785, 1820], ['1815–1865', 1815, 1865]],
+    barre: TL.periods.map((p, c) => ({n: p.n, a: p.a, b: p.b, c})),
+    vite: vite.map(a => ({n: a.n, a: a.a, b: a.b, c: mv(a), vai: () => goId(a.s)})),
+    eventi: [...TL.events.map(([a, n]) => ({a, n, p: 1})), ...vite.flatMap((q, v) => q.w.map(([a, n, id, i]) => ({a, n, v, d: q.n, f: thumb(i), vai: () => goId(id)})))]});
 };
 W.ritratti=(box)=>{
   const wrap=el("div",{cls:"por"}); box.append(wrap);

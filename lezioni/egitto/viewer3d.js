@@ -94,6 +94,8 @@ function mount(host, url, opt = {}) {
       hemi.intensity = on ? 0.04 : L.h; key.intensity = on ? 4.2 : L.k;
       if (on) key.position.set(-3, 1.5, 0.9); else key.position.set(...L.kp);
     },
+    /* tasti + e −, tastiera */
+    vista(dx,dy,k){const p=camera.position,R=p.length(),t=Math.atan2(p.x,p.z)-dx,f=Math.min(3.05,Math.max(.08,Math.acos(p.y/R)-dy)),q=Math.min(controls.maxDistance,Math.max(controls.minDistance,R/k));controls.autoRotate=!1;p.set(q*Math.sin(f)*Math.sin(t),q*Math.cos(f),q*Math.sin(f)*Math.cos(t));controls.update()},
     reset() { controls.reset(); camera.position.set(0, 0.2, 4.2).setLength(dist); controls.autoRotate = !torch && !fermo; }
   };
 }

@@ -360,26 +360,7 @@ st.textContent = `
 document.head.append(st);
 const ferma = el => ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(t => el.addEventListener(t, e => { if (e.target.closest('button,.pt')) e.stopPropagation(); }));
 
-W.tempo = f => {
-  const D = window.DATE || []; let sc = 0;
-  f.style.cssText += ';background:none;border:0';
-  f.innerHTML = `<div class="tmp"><div class="tmp-s" aria-live="polite"></div><svg class="tmp-a" aria-hidden="true"></svg><div class="tmp-b">${D.map((d, i) => `<button data-i="${i}">${d.a}</button>`).join('')}</div></div>`;
-  const s = f.querySelector('.tmp-s'), a = f.querySelector('.tmp-a');
-  const asse = () => {
-    const w = a.clientWidth, h = a.clientHeight; if (!w) return;
-    const X = y => 10 + (y - 300) / 510 * (w - 20), y0 = 24, n = D.length;
-    a.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    a.innerHTML = `<rect class="me" x="${X(476)}" y="${y0 - 6}" width="${X(810) - X(476)}" height="12"/><line class="as" x1="${X(300)}" x2="${X(810)}" y1="${y0}" y2="${y0}"/>` +
-      `<text x="${(X(476) + X(810)) / 2}" y="${y0 - 11}" text-anchor="middle">Medioevo</text>` +
-      D.map((d, i) => `<path class="fi${i === sc ? ' on' : ''}" d="M${X(d.a)} ${y0}V${y0 + 9}L${(i + .5) / n * w} ${h - 5}V${h}"/><circle class="${i === sc ? 'on' : ''}" cx="${X(d.a)}" cy="${y0}" r="${i === sc ? 7 : 5}"/>`).join('');
-  };
-  const vai = i => { sc = i; const d = D[i];
-    s.innerHTML = `${d.f ? `<img src="${d.f}" alt="">` : ''}<div><b>${d.a}</b><h3>${d.n}</h3><p>${d.d}</p></div>`;
-    f.querySelectorAll('.tmp-b button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); asse(); };
-  f.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) vai(+b.dataset.i); }); ferma(f);
-  vai(0);
-  return {enter: asse, leave() {}, resize: asse};
-};
+W.tempo = f => LineaTempo(f, {da: 300, a: 810, viste: [['Tutto', 300, 810], ['Dal 300 al 500', 300, 500], ['Dal 500 all’810', 500, 810]], eventi: DATE, barre: [{n: 'Medioevo', a: 476, b: 810, r: 0, c: 0}]});
 
 W.basilica = f => {
   const P = window.BASILICA || [];

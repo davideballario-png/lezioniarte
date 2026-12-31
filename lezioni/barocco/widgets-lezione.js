@@ -143,31 +143,7 @@ const TL={y0:1560,y1:1760,per:[["Caravaggio",1571,1610,"#b0462a"],["Bernini",159
  [1633,"Baldacchino","Il Baldacchino"],[1639,"Volta Barberini","Il soffitto di Palazzo Barberini"],[1646,"San Carlo alle Quattro Fontane","Una chiesa che si muove"],[1652,"Santa Teresa","L'Estasi di Santa Teresa"],[1667,"Colonnato","Il colonnato di Bernini"],
  [1673,"2° ampliamento","Torino cresce"],[1680,"San Lorenzo","San Lorenzo: una chiesa nascosta"],[1679,"Palazzo Carignano","Palazzo Carignano"],[1694,"Cappella della Sindone","Il Duomo e la cupola della Sindone"],[1694,"Volta di Sant'Ignazio","Il soffitto di Sant'Ignazio"],
  [1706,"Assedio di Torino","Superga, sulla collina"],[1714,"3° ampliamento","Torino cresce"],[1721,"Palazzo Madama","Palazzo Madama"],[1731,"Superga","La Basilica di Superga"],[1729,"Stupinigi","La Palazzina di Stupinigi"],[1745,"Bellotto a Torino","Bellotto a Torino"]]};
-W.timeline=(f)=>{
- const w=el("div","bw");const leg=el("div","leg",TL.per.map(p=>`<span><i style="background:${p[3]}"></i>${p[0]} (${p[1]}-${p[2]})</span>`).join("")+`<span><i style="background:var(--och);width:8px;height:8px;border-radius:50%"></i>opera o evento</span>`);
- const box=el("div","tl"),card=el("div","card2");box.append(card);w.append(leg,box);f.append(w);
- const sel=k=>{const e=TL.ev[k];const i=byTitle(e[2]);const s=S[i];const m=s&&s.m.find(x=>x.f);
-  card.innerHTML=`${m?`<img src="${IMG(m.f)}" alt="">`:""}<div><b>${e[0]}</b> · ${esc(e[1])}<br><button>Vai alla slide →</button></div>`;card.classList.add("on");card.querySelector("button").onclick=ev=>{ev.stopPropagation(); goSlide(i)}};
- box.addEventListener("click",e=>e.stopPropagation());
- function draw(){
-  const Hd=box.clientHeight;let Wd=box.clientWidth;if(!Wd)return;Wd=Math.max(Wd,1000);const ns="http://www.w3.org/2000/svg";
-  const old=box.querySelector("svg");old&&old.remove();
-  const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",`0 0 ${Wd} ${Hd}`);svg.style.width=Wd+"px";
-  const pad=28,X=y=>pad+(y-TL.y0)/(TL.y1-TL.y0)*(Wd-2*pad),axisY=Hd*0.62;
-  let h=`<line x1="${pad}" x2="${Wd-pad}" y1="${axisY}" y2="${axisY}" stroke="currentColor" stroke-width="2"/>`;
-  for(let y=TL.y0;y<=TL.y1;y+=20)h+=`<line x1="${X(y)}" x2="${X(y)}" y1="${axisY-5}" y2="${axisY+5}" stroke="currentColor"/><text x="${X(y)}" y="${axisY+20}" font-size="12" text-anchor="middle" fill="currentColor">${y}</text>`;
-  TL.per.forEach((p,k)=>{const y=axisY+30+k*14;h+=`<rect x="${X(p[1])}" y="${y}" width="${X(p[2])-X(p[1])}" height="9" rx="3" fill="${p[3]}"/><text x="${X(p[2])+4}" y="${y+8}" font-size="11" fill="currentColor">${p[0]}</text>`});
-  // levels for labels
-  const fs=Wd<600?11:14, lv=[], idx=TL.ev.map((e,k)=>k).sort((a,b)=>TL.ev[a][0]-TL.ev[b][0]);
-  const maxL=Math.max(3,Math.floor((axisY-20)/(fs+8)));
-  idx.forEach(k=>{const e=TL.ev[k],x=X(e[0]),tw=e[1].length*fs*0.56+8;let L=0;while(L<maxL-1&&lv[L]!=null&&lv[L]>x-2)L++;lv[L]=x+tw;
-   const y=axisY-14-L*(fs+8);
-   h+=`<g class="ev" data-k="${k}"><line x1="${x}" x2="${x}" y1="${axisY}" y2="${y+3}" stroke="var(--och)" stroke-width="1" opacity=".6"/><circle cx="${x}" cy="${axisY}" r="5" fill="var(--och)"/><text x="${x+3}" y="${y}" font-size="${fs}" fill="currentColor">${esc(e[1])}</text><rect x="${x-2}" y="${y-fs}" width="${tw}" height="${fs+5}" fill="transparent"/><circle cx="${x}" cy="${axisY}" r="10" fill="transparent"/></g>`});
-  svg.innerHTML=h;box.prepend(svg);
-  svg.querySelectorAll(".ev").forEach(g=>g.addEventListener("click",e=>{e.stopPropagation();sel(+g.dataset.k)}));
- }
- return{resize:draw,enter:draw};
-};
+W.timeline = f => LineaTempo(f, {da: 1560, a: 1760, viste: [['Tutto', 1560, 1760], ['1560–1630', 1560, 1630], ['1630–1700', 1630, 1700], ['1700–1760', 1700, 1760]], eventi: TL.ev.map(([a, n, t]) => { const i = byTitle(t), m = S[i] && S[i].m.find(x => x.f); return {a, n, f: m && IMG(m.f), vai: i >= 0 && (() => goSlide(i))}; }), vite: TL.per.map(([n, a, b], c) => ({n, a, b, c})), barre: []});
 
 
 }

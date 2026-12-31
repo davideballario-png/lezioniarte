@@ -401,5 +401,127 @@ window.GRANDI_DOMANDE = [
       "Chi troverà gli oggetti di oggi, che cosa potrebbe capire e che cosa potrebbe fraintendere?",
       "Conviene conservare tutto?"
     ]
+  },
+  {
+    id: "volto", domanda: "Che cosa racconta un volto?", stato: "completo",
+    soglia: "Un sasso che somiglia a una faccia, una lamina d’oro, un sorriso che sembra cambiare. Alcuni volti hanno un nome, altri no.",
+    tappe: [
+      {lez: "preistoria", n: 72, j: 2, frase: "Nessuno lo ha scolpito, eppure su un lato si vede un volto."},
+      {lez: "egitto", n: 86, frase: "Una regina dal volto vivo e un re ragazzo coperto d’oro: due ritratti diversi, fatti a pochi anni di distanza."},
+      {lez: "arte-greca", n: 12, frase: "battuta da dietro finché il volto sporge in avanti"},
+      {lez: "etruschi-e-romani", n: 74, j: 3, frase: "se il volto cambia, cambiano anche le monete"},
+      {lez: "etruschi-e-romani", n: 20, frase: "nei ritratti del Fayum ogni volto è diverso dagli altri"},
+      {lez: "gotico", n: 111, frase: "Il Cristo di Giotto sembra un uomo vero"},
+      {lez: "quattrocento", n: 121, j: 1, frase: "Antonello gira il volto di tre quarti, come i fiamminghi: così vediamo tutti e due gli occhi."},
+      {lez: "cinquecento", n: 41, frase: "lo sfumato ammorbidisce gli angoli degli occhi e della bocca, e il sorriso sembra cambiare"},
+      {lez: "barocco", n: 111, frase: "con tocchi leggeri rende la pelle, i pizzi e la cipria"},
+      {lez: "neoclassicismo", n: 77, j: 1, frase: "Le guarda con attenzione e rispetto, senza giudicarle."},
+      {lez: "postimpressionismo", n: 42, j: 3, frase: "Non poteva pagare i modelli, così dipingeva se stesso guardandosi allo specchio."},
+      {lez: "novecento", n: 36, frase: "Nei suoi autoritratti è magro e contorto, anche se è giovane e sano."},
+      {lez: "dopoguerra", n: 35, frase: "Forse Warhol vuole ricordarci che anche la fama svanisce."}
+    ],
+    confronti: [
+      {a: {lez: "etruschi-e-romani", n: 20, j: 0}, b: {lez: "cinquecento", n: 41, j: 0}, guida: "Due donne ci guardano. Che cosa si capisce di loro dal viso, dai capelli, dai vestiti?"},
+      {a: {lez: "quattrocento", n: 121, j: 1}, b: {lez: "novecento", n: 36, j: 0}, guida: "Una pelle liscia e una linea spezzata: come cambia l’impressione che dà il volto?"},
+      {a: {lez: "etruschi-e-romani", n: 74, j: 3}, b: {lez: "dopoguerra", n: 35, j: 0}, guida: "Un volto su una moneta e un volto ripetuto cinquanta volte: che cosa succede a un viso che vedono tutti?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "Quali volti sembrano di una persona precisa e quali di una persona qualunque? Da che cosa si capisce?",
+      "Un ritratto deve somigliare per essere vero?",
+      "Chi poteva farsi fare un ritratto, nelle diverse epoche? Chi restava senza?",
+      "Che cosa cambia quando l’artista dipinge il proprio viso?"
+    ]
+  },
+  {
+    id: "guerra", domanda: "Come si racconta una guerra?", stato: "completo",
+    soglia: "Una vittoria da festeggiare, una geometria di lance, un urlo in bianco e nero. La stessa parola, immagini lontanissime.",
+    tappe: [
+      {lez: "sumeri", n: 46, frase: "serviva a esaltare la potenza del re raccontandone le azioni memorabili"},
+      {lez: "egitto", n: 156, frase: "Tutankhamon sul carro da guerra"},
+      {lez: "etruschi", n: 47, frase: "I soldati sono in fila come un vero esercito e quasi tutti guardano verso est"},
+      {lez: "arte-greca", n: 157, frase: "per ricordare una battaglia sul mare"},
+      {lez: "etruschi-e-romani", n: 79, j: 2, frase: "mostrano battaglie ma anche la vita dei soldati"},
+      {lez: "quattrocento", n: 75, frase: "Lance, cavalli e armature sono disposti come in una geometria."},
+      {lez: "cinquecento", n: 99, frase: "Oggi le conosciamo solo grazie a delle copie."},
+      {lez: "neoclassicismo", n: 46, frase: "Qui non ci sono eroi: c'è l'orrore della guerra."},
+      {lez: "neoclassicismo", n: 47, frase: "Non mostra vittorie: mostra la sofferenza della gente comune."},
+      {lez: "ottocento", n: 21, frase: "Non c'è una battaglia: aspettano sotto il sole."},
+      {lez: "novecento", n: 3, j: 1, frase: "Soldati in trincea durante la Prima guerra mondiale"},
+      {lez: "novecento", n: 75, frase: "Non mostra aerei né bombe, ma il dolore delle persone e degli animali."}
+    ],
+    confronti: [
+      {a: {lez: "quattrocento", n: 75, j: 0}, b: {lez: "novecento", n: 75, j: 0}, guida: "Cavalli e uomini a terra in tutti e due i quadri: chi vince? Chi perde? Da che cosa si capisce?"},
+      {a: {lez: "novecento", n: 70, j: 0}, b: {lez: "novecento", n: 75, j: 0}, guida: "Una fotografia della città distrutta e il quadro di Picasso: che cosa mostra l’una e che cosa mostra l’altro?"},
+      {a: {lez: "sumeri", n: 46, j: 0}, b: {lez: "etruschi-e-romani", n: 79, j: 2}, guida: "Due racconti di guerra a strisce: chi è il protagonista? Come lo si riconosce?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "Chi ha voluto queste immagini: chi ha vinto, chi ha perso, chi ha solo guardato?",
+      "Quali immagini mostrano le persone comuni e quali soltanto i capi?",
+      "Un’immagine di guerra può essere bella? Che cosa cambia se lo è?",
+      "Che differenza c’è tra una fotografia di un giornale e un quadro come Guernica?"
+    ]
+  },
+  {
+    id: "natura", domanda: "Come guardiamo la natura?", stato: "completo",
+    soglia: "Un bisonte, un polpo, un giardino senza finestre, una tempesta. La natura da vicino, la natura immaginata, la natura che diventa materia dell’opera.",
+    tappe: [
+      {lez: "preistoria", n: 25, frase: "Guarda come gli artisti hanno usato la roccia"},
+      {lez: "arte-greca", n: 7, frase: "Le linee sono curve e libere: sembra che nuoti ancora."},
+      {lez: "etruschi-e-romani", n: 96, frase: "una sala senza finestre sembrava un giardino"},
+      {lez: "arte-paleocristiana", n: 29, frase: "È un mondo pieno di natura, simbolo del paradiso."},
+      {lez: "quattrocento", n: 85, j: 1, frase: "Il paesaggio è luminoso e il fiume riflette il cielo."},
+      {lez: "barocco", n: 62, frase: "la mela è bucata dai vermi e alcune foglie sono secche"},
+      {lez: "neoclassicismo", n: 57, frase: "Quasi tutto il quadro è cielo."},
+      {lez: "neoclassicismo", n: 66, frase: "Le onde riempiono tutto il quadro e le barche sembrano gusci."},
+      {lez: "ottocento", n: 45, frase: "Non c'è più l'orizzonte: guardiamo solo l'acqua."},
+      {lez: "postimpressionismo", n: 32, frase: "Hiroshige disegna i vortici del mare di Naruto, in Giappone."},
+      {lez: "postimpressionismo", n: 21, frase: "Così il paesaggio sembra costruito."},
+      {lez: "dopoguerra", n: 53, frase: "È un dialogo lento tra l'uomo e la natura."},
+      {lez: "dopoguerra", n: 60, frase: "L'opera non rappresenta il paesaggio: è fatta con il paesaggio."}
+    ],
+    confronti: [
+      {a: {lez: "etruschi-e-romani", n: 96, j: 0}, b: {lez: "ottocento", n: 45, j: 0}, guida: "Due pitture che ci mettono in un giardino: che cosa si vede vicino? Che cosa si vede lontano?"},
+      {a: {lez: "neoclassicismo", n: 66, j: 0}, b: {lez: "postimpressionismo", n: 32, j: 0}, guida: "Il mare in Inghilterra e il mare in Giappone: come sono fatte le onde?"},
+      {a: {lez: "neoclassicismo", n: 20, j: 0}, b: {lez: "neoclassicismo", n: 20, j: 1}, guida: "Due giardini veri: in quale si vede di più la mano di chi lo ha disegnato?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "In quali opere la natura è uno sfondo e in quali è la protagonista?",
+      "Quanto sono grandi le persone rispetto a quello che hanno intorno? Che effetto fa?",
+      "Un giardino è natura o è opera di qualcuno?",
+      "Se un’opera all’aperto si consuma con il vento e con l’acqua, è rovinata o è finita?"
+    ]
+  },
+  {
+    id: "copia", domanda: "Una copia vale quanto l’originale?", stato: "completo",
+    soglia: "Grotte ricostruite, statue rifatte in marmo, stampe ridipinte a olio. Molte opere sono arrivate fino a noi grazie a chi le ha copiate.",
+    tappe: [
+      {lez: "arte-greca", n: 77, frase: "L’originale è perduto: lo conosciamo da copie romane in marmo."},
+      {lez: "arte-greca", n: 138, j: 1, frase: "Quelle che vedi all’aperto sono copie: gli originali sono nei musei."},
+      {lez: "etruschi-e-romani", n: 26, j: 2, frase: "I Romani ammirano quelle statue e le copiano, ma vogliono riconoscere le persone."},
+      {lez: "gotico", n: 85, frase: "Quando si costruiscono grattacieli più alti, sulla loro cima si mette una sua copia", epoca: "novecento"},
+      {lez: "quattrocento", n: 59, frase: "Per il Gattamelata Donatello si ispirò alla statua di Marco Aurelio a Roma."},
+      {lez: "quattrocento", n: 136, j: 1, frase: "Quattrocento anni dopo Bouguereau la riprende, con corpi più tondi e realistici."},
+      {lez: "ottocento", n: 66, frase: "Quella che vediamo è una copia in bronzo."},
+      {lez: "postimpressionismo", n: 48, j: 2, frase: "Ne copia alcune a olio, con colori ancora più forti."},
+      {lez: "novecento", n: 138, frase: "Ma è uno scherzo: una l'avevano fatta tre studenti con il trapano."},
+      {lez: "dopoguerra", n: 49, frase: "Michelangelo Pistoletto mette una copia di una statua classica davanti a una montagna di vestiti usati."},
+      {lez: "preistoria", n: 46, frase: "Per far vedere le pitture senza rovinarle, nel 1983 fu aperta Lascaux II", epoca: "novecento"},
+      {lez: "etruschi-e-romani", n: 90, frase: "Finalmente possiamo capire quanto era grande!", epoca: "novecento"}
+    ],
+    confronti: [
+      {a: {lez: "arte-greca", n: 138, j: 1}, b: {lez: "arte-greca", n: 138, j: 2}, guida: "Le copie all’aperto e l’originale al museo: che cosa guadagna e che cosa perde ciascuna?"},
+      {a: {lez: "postimpressionismo", n: 48, j: 1}, b: {lez: "postimpressionismo", n: 48, j: 2}, guida: "La stampa giapponese e il quadro di Van Gogh: che cosa è rimasto uguale? Che cosa è cambiato?"},
+      {a: {lez: "quattrocento", n: 59, j: 1}, b: {lez: "quattrocento", n: 59, j: 2}, guida: "Due uomini a cavallo a più di mille anni di distanza: è una copia o un’opera nuova?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "Copiare un’opera è un modo per rubarla, per studiarla o per salvarla?",
+      "Chi visita una grotta ricostruita vede davvero le pitture preistoriche?",
+      "Quando una copia cambia i colori o il materiale, diventa un’altra opera?",
+      "Quale delle opere del percorso sarebbe perduta, se nessuno l’avesse copiata?"
+    ]
   }
 ];

@@ -144,9 +144,11 @@ W.worldmap = (f, m = {}) => {
   f.innerHTML = '<div class="wmh" style="position:absolute;inset:0"></div>';
   const host = f.firstChild; let map = null, tm = 0;
   if (m.points) { f.classList.add('wsm'); f.insertAdjacentHTML('beforeend', '<button class="wmx" aria-label="Ingrandisci la mappa" title="Ingrandisci">⤢</button>'); f.querySelector('.wmx').onclick = e => { e.stopPropagation(); openMapZoom(m); };
-    f.addEventListener('click', e => { if (e.target.closest('.wm-ctl,.wm-pt,.wm-fig,.wm-card,.wm-clu,.wmx')) return; openMapZoom(m); }); }
+    f.addEventListener('click', e => { if (!f.classList.contains('wsm') || e.target.closest('.wm-ctl,.wm-pt,.wm-fig,.wm-card,.wm-clu,.wmx')) return; openMapZoom(m); }); }
   const mk = () => { if (!map) map = WorldMap(host, { points: m.points || MAP.points, views: m.views || MAP.views, start: m.start || 'w', pianta: m.citta && typeof PIANTE === 'object' ? PIANTE[m.citta] : null, onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) goSlide(i); } }); };
-  return { enter: () => { mk(); clearTimeout(tm); if (m.points) { map.view(m.start || 'e', 0); return; } map.view('w', 0); tm = setTimeout(() => map.view('e', 2600), 1700); }, leave: () => clearTimeout(tm), resize: () => map && map.place() };
+  /* da circa 420 px in su i comandi stanno già sulla mappa; più piccola, un tocco la apre grande */
+  const piccola = () => m.points && f.classList.toggle('wsm', f.clientWidth < 420 || f.clientHeight < 250);
+  return { enter: () => { piccola(); mk(); clearTimeout(tm); if (m.points) { map.view(m.start || 'e', 0); return; } map.view('w', 0); tm = setTimeout(() => map.view('e', 2600), 1700); }, leave: () => clearTimeout(tm), resize: () => { piccola(); map && map.place(); } };
 };
 
 
@@ -326,7 +328,7 @@ W.clock = f => {
 
 /* ---------- linea del tempo con lente ---------- */
 W.timeline = f => {
-  /* linea del tempo semplice: si muove solo quando la tocchi */
+  /* componente comune (tempo.js): qui i dati; le date antichissime si scrivono come «anni fa» */
   const NOW = 2026;
   const P = [[-2500000, -8000, 'Paleolitico', '#a77a45'], [-8000, -6000, 'Mesolitico', '#7f8f4e'], [-6000, -3500, 'Neolitico', '#4f7d63'], [-3500, -2300, 'Età del rame', '#b5603a'], [-2300, -1000, 'Età del bronzo', '#b8862c'], [-1000, -500, 'Età del ferro', '#5f636d']];
   const E = [[-2500000, 'Primi attrezzi di pietra'], [-300000, 'Nasce Homo sapiens'],
@@ -334,62 +336,14 @@ W.timeline = f => {
     [-16500, 'Altamira', 'Altamira', 'b_altamira.webp'], [-15000, 'Lascaux', 'Lascaux'], [-6000, 'Agricoltura'], [-4500, 'Menhir di Carnac', 'I megaliti'],
     [-3500, 'Nasce la scrittura'], [-2500, 'Stonehenge', 'Stonehenge', 'b_stonehenge.webp'], [NOW, 'Oggi']];
   const PRE = [[2600000, 'Tutta la preistoria'], [320000, 'Da Homo sapiens'], [40000, 'Le grotte dipinte'], [12500, 'Gli ultimi 12.000 anni']];
-  const LMIN = Math.log10(5000), LMAX = Math.log10(PRE[0][0]);
-  f.innerHTML = `<div class="tlw tls"><div class="wbtns">${PRE.map((p, i) => `<button class="btn" data-p="${i}">${p[1]}</button>`).join('')}
-    <label style="display:flex;align-items:center;gap:8px;flex:1;min-width:180px;font:500 14px var(--fut);color:var(--mut)">Lente <input type="range" min="0" max="1000" value="0" aria-label="Ingrandisci la linea del tempo"></label></div>
-    <div class="tlbar"></div><div class="tlleg">${P.map(p => `<span><i style="background:${p[3]}"></i>${p[2]}</span>`).join('')}<span><i style="background:var(--och)"></i>Storia</span></div><div class="tlinfo"></div></div>`;
-  const bar = f.querySelector('.tlbar'), info = f.querySelector('.tlinfo'), rng = f.querySelector('input');
-  let span = PRE[0][0], anim = 0, sel = -1;
   const yr = y => y < -9999 ? 'circa ' + fmtAgo(NOW - y) : y < 0 ? fmt(-y) + ' a.C.' : y === NOW ? 'oggi' : y + ' d.C.';
   const fmtAgo = a => a >= 1e6 ? fmt(a / 1e6, a % 1e6 ? 1 : 0) + ' milioni di anni fa' : fmt(Math.round(a / 1000) * 1000) + ' anni fa';
   const tick = y => y === 0 ? '0' : y < 0 ? (y <= -1e6 ? fmt(-y / 1e6, (-y) % 1e6 ? 1 : 0) + (y === -1e6 ? ' milione a.C.' : ' milioni a.C.') : fmt(-y) + ' a.C.') : y + ' d.C.';
-  function render() {
-    const Wd = bar.clientWidth, Ht = bar.clientHeight; if (!Wd) return;
-    const pad = 26, x0 = NOW - span, X = y => pad + (y - x0) / span * (Wd - 2 * pad), ay = Ht - 74;
-    let h = `<div class="tlax" style="top:${ay}px"></div>`;
-    P.forEach(([a, b, l, c]) => { if (b < x0) return; const l1 = X(Math.max(a, x0)), w = X(b) - l1; h += `<div class="tlp" style="left:${l1}px;width:${Math.max(w, 2)}px;top:${ay - 17}px;background:${c}" title="${l}">${w > 90 ? l : ''}</div>`; });
-    const hs = X(-3500), hw = X(NOW) - hs;
-    h += `<div class="tlh" style="left:${hs}px;width:${Math.max(hw, 3)}px;top:${ay + 22}px">${hw > 60 ? 'Storia' : ''}</div>`;
-    const steps = [1e6, 5e5, 2e5, 1e5, 5e4, 2e4, 1e4, 5e3, 2e3, 1e3, 500], st = steps.find(s => span / s >= 4) || 500;
-    let st2 = st; while (span / st2 > Math.max(3, Math.floor(Wd / 130))) st2 *= 2;
-    for (let y = Math.ceil(x0 / st2) * st2; y <= NOW; y += st2) h += `<span class="tlt" style="left:${X(y)}px;top:${ay + 54}px">${tick(y)}</span>`;
-    /* nomi degli eventi su più livelli, senza sovrapporsi */
-    const tiers = [], th = 40, maxT = Math.max(1, Math.min(7, Math.floor((ay - 40) / th)));
-    const ev = E.map((e, i) => ({ e, i, x: X(e[0]) })).filter(o => o.e[0] >= x0 - 1);
-    const meas = document.createElement('span'); meas.className = 'tll'; meas.style.visibility = 'hidden'; bar.append(meas);
-    ev.forEach(o => { meas.textContent = o.e[1]; const w = meas.offsetWidth; let t = -1;
-      const L = Math.min(Math.max(o.x - w / 2, 2), Wd - w - 2);
-      for (let k = 0; k < maxT; k++) if (!(tiers[k] > L - 8)) { t = k; break; }
-      o.L = L; o.w = w; if (t >= 0) { tiers[t] = L + w; o.t = t; } });
-    meas.remove();
-    ev.forEach(o => {
-      const big = !!o.e[3], top = o.t >= 0 ? ay - 52 - o.t * th : null;
-      h += `<button class="tle${big ? ' big' : ''}${o.i === sel ? ' on' : ''}" data-e="${o.i}" style="left:${o.x}px;top:${ay - (big ? 15 : 7)}px" aria-label="${o.e[1]}"><i${big ? ` style="background-image:url(${I(o.e[3])})"` : ''}></i></button>`;
-      if (top != null) h += `<span class="tll${o.i === sel ? ' on' : ''}" data-e="${o.i}" style="left:${o.L + o.w / 2}px;top:${top}px">${o.e[1]}</span><span style="position:absolute;left:${o.x}px;top:${top + 28}px;height:${ay - top - 28 - (big ? 15 : 7)}px;border-left:1px dashed var(--mut);opacity:.5"></span>`;
-    });
-    bar.innerHTML = h;
-    if (sel === -1) {
-      const pct = Math.min(100, 5526 / span * 100), p = fmt(pct, pct < 1 ? 2 : pct < 10 ? 1 : 0);
-      info.innerHTML = `<span class="tlbig">${p}%</span><span>La linea va <b>da ${yr(x0 < -9999 ? Math.round(x0 / 1000) * 1000 : Math.round(x0 / 100) * 100)} a oggi</b>.<br>La <b style="color:var(--och)">storia</b> ne occupa solo il ${p}%: tutto il resto è <b>preistoria</b>.</span>`;
-    }
-    f.querySelectorAll('[data-p]').forEach((b, i) => b.setAttribute('aria-pressed', Math.abs(Math.log10(PRE[i][0] / span)) < .02));
-  }
-  function show(i) {
-    sel = i; const e = E[i], si = e[2] ? S.findIndex(s => s.h === e[2]) : -1;
-    info.innerHTML = `<span><b>${e[1]}</b>: ${yr(e[0])}.${si >= 0 ? `<button data-go="${si}">Vai alla slide →</button>` : ''}</span>`;
-    render();
-  }
-  bar.addEventListener('click', e => { const t = e.target.closest('[data-e]'); if (t) show(+t.dataset.e); else { sel = -1; render(); } });
-  info.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goSlide(+b.dataset.go); });
-  const setSpan = s => { span = s; rng.value = Math.round((LMAX - Math.log10(s)) / (LMAX - LMIN) * 1000); render(); };
-  rng.oninput = () => { cancelAnimationFrame(anim); sel = -1; span = 10 ** (LMAX - rng.value / 1000 * (LMAX - LMIN)); render(); };
-  function tween(to) {
-    cancelAnimationFrame(anim); sel = -1; const a = Math.log10(span), b = Math.log10(to), t0 = performance.now();
-    const step = t => { const k = Math.min(1, (t - t0) / 1400), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; setSpan(10 ** (a + (b - a) * e)); if (k < 1) anim = requestAnimationFrame(step); };
-    anim = requestAnimationFrame(step);
-  }
-  f.querySelectorAll('[data-p]').forEach(b => b.onclick = () => tween(PRE[+b.dataset.p][0]));
-  return { resize: render, enter: () => { cancelAnimationFrame(anim); sel = -1; setSpan(PRE[0][0]); }, leave: () => cancelAnimationFrame(anim) };
+  const go = t => { const i = t ? S.findIndex(s => s.h === t) : -1; return i >= 0 && (() => goSlide(i)); };
+  return LineaTempo(f, {da: NOW - PRE[0][0], a: NOW, minimo: 5000, anno: tick, viste: PRE.map(([l, n]) => [n, NOW - l, NOW]),
+    barre: [...P.map(([a, b, n], c) => ({n, a, b, r: 0, c: [1, 6, 2, 0, 5, 4][c], e: tick(a)})), {n: 'Storia', a: -3500, b: NOW, r: 1, c: 0, z: 'oggi'}],
+    eventi: E.map(([a, n, t, i]) => ({a, n, e: yr(a), f: i && I(i), vai: go(t)})),
+    nota: 'La linea va <b>da circa 2,6 milioni di anni fa a oggi</b>. La <b>storia</b> ne occupa solo il 0,21%: tutto il resto è <b>preistoria</b>.'});
 };
 
 /* ---------- torte: storia e preistoria ---------- */
@@ -718,7 +672,7 @@ W.model = (f, m) => {
       el.style.left = f.dataset.cx * 100 + '%'; el.style.width = Math.min(f.dataset.rw * 80, rh * H * .62 / W * 100) + '%'; el.style.top = (cy - rh / 2) * 100 + '%'; el.style.bottom = 'auto'; el.style.height = rh * 100 + '%'; }; return { enter: pos, resize: pos }; }
   const mak = m.model === 'makapansgat';
   f.innerHTML = `<div class="wb"><div class="m3"><div class="mload">Carico il modello 3D…</div></div>
-    <div class="wbtns"><button class="btn tor" aria-pressed="false">Torcia</button><button class="btn rst">Rimetti a posto</button></div>
+    <div class="wbtns mc-b"><button class="btn tor" aria-pressed="false">Torcia</button></div>
     </div>`;
   const box = f.querySelector('.m3'); let v = null, want = false;
   const center = () => {
@@ -735,7 +689,7 @@ W.model = (f, m) => {
   const mount = () => { if (v) return; if (!window.V3D) { loadV3D(); return; } v = V3D.mount(box, MODELS[m.model], { pebble: mak, museum: ['willendorf', 'lionman', 'hohlefels'].includes(m.model), onProgress: p => { const l = box.querySelector('.mload'); if (l) l.textContent = p < 1 ? `Carico il modello 3D… ${Math.round(p * 100)}%` : ''; } }); if (want) v.start(); center(); };
   addEventListener('v3d-ready', () => want && mount());
   f.querySelector('.tor').onclick = e => { if (!v) return; const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); box.classList.toggle('torch', on); v.torch(on); };
-  f.querySelector('.rst').onclick = () => v && v.reset();
+  ComandiModello(f.querySelector('.wbtns'), () => v, box);
   let releaseTimer;
   return { enter: () => { clearTimeout(releaseTimer); want = true; mount(); v && v.start(); center(); },
     leave: () => {

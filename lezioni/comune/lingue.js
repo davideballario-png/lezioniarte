@@ -34,6 +34,53 @@
     wo: 'Téere|Taarix|Liggéey yi|Xeet yi|Nekkul ci téere bi|Nekkul ci téere bi|Nekkul ci téere bi|Ubbi ko ci xët wu bees ↗|Jéemal yow|Tontu|Laaj|Pàcc|liggéey walla xew-xew|→ tukki yi \u00a0 ✝ fi mu faatoo (ni ko aada waxee)|Demal ci slide bi →|Tëralin|Tëjal|Jeex|Tàmbalil|Topp|At mu njëkk|Ñaareelu at|Ñetteelu at|Njariñ yi|Tàmbaliwaat|Mbind mi|Bësal walla yaatalal ak say baaraam ngir màggal, diril ngir toxal.|Slide bii amul mbind.|Tekki bi amul. Jéemaatal, soppi làkk wi.|Kàrt bii deful dara ba tey.|Bësal xët wi ngir màggal ko: dafay fees ekraŋ bi, nga mën koo jàng ci yëngal pointeur bi.|Téere, xët {}.|Téere lekkool, xët {}.|Slide bii mooy xët {} ci téere bi. Bësal xët wi ngir màggal ko te jàng ko.|↩ Dellul ci slide {} · {}|Tàmbaliwaatal ci slide {} · {}|Mu ngi yeb… {}|Modeelu 3D: {}|→ {}|· {}|Njariñ yi · {}|Pàcc {}|Laaj {}|Téere, x. {}|Téere, x. {}|Téere, x. {}|x. {}|lu jege {}|lu jege {}'
   };
   Object.keys(PAROLE).forEach(function (l) { COMUNI[l] = {}; PAROLE[l].split('|').forEach(function (x, i) { COMUNI[l][CHIAVE[i]] = x; }); });
+  /* linee del tempo, mappe, modelli 3D e guida: [it, en, fr, es, bn, ary, ar, zh, wo] */
+  [
+    ["Tutto", "All", "Tout", "Todo", "সব", "كلشي", "الكل", "全部", "Lépp"],
+    ["Tutta la mappa", "Whole map", "Toute la carte", "Todo el mapa", "পুরো মানচিত্র", "الخريطة كاملة", "الخريطة كاملة", "整张地图", "Kàrt gi yépp"],
+    ["Rimetti a posto", "Reset", "Remettre en place", "Volver a colocar", "আগের জায়গায় রাখো", "رجّعها لبلاصتها", "أعد إلى المكان", "放回原位", "Delloo ko fa mu nekkoon"],
+    ["Avvicina", "Zoom in", "Rapprocher", "Acercar", "কাছে আনো", "قرّب", "تقريب", "放大", "Jegeel"],
+    ["Allontana", "Zoom out", "Éloigner", "Alejar", "দূরে নাও", "بعّد", "إبعاد", "缩小", "Soreel"],
+    ["Torcia", "Torch", "Lampe torche", "Linterna", "টর্চ", "الضو", "مصباح", "手电筒", "Làmpu loxo"],
+    ["Salta", "Skip", "Passer", "Saltar", "বাদ দাও", "دوز", "تخطَّ", "跳过", "Jéggi"],
+    ["Esci", "Leave", "Sortir", "Salir", "বেরিয়ে যাও", "خرج", "اخرج", "离开", "Génn"],
+    ["Fatto", "Done", "C’est fait", "Hecho", "হয়ে গেছে", "صافي", "تم", "完成", "Jeex na"],
+    ["Passo", "Step", "Étape", "Paso", "ধাপ", "الخطوة", "الخطوة", "步骤", "Jéego"],
+    ["Chiudi la guida", "Close the guide", "Fermer le guide", "Cerrar la guía", "নির্দেশিকা বন্ধ করো", "سدّ الدليل", "أغلق الدليل", "关闭指南", "Tëj gindi gi"],
+    ["Resto qui", "Stay here", "Je reste ici", "Me quedo aquí", "এখানেই থাকি", "غادي نبقى هنا", "سأبقى هنا", "留在这里", "Dama des fii"],
+    ["Torna alla guida", "Back to the guide", "Retour au guide", "Volver a la guía", "নির্দেশিকায় ফিরে যাও", "رجع للدليل", "العودة إلى الدليل", "返回指南", "Dellu ci gindi gi"],
+    ["← Torna alla galleria", "← Back to the gallery", "← Retour à la galerie", "← Volver a la galería", "← গ্যালারিতে ফিরে যাও", "← رجع للمعرض", "← العودة إلى المعرض", "← 返回展厅", "← Dellu ci galëri bi"],
+    ["Fai comparire il testo: tocca la T.", "Show the text: tap the T.", "Fais apparaître le texte : touche le T.", "Haz aparecer el texto: toca la T.", "লেখা দেখাও: T-তে চাপ দাও।", "بيّن النص: ضغط على T.", "أظهر النص: المس الحرف T.", "显示文字:点一下 T。", "Wone mbind mi: laalal T."],
+    ["Scegli la lingua in cui vuoi leggere.", "Choose the language you want to read in.", "Choisis la langue dans laquelle tu veux lire.", "Elige el idioma en el que quieres leer.", "যে ভাষায় পড়তে চাও সেটি বেছে নাও।", "ختار اللغة اللي بغيتي تقرا بيها.", "اختر اللغة التي تريد القراءة بها.", "选择你想阅读的语言。", "Tànnal làkk wi nga bëgg a jàng."],
+    ["Vai avanti di qualche slide.", "Move forward a few slides.", "Avance de quelques diapositives.", "Avanza algunas diapositivas.", "কয়েকটি স্লাইড এগিয়ে যাও।", "زيد شي شرائح لقدام.", "تقدّم بضع شرائح.", "往后翻几张幻灯片。", "Demal ci kanam ay slide."],
+    ["Ora esci dalla lezione, come se avessi finito per oggi.", "Now leave the lesson, as if you had finished for today.", "Maintenant quitte la leçon, comme si tu avais fini pour aujourd’hui.", "Ahora sal de la lección, como si hubieras terminado por hoy.", "এবার পাঠ থেকে বেরিয়ে যাও, যেন আজকের মতো শেষ।", "دابا خرج من الدرس، بحال إلا ساليتي اليوم.", "اخرج الآن من الدرس، كأنك انتهيت لهذا اليوم.", "现在离开这一课,就像今天学完了一样。", "Léegi génnal ci njàngale mi, ni ku jeexal tey."],
+    ["Sei tornato. Tocca «Riprendi» in alto: riparti da dove eri rimasto.", "You are back. Tap “Continue” at the top: you start again from where you stopped.", "Te revoilà. Touche « Reprendre » en haut : tu repars d’où tu t’étais arrêté.", "Has vuelto. Toca «Continuar» arriba: sigues desde donde lo dejaste.", "তুমি ফিরে এসেছ। উপরে «চালিয়ে যাও»-এ চাপ দাও: যেখানে থেমেছিলে সেখান থেকে শুরু হবে।", "رجعتي. ضغط على «كمّل» الفوق: غادي تبدا منين وقفتي.", "لقد عدت. المس «متابعة» في الأعلى: تبدأ من حيث توقفت.", "你回来了。点上方的“继续”:从上次停下的地方开始。", "Dellusi nga. Laalal «Wéyal» ci kaw: dangay tàmbali fi nga taxaw woon."],
+    ["Hai provato tutto. Puoi restare qui oppure tornare alla guida.", "You have tried everything. You can stay here or go back to the guide.", "Tu as tout essayé. Tu peux rester ici ou revenir au guide.", "Lo has probado todo. Puedes quedarte aquí o volver a la guía.", "তুমি সব চেষ্টা করেছ। এখানে থাকতে পারো বা নির্দেশিকায় ফিরতে পারো।", "جربتي كلشي. تقدر تبقى هنا ولا ترجع للدليل.", "لقد جربت كل شيء. يمكنك البقاء هنا أو العودة إلى الدليل.", "你都试过了。可以留在这里,也可以回到指南。", "Jéem nga lépp. Mën nga des fii walla nga dellu ci gindi gi."],
+    ["Dal Geometrico all’Ellenismo", "From Geometric to Hellenistic", "Du géométrique à l’hellénisme", "Del Geométrico al Helenismo", "জ্যামিতিক যুগ থেকে হেলেনিস্টিক যুগ", "من الهندسي للهيلينستي", "من الهندسي إلى الهلنستي", "从几何时期到希腊化时期", "Li dale ci Géométrique ba Hellénisme"],
+    ["Dal 300 al 500", "From 300 to 500", "De 300 à 500", "Del 300 al 500", "৩০০ থেকে ৫০০", "من 300 حتى 500", "من 300 إلى 500", "300 年至 500 年", "Li dale 300 ba 500"],
+    ["Dal 500 all’810", "From 500 to 810", "De 500 à 810", "Del 500 al 810", "৫০০ থেকে ৮১০", "من 500 حتى 810", "من 500 إلى 810", "500 年至 810 年", "Li dale 500 ba 810"],
+    ["Il Nuovo Mondo", "The New World", "Le Nouveau Monde", "El Nuevo Mundo", "নতুন বিশ্ব", "العالم الجديد", "العالم الجديد", "新大陆", "Àdduna bu bees bi"],
+    ["I Medici cacciati da Firenze", "The Medici driven out of Florence", "Les Médicis chassés de Florence", "Los Médici expulsados de Florencia", "মেদিচিরা ফ্লোরেন্স থেকে বিতাড়িত", "آل ميديتشي تجراو عليهم من فلورنسا", "طرد آل ميديشي من فلورنسا", "美第奇家族被逐出佛罗伦萨", "Dàq nañu Medici yi Florence"],
+    ["Giulio II papa", "Julius II pope", "Jules II pape", "Julio II papa", "দ্বিতীয় জুলিয়াস পোপ", "يوليوس الثاني بابا", "يوليوس الثاني بابا", "尤利乌斯二世任教皇", "Jules II, Pàap"],
+    ["La sconfitta di Venezia", "The defeat of Venice", "La défaite de Venise", "La derrota de Venecia", "ভেনিসের পরাজয়", "هزيمة البندقية", "هزيمة البندقية", "威尼斯战败", "Venise ñàkk na"],
+    ["La Riforma protestante", "The Protestant Reformation", "La Réforme protestante", "La Reforma protestante", "প্রোটেস্ট্যান্ট সংস্কার", "الإصلاح البروتستانتي", "الإصلاح البروتستانتي", "宗教改革", "Réforme protestante bi"],
+    ["Il Sacco di Roma", "The Sack of Rome", "Le sac de Rome", "El saco de Roma", "রোম লুণ্ঠন", "نهب روما", "نهب روما", "罗马之劫", "Sàccug Rome"],
+    ["Lo scisma anglicano", "The Anglican schism", "Le schisme anglican", "El cisma anglicano", "অ্যাংলিকান বিভেদ", "الانشقاق الأنجليكاني", "الانشقاق الأنجليكاني", "英国国教分离", "Xàjjalikoo anglican"],
+    ["Il Concilio di Trento", "The Council of Trent", "Le concile de Trente", "El Concilio de Trento", "ট্রেন্টের ধর্মসভা", "مجمع ترينتو", "مجمع ترنت", "特伦托大公会议", "Ndajem Trento"],
+    ["La Controriforma", "The Counter-Reformation", "La Contre-Réforme", "La Contrarreforma", "প্রতি-সংস্কার", "الإصلاح المضاد", "الإصلاح المضاد", "反宗教改革", "Contre-Réforme bi"],
+    ["La battaglia di Lepanto", "The Battle of Lepanto", "La bataille de Lépante", "La batalla de Lepanto", "লেপান্তোর যুদ্ধ", "معركة ليبانتو", "معركة ليبانتو", "勒班陀战役", "Xareb Lepanto"],
+    ["L’Invincibile Armata", "The Spanish Armada", "L’Invincible Armada", "La Armada Invencible", "অজেয় আর্মাডা", "الأرمادا اللي ما كتغلبش", "الأرمادا التي لا تُقهر", "无敌舰队", "Armada bi kenn mënul"],
+    ["Paolo Veronese", "Paolo Veronese", "Véronèse", "Paolo Veronés", "পাওলো ভেরোনেজে", "باولو فيرونيزي", "باولو فيرونيزي", "委罗内塞", "Paolo Veronese"],
+    ["Tiziano", "Titian", "Titien", "Tiziano", "তিৎসিয়ানো", "تيتسيانو", "تيتيان", "提香", "Tiziano"],
+    ["L’aratro", "The plough", "La charrue", "El arado", "লাঙল", "المحراث", "المحراث", "犁", "Ngóone bi"],
+    ["Hammurabi", "Hammurabi", "Hammurabi", "Hammurabi", "হাম্মুরাবি", "حمورابي", "حمورابي", "汉谟拉比", "Hammurabi"],
+    ["Dur-Sharrukin", "Dur-Sharrukin", "Dour-Sharroukin", "Dur-Sharrukin", "দুর-শাররুকিন", "دور شروكين", "دور شروكين", "杜尔舍鲁金", "Dur-Sharrukin"],
+    ["Alessandro Magno", "Alexander the Great", "Alexandre le Grand", "Alejandro Magno", "মহামতি আলেকজান্ডার", "الإسكندر الأكبر", "الإسكندر الأكبر", "亚历山大大帝", "Alexandre le Grand"],
+    ["Babilonesi e Assiri", "Babylonians and Assyrians", "Babyloniens et Assyriens", "Babilonios y asirios", "ব্যাবিলনীয় ও আসিরীয়", "البابليين والآشوريين", "البابليون والآشوريون", "巴比伦人与亚述人", "Babylonien yi ak Assyrien yi"],
+    ["Mezzaluna fertile", "Fertile Crescent", "Croissant fertile", "Creciente Fértil", "উর্বর অর্ধচন্দ্র", "الهلال الخصيب", "الهلال الخصيب", "新月沃地", "Croissant fertile bi"],
+    ["La scrittura", "Writing", "L’écriture", "La escritura", "লিখন", "الكتابة", "الكتابة", "文字", "Mbind mi"],
+    ["ELAM", "ELAM", "ÉLAM", "ELAM", "এলাম", "عيلام", "عيلام", "埃兰", "ELAM"]
+  ].forEach(function (r) { ['en', 'fr', 'es', 'bn', 'ary', 'ar', 'zh', 'wo'].forEach(function (l, i) { if (COMUNI[l]) COMUNI[l][r[0]] = r[i + 1]; }); });
   COMUNI.fr['Caravaggio (1571-1610)'] = 'Le Caravage (1571-1610)'; COMUNI.fr['Bernini (1598-1680)'] = 'Le Bernin (1598-1680)';
   /* anni prima e dopo Cristo: testo messo prima e dopo il numero */
   var AC = {en: ['', ' BC'], fr: ['', ' av. J.-C.'], es: ['', ' a. C.'], bn: ['খ্রিস্টপূর্ব ', ''], ary: ['', ' ق.م'], ar: ['', ' ق.م'], zh: ['公元前', '年'], wo: ['', ' balaa J.-C.']};

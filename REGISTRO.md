@@ -9,6 +9,18 @@
 
 ## Cronologia
 
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Revisione del sito, galleria 3D, guida, Grandi domande
+
+- **Obiettivo:** richiesta del docente: revisione generale; mappe, linee del tempo e modelli 3D con lo stesso stile e la stessa interfaccia; sviluppo delle Grandi domande; due voci nuove nel menu (guida e galleria dei modellini).
+- **Uniformità:** una sola linea del tempo per 15 slide (`lezioni/comune/tempo.js`), un solo aspetto per le mappe (`mappe.css`, `mappe.js`), stessi tasti «+ − Rimetti a posto» e stessa tastiera nei modelli (`scheda3d.js`). I nomi sulle mappe hanno misura fissa e non si coprono.
+- **Galleria modellini** (`galleria/`, `dati/modellini.js`): 39 modelli su uno scaffale, filtri per epoca, luogo e tipo, apertura a tutto schermo, passaggio alla lezione e ritorno allo stesso ripiano. Prima le anteprime (880 KB in tutto), poi il file 3D solo se scelto.
+- **Come funziona il sito** (`guida/`, `lezioni/comune/guida.js`): tre strade, ognuna con «Prova subito» sulla pagina vera.
+- **Grandi domande:** da 12 a 16 (volto, guerra, natura, copia), 194 tappe. Linea delle epoche, filtro per classe, confronti e spunti a tutto schermo uno alla volta, rimandi tra domande, passaggio a «Prepara lezione».
+- **Difetti corretti:** 50 miniature mancanti (46 Cinquecento, 4 Arte greca); segnaposto del libro nella linea del Novecento; parole nuove tradotte in otto lingue e 216 voci superate tolte dai file `lingue/`.
+- **Prove:** tutte le 1853 slide aperte a 1366 × 768 (nessun errore, nessuna immagine mancante); 29 pagine interne in tre formati, nessun collegamento interno rotto; tre percorsi della guida provati dall’inizio alla fine; rotazione da tastiera su 39 modelli; 15 controlli `.mjs` superati; prova LIM sulle 16 lezioni superata (Egitto e la parte finale al secondo tentativo, da soli: al primo il PC era sotto carico). Non provati: pannello reale, Chromium 108.
+- **Aperto (docente):** rileggere i testi nuovi delle quattro domande. Traduzioni non rilette da madrelingua. Restano da avere le foto delle pp. 68 (Etruschi), 220-223 (Quattrocento), 268-269 (Cinquecento).
+- **Stato:** in pubblicazione.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Preistoria: tre deviazioni
 
 - **Obiettivo:** richiesta del docente: la marcia del progresso e le opere contemporanee diventano deviazioni, il resto non cambia. Liberare spazio sul disco.

@@ -138,23 +138,6 @@ button{font-family:inherit;color:inherit}
 .card .ba small{display:block;margin-top:8px;opacity:.85;font-size:.85em}
 .card .fa img{max-width:80%;max-height:62%;object-fit:contain;margin-bottom:8px}
 /* timeline */
-.tl{position:absolute;inset:0;display:flex;flex-direction:column}
-.tl .ax{position:relative;flex:0 0 auto;height:150px;margin:0 14px}
-.tl .life{position:absolute;height:16px;border-radius:8px;background:color-mix(in srgb,var(--accent) 22%,transparent);font:500 11px/16px var(--ff-title);padding-left:7px;color:var(--fg2);white-space:nowrap;overflow:hidden}
-.tl .yr{position:absolute;bottom:0;font:500 11px var(--ff-title);color:var(--muted);transform:translateX(-50%)}
-.tl .base{position:absolute;left:0;right:0;bottom:16px;height:2px;background:var(--line)}
-.tl .ev{position:absolute;width:12px;height:12px;margin-left:-6px;border-radius:6px;cursor:pointer;border:2px solid var(--bg)}
-.tl .ev.s{background:var(--fg2)}.tl .ev.a{background:var(--accent)}.tl .ev.v{background:#c9a227}
-.tl .lens{position:absolute;top:-6px;bottom:10px;border:2px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,transparent);cursor:grab;touch-action:none}
-.tl .lens:after{content:"";position:absolute;right:-12px;bottom:-14px;width:16px;height:4px;background:var(--accent);transform:rotate(45deg);border-radius:2px}
-.tl .det{flex:1 1 auto;overflow:auto;padding:8px 14px 4px;font-size:var(--tlfs,15px);line-height:1.4}
-.tl .det .e{display:flex;gap:12px;margin:0 0 9px}
-.tl .det .e b{flex:0 0 auto;font-family:var(--ff-title);font-weight:600;color:var(--accent);min-width:44px}
-.tl .det .e.s b{color:var(--fg2)}.tl .det .e.v b{color:#b8901a}
-.tl .leg{display:flex;gap:14px;font-size:12px;color:var(--muted);padding:0 14px 6px}
-.tl .leg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:5px;margin-right:5px;vertical-align:-1px;background:var(--fg2)}
-.tl .leg span.a:before{background:var(--accent)}.tl .leg span.v:before{background:#c9a227}
-.tl .ttl2{font:500 13px var(--ff-title);letter-spacing:.06em;color:var(--muted);padding:2px 14px 6px}
 /* map */
 .mp{position:absolute;inset:0}
 .mp svg{width:100%;height:100%;display:block}
@@ -193,13 +176,15 @@ button{font-family:inherit;color:inherit}
 <style>.homel{position:fixed;top:12px;left:max(4vw,16px);z-index:30;font:700 14px "Futura","Futura PT","Jost",system-ui,sans-serif;color:var(--ink,#221a14);text-decoration:none;line-height:28px}.homel:hover{color:var(--och,#b23f1c)}</style>
 <style id="homel-pill">.homel{display:inline-flex;align-items:center;min-height:30px;line-height:1;padding:0 12px;margin-left:-12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.homel{color:var(--fg)}.homel:hover{color:var(--cap-t)}</style>
 <script src="/lezioni/comune/ingrandisci.js?v=3f239fa9"></script><script src="/lezioni/comune/compat.js?v=62178d65"></script>
-<link rel="stylesheet" href="/lezioni/comune/mappe.css?v=ac66545b">
+<link rel="stylesheet" href="/lezioni/comune/mappe.css?v=f43ac360">
 <script src="/lezioni/comune/comandi.js?v=3c72538c"></script>
-<script src="/dati/sezioni.js?v=f2845f48"></script><script defer src="/lezioni/comune/ripresa.js?v=2bd44d46"></script>
-<script src="/lezioni/comune/lingue.js?v=5bdb1ada" data-lingue="en,fr,es,bn,ary,ar,zh,wo"></script>
+<script src="/dati/sezioni.js?v=d1741b88"></script><script defer src="/lezioni/comune/ripresa.js?v=2bd44d46"></script>
+<script src="/lezioni/comune/lingue.js?v=ab42319d" data-lingue="en,fr,es,bn,ary,ar,zh,wo"></script>
 <script src="/lezioni/comune/domande.js?v=dcbe6ed3"></script>
 <link rel="stylesheet" href="/editoriale.css?v=10ef04f1">
 <link rel="stylesheet" href="/lezioni/comune/lim.css?v=0867706a">
+<script src="/lezioni/comune/mappe.js?v=20861379"></script>
+<script src="/lezioni/comune/tempo.js?v=1b4b28f6"></script>
 <script src="/lezioni/comune/lettore.js?v=49f3c5d6"></script>
 </head>
 <body>
@@ -608,30 +593,15 @@ WIDGETS.motti=function(w,box){
   M.forEach(function(m){ var c=el("div","card",'<div class="in"><div class="fa"><img src="'+src(m[0])+'" alt=""><b style="font-size:.75em;letter-spacing:.05em">'+esc(m[2])+'</b></div><div class="ba"><div><b style="font-family:var(--ff-title);font-size:1.4em">'+esc(m[1])+'</b><br>«'+esc(m[3])+'»</div></div></div>'); c.addEventListener("click",function(){c.classList.toggle("f")}); gl.appendChild(c); });
   w.appendChild(gl);
 };
-WIDGETS.timeline=function(w,box){
-  var T=L.timeline, LV=L.lives, y0=1445, y1=1605, span=y1-y0;
-  var t=el("div","tl"); w.appendChild(t);
-  t.appendChild(el("div","ttl2","1450 — 1600"));
-  var ax=el("div","ax"); t.appendChild(ax);
-  t.appendChild(el("div","leg",'<span class="s">Storia</span><span class="a">Opere</span><span class="v">Vite degli artisti</span>'));
-  var det=el("div","det"); t.appendChild(det);
-  det.style.setProperty("--tlfs",Math.max(13,Math.min(18,box.h*0.028))+"px");
-  var AW=box.w-28; function X(y){ return (y-y0)/span*AW; }
-  LV.forEach(function(l,n){ var b=el("div","life",esc(l[0])+" "+l[1]+"–"+l[2]); b.style.cssText="left:"+X(l[1])+"px;width:"+(X(l[2])-X(l[1]))+"px;top:"+(n*19)+"px"; ax.appendChild(b); });
-  ax.appendChild(el("div","base"));
-  for(var y=1450;y<=1600;y+=25){ var yr=el("div","yr",String(y)); yr.style.left=X(y)+"px"; ax.appendChild(yr); }
-  var rowY={v:84,s:104,a:94};
-  T.forEach(function(e,n){ var d=el("div","ev "+e[1]); d.style.left=X(e[0])+"px"; d.style.top=(rowY[e[1]])+"px"; d.title=Math.floor(e[0]); d.dataset.n=n; ax.appendChild(d); });
-  var lensY=24, lw=Math.max(60,X(y0+24)-X(y0)); var lens=el("div","lens"); lens.style.width=lw+"px"; ax.appendChild(lens);
-  var pos=1490;
-  function upd(){ var lx=X(pos)-lw/2; lens.style.left=lx+"px"; var a=pos-12, b=pos+12; var ev=T.filter(function(e){return e[0]>=a&&e[0]<=b});
-    det.innerHTML= ev.length? ev.map(function(e){return '<div class="e '+e[1]+'"><b>'+Math.floor(e[0])+'</b><span>'+esc(e[2])+'</span></div>'}).join("") : '<div class="e"><span>—</span></div>'; }
-  upd();
-  var drag=null;
-  lens.addEventListener("pointerdown",function(e){ drag={x:e.clientX,p:pos}; try{lens.setPointerCapture(e.pointerId)}catch(_){}; e.stopPropagation(); });
-  lens.addEventListener("pointermove",function(e){ if(!drag) return; pos=Math.max(y0+10,Math.min(y1-10, drag.p+(e.clientX-drag.x)/AW*span)); upd(); });
-  lens.addEventListener("pointerup",function(){ drag=null; });
-  ax.addEventListener("click",function(e){ var d=e.target.closest(".ev"); if(d){ pos=Math.max(y0+10,Math.min(y1-10,T[+d.dataset.n][0])); upd(); } else if(!e.target.closest(".lens")){ var r=ax.getBoundingClientRect(); pos=Math.max(y0+10,Math.min(y1-10,y0+(e.clientX-r.left)/AW*span)); upd(); } });
+/* linea del tempo comune (tempo.js): opere con la loro slide, fatti storici senza immagine, una riga per artista */
+WIDGETS.timeline=function(w){
+  var NOMI={1492:"Il Nuovo Mondo",1494:"I Medici cacciati da Firenze",1503:"Giulio II papa",1503.5:"La Gioconda",1508:"La Cappella Sistina",1509:"La sconfitta di Venezia",1509.5:"La Scuola di Atene",1513:"I Medici tornano a Firenze.",1517:"La Riforma protestante",1527:"Il Sacco di Roma",1534:"Lo scisma anglicano",1538:"La Venere di Urbino",1545:"Il Concilio di Trento",1563:"La Controriforma",1563.5:"La grande torre di Babele",1566:"La Rotonda di Palladio",1571:"La battaglia di Lepanto",1580:"Il Teatro Olimpico",1588:"L’Invincibile Armata",1592:"L’Ultima Cena di Tintoretto"};
+  var vite=L.lives.concat([["Palladio",1508,1580],["Tintoretto",1518,1594],["Paolo Veronese",1528,1588]]), P={1492:1,1503.5:1,1508:1,1517:1,1527:1,1545:1};
+  var DI={1503.5:0,1508:1,1509.5:2,1538:3,1566:4,1580:4,1592:5};
+  function sl(t){ var i=S.findIndex(function(s){return s.tree!=null&&(L.groups[s.g].it||[])[0]===t}); return i; }
+  LineaTempo(w,{da:1450,a:1600,viste:[["Tutto",1450,1600],["1480–1530",1480,1530],["1525–1600",1525,1600]],
+    vite:vite.map(function(l,i){return {n:l[0],a:l[1],b:l[2],c:[0,1,2,5,3,6,7][i]}}),
+    eventi:L.timeline.filter(function(e){return e[1]!=="v"&&NOMI[e[0]]}).map(function(e){ var n=NOMI[e[0]], i=e[1]==="a"?sl(n):-1, f=i>=0?(function(k){return k&&src(k)})((S[i].leaves.find(function(l){return l.t==="img"&&!/^s\d+_/.test(l.cl.m[0].k)})||S[i].leaves.find(function(l){return l.t==="img"})||{cl:{m:[{}]}}).cl.m[0].k):null; return {a:Math.floor(e[0]),n:n,d:e[2].replace(/\.$/,"")===n.replace(/\.$/,"")?"":e[2],p:P[e[0]],v:DI[e[0]],f:f,vai:i>=0?function(){window.LEZ.go(i)}:null}; })});
 };
 WIDGETS.map=function(w,box){
   var M=L.map, P=L.places;
@@ -639,19 +609,21 @@ WIDGETS.map=function(w,box){
   var vb=[0,0,M.W,M.H];
   // initial view: zoom toward Italy/Europe area containing all places
   var svg='<svg viewBox="'+vb.join(" ")+'" preserveAspectRatio="xMidYMid meet"><rect class="sea" x="-50" y="-50" width="'+(M.W+100)+'" height="'+(M.H+100)+'"/>'+M.c.map(function(c){return '<path class="land'+(c.n==="Italy"||c.n==="San Marino"||c.n==="Vatican"?" it":"")+'" d="'+c.d+'"/>'}).join("")+'<g class="pls"></g></svg>';
-  m.innerHTML=svg+'<button class="reset">Tutta la mappa</button><div class="card2"></div>';
+  m.innerHTML=svg+'<div class="mtools"><button type="button" class="reset">Tutta la mappa</button></div><div class="card2"></div>';
   var s=$("svg",m), gp=$(".pls",m), card=$(".card2",m), reset=$(".reset",m);
-  var labelSide={Vinci:"l",Caprese:"b",Padova:"b",Vicenza:"l","Castelfranco Veneto":"t",Venezia:"r",Firenze:"r",Urbino:"r",Parma:"l",Trento:"l","Pieve di Cadore":"r",Milano:"l"};
+  var labelSide={Vinci:"l",Caprese:"b",Padova:"b",Vicenza:"l","Castelfranco Veneto":"t",Venezia:"r",Firenze:"b",Urbino:"r",Parma:"l",Trento:"l","Pieve di Cadore":"r",Milano:"l"};
   P.forEach(function(p,n){ var q=M.p[n]; var side=labelSide[p[0]]||"r"; var tx=side==="l"?-8:8, anchor=side==="l"?"end":"start", ty=4; if(side==="b"){tx=0;ty=16;anchor="middle"} if(side==="t"){tx=0;ty=-8;anchor="middle"}
-    gp.insertAdjacentHTML("beforeend",'<g class="pl'+(p[3]?"":" h")+'" data-n="'+n+'"><circle cx="'+q[1]+'" cy="'+q[2]+'" r="6"/><text x="'+(q[1]+tx)+'" y="'+(q[2]+ty)+'" text-anchor="'+anchor+'">'+esc(p[0])+'</text></g>'); });
+    gp.insertAdjacentHTML("beforeend",'<g class="pl'+(p[3]?"":" h")+'" data-n="'+n+'"><circle cx="'+q[1]+'" cy="'+q[2]+'" r="6"/><text x="'+(q[1]+tx)+'" y="'+(q[2]+ty)+'" text-anchor="'+anchor+'" data-tx="'+tx+'" data-ty="'+ty+'">'+esc(p[0])+'</text></g>'); });
   var curVB=vb.slice(), anim=null;
-  function setVB(t){ s.setAttribute("viewBox",t.join(" ")); var k=M.W/t[2]; gp.querySelectorAll("circle").forEach(function(c){c.setAttribute("r",6/Math.sqrt(k))}); gp.querySelectorAll("text").forEach(function(c){c.style.fontSize=(15/Math.sqrt(k))+"px"; c.style.strokeWidth=(3/Math.sqrt(k))+"px"}); }
+  function setVB(t){ s.setAttribute("viewBox",t.join(" ")); var r=s.getBoundingClientRect(), k=Math.max(t[2]/Math.max(1,s.clientWidth||r.width||box.w), t[3]/Math.max(1,s.clientHeight||r.height||box.h));
+    gp.querySelectorAll(".pl").forEach(function(g){ var q=M.p[+g.dataset.n], tt=g.lastChild; g.firstChild.setAttribute("r",6.5*k); tt.setAttribute("x",q[1]+tt.dataset.tx*k*1.15); tt.setAttribute("y",q[2]+tt.dataset.ty*k*1.15); tt.style.fontSize=(15*k)+"px"; tt.style.strokeWidth=(3.5*k)+"px"; }); }
   function animTo(t){ var from=curVB.slice(), st=performance.now(); cancelAnimationFrame(anim);
     (function f(now){ var u=Math.min(1,(now-st)/650); u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; var v=from.map(function(a,i){return a+(t[i]-a)*u}); setVB(v); curVB=v; if(u<1) anim=requestAnimationFrame(f); })(st); }
   // start framed on the places
   var xs=M.p.map(function(q){return q[1]}), ys=M.p.map(function(q){return q[2]});
   var bx0=Math.min.apply(0,xs)-90, bx1=Math.max.apply(0,xs)+120, by0=Math.min.apply(0,ys)-60, by1=Math.max.apply(0,ys)+90;
   var home=[bx0,by0,bx1-bx0,by1-by0]; setVB(home); curVB=home.slice();
+  MuoviMappa(m,s,{leggi:function(){return curVB},metti:function(v){cancelAnimationFrame(anim); curVB=v; setVB(v); reset.classList.toggle("on",Math.abs(v[2]-home[2])>1||Math.abs(v[0]-home[0])>1)},casa:home,tasti:$(".mtools",m)});
   gp.addEventListener("click",function(e){ var g=e.target.closest(".pl"); if(!g) return; var n=+g.dataset.n, q=M.p[n], p=P[n];
     var ww=170, hh=ww*(box.h/box.w); animTo([q[1]-ww/2,q[2]-hh/2,ww,hh]); reset.classList.add("on");
     card.innerHTML=(p[3]?'<img src="'+src(p[3])+'" data-zk="'+p[3]+'" alt="">':"")+'<div><b>'+esc(p[0])+'</b>'+esc(p[4])+'</div>'; card.classList.add("on");
@@ -680,6 +652,6 @@ show();
 </script>
 <script src="/lezioni/comune/schermo.js?v=7d29d51e"></script>
 <script src="/lezioni/comune/lim.js?v=8768b260"></script>
-<script src="/lezioni/comune/museo.js?v=17d4fa21"></script><script src="/lezioni/comune/indice.js?v=57bfa250"></script>
+<script src="/lezioni/comune/museo.js?v=0183d52c"></script><script src="/lezioni/comune/indice.js?v=57bfa250"></script>
 </body>
 </html>

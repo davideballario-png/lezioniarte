@@ -45,40 +45,8 @@ W.timeline=(f)=>{
   [1506,0,"Ritrovamento del Laocoonte","laocoonte","i082.webp"],
   [1517,0,"Riforma protestante",null,null],
   [1545,1563,"Concilio di Trento",null,null]];
- f.innerHTML='<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:8px"><div class="wbtns"><button class="pill" data-v="all">1400 – 1600</button><button class="pill" data-v="q">Zoom sul Quattrocento</button><span class="sp"></span><span class="wnote tlleg"></span></div><div class="wnote tltx"></div><div class="tlbox" data-noswipe style="position:relative;flex:1;min-height:0;overflow:hidden"></div><div class="card tlcard" style="display:none;position:absolute;right:0;bottom:0;padding:10px 12px;max-width:320px;gap:10px;align-items:center;z-index:3"></div></div>';
- const box=f.querySelector(".tlbox"),card=f.querySelector(".tlcard");
- f.querySelector(".tlleg").innerHTML=P.map(p=>`<span style="white-space:nowrap;margin-left:10px"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${p[3]};vertical-align:-1px;margin-right:4px"></i>${p[2]}</span>`).join("");
- let v="all";
- function draw(){
-  const Wd=box.clientWidth,H=box.clientHeight;if(!Wd)return;
-  const a=v==="all"?1395:1397,b=v==="all"?1605:1508;
-  f.querySelector(".tltx").textContent=v==="all"?"La linea va dal 1400 al 1600: due secoli. Il Quattrocento ne occupa la prima metà. Tocca un pallino per vedere l’evento.":"Zoom sul Quattrocento: dal 1400 al 1500. Ogni tacca è un decennio.";
-  f.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
-  const X=y=>24+(y-a)/(b-a)*(Wd-48);
-  const axisY=Math.round(H*0.78);
-  let h=`<svg width="${Wd}" height="${H}" style="position:absolute;inset:0;overflow:visible">`;
-  P.forEach(p=>{const x1=Math.max(X(p[0]),0),x2=Math.min(X(p[1]),Wd);if(x2>x1)h+=`<rect x="${x1}" y="${axisY}" width="${x2-x1}" height="26" fill="${p[3]}" opacity=".35"/><text x="${x1+6}" y="${axisY+18}" font-size="12" font-family="Jost,sans-serif" font-weight="600" fill="${p[3]}" style="filter:brightness(.7)">${x2-x1>110?p[2].toUpperCase():""}</text>`});
-  h+=`<line x1="0" x2="${Wd}" y1="${axisY}" y2="${axisY}" stroke="currentColor" stroke-width="2"/>`;
-  const step=v==="all"?50:10;
-  for(let y=Math.ceil(a/step)*step;y<=b;y+=step){const x=X(y),big=y%100===0;h+=`<line x1="${x}" x2="${x}" y1="${axisY-(big?10:5)}" y2="${axisY+(big?36:30)}" stroke="currentColor" opacity="${big?.8:.35}"/><text x="${x}" y="${axisY+50}" text-anchor="middle" font-size="${big?14:11}" font-family="Jost,sans-serif" fill="currentColor" opacity="${big?1:.7}" font-weight="${big?600:400}">${y}</text>`}
-  if(v==="all"){h+=`<text x="${(X(1400)+X(1500))/2}" y="${axisY+68}" text-anchor="middle" font-size="12" style="fill:var(--och)" font-family="Jost,sans-serif" font-weight="600">XV SECOLO · QUATTROCENTO</text><text x="${(X(1500)+X(1600))/2}" y="${axisY+68}" text-anchor="middle" font-size="12" style="fill:var(--mut)" font-family="Jost,sans-serif">XVI SECOLO · CINQUECENTO</text>`}
-  h+="</svg>";box.innerHTML=h;
-  /* events on levels */
-  const ev=E.filter(e=>e[0]>=a&&e[0]<=b);const lvTop=8,lvH=Math.max(26,Math.min(34,(axisY-40)/9));const lanes=[];
-  const fs=innerWidth<600?11:12.5;
-  ev.forEach(e=>{const x=X(e[0]);const label=(e[1]?e[0]+"–"+e[1]:e[0])+" "+e[2];const w=Math.min(label.length*fs*0.52+16,Wd*.6);
-   let l=0;while(lanes[l]!=null&&lanes[l]>x-4)l++;const maxL=Math.floor((axisY-30-lvTop)/lvH);if(l>maxL)l=maxL;lanes[l]=x+w;
-   const y=axisY-24-l*lvH;
-   const g=el("div");g.style.cssText=`position:absolute;left:${x}px;top:${y}px;transform:translateY(-50%);font-size:${fs}px;line-height:1.1;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:4px;opacity:0;animation:fin .4s ease ${ev.indexOf(e)*0.04}s forwards`;
-   g.innerHTML=`<span style="position:absolute;left:0;top:50%;width:1px;height:${axisY-y}px;background:currentColor;opacity:.25"></span><i style="width:11px;height:11px;margin-left:-5px;border-radius:50%;background:${e[3]?'var(--och)':'var(--mut)'};border:2px solid var(--bg);flex:0 0 auto;position:relative"></i><span style="background:var(--bg);padding:1px 3px;border-radius:3px;max-width:${Wd*.6}px;overflow:hidden;text-overflow:ellipsis"><b style="color:var(--och);font-family:Jost,sans-serif">${e[1]?e[0]+"–"+e[1]:e[0]}</b> ${esc(e[2])}</span>`;
-   if(e[1]){const bar=el("div");bar.style.cssText=`position:absolute;left:${x}px;width:${X(e[1])-x}px;top:${axisY-5}px;height:5px;background:var(--och);opacity:.7;border-radius:3px`;box.append(bar)}
-   if(x>Wd*.62){g.style.left="auto";g.style.right=(Wd-x)+"px";g.style.flexDirection="row-reverse";g.querySelector("span").style.left="auto";g.querySelector("span").style.right="0";g.querySelector("i").style.margin="0 -5px 0 0"}
-   g.onclick=ev2=>{ev2.stopPropagation();show(e)};box.append(g)});
- }
- function show(e){card.style.display="flex";card.innerHTML=(e[4]?`<img src="${IMGS[e[4]]}" style="width:90px;height:70px;object-fit:cover;border-radius:4px;flex:0 0 auto">`:"")+`<div><div style="font-family:Jost,sans-serif;color:var(--och);font-weight:600">${e[1]?e[0]+"–"+e[1]:e[0]}</div><div style="font-size:14px;line-height:1.3">${esc(e[2])}</div>${e[3]?`<button class="go">Vai alla slide →</button>`:""}</div><button class="go" style="align-self:flex-start;margin-left:4px">×</button>`;
-  const bs=card.querySelectorAll("button");if(e[3])bs[0].onclick=()=>goId(e[3]);bs[bs.length-1].onclick=()=>card.style.display="none"}
- f.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{v=x.dataset.v;card.style.display="none";draw()});
- return{enter:draw,resize:draw};
+ return LineaTempo(f, {da: 1400, a: 1600, viste: [['Tutto', 1400, 1600], ['1400–1450', 1400, 1450], ['1450–1500', 1450, 1500], ['1500–1600', 1500, 1600]],
+  barre: P.map(([a, b, n], c) => ({n, a, b, r: 0, c: [1, 0, 3][c]})), eventi: E.map(([a, z, n, id, i]) => ({a, z, n, f: i && IMGS[i], vai: id && ID[id] != null && (() => goId(id))}))});
 };
 /* ===== Onda dell'arte classica ===== */
 W.onda=(f)=>{
@@ -177,18 +145,18 @@ W.mappa=(f)=>{
   Bruges:[["Qui vivevano Jan van Eyck e Giovanni Arnolfini","arnolfini"]],Gand:[["Polittico dell’Agnello mistico","gand"]],Lovanio:[["Ultima Cena di Dieric Bouts","cena"]],
   Berlino:[["Ritratto di Giovanni Arnolfini","marito"],["Ritratto di giovane donna","volti"]],Dresda:[["Trittico di Dresda","moda"]],Francoforte:[["Ritratto di giovane donna","volti"]],Istanbul:[["Santa Sofia","modelli"]]};
  const VB={eu:MAP.eu,it:MAP.italy};
- f.innerHTML=`<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:6px"><div class="wbtns"><button class="pill on" data-v="eu">Europa</button><button class="pill" data-v="it">Italia</button><button class="pill" data-z="1">+</button><button class="pill" data-z="-1">−</button><span class="wnote" style="margin-left:6px">Trascina per spostare la mappa.</span></div><div class="mbox" data-noswipe style="position:relative;flex:1;min-height:0;border-radius:8px;overflow:hidden;background:light-dark(#cfe0e8,#1b2a33);touch-action:none;cursor:grab"><svg style="width:100%;height:100%;display:block"></svg><div class="card mcard" style="display:none;position:absolute;left:10px;bottom:10px;max-width:min(320px,calc(100% - 20px));padding:10px 12px;max-height:70%;overflow:auto"></div></div></div>`;
+ f.innerHTML=`<div style="position:absolute;inset:0;"><div class="mtasti"><button type="button" class="on" data-v="eu">Europa</button><button type="button" data-v="it">Italia</button><button type="button" data-z="1">+</button><button type="button" data-z="-1">−</button></div><div class="mbox" data-noswipe style="position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab"><svg style="width:100%;height:100%;display:block"></svg><div class="card mcard" style="display:none;position:absolute;"></div></div></div>`;
  const svg=f.querySelector("svg"),card=f.querySelector(".mcard"),mb=f.querySelector(".mbox");let vb=[...VB.eu],sel=null,anim=null;
  function setVB(t,ms){cancelAnimationFrame(anim);if(!ms){vb=t;paint();return}const s=[...vb],t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms),e=k*(2-k);vb=s.map((v,i)=>v+(t[i]-v)*e);paint();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
  function fit(t){/* keep aspect of box */const bw=mb.clientWidth||1,bh=mb.clientHeight||1,ar=bw/bh;let [x,y,w,h]=t;if(w/h<ar){const nw=h*ar;x-=(nw-w)/2;w=nw}else{const nh=w/ar;y-=(nh-h)/2;h=nh}return[x,y,w,h]}
- function base(){svg.innerHTML=`<path d="${MAP.land}" style="fill:light-dark(#efe6d6,#3a322b);stroke:light-dark(#b9a98f,#5a4e43)" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="${MAP.borders}" fill="none" style="stroke:light-dark(#c9b99f,#54483e)" stroke-width=".5" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><g class="pts"></g>`}
+ function base(){svg.innerHTML=`<path d="${MAP.land}" style="fill:var(--u-land);stroke:var(--u-coast)" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="${MAP.borders}" fill="none" style="stroke:var(--u-bord)" stroke-width=".5" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><g class="pts"></g>`}
  function paint(){svg.setAttribute("viewBox",vb.join(" "));const k=vb[2]/mb.clientWidth;const g=svg.querySelector(".pts");g.innerHTML="";
-  Object.keys(L).forEach(n=>{const p=MAP.pts[n];if(!p)return;const on=sel===n;const it=["Firenze","Padova","Mantova","Arezzo","Urbino","Milano","Roma","Napoli","Venezia","Reggio Calabria"].includes(n);
+  const primi=["Bruges","Milano","Roma","Firenze"];Object.keys(L).sort((a,b)=>primi.indexOf(a)-primi.indexOf(b)).forEach(n=>{const p=MAP.pts[n];if(!p)return;const on=sel===n;const it=["Firenze","Padova","Mantova","Arezzo","Urbino","Milano","Roma","Napoli","Venezia","Reggio Calabria"].includes(n);
    const r=(on?8:6)*k;const fs=13*k;
-   const gg=document.createElementNS("http://www.w3.org/2000/svg","g");gg.style.cursor="pointer";
+   const gg=document.createElementNS("http://www.w3.org/2000/svg","g");gg.style.cursor="pointer";gg.setAttribute("class",on?"pl":it?"pl":"pl h");
    const showLabel=on||vb[2]<MAP.W*.55||!it||["Firenze","Roma","Milano"].includes(n);
    gg.innerHTML=`<circle cx="${p[0]}" cy="${p[1]}" r="${r*2.2}" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" style="fill:${on?"#fff":"var(--och)"};stroke:${on?"var(--och)":"#fff"}" stroke-width="${2*k}"/>`+(showLabel?`<text x="${p[0]+r+3*k}" y="${p[1]+4*k}" font-size="${fs}" font-family="Jost,sans-serif" font-weight="600" style="fill:light-dark(#3a2e26,#f0e7d9);stroke:light-dark(#efe6d6,#3a322b)" stroke-width="${3*k}" paint-order="stroke">${n}</text>`:"");
-   gg.addEventListener("click",e=>{e.stopPropagation();pick(n)});g.append(gg)});}
+   gg.addEventListener("click",e=>{e.stopPropagation();pick(n)});g.append(gg)});if(window.SfoltisciNomi)SfoltisciNomi(svg)}
  function pick(n){sel=n;paint();const ws=L[n];const first=S[ID[ws[0][1]]];const im=first&&thumbOf(first);
   card.style.display="block";card.innerHTML=`<div style="display:flex;gap:10px;align-items:flex-start">${im?`<img src="${im}" style="width:76px;height:60px;object-fit:cover;border-radius:4px;flex:0 0 auto">`:""}<div style="flex:1"><div style="font-family:Jost,sans-serif;font-weight:600;font-size:17px;color:var(--och)">${n}</div>${ws.map((w,i)=>`<div style="font-size:14px;line-height:1.3;margin-top:3px">${esc(w[0])} <button class="go" data-i="${i}" style="font-size:13px">Vai alla slide →</button></div>`).join("")}</div><button class="go mx">×</button></div>`;
   card.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>goId(ws[+b.dataset.i][1]));card.querySelector(".mx").onclick=()=>{card.style.display="none";sel=null;paint()}}

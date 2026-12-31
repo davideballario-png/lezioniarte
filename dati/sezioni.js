@@ -104,10 +104,12 @@ window.SEZIONI = ["1A", "1B", "1C", "1G", "2A", "2B", "3A", "3B", "3D"];
 
 /* Strumenti: elenco unico della tendina a destra (sito.js nella home, cornice.js nelle pagine interne): [indirizzo, nome, solo docente] */
 window.STRUMENTI = [
+  ["/guida/", "Come funziona il sito"],
   ["/studio/#cerca", "Cerca"],
   ["/atlante/", "Atlante"],
   ["/atlante/opere.html", "Mappa delle opere"],
   ["/atlante/operazioni.html", "Operazioni"],
+  ["/galleria/", "Galleria modellini"],
   ["/domande/", "Grandi domande"],
   ["/studio/#confronto", "Confronta opere"],
   ["/studio/#percorsi", "Ripassi"],

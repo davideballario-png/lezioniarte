@@ -28,7 +28,7 @@ const loadV3D = () => { if (loadV3D.on) return; loadV3D.on = 1; const s = docume
   }; document.head.append(s); };
 W.model = (f, m) => {
   f.innerHTML = `<div class="wb"><div class="m3"><div class="mload">Carico il modello 3D…</div></div>
-    <div class="wbtns"><button class="btn tor" aria-pressed="false">Torcia</button><button class="btn rst">Rimetti a posto</button></div>
+    <div class="wbtns mc-b"><button class="btn tor" aria-pressed="false">Torcia</button></div>
     </div>`;
   const box = f.querySelector('.m3'); let v = null, want = false;
   const center = () => {
@@ -45,7 +45,7 @@ W.model = (f, m) => {
   const mount = () => { if (v) return; if (!window.V3D) { loadV3D(); return; } v = V3D.mount(box, MODELS[m.model], { museum: true, onProgress: p => { const l = box.querySelector('.mload'); if (l) l.textContent = p < 1 ? `Carico il modello 3D… ${Math.round(p * 100)}%` : ''; } }); if (want) v.start(); center(); };
   addEventListener('v3d-ready', () => want && mount());
   f.querySelector('.tor').onclick = e => { if (!v) return; const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); box.classList.toggle('torch', on); v.torch(on); };
-  f.querySelector('.rst').onclick = () => v && v.reset();
+  ComandiModello(f.querySelector('.wbtns'), () => v, box);
   let releaseTimer;
   return { enter: () => { clearTimeout(releaseTimer); want = true; mount(); v && v.start(); center(); },
     leave: () => {

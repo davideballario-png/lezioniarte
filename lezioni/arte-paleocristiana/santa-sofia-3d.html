@@ -46,7 +46,7 @@ output{min-width:4.2em;font-variant-numeric:tabular-nums}
 #note h2{font:400 28px/1.1 Forum,serif;margin:0 0 12px}#note dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0 0 16px}#note dd{margin:0;font-weight:700;color:var(--gold);text-align:right}#note p{margin:0 0 12px}#note .b{position:sticky;top:0;float:right}
 @media(max-width:640px){#modi{width:100%}#modi button{flex:1;padding:0 4px;font-size:16px}#bar{gap:8px 12px;padding-block:8px}.seg button{padding:0 10px}.end{margin-left:0}.lb{font-size:13px}.ctx[data-c=spa]{flex-basis:300px}.end .b{padding:0 11px;font-size:16px}#vers{right:10px}#vers button{padding:0 9px;font-size:15px}#sub{font-size:14px}}
 </style>
-<link rel="stylesheet" href="/lezioni/comune/scheda3d.css?v=7f3a4cd6"><script src="/lezioni/comune/scheda3d.js?v=2cd9f35c"></script>
+<link rel="stylesheet" href="/lezioni/comune/scheda3d.css?v=4c2717b5"><script src="/lezioni/comune/scheda3d.js?v=438e96d4"></script>
 <div id="bar"><div class="seg" id="modi"><button data-m="est" aria-pressed="true">Esterno</button><button data-m="spa" aria-pressed="false">Spaccato</button><button data-m="int" aria-pressed="false">Interno</button><button data-m="pia" aria-pressed="false">Pianta</button></div>
 <div class="ctx" data-c="est"><span>Trascina per ruotare, rotella o due dita per avvicinarti.</span></div>
 <div class="ctx" data-c="spa" hidden><div class="seg" id="assi"><button data-a="z" aria-pressed="true">Longitudinale</button><button data-a="x" aria-pressed="false">Trasversale</button><button data-a="y" aria-pressed="false">Orizzontale</button></div><label for="pos">Taglio<input id="pos" type="range" min="-34" max="34" step="0.1" value="0"><output id="po">0 m</output></label></div>
@@ -300,6 +300,12 @@ const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('bu
 on('modi',d=>mode=d.m);on('vers',d=>{ver=+d.v;R.shadowMap.needsUpdate=true});on('assi',d=>ax=d.a);on('piani',d=>piano=+d.p);$('pos').oninput=e=>{cut[ax]=+e.target.value+.013;apply()};
 $('punto').onchange=e=>goP(e.target.value);$('et').onclick=()=>{lk[mode]=!lk[mode];apply()};$('inf').onclick=()=>$('note').hidden=!$('note').hidden;if(self==top){$('png').hidden=false;$('png').onclick=()=>{size(1);draw();R.domElement.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Santa_Sofia.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})}}
 $('chi').onclick=()=>$('note').hidden=true;
+const CASA={o:Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{t:o.t.clone(),y:o.y,p:o.p,d:o.d}])),pv:{...pv}};
+/* comandi comuni (scheda3d.js): +, −, «Rimetti a posto» e tastiera */
+Scheda3D.comandi(document.querySelector('#bar .end'),{zoom:k=>zoom(1/k),
+ ruota(x,y){if(mode=='int')return false;if(mode=='pia')pan(-x*400,-y*400);else{const o=O[key()];o.y+=x;o.p=min(1.5,max(-.12,o.p+y))}dirty=3},
+ casa(){if(mode=='int')goP($('punto').value||Object.keys(PV)[0]);else if(mode=='pia')Object.assign(pv,CASA.pv);else{const k=key(),c=CASA.o[k],o=O[k];o.t.copy(c.t);o.y=c.y;o.p=c.p;o.d=c.d;}dirty=3}});
+
 /* ---------- avvio ---------- */
 goP(Object.keys(PV)[0]);apply();Scheda3D.segui(()=>{dirty=max(dirty,2)});
 (async()=>{let b;try{b=await load()}catch(e){$('lt').textContent='Il modello non si è caricato. Ricarica la pagina.';console.error(e);return}

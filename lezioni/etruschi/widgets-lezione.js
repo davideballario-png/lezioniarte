@@ -40,24 +40,8 @@ const PASSI3 = [
 
 window.ATTIVITA = {
   tempo(w, L) {
-    const D = DATE, S1 = D.map((d, i) => i).filter(i => !D[i].o), S2 = D.map((d, i) => i).filter(i => D[i].o); let sc = 0;
-    const anno = d => -d.a + ' a.C.', tasto = i => `<button type="button" data-k="${i}">${D[i].o ? `<img src="${L.img[D[i].k].s}" alt="">` : ''}<b>${anno(D[i])}</b><span>${D[i].n}</span></button>`;
-    w.innerHTML = `<div class="ro"><div class="lin"><div class="fila" style="grid-template-columns:repeat(${S1.length},1fr)">${S1.map(tasto).join('')}</div>
-     <svg role="img" aria-label="Linea del tempo"></svg><div class="fila" style="grid-template-columns:repeat(${S2.length},1fr)">${S2.map(tasto).join('')}</div></div><p class="dice" aria-live="polite"></p></div>`;
-    const a = w.querySelector('svg'), p = w.querySelector('.dice'), B = k => w.querySelector(`button[data-k="${k}"]`);
-    const asse = () => {
-      const box = a.getBoundingClientRect(), W = a.clientWidth, h = a.clientHeight; if (!W || !h) return;
-      const X = y => 8 + (y + 920) / 850 * (W - 16), y0 = h * .5 - 15, st = W < 560, fs = Math.min(20, Math.max(11, W * .013));
-      const righe = q => { const k = q.lastIndexOf(' '); return st && k > 0 ? [q.slice(0, k), q.slice(k + 1)] : [q]; }; // sul telefono il nome va su due righe
-      a.setAttribute('viewBox', `0 0 ${W} ${h}`);
-      a.innerHTML = [[-920, -700, 'Le origini', '#8a6a3c'], [-700, -474, 'Il massimo splendore', '#a8552c'], [-474, -70, 'Roma conquista l’Etruria', '#7d2f1c']].map(([x, y, n, c]) =>
-        `<rect x="${X(x)}" y="${y0}" width="${X(y) - X(x)}" height="30" fill="${c}"/>${righe(Lingue.t(n)).map((q, i, r) => `<text font-size="${st ? 10 : fs}" x="${(X(x) + X(y)) / 2}" y="${r.length > 1 ? y0 + 12.5 + i * 11.5 : y0 + 21}" text-anchor="middle">${q}</text>`).join('')}`).join('') +
-        D.map((d, i) => { const r = B(i).getBoundingClientRect(), da = r.left + r.width / 2 - box.left, x = X(d.a), y = d.o ? y0 + 30 : y0, on = i === sc ? ' on' : '';
-          return (st ? '' : `<path class="fi${on}" d="M${da} ${d.o ? h : 0}L${x} ${d.o ? y + 8 : y - 8}V${y}"/>`) + `<circle class="${on}" cx="${x}" cy="${y}" r="${on ? 7 : 4}"/>`; }).join('');
-    };
-    const vai = k => { sc = k; w.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k)); p.innerHTML = `<b>${anno(D[k])}</b> <span>${D[k].d}</span>`; asse(); };
-    w.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) vai(+b.dataset.k); });
-    vai(0); requestAnimationFrame(asse); if (document.fonts) document.fonts.ready.then(asse);
+    LineaTempo(w, {da: -920, a: -70, viste: [['Tutto', -920, -70], ['Le origini', -920, -690], ['Il massimo splendore', -710, -460], ['Roma conquista l’Etruria', -480, -70]],
+      eventi: DATE.map(d => ({...d, f: d.k && L.img[d.k].s})), barre: [{n: 'Le origini', a: -920, b: -700, r: 0, c: 1}, {n: 'Il massimo splendore', a: -700, b: -474, r: 0, c: 0}, {n: 'Roma conquista l’Etruria', a: -474, b: -70, r: 0, c: 7}]});
   },
   passi3(w, L) {
     w.innerHTML = `<div class="ro"><div class="p3"><img src="${L.img.e43.s}" alt="Sarcofago degli Sposi"></div><div class="riga">${PASSI3.map((d, i) => `<button type="button" data-k="${i}" aria-pressed="false">${d.n}</button>`).join('')}</div><p class="dice" aria-live="polite">Guarda l’opera e prova a rispondere, poi tocca un tasto.</p></div>`;

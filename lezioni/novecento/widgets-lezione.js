@@ -32,54 +32,9 @@ function card2(host,o){
   if(o.go!=null)$(".go",c).addEventListener("click",()=>goId(o.go));
   host.appendChild(c);return c;
 }
-W.timeline=(f)=>{
-  const T=TL;let v0=T.from,v1=T.to;const MIN=6,MAXS=T.to-T.from+4;
-  f.innerHTML=`<div class="tlw"><div class="tlh"><span class="mapn">Dal ${T.from} al ${T.to}. Strisce = movimenti · pallini = opere famose · fasce a righe = guerre mondiali. Trascina per scorrere, usa + e − per ingrandire.</span><span class="sp"></span><button class="wbtn" data-z="in" aria-label="Ingrandisci">+</button><button class="wbtn" data-z="out" aria-label="Rimpicciolisci">−</button><button class="wbtn" data-z="all">Tutto</button></div><div class="tlv" data-noswipe></div><div class="tlleg"></div><div class="tlzb"><b>Zoom sulla storia</b><span>Tra il 1905 e il 1916, in soli 11 anni, nascono Fauves, Die Brücke, Cubismo, Futurismo, Astrattismo e Dada!</span><button class="wbtn" data-z="zoom">Guarda da vicino →</button></div></div>`;
-  const view=$(".tlv",f),leg=$(".tlleg",f);let card=null;
-  T.periods.forEach(p=>{const s=el("span",null,`<i style="background:${p[3]}"></i>${esc(p[2])} (${p[0]}–${p[1]>=2025?"oggi":p[1]})`);leg.appendChild(s)});
-  const lanes=[];const lane=T.periods.map(p=>{let l=lanes.findIndex(e=>e+1<=p[0]);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=p[1];return l});
-  function anim(a,b){const s0=v0,s1=v1,t0=performance.now(),D=RM?0:450;const step=t=>{const k=D?Math.min(1,(t-t0)/D):1;const e=k<.5?2*k*k:1-(-2*k+2)**2/2;v0=s0+(a-s0)*e;v1=s1+(b-s1)*e;draw();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-  function clamp(){let s=v1-v0;if(s<MIN){const c=(v0+v1)/2;v0=c-MIN/2;v1=c+MIN/2;s=MIN}if(s>MAXS){v0=T.from-2;v1=T.to+2;return}if(v0<T.from-2){v1+=T.from-2-v0;v0=T.from-2}if(v1>T.to+2){v0-=v1-T.to-2;v1=T.to+2}}
-  function draw(){
-    const Wd=view.clientWidth,H=view.clientHeight;if(!Wd)return;
-    const X=y=>(y-v0)/(v1-v0)*Wd;
-    view.querySelectorAll(":scope>*:not(.card2)").forEach(e=>e.remove());
-    const frag=document.createDocumentFragment();
-    T.wars.forEach(w=>{const d=el("div","tlwar");d.style.left=X(w[0])+"px";d.style.width=Math.max(2,X(w[1])-X(w[0]))+"px";d.appendChild(el("span",null,esc(w[2])));frag.appendChild(d)});
-    const LH=Math.max(22,Math.min(28,(H*.45)/lanes.length));
-    T.periods.forEach((p,k)=>{const b=el("button","tlp",esc(p[2]));const x0=X(p[0]),x1=X(Math.min(p[1],T.to));b.style.left=x0+"px";b.style.width=Math.max(10,x1-x0)+"px";b.style.top=(22+lane[k]*LH)+"px";b.style.background=p[3];b.title=`${p[2]} (${p[0]}–${p[1]})`;if(p[4])b.addEventListener("click",ev=>{ev.stopPropagation();showCard({t:`${p[2]} · ${p[0]}–${p[1]>=2025?"oggi":p[1]}`,go:p[4]},x0+10,22+lane[k]*LH+26)});frag.appendChild(b)});
-    const ay=22+lanes.length*LH+12;
-    const ax=el("div","tlax");ax.style.top=ay+"px";frag.appendChild(ax);
-    const span=v1-v0;const st=[1,2,5,10,20,50].find(s=>Wd/(span/s)>=56)||50;
-    for(let y=Math.ceil(v0/st)*st;y<=v1;y+=st){const x=X(y);const t=el("div","tltk");t.style.left=x+"px";t.style.top=(ay-4)+"px";t.style.height="9px";frag.appendChild(t);const l=el("div","tltl",String(y));l.style.left=x+"px";l.style.top=(ay+8)+"px";frag.appendChild(l)}
-    const maxL=Math.max(1,Math.floor((H-ay-34)/30));
-    /* altezza delle scritte: da destra a sinistra, così il filo di un'opera non taglia mai la scritta di un'altra */
-    const alt=new Map(),fatti=[];T.events.map((e,k)=>[X(e[0]),e[1].length*6.6+40,k]).filter(q=>q[0]>=-10&&q[0]<=Wd+10&&q[0]+q[1]<Wd+40).sort((a,b)=>b[0]-a[0]||b[2]-a[2]).forEach(([x,w,k])=>{
-      const lv=fatti.reduce((t,q)=>q[0]<x+w?Math.max(t,q[1]+1):t,0);if(lv<maxL){alt.set(k,lv);fatti.push([x,lv])}});
-    T.events.map((e,k)=>[e,k]).sort((a,b)=>a[0][0]-b[0][0]).forEach(([e,k])=>{
-      const x=X(e[0]);if(x<-10||x>Wd+10)return;
-      const d=el("button","tle");d.style.left=x+"px";d.style.top=(ay-7)+"px";d.title=`${e[0]} · ${e[1]}`;
-      d.addEventListener("click",ev=>{ev.stopPropagation();showCard({t:`${e[0]} · ${e[1]}`,f:e[3],go:e[2]},x,ay+10)});
-      const lv=alt.has(k)?alt.get(k):-1;
-      if(lv>=0){const l=el("div","tlel",`<b>${e[0]}</b> ${esc(e[1])}`);l.style.left=x+"px";l.style.top=(ay+26)+"px";l.style.paddingTop=(lv*30)+"px";frag.appendChild(l)}
-      frag.appendChild(d);
-    });
-    view.appendChild(frag);
-  }
-  function showCard(o,x,y){if(card)card.remove();card=card2(view,{...o,close:()=>card=null});const cw=card.offsetWidth,chh=card.offsetHeight;card.style.left=Math.max(6,Math.min(view.clientWidth-cw-6,x-cw/2))+"px";card.style.top=Math.max(6,Math.min(view.clientHeight-chh-6,y))+"px"}
-  function zoomAt(fac,cx){const Wd=view.clientWidth;const yc=v0+(cx==null?.5:cx/Wd)*(v1-v0);const n0=yc-(yc-v0)*fac,n1=yc+(v1-yc)*fac;v0=n0;v1=n1;clamp();draw()}
-  $$("[data-z]",f).forEach(b=>b.addEventListener("click",()=>{const z=b.dataset.z;if(z==="in"){const c=(v0+v1)/2,s=(v1-v0)/1.6;anim(c-s/2,c+s/2)}else if(z==="out"){const c=(v0+v1)/2;let s=Math.min(MAXS,(v1-v0)*1.6);let a=c-s/2,bb=c+s/2;if(a<T.from-2){bb+=T.from-2-a;a=T.from-2}if(bb>T.to+2){a-=bb-T.to-2;bb=T.to+2}anim(a,bb)}else if(z==="all")anim(T.from-2,T.to+2);else anim(1902,1920)}));
-  const pts=new Map();let pd=0;
-  view.addEventListener("pointerdown",e=>{if(e.target.closest("button,.card2"))return;view.setPointerCapture(e.pointerId);pts.set(e.pointerId,e.clientX);view.classList.add("drag");if(pts.size===2){const a=[...pts.values()];pd=Math.abs(a[0]-a[1])}});
-  view.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const px=pts.get(e.pointerId);
-    if(pts.size===1){const dx=e.clientX-px;const dv=-dx/view.clientWidth*(v1-v0);v0+=dv;v1+=dv;clamp();draw()}
-    else{pts.set(e.pointerId,e.clientX);const a=[...pts.values()];const d=Math.abs(a[0]-a[1]);if(pd>0&&d>0){const r=view.getBoundingClientRect();zoomAt(pd/d,(a[0]+a[1])/2-r.left)}pd=d;return}
-    pts.set(e.pointerId,e.clientX)});
-  const up=e=>{pts.delete(e.pointerId);if(!pts.size)view.classList.remove("drag")};view.addEventListener("pointerup",up);view.addEventListener("pointercancel",up);
-  view.addEventListener("wheel",e=>{e.preventDefault();const r=view.getBoundingClientRect();zoomAt(e.deltaY>0?1.15:1/1.15,e.clientX-r.left)},{passive:false});
-  v0=T.from-2;v1=T.to+2;
-  return{enter:draw,resize:draw};
-};
+W.timeline = f => LineaTempo(f, {da: TL.from, a: TL.to, viste: [['Tutto', 1900, 1955], ['1900–1920', 1900, 1920], ['1915–1945', 1915, 1945]], fasce: TL.wars,
+  barre: TL.periods.map(([a, b, n, , id], c) => ({n, a, b, c, z: b >= 2025 ? 'oggi' : '', vai: id && (() => goId(id))})),
+  eventi: TL.events.map(([a, n, id, i]) => ({a, n, f: IMGS[i] || ((S[SID[id]] || {m: []}).m.filter(x => x.f).map(x => IMGS[x.f])[0]), vai: id && (() => goId(id))}))});
 function nproj(lo,la){const l=lo*Math.PI/180,p=la*Math.PI/180,p2=p*p,p4=p2*p2;return[180*l*(0.8707-0.131979*p2+p4*(-0.013791+p4*(0.003971*p2-0.001529*p4))),-180*p*(1.007226+p2*(0.015085+p4*(-0.044475+0.028874*p2-0.005916*p4)))]}
 const VIEWS={mondo:[-170,-52,180,74],europa:[-11,35.5,41,61.5],italia:[6.3,36.4,18.8,47.2],spagna:[-10,35.6,4.6,44.2]};
 function vbOf(v){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const[x,y]=nproj(v[0]+(v[2]-v[0])*i/8,v[1]+(v[3]-v[1])*j/8);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return[x0,y0,x1-x0,y1-y0]}

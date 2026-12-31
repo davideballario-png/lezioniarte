@@ -546,7 +546,24 @@ function modifica(L) {
 }
 
 /* ---------- indirizzo: elenco oppure #modifica/<id> ---------- */
+// Da «Le grandi domande»: #domanda/<id> crea una lezione con le opere del percorso, poi apre la modifica.
+function daDomanda(id) {
+  const crea = () => pronti.then(() => {
+    const d = (window.GRANDI_DOMANDE || []).find(x => x.id === id);
+    if (!d || !IND) { location.replace('#'); return; }
+    const viste = new Set(), passi = [];
+    d.tappe.forEach(t => { const k = t.lez + '/' + t.n, x = (IND[t.lez] || [])[t.n - 1]; if (x && !viste.has(k)) { viste.add(k); passi.push({t: 'slide', lez: t.lez, n: t.n, h: x.h}); } });
+    if (passi.length) passi[passi.length - 1].nota = 'Per discutere:\n' + (d.spunti || []).map(q => '· ' + q).join('\n');
+    const n = pulisci({nome: d.domanda, passi});
+    DB.lezioni.push(n); salva();
+    location.replace('#modifica/' + n.id);
+  });
+  if (window.GRANDI_DOMANDE) return crea();
+  const s = document.createElement('script'); s.src = '/dati/domande.js'; s.onload = crea; s.onerror = () => location.replace('#'); document.head.append(s);
+}
 function mostra() {
+  const q = /^#domanda\/([a-z-]+)$/.exec(location.hash);
+  if (q) { daDomanda(q[1]); return; }
   const m = /^#modifica\/(.+)$/.exec(location.hash);
   const L = m && DB.lezioni.find(x => x.id === decodeURIComponent(m[1]));
   if (L) modifica(L); else elenco();

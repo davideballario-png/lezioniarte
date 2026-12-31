@@ -67,28 +67,8 @@ const passi = (f, D, disegno, cambia, cls = 'v') => {
 };
 
 /* ---------- linea del tempo dell’Egitto ---------- */
-W.tempo = f => {
-  /* una sola linea: le date con la loro immagine, i tre regni, i popoli negli stessi secoli */
-  const D = TEMPO, n = D.length; let sc = 0; nudo(f);
-  f.innerHTML = `<div class="tmp"><div class="tmp-c">${D.map((d, i) => `<button data-i="${i}"><img src="${d.f}" alt=""><b>${-d.a}</b><span>${d.n}</span></button>`).join('')}</div><svg class="tmp-a" role="img" aria-label="Linea del tempo"></svg><p class="tmp-d" aria-live="polite"></p></div>`;
-  const a = f.querySelector('.tmp-a'), p = f.querySelector('.tmp-d'), carte = [...f.querySelectorAll('.tmp-c button')];
-  const asse = () => {
-    const w = f.clientWidth; if (!w) return;
-    f.firstChild.classList.toggle('medio', w >= 600 && w < 860);
-    const h = Math.max(110, a.clientHeight);
-    const stretto = w < 600, X = y => 8 + (4000 - y) / 4000 * (w - 16), cima = stretto ? 6 : h * .27, alt = (h - cima - 24) / 5, box = a.getBoundingClientRect(), k = box.width / w || 1;
-    a.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const barra = (r, c, y) => { const lw = X(r.b) - X(r.a), fs = Math.min(19, Math.max(12, innerWidth * .0105), (lw - 6) / r.n.length / .53); return `<rect class="${c}" x="${X(r.a)}" y="${y}" width="${lw}" height="${alt - 5}" rx="3"/>${fs < 9 ? '' : `<text class="su" style="font-size:${fs}px" x="${(X(r.a) + X(r.b)) / 2}" y="${y + (alt - 5) / 2 + 5}" text-anchor="middle">${r.n}</text>`}`; };
-    let anni = ''; for (let y = 4000; y >= 0; y -= stretto ? 1000 : 500) anni += `<path class="gr" d="M${X(y)} ${cima}V${h - 18}"/><text x="${X(y)}" y="${h - 3}" text-anchor="${y === 4000 ? 'start' : y ? 'middle' : 'end'}">${y}${y ? '' : ' a.C.'}</text>`;
-    a.innerHTML = anni + REGNI.map(r => barra(r, 're', cima)).join('') + POPOLI.map((r, i) => barra(r, r.n === 'Egizi' ? 'eg-b' : 'al', cima + alt * [2, 3, 4, 1][i])).join('') +
-      D.map((d, i) => { const x = X(-d.a), r = carte[i].getBoundingClientRect(), da = (r.left + r.width / 2 - box.left) / k;
-        return (stretto ? '' : `<path class="fi${i === sc ? ' on' : ''}" d="M${da} 0V6L${x} ${cima - 10}V${cima}"/>`) + `<circle class="${i === sc ? 'on' : ''}" cx="${x}" cy="${cima}" r="${i === sc ? 7 : 4}"/>`; }).join('');
-  };
-  const vai = i => { sc = i; const d = D[i]; p.innerHTML = `<b>${-d.a} a.C.</b> <strong>${d.n}</strong> <span>${d.d}</span>`; carte.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); asse(); };
-  f.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) vai(+b.dataset.i); });
-  vai(0);
-  return {enter: asse, leave() {}, resize: asse};
-};
+W.tempo = f => LineaTempo(f, {da: -4000, a: 0, viste: [['Tutto', -4000, 0], ['Antico Regno', -3100, -2100], ['Medio Regno', -2150, -1500], ['Nuovo Regno', -1600, -1050]],
+  eventi: TEMPO, barre: [...REGNI.map(r => ({n: r.n, a: -r.a, b: -r.b, r: 0, c: 0})), ...POPOLI.map((r, i) => ({n: r.n, a: -r.a, b: -r.b, r: [2, 3, 4, 1][i], c: r.n === 'Egizi' ? 1 : 4}))]});
 
 /* ---------- modelli Blender: <nome>-3d.html e modelli/<nome>.*, stesso visore delle ziqqurat ---------- */
 const modello3d = (nome, titolo) => f => {

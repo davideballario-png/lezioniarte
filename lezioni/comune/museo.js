@@ -409,6 +409,7 @@
     /* ---------- lezione personalizzata (/prepara/): percorso.js solo quando serve ---------- */
     window.Museo.M = M; window.Museo.avviso = avviso;
     if (percorso) { const s = d.createElement('script'); s.src = '/lezioni/comune/percorso.js'; d.head.append(s); }
+    if (/[?&](?:guida|galleria)=/.test(location.search)) { const s = d.createElement('script'); s.src = '/lezioni/comune/guida.js'; d.head.append(s); }  // guida dal vivo, ritorno alla galleria
     /* ---------- fonti e crediti (/dati/fonti.json): tasto «Fonti» solo nelle slide di opere documentate ---------- */
     const sf = d.createElement('script'); sf.src = '/fonti/fonti.js';
     sf.onload = () => window.Fonti?.lezione(M, lezione); d.head.append(sf);

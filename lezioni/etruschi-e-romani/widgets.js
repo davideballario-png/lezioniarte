@@ -693,7 +693,7 @@ window.HMap = function (host, cfg) {
     leg.hidden = !v.legend;
     tlb.hidden = !v.tl; root.classList.toggle('tl', !!v.tl);
     if (v.tl) { rng.min = v.tl.min; rng.max = v.tl.max; rng.step = v.tl.step || 1; year = v.tl.start != null ? v.tl.start : v.tl.max; rng.value = year; } else year = null;
-    ui.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', views[i] === v));
+    ui.querySelectorAll('button').forEach((b, i) => b.dataset.v != null && b.setAttribute('aria-pressed', views[i] === v));
   }
   function apply() {
     if (!V) return;
@@ -740,6 +740,8 @@ window.HMap = function (host, cfg) {
     pa = requestAnimationFrame(st); };
   rng.oninput = () => { stop(); year = +rng.value; apply(); };
   ui.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { e.stopPropagation(); view(+b.dataset.v); } });
+  ui.insertAdjacentHTML('beforeend', '<button type="button" data-z=".625" aria-label="Avvicina">+</button><button type="button" data-z="1.6" aria-label="Allontana">−</button>');
+  ui.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; e.stopPropagation(); const q = +b.dataset.z; tween([vb[0] + vb[2] * (1 - q) / 2, vb[1] + vb[3] * (1 - q) / 2, vb[2] * q, vb[3] * q], 320); });
   /* tocchi: aree e città mostrano una nota */
   let moved = false;
   svg.addEventListener('click', e => { if (moved) return; e.stopPropagation();

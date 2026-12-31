@@ -86,6 +86,14 @@ footer a{color:var(--och)}
 @media(max-width:600px){.map{height:66vh}.pop{right:8px;left:8px;bottom:8px;width:auto;max-height:55%}.pt text.lb{font-size:13px}.tabs{gap:2px 16px}.tabs button{font-size:16px}}
 .pt text.lb.big{font-size:19px;font-weight:700}.pt circle.d.big{stroke-width:3}
 .emb .tools{top:8px;left:8px;gap:4px}.emb .tools button{min-height:30px;padding:0 10px;font-size:12.5px}.emb .tools button.sq{width:30px}
+/* stessa interfaccia delle altre mappe del sito (lezioni/comune/mappe.css) */
+:root{--sea:light-dark(#c9d6d2,#1c2829);--land:light-dark(#f3ebdd,#3a2f26);--coast:light-dark(#b9ab94,#5a4c40);--bord:light-dark(#cdbb9f,#5a4a3c);--halo:light-dark(#f3ebdd,#2a211b);--velo:light-dark(rgba(235,227,213,.94),rgba(23,18,15,.94));--card:light-dark(#f8f3ea,#241d18);--tasto:clamp(14px,1.05vw,21px)}
+.map{border-radius:0}.tools,.emb .tools{top:0;left:0;gap:2px;max-width:100%}
+.tools button,.emb .tools button,.chips button{font:500 var(--tasto)/1.15 var(--fut);min-height:clamp(36px,2.6vw,46px);padding:0 .7em;border:0;border-radius:0;background:var(--velo);backdrop-filter:none}
+.tools button.sq,.emb .tools button.sq{width:clamp(36px,2.6vw,46px);padding:0;font-size:calc(var(--tasto)*1.35)}
+.tools button:hover{color:var(--och)}.tools button[aria-pressed=true],.chips button[aria-pressed=true]{background:#254e87;color:#fff}
+.pop{right:0;bottom:56px;width:min(400px,100%);max-height:calc(100% - 108px);border:0;border-radius:0;box-shadow:none}.pop img{border-radius:0}
+@media(max-width:640px){.tools button,.emb .tools button{font-size:13px;padding:0 9px}.pop{left:0;width:auto}}
 </style>
 </head>
 <body>

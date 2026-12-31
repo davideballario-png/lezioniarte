@@ -9,3 +9,84 @@
 /* Sumeri, Etruschi, Cinquecento */
 .mp .sea{fill:var(--u-sea)!important}.mp .land{fill:var(--u-land)!important;stroke:var(--u-coast)!important}
 .mp .land.it{fill:var(--u-land2)!important}.mp .pl circle{fill:var(--u-pt)!important}.mp .pl text{fill:var(--u-ink)!important}
+
+/* ———— COMANDI COMUNI di mappe e linee del tempo: testo sul colore della slide, scelto = rettangolo cobalto (come nei modelli 3D) ———— */
+:root{--u-line:light-dark(#cbbda9,#493c32);--u-mut:light-dark(#685749,#cbbfb1);--u-fut:"Futura","Futura PT","Jost",system-ui,sans-serif;--u-velo:light-dark(rgba(235,227,213,.94),rgba(23,18,15,.94));--u-cob:#254e87;--u-tasto:clamp(14px,1.05vw,21px)}
+.mc-b{display:flex;flex-wrap:wrap;gap:2px;align-items:stretch}
+html:root body .mc-b button{font:500 var(--u-tasto)/1.15 var(--u-fut);min-height:clamp(36px,2.6vw,46px);padding:0 .7em;margin:0;border:0;border-radius:0;background:var(--u-velo);box-shadow:none;color:var(--u-ink);cursor:pointer;touch-action:manipulation;white-space:nowrap;text-transform:none;letter-spacing:0}
+html:root body .mc-b button.sq{padding:0;width:clamp(36px,2.6vw,46px);font-size:1.35em;text-align:center}
+html:root body .mc-b button:hover{color:var(--u-pt)}html:root body .mc-b button[aria-pressed=true]{background:var(--u-cob);color:#fff}
+.mc-b button:focus-visible{outline:2px solid var(--u-pt);outline-offset:-2px}
+.mc-b .sq:first-of-type{margin-inline-start:0}
+
+/* ———— LINEA DEL TEMPO (tempo.js) ———— */
+.lt-t{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--u-ink);font-family:var(--u-fut);text-align:center;-webkit-user-select:none;user-select:none;overflow:hidden}
+.lt-t>.mc-b{flex:none;margin-bottom:clamp(4px,1.2vh,14px)}
+.lt-c{flex:none;margin-top:auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,.7vw,12px)}
+html:root body .lt-t .lt-c button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;padding:0 0 4px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--u-ink);font:500 clamp(13px,1.02vw,20px)/1.12 var(--u-fut);cursor:pointer;touch-action:manipulation}
+.lt-c img{width:100%;height:clamp(56px,15vh,176px);object-fit:contain;object-position:50% 100%}
+.lt-c b{font:600 clamp(15px,1.3vw,26px)/1.1 var(--u-fut);color:var(--u-pt);overflow-wrap:break-word}
+html:root body .lt-t .lt-c span{font:inherit;color:inherit;margin:0;padding:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:3.3em;max-width:100%;overflow-wrap:break-word;hyphens:auto}
+html:root body .lt-t .lt-c button[aria-pressed=true]{border-color:var(--u-pt)}.lt-c button:focus-visible{outline:2px solid var(--u-pt);outline-offset:1px}
+.lt-f{flex:none;width:100%;height:clamp(22px,5vh,56px);display:block;overflow:visible;pointer-events:none}
+.lt-f path{fill:none;stroke:var(--u-mut);stroke-width:1.2;opacity:.55}.lt-f path.on{stroke:var(--u-pt);stroke-width:2.4;opacity:1}
+.lt-g{position:relative;flex:1 1 0;min-height:40px;overflow:hidden;cursor:grab;touch-action:pan-y;direction:ltr}.lt-g:active{cursor:grabbing}
+.lt-g>*{position:absolute}
+.lt-y{top:0;width:1px;background:var(--u-line)}
+.lt-n{bottom:0;transform:translateX(-50%);font:500 clamp(12px,1vw,18px)/20px var(--u-fut);color:var(--u-mut);white-space:nowrap}.lt-n.ini{transform:none;margin-left:-10px}.lt-n.fin{transform:translateX(-100%);margin-left:10px}
+.lt-w{top:0;bottom:24px;background:repeating-linear-gradient(135deg,transparent 0 7px,light-dark(rgba(34,26,20,.13),rgba(240,231,217,.14)) 7px 10px)}
+.lt-w span{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:max-content;max-width:max(100%,76px);bottom:0;padding:1px 4px;text-align:center;background:light-dark(#ece4d6,#17120f);font:500 clamp(11px,.85vw,15px)/1.1 var(--u-fut);color:var(--u-mut)}
+html:root body .lt-t .lt-g button{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;margin:0;padding:0 5px;border:0;border-radius:0;background:var(--t);box-shadow:none;color:#fff;font-family:var(--u-fut);font-weight:500;line-height:1.05;white-space:normal;text-align:center;cursor:pointer;overflow:visible}
+html:root body .lt-t .lt-g button>span{color:inherit;font:inherit;line-height:1.05}html:root body .lt-t .lt-g button.lt-v>span,html:root body .lt-t .lt-g .fuori>span{white-space:nowrap}
+.lt-t.fitta .lt-c img{height:clamp(44px,9vh,120px)}.lt-t.fitta .lt-c span{min-height:2.2em;-webkit-line-clamp:2}
+html:root body .lt-t .lt-g button.muta span{display:none}html:root body .lt-t .lt-g button.lt-v:not(.fuori){justify-content:flex-start}
+html:root body .lt-t .lt-g button.fuori{padding:0;justify-content:flex-start}html:root body .lt-t .lt-g .fuori>span{color:var(--u-ink);position:absolute;left:100%;padding-left:6px;color:var(--u-ink)}.lt-g .fuori.prima>span{left:auto;right:100%;padding:0 6px 0 0}
+.lt-g button:focus-visible{outline:2px solid var(--u-ink);outline-offset:1px}
+.lt-o{width:11px;height:11px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--u-ink);border:2px solid var(--u-velo);box-sizing:content-box;cursor:pointer}
+.lt-o:after{content:"";position:absolute;inset:-9px}.lt-o.on{background:var(--u-pt);transform:scale(1.35);z-index:2}
+.lt-d{flex:none;margin:clamp(4px,1vh,12px) 0 auto;font-size:clamp(16px,1.4vw,27px);line-height:1.3;min-height:1.3em;text-wrap:balance}
+.lt-d b{color:var(--u-pt);font-weight:600}.lt-d strong{font-weight:600}
+html:root body .lt-t .lt-vai{font:500 .92em/1.2 var(--u-fut);min-height:36px;padding:0 .7em;border:0;border-radius:0;background:var(--u-cob);color:#fff;cursor:pointer;margin-inline-start:.4em;white-space:nowrap}
+.lt-t.basso .lt-c img{display:none}.lt-t.basso .lt-c span{min-height:0;-webkit-line-clamp:2}.lt-t.basso .lt-f{height:16px}.lt-t.basso .mc-b{margin-bottom:4px}.lt-t.basso .lt-d{font-size:clamp(14px,1.1vw,19px);margin-top:3px}
+.lt-t.stretto .lt-c{display:flex;overflow-x:auto;gap:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.lt-t.stretto .lt-c::-webkit-scrollbar{display:none}
+.lt-t.stretto .lt-c button{flex:0 0 104px}.lt-t.stretto .lt-f{height:8px}.lt-t.stretto .lt-d{min-height:3.9em}
+html:root body .m:has(.lt-t),html:root body .q4m:has(.lt-t){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+
+/* ———— MAPPE: stesso mare, stessa terra, stessi tasti in alto a sinistra (viste, + e −), stessa scheda in basso a destra, «ingrandisci» in basso a destra ———— */
+:root{--u-bord:light-dark(#cdbb9f,#5a4a3c);--u-grat:light-dark(rgba(60,80,80,.09),rgba(200,220,220,.08));--u-alone:light-dark(#f3ebdd,#2a211b);--u-carta:light-dark(#f8f3ea,#241d18)}
+html:root body :is(.lw,.wm,.hm){--sea:var(--u-sea);--land:var(--u-land);--coast:var(--u-coast);--bord:var(--u-bord);--grat:var(--u-grat);--halo:var(--u-alone);--hsea:var(--u-sea);--hland:var(--u-land);--hcoast:var(--u-coast);--hhalo:var(--u-alone);--htxt:var(--u-ink);--hpt:var(--u-pt)}
+html:root body :is(.lmap,.wm,.hm,.mp,.mbox,.wmh){border-radius:0}
+html:root body .mp svg,html:root body .mbox{background:var(--u-sea)!important}
+.wm-land{stroke:var(--u-coast)}
+html:root body .mp{overflow:hidden;touch-action:none;cursor:grab}
+/* tasti */
+html:root body :is(.ltools,.wm-ctl,.hm-ui,.mp .mtools,.mtasti){position:absolute;top:0;left:0;right:auto;bottom:auto;display:flex;flex-wrap:wrap;gap:2px;max-width:100%;padding:0;margin:0;z-index:3;pointer-events:none;background:none}
+html:root body :is(.ltools,.wm-ctl,.hm-ui,.mp .mtools,.mtasti) button{pointer-events:auto;display:inline-block;position:static;font:500 var(--u-tasto)/1.15 var(--u-fut);min-height:clamp(36px,2.6vw,46px);min-width:0;width:auto;padding:0 .7em;margin:0;border:0;border-radius:0;background:var(--u-velo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:var(--u-ink);cursor:pointer;touch-action:manipulation;white-space:nowrap}
+html:root body :is(.ltools,.wm-ctl,.hm-ui,.mp .mtools,.mtasti) button:is(.sq,[data-z]){width:clamp(36px,2.6vw,46px);padding:0;font-size:calc(var(--u-tasto)*1.35);text-align:center}
+html:root body :is(.ltools,.wm-ctl,.hm-ui,.mp .mtools,.mtasti) button:hover{color:var(--u-pt)}
+html:root body :is(.ltools,.wm-ctl,.hm-ui,.mp .mtools,.mtasti) button:is([aria-pressed=true],.on){background:var(--u-cob);color:#fff}
+:is(.ltools,.wm-ctl,.hm-ui,.mtools,.mtasti) button:focus-visible{outline:2px solid var(--u-pt);outline-offset:-2px}
+html:root body .wm-z{display:flex;gap:2px;margin:0}
+/* nomi dei luoghi */
+html:root body .wm-pt span{font:600 clamp(13px,1vw,18px)/1 var(--u-fut);color:var(--u-ink);text-shadow:0 0 3px var(--u-alone),0 0 3px var(--u-alone),0 0 6px var(--u-alone)}
+html:root body .wm-pt i{background:var(--u-pt);border:2px solid var(--u-alone);box-shadow:none}html:root body .wm-pt.sel i{background:#fff;border-color:var(--u-pt)}
+html:root body .wm-fig{border-radius:0;box-shadow:none;border-color:var(--u-alone)}html:root body .wm-fig.sel{border-color:var(--u-pt)}
+html:root body .mp .pl text{font-family:var(--u-fut);font-weight:600;fill:var(--u-ink)!important;stroke:var(--u-alone)}html:root body .mp .pl circle{stroke:var(--u-alone)}
+html:root body :is(.mp,.mbox) .pl.zitto text{visibility:hidden}
+html:root body .mp .labs text{font-family:var(--u-fut);stroke:var(--u-alone)}
+/* scheda del luogo */
+html:root body :is(.lpop,.wm-card,.mp .card2,.mcard){position:absolute;left:auto;top:auto;right:0;bottom:56px;width:min(400px,100%);max-width:100%;max-height:calc(100% - 108px);overflow:auto;padding:12px 14px;border:0;border-radius:0;box-shadow:none;background:var(--u-carta);color:var(--u-ink);font:400 clamp(15px,1.05vw,20px)/1.35 var(--u-fut);z-index:4}
+html:root body :is(.lpop h4,.wm-card b,.mp .card2 b){font:600 clamp(17px,1.3vw,25px)/1.15 var(--u-fut);color:var(--u-ink);margin:0 34px 4px 0}
+html:root body :is(.lpop,.wm-card,.mp .card2) p{font:inherit;margin:0}
+html:root body :is(.lpop,.wm-card,.mp .card2) img{border-radius:0;background:none}
+html:root body :is(.lpop .go,.wm-card [data-go],.mcard button:not(.x)){font:500 .95em/1.2 var(--u-fut);min-height:36px;margin:8px 0 0;padding:0 .7em;border:0;border-radius:0;background:var(--u-cob);color:#fff;text-decoration:none;cursor:pointer}
+html:root body :is(.lpop .x,.wm-x){position:absolute;top:0;right:0;width:40px;height:40px;border:0;border-radius:0;background:none;font-size:22px;color:var(--u-ink)}
+/* legenda, anni e note della mappa storica */
+html:root body :is(.hm-leg,.hm-tl,.hm-note,.hm-flag){border:0;border-radius:0;box-shadow:none;background:var(--u-velo);color:var(--u-ink)}
+html:root body .hm-tl{left:0;right:0;bottom:0;padding-right:clamp(48px,3.6vw,64px)}html:root body .hm-tl button{border-radius:0;background:var(--u-cob)}
+html:root body .hm-leg{right:0;top:0}html:root body .hm-leg i{border-radius:0}html:root body .hm-leg i:is(.k-dot,.k-ring){border-radius:50%}
+/* ingrandisci: sempre in basso a destra */
+html:root body .wmx{top:auto;right:10px;bottom:10px;width:42px;height:42px;border:1px solid var(--u-line);border-radius:50%;background:var(--u-velo);box-shadow:none;color:var(--u-ink);font:500 22px/1 system-ui;opacity:1}
+html:root body .wsm .wm-ctl{display:none}
+@media(max-width:640px){html:root body :is(.ltools,.wm-ctl,.hm-ui,.mp .mtools,.mtasti) button{font-size:13px;padding:0 9px}html:root body :is(.lpop,.wm-card,.mp .card2){font-size:14px}}
+html:root body .mp .labs text.sotto{opacity:.3}

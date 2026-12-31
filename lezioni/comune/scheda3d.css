@@ -89,3 +89,27 @@ body>nav{left:50%!important;transform:translateX(-50%);max-width:calc(100vw - 22
 #solet{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;width:max-content;max-width:min(62ch,calc(100% - 500px));padding:6px 12px;background:var(--velo);text-align:center;font:400 clamp(14px,1.1vw,21px)/1.35 var(--fut);color:var(--ink);pointer-events:none}
 #solet[hidden]{display:none}#solet b{font-weight:500}
 @media(max-width:900px){#solet{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:4px}#v.dark #solet{right:206px}}
+
+/* ———— stessa disposizione in tutti i modelli: titolo in alto a destra, viste in basso a sinistra, +, − e «Rimetti a posto» in basso a destra ———— */
+.c3d{display:inline-flex;gap:0;flex:none}
+button.sq{width:44px;padding:0!important;font-size:calc(var(--tasto)*1.35)!important}
+#stage>#cap{left:auto!important;right:0!important;text-align:right;padding:0 3px 3px 6px!important}
+#stage #bar #rest{display:none!important}
+#stage #bar button.sq{padding:0!important;font-size:clamp(19px,2.4vw,28px)!important}
+@media(max-width:560px){#stage .c3d .sq,#stage .c3d .casa{display:none}}
+@media(max-width:640px){#app .c3d .sq{width:38px;padding:0!important}}
+/* Vaso François: stesse posizioni */
+body>nav:has(#fine){left:18px!important;right:60px!important;bottom:10px!important;transform:none!important;width:auto!important;max-width:none!important;display:flex;flex-wrap:wrap;justify-content:space-between!important;align-items:flex-end}
+#fine{display:flex;flex-wrap:wrap;justify-content:flex-end}#fine details{position:relative;top:auto;right:auto;left:auto}#fine details article{position:absolute;right:0;bottom:100%;width:min(440px,86vw);max-height:66vh;overflow:auto;padding:14px 16px}
+#fine summary{display:flex;align-items:center;list-style:none}#fine summary::-webkit-details-marker{display:none}
+:root body>header:not(:has(nav,button)){left:auto!important;right:60px;text-align:right}
+:root.sola body>nav:has(#fine){right:18px!important}
+/* San Pietro: titolo a destra; aperti dalla galleria tutti i titoli stanno sotto i tasti della galleria */
+:root body>header{max-width:min(46ch,44vw)}:root.dentro body>header p{display:none}
+:root.galleria #v h1{left:auto!important;right:18px!important;top:118px!important;text-align:right}:root.galleria #vers{left:auto!important;right:18px!important;top:66px!important;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 36px)}
+:root.galleria #stage>#cap{top:62px!important;right:14px!important}:root.galleria body>header{top:66px!important;right:18px!important}
+:root.galleria #stage>#bar{left:14px!important;right:14px!important;bottom:10px!important}:root.galleria body>nav:has(#fine){right:18px!important}:root.galleria #stage #fs{display:none!important}:root.galleria #frecce{right:18px}
+:root.galleria #app>#bar{padding-right:18px!important}
+:root.galleria #app #load{top:46%!important;left:50%!important;transform:translateX(-50%)}
+/* oggetti (galleria/oggetto.html) */
+#ogg,#ogg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#ogg{touch-action:none;cursor:grab}#ogg.torch{background:#0d0a08}.mload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:400 18px var(--fut)}.mload:empty{display:none}

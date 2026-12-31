@@ -166,6 +166,9 @@ async function avvia() {
   Object.assign(sole.shadow.camera, {left: -q * .8, right: q * .8, top: q * .8, bottom: -q * .8, near: 1, far: q * 4}); sole.shadow.bias = -.0004; sole.shadow.normalBias = q * .0012; scene.add(sole);
   controlli = new OrbitControls(camera, canvas); controlli.enablePan = false; controlli.minDistance = M.lim[0]; controlli.maxDistance = M.lim[1]; controlli.maxPolarAngle = 1.53; controlli.addEventListener('change', () => { sporco = true; });
   $('rest').onclick = () => mostra(vista, true);
+  /* comandi comuni (scheda3d.js) */
+  const giraA = (dx, dy, k) => { const t = controlli.target, s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(t)); s.theta -= dx; s.phi = Math.min(controlli.maxPolarAngle, Math.max(.05, s.phi - dy)); s.radius = Math.min(controlli.maxDistance, Math.max(controlli.minDistance, s.radius * k)); camera.position.setFromSpherical(s).add(t); controlli.update(); sporco = true; };
+  Scheda3D.comandi($('bar'), {zoom: k => giraA(0, 0, 1 / k), ruota: (x, y) => giraA(x, y, 1), casa: () => mostra(vista, true)}, $('rest'));
 
   const [dati, bin] = await Promise.all([file(M.file + '.json', 'json'), file(M.file + '.bin', 'arrayBuffer')]);
   const tex = {}, L = new THREE.TextureLoader();

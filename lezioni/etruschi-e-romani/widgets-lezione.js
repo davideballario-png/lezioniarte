@@ -44,25 +44,8 @@ const scrivi = (p, n, d) => { p.innerHTML = `<b>${n}</b> <span>${d}</span>`; };
 /* ---------- le date di Roma: avvenimenti sopra, opere sotto ---------- */
 /* modello Blender con il visore comune (pantheon-3d.js) */
 W.pantheon3d = pagina3D('pantheon-3d.html', 'Pantheon · modello 3D');
-W.tempo = f => {
-  const D = DATE, S1 = D.map((d, i) => i).filter(i => !D[i].o), S2 = D.map((d, i) => i).filter(i => D[i].o); let sc = 0; nudo(f);
-  const anno = d => d.e || (d.a < 0 ? -d.a + ' a.C.' : d.a + ' d.C.');
-  f.innerHTML = `<div class="ro v"><div class="lin"><div class="fila" style="grid-template-columns:repeat(${S1.length},1fr)">${S1.map(i => `<button data-k="${i}"><b>${anno(D[i])}</b><span>${D[i].n}</span></button>`).join('')}</div>
-   <svg role="img" aria-label="Linea del tempo"></svg><div class="fila" style="grid-template-columns:repeat(${S2.length},1fr)">${S2.map(i => `<button data-k="${i}"><img src="${I(D[i].f)}" alt=""><b>${anno(D[i])}</b><span>${D[i].n}</span></button>`).join('')}</div></div><p class="dice" aria-live="polite"></p></div>`;
-  const a = f.querySelector('svg'), p = f.querySelector('.dice'), B = k => f.querySelector(`button[data-k="${k}"]`);
-  const asse = () => {
-    const box = a.getBoundingClientRect(), w = a.clientWidth, h = a.clientHeight; if (!w || !h) return;
-    const q = box.width / w || 1, X = y => 8 + (y + 800) / 1300 * (w - 16), y0 = h * .5 - 15, st = w < 560, fs = Math.min(20, Math.max(12, w * .013));
-    a.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    a.innerHTML = [[-753, -509, 'Età regia', '#8a6a3c'], [-509, -27, 'Repubblica', '#a8552c'], [-27, 476, 'Impero', '#7d2f1c']].map(([x, y, n, c]) =>
-      `<rect x="${X(x)}" y="${y0}" width="${X(y) - X(x)}" height="30" fill="${c}"/><text class="su" font-size="${fs}" x="${(X(x) + X(y)) / 2}" y="${y0 + 21}" text-anchor="middle">${n}</text>`).join('') +
-      D.map((d, i) => { const r = B(i).getBoundingClientRect(), da = (r.left + r.width / 2 - box.left) / q, x = X(d.a), y = d.o ? y0 + 30 : y0, on = i === sc ? ' on' : '';
-        return (st ? '' : `<path class="fi${on}" d="M${da} ${d.o ? h : 0}L${x} ${d.o ? y + 10 : y - 10}V${y}"/>`) + `<circle class="${on}" cx="${x}" cy="${y}" r="${on ? 7 : 4}"/>`; }).join('');
-  };
-  const vai = k => { sc = k; f.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k)); const d = D[k]; p.innerHTML = `<b>${anno(d)}</b> <span>${d.d}</span>`; asse(); };
-  f.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) vai(+b.dataset.k); });
-  vai(0); return { enter: asse, leave() {}, resize: asse };
-};
+W.tempo = f => LineaTempo(f, {da: -800, a: 500, viste: [['Tutto', -800, 500], ['Età regia', -780, -480], ['Repubblica', -520, -20], ['Impero', -50, 500]],
+  eventi: DATE.map(d => ({...d, f: d.f && I(d.f)})), barre: [{n: 'Età regia', a: -753, b: -509, r: 0, c: 1}, {n: 'Repubblica', a: -509, b: -27, r: 0, c: 0}, {n: 'Impero', a: -27, b: 476, r: 0, c: 7}]});
 
 /* ---------- carte: immagine e nome, poi la definizione ---------- */
 W.carte = f => {

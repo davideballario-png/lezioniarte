@@ -26,31 +26,7 @@ const SUM=[[1, "L'arco a sesto acuto spinge meno verso i lati: le chiese diventa
 W.summary=(f)=>{const w=el("div","bw"),g=el("div","sum");w.append(g);f.append(w);
  SUM.forEach(([c,t])=>{const i=S.findIndex(s=>s.sec&&s.ch===c);const m=S[i].m[0];const b=el("button",null,`<img src="${IMG(m.f)}" alt=""><span><b>${esc(CH[c])}</b>${esc(t)}</span>`);b.onclick=e=>{e.stopPropagation(); goSlide(i)};g.append(b)});return{}};
 const TL={"y0": 1080, "y1": 1420, "per": [["Suger", 1081, 1151, "#4f7a8c"], ["Cimabue", 1240, 1302, "#b0462a"], ["Dante", 1265, 1321, "#6d8a3e"], ["Giotto", 1267, 1337, "#c99a2e"], ["Simone Martini", 1284, 1344, "#8a5a9e"]], "ev": [[1088, "Cluny", "L'abbazia di Cluny"], [1140, "Saint-Denis", "L'abbazia di Saint-Denis"], [1163, "Notre-Dame", "Nostra Signora"], [1174, "Canterbury", "Canterbury"], [1230, "Villard de Honnecourt", "Il quaderno di un architetto"], [1248, "Sainte-Chapelle", "La cappella del re"], [1248, "Colonia", "La cattedrale di Colonia"], [1266, "Chiostro di Amalfi", "Il Chiostro del Paradiso"], [1270, "Croce di Cimabue", "Il Cristo sofferente"], [1290, "Croce di Giotto", "La croce di Giotto"], [1303, "Cappella degli Scrovegni", "La Cappella degli Scrovegni"], [1333, "Annunciazione", "Simone Martini"], [1340, "Palazzo Ducale", "Il Palazzo Ducale"], [1386, "Duomo di Milano", "Il Duomo di Milano"]]};
-W.timeline=(f)=>{
- const w=el("div","bw");const leg=el("div","leg",TL.per.map(p=>`<span><i style="background:${p[3]}"></i>${p[0]} (${p[1]}-${p[2]})</span>`).join("")+`<span><i style="background:var(--och);width:8px;height:8px;border-radius:50%"></i>opera o evento</span>`);
- const box=el("div","tl"),card=el("div","card2");box.append(card);w.append(leg,box);f.append(w);
- const sel=k=>{const e=TL.ev[k];const i=byTitle(e[2]);const s=S[i];const m=s&&s.m.find(x=>x.f);
-  card.innerHTML=`${m?`<img src="${IMG(m.f)}" alt="">`:""}<div><b>${e[0]}</b> · ${esc(e[1])}<br><button>Vai alla slide →</button></div>`;card.classList.add("on");card.querySelector("button").onclick=ev=>{ev.stopPropagation(); goSlide(i)}};
- box.addEventListener("click",e=>e.stopPropagation());
- function draw(){
-  const Hd=box.clientHeight;let Wd=box.clientWidth;if(!Wd)return;Wd=Math.max(Wd,1000);const ns="http://www.w3.org/2000/svg";
-  const old=box.querySelector("svg");old&&old.remove();
-  const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",`0 0 ${Wd} ${Hd}`);svg.style.width=Wd+"px";
-  const pad=28,X=y=>pad+(y-TL.y0)/(TL.y1-TL.y0)*(Wd-2*pad),axisY=Hd*0.62;
-  let h=`<line x1="${pad}" x2="${Wd-pad}" y1="${axisY}" y2="${axisY}" stroke="currentColor" stroke-width="2"/>`;
-  for(let y=TL.y0;y<=TL.y1;y+=20)h+=`<line x1="${X(y)}" x2="${X(y)}" y1="${axisY-5}" y2="${axisY+5}" stroke="currentColor"/><text x="${X(y)}" y="${axisY+20}" font-size="12" text-anchor="middle" fill="currentColor">${y}</text>`;
-  TL.per.forEach((p,k)=>{const y=axisY+30+k*14;h+=`<rect x="${X(p[1])}" y="${y}" width="${X(p[2])-X(p[1])}" height="9" rx="3" fill="${p[3]}"/><text x="${X(p[2])+4}" y="${y+8}" font-size="11" fill="currentColor">${p[0]}</text>`});
-  // levels for labels
-  const fs=Wd<600?11:14, lv=[], idx=TL.ev.map((e,k)=>k).sort((a,b)=>TL.ev[a][0]-TL.ev[b][0]);
-  const maxL=Math.max(3,Math.floor((axisY-20)/(fs+8)));
-  idx.forEach(k=>{const e=TL.ev[k],x=X(e[0]),tw=e[1].length*fs*0.56+8;let L=0;while(L<maxL-1&&lv[L]!=null&&lv[L]>x-2)L++;lv[L]=x+tw;
-   const y=axisY-14-L*(fs+8);
-   h+=`<g class="ev" data-k="${k}"><line x1="${x}" x2="${x}" y1="${axisY}" y2="${y+3}" stroke="var(--och)" stroke-width="1" opacity=".6"/><circle cx="${x}" cy="${axisY}" r="5" fill="var(--och)"/><text x="${x+3}" y="${y}" font-size="${fs}" fill="currentColor">${esc(e[1])}</text><rect x="${x-2}" y="${y-fs}" width="${tw}" height="${fs+5}" fill="transparent"/><circle cx="${x}" cy="${axisY}" r="10" fill="transparent"/></g>`});
-  svg.innerHTML=h;box.prepend(svg);
-  svg.querySelectorAll(".ev").forEach(g=>g.addEventListener("click",e=>{e.stopPropagation();sel(+g.dataset.k)}));
- }
- return{resize:draw,enter:draw};
-};
+W.timeline = f => LineaTempo(f, {da: 1080, a: 1420, viste: [['Tutto', 1080, 1420], ['1080–1240', 1080, 1240], ['1240–1420', 1240, 1420]], eventi: TL.ev.map(([a, n, t]) => { const i = byTitle(t), m = S[i] && S[i].m.find(x => x.f); return {a, n, f: m && IMG(m.f), vai: i >= 0 && (() => goSlide(i))}; }), vite: TL.per.map(([n, a, b], c) => ({n, a, b, c})), barre: []});
 }
 /* modello Blender con il visore comune (cattedrale-3d.js) */
 W.cattedrale3d = pagina3D('cattedrale-3d.html', 'Cattedrale gotica · modello 3D');

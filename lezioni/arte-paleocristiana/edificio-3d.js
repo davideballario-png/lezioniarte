@@ -281,6 +281,12 @@ const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('bu
 on('modi',d=>{mode=d.m;if(mode=='int'&&E3.montato&&E3.pezzi){aprT=VE().apri||0;$('apri').value=aprT}});on('vers',d=>{ver=+d.v;scelta();R.shadowMap.needsUpdate=true});$('apri').oninput=e=>{aprT=+e.target.value;dirty=3};if(E3.singoli)on('soli',d=>scegli(+d.s));on('assi',d=>ax=d.a);on('piani',d=>piano=+d.p);$('pos').oninput=e=>{cut[ax]=+e.target.value+.013;apply()};
 $('punto').onchange=e=>goP(e.target.value);$('et').onclick=()=>{lk[mode]=!lk[mode];apply()};$('inf').onclick=()=>$('note').hidden=!$('note').hidden;if(self==top){$('png').hidden=false;$('png').onclick=()=>{size(1);draw();R.domElement.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=E3.file+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})}}
 $('chi').onclick=()=>$('note').hidden=true;
+const CASA={o:Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{t:o.t.clone(),y:o.y,p:o.p,d:o.d}])),pv:{...pv}};
+/* comandi comuni (scheda3d.js): +, −, «Rimetti a posto» e tastiera */
+Scheda3D.comandi(document.querySelector('#bar .end'),{zoom:k=>zoom(1/k),
+ ruota(x,y){if(mode=='int')return false;if(mode=='pia')pan(-x*400,-y*400);else{const o=O[key()];o.y+=x;o.p=min(1.5,max(E3.basso??-.12,o.p+y))}dirty=3},
+ casa(){if(mode=='int')goP($('punto').value||Object.keys(PV)[0]);else if(mode=='pia')Object.assign(pv,CASA.pv);else{const k=key(),c=CASA.o[k],o=O[k];o.t.copy(c.t);o.y=c.y;o.p=c.p;o.d=c.d;if(k=='est')inquadra()}dirty=3}});
+
 /* ---------- lezione: tema, lingua, tasti ---------- */
 const lingua=()=>{for(const e of document.querySelectorAll('[data-it]'))e.textContent=tr(e.dataset.it);for(const e of document.querySelectorAll('[data-aria]'))e.setAttribute('aria-label',tr(e.dataset.aria));let l='it',L;try{L=parent!==window&&parent.Lingue;l=L&&L.lingua||'it'}catch(e){}document.documentElement.lang=l;$('note').dir=L&&L.RTL&&L.RTL[l]?'rtl':'ltr';if(ready){mkLab();draw()}};
 const tema=()=>{let h='';try{h=parent!==window?parent.document.documentElement.dataset.theme||'':''}catch(e){}if(h)document.documentElement.dataset.theme=h;else delete document.documentElement.dataset.theme;if(ready){apply();draw()}};

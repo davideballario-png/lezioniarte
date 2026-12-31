@@ -21,6 +21,7 @@ function immagine(id, r) {
   if (!s || s.n !== r.n) { err(`${id}: slide ${r.lez} ${r.n} inesistente`); return null; }
   const p = s.pics && s.pics[r.j || 0];
   if (!p) err(`${id}: ${r.lez} ${r.n} non ha l'immagine ${r.j || 0}`);
+  else if (/n_L_/.test(p[0])) err(`${id}: ${r.lez} ${r.n} mostra un segnaposto, non l'opera`);
   else if (!existsSync(join(root, 'lezioni', r.lez, p[0]))) err(`${id}: manca il file ${r.lez}/${p[0]}`);
   return s;
 }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modello 3D · Lezioni di arte</title>
+<script type="importmap">{"imports":{"three":"/lezioni/preistoria/vendor/three.module.min.js","three/addons/":"/lezioni/preistoria/vendor/jsm/"}}</script>
+<link rel="stylesheet" href="/lezioni/comune/scheda3d.css?v=4c2717b5"><script src="/lezioni/comune/scheda3d.js?v=438e96d4"></script>
+<style>body{margin:0;height:100vh;overflow:hidden}body>nav{position:fixed}body>header{position:fixed;top:18px}h1{margin:0}.end{display:flex}</style>
+</head>
+<body>
+<!-- Oggetti della Galleria: un solo file .glb, con gli stessi comandi degli altri modelli -->
+<div id="ogg"><div class="mload" role="status">Carico il modello 3D…</div></div>
+<header><h1><span id="nome"></span><small id="sotto" style="display:block"></small></h1></header>
+<nav><span class="seg"><button type="button" id="torcia" aria-pressed="false">Torcia</button></span><span class="end" id="fine"></span></nav>
+<script src="/lezioni/comune/compat.js?v=62178d65"></script>
+<script src="/dati/modellini.js?v=6b00a701"></script>
+<script type="module" src="/lezioni/egitto/viewer3d.js?v=729be628"></script>
+<script type="module">
+const m = MODELLINI.find(x => x.id === new URLSearchParams(location.search).get('m')) || MODELLINI.find(x => x.g), $ = id => document.getElementById(id), box = $('ogg'), scritta = box.querySelector('.mload');
+$('nome').textContent = m.n; $('sotto').textContent = `${m.l}, ${m.d}${m.nota ? ' · ' + m.nota : ''}`; document.title = m.n + ' · modello 3D';
+let url = m.g;
+if (url.startsWith('sumeri:')) { // questi due modelli stanno in un file della lezione sui Sumeri
+  await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/lezioni/sumeri/glb.js'; s.onload = ok; s.onerror = no; document.head.append(s); }).catch(() => { scritta.textContent = 'Il modello non si è caricato. Ricarica la pagina.'; });
+  const t = atob(GLB[url.slice(7)]), b = new Uint8Array(t.length); for (let i = 0; i < b.length; i++) b[i] = t.charCodeAt(i);
+  url = URL.createObjectURL(new Blob([b])); delete window.GLB;
+}
+const v = V3D.mount(box, url, {museum: m.lez !== 'sumeri', onProgress: p => { scritta.textContent = p < 1 ? `Carico il modello 3D… ${Math.round(p * 100)}%` : ''; if (p >= 1) window.__pronto = true; }});
+v.start(); v.center(.5, .5, .86, .74);
+$('torcia').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); box.classList.toggle('torch', on); v.torch(on); };
+Scheda3D.comandi($('fine'), {zoom: k => v.vista(0, 0, k), ruota: (x, y) => v.vista(x, y, 1), casa: () => v.reset()});
+window.__vista = v;
+</script>
+</body>
+</html>
