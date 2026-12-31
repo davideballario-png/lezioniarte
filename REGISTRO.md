@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (09:47 UTC), commit `fe660fe`, deploy Netlify `6b3624ac7c7c599a9a3bf9dc`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Neoclassicismo e Dopoguerra nell’ordine del libro, sette modelli 3D, tasto blu dei richiami, impaginazione uniforme.
-- Controlli online: home raggiungibile (200); cinque file (richiami, dati di Dopoguerra e Neoclassicismo, pagine 3D di Pompidou e Colosseo) identici a quelli locali. Slide non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 11:08 UTC), commit `e1070c3`, deploy Netlify `6b3637342b0cbbe23996cbc2`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Etruschi nell’ordine del libro, con deviazioni, linea del tempo, tumulo in 3D e «Intanto in Cina».
+- Controlli online: home raggiungibile (200); tre file degli Etruschi identici a quelli locali. Slide non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -20,7 +20,7 @@
 - **Prove:** 14 controlli `.mjs` superati; tutte le slide viste a 1366 × 768 con il testo, le nuove anche senza testo, in tema scuro, in arabo e sul telefono (campione); attività, deviazioni e tasto giallo provati al tocco; modelli 3D aperti senza errori. `lim.py` in quattro parti sulle 16 lezioni: una segnalazione sui Sumeri, non ripetuta in due prove da soli (0 anomalie). Non provati: pannello reale, Chromium 108.
 - **Differenze dal libro:** l’arco è più antico in Mesopotamia; Chimera 400-380 a.C. (libro: 380); Lupa di data discussa; il canopo della foto è simile a quello del libro, non lo stesso; la balestra è una ricostruzione.
 - **Aperto (docente):** manca la foto di p. 68 (la Tomba dei Leopardi indica p. 65, dove il libro la mostra); traduzioni non rilette da madrelingua.
-- **Stato:** pronto in locale, da pubblicare.
+- **Stato:** pubblicato (`e1070c3`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Neoclassicismo, Dopoguerra, sette modelli 3D, richiami e revisione
 
