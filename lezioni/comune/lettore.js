@@ -141,7 +141,8 @@ window.Lettore = (() => {
     const items = page.m || [];
     const tile = !page.leaves && !page.rows && !page.cols && !page.lay && !page.mid && !page.bleed &&
       items.every(m => !m.w && !m.x && !m.bg && !m.fill && !m.sc);
-    const ratios = page.leaves ? page.leaves.map(l => l.ar) : items.map(m => m.w ? (m.r || 1.45) : ratio(m));
+    // un'attività accanto alle immagini conta come una figura larga: altrimenti resta schiacciata in una colonna
+    const ratios = page.leaves ? page.leaves.map(l => l.ar).concat(page.widget && page.leaves.length ? 1.3 : []) : items.map(m => m.w ? (m.r || 1.45) : ratio(m));
     document.body?.classList.remove('lim-titolo');
     window.componiSlide?.(ratios, tile);
     draw();

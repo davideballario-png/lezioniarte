@@ -240,3 +240,5 @@ Object.keys(W).forEach(k => { const make = W[k]; W[k] = (f, m) => { f.classList.
   /* il motore chiama resize anche prima di enter: si ridisegna solo dopo che il widget è partito */
   return { enter: () => { on = true; api.enter && api.enter(); }, leave: () => { on = false; api.leave && api.leave(); }, resize: () => { if (on && api.resize) api.resize(); } }; }; });
 }
+/* modello Blender con il visore comune (cupola-3d.js) */
+W.cupola3d = pagina3D('cupola-3d.html', 'Cupola di Brunelleschi · modello 3D');

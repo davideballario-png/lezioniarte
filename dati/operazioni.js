@@ -9,7 +9,7 @@
      domanda: "…",                   // domanda aperta per la classe (testo redazionale)
      immagine: {lez, n, j},          // facoltativa: immagine della slide (j = numero dell'immagine, da 0); se manca, il primo esempio
      esempi: [                       // slide del sito che mostrano l'operazione
-       {lez: "dopoguerra", n: 14, j: 0,
+       {lez: "dopoguerra", n: 31, j: 0,
         frase: "…",                  // frase copiata dal testo o dalla didascalia della slide: è la prova dell'associazione
         verifica: "…",               // facoltativo: perché l'associazione va controllata (compare in «Da verificare»)
         epoca: "novecento",          // facoltativo: se l'opera non è dell'epoca della lezione (es. arte contemporanea nella Preistoria)
@@ -52,7 +52,7 @@ window.OPERAZIONI = [
       {lez: "egitto", n: 57, frase: "Davanti a ciascuno c’è una statua gigantesca di Ramses II nelle vesti del dio Osiride."},
       {lez: "sumeri", n: 46, frase: "il re si riconosce perché è la figura più grande"},
       {lez: "sumeri", n: 42, frase: "Gli occhi sono enormi, fatti di conchiglia e lapislazzuli."},
-      {lez: "etruschi-e-romani", n: 90, j: 2, frase: "Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
+      {lez: "etruschi-e-romani", n: 91, j: 2, frase: "Costantino ha occhi enormi e lineamenti geometrici, quasi astratti."},
       {lez: "cinquecento", n: 221, frase: "la mano in primo piano diventa enorme"},
       {lez: "preistoria", n: 97, frase: "sette torri di massi enormi, impilati uno sull’altro e dipinti con colori fluorescenti", epoca: "novecento"}
     ],
@@ -64,10 +64,10 @@ window.OPERAZIONI = [
     domanda: "Perché un’immagine minuscola ci obbliga a guardare meglio? Ti è mai capitato di avvicinarti a qualcosa di piccolissimo?",
     esempi: [
       {lez: "preistoria", n: 77, j: 2, frase: "La Venere di Brassempouy, invece, è una minuscola testa d’avorio"},
-      {lez: "quattrocento", n: 85, frase: "I tondi intorno allo specchio sono larghi meno di un centimetro!"},
-      {lez: "quattrocento", n: 95, frase: "Dietro le colonne si vede una città con un fiume, ponti e minuscole persone."},
-      {lez: "etruschi-e-romani", n: 99, frase: "È fatto con più di un milione di tessere minuscole."},
-      {lez: "quattrocento", n: 89, frase: "Anche nelle miniature dei libri si trovano interni simili.", verifica: "La miniatura è una pittura di libri: «miniatura» non significa di per sé «piccola». Controllare che l’esempio sia adatto."},
+      {lez: "quattrocento", n: 86, frase: "I tondi intorno allo specchio sono larghi meno di un centimetro!"},
+      {lez: "quattrocento", n: 96, frase: "Dietro le colonne si vede una città con un fiume, ponti e minuscole persone."},
+      {lez: "etruschi-e-romani", n: 100, frase: "È fatto con più di un milione di tessere minuscole."},
+      {lez: "quattrocento", n: 90, frase: "Anche nelle miniature dei libri si trovano interni simili.", verifica: "La miniatura è una pittura di libri: «miniatura» non significa di per sé «piccola». Controllare che l’esempio sia adatto."},
       {lez: "arte-paleocristiana", n: 134, frase: "Prova anche tu a disegnare l’iniziale del tuo nome come un miniaturista.", verifica: "Stessa ambiguità di «miniatura»: il capolettera è piccolo rispetto al libro? Da valutare."}
     ],
     laboratori: []
@@ -77,10 +77,10 @@ window.OPERAZIONI = [
     spiegazione: "Usare più volte la stessa forma, la stessa immagine o lo stesso gesto. La ripetizione crea ritmo, mostra il movimento, oppure fa riflettere sulle immagini prodotte in serie.",
     domanda: "Un’immagine ripetuta cento volte diventa più forte o perde valore?",
     esempi: [
-      {lez: "dopoguerra", n: 14, frase: "La stessa immagine viene ripetuta, ogni volta con colori diversi."},
+      {lez: "dopoguerra", n: 31, frase: "La stessa immagine viene ripetuta, ogni volta con colori diversi."},
       {lez: "novecento", n: 96, frase: "Le zampe, la coda e il guinzaglio sono ripetuti tante volte: come in una foto mossa, vediamo il movimento."},
-      {lez: "dopoguerra", n: 19, frase: "Duecento banconote da un dollaro, tutte uguali, una accanto all'altra."},
-      {lez: "dopoguerra", n: 38, frase: "Félix González-Torres appende due orologi uguali, uno accanto all'altro, sincronizzati."},
+      {lez: "dopoguerra", n: 39, frase: "Duecento banconote da un dollaro, tutte uguali, una accanto all'altra."},
+      {lez: "dopoguerra", n: 44, frase: "Félix González-Torres appende due orologi uguali, uno accanto all'altro, sincronizzati."},
       {lez: "ottocento", n: 37, j: 1, frase: "Anche i covoni di grano diventano una serie."},
       {lez: "etruschi", n: 28, j: 1, frase: "Guarda il pelo della lupa: è fatto di riccioli tutti uguali."},
       {lez: "preistoria", n: 38, j: 1, frase: "Una fila di cavalli, grotta di Lascaux.", verifica: "La slide mostra una fila di cavalli ma non parla di ripetizione voluta: associazione interpretativa."}
@@ -108,7 +108,7 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "barocco", n: 84, frase: "con raggi dorati e luce che scende da una finestra nascosta"},
       {lez: "postimpressionismo", n: 36, frase: "Un angelo con le ali gialle si nasconde tra i fiori."},
-      {lez: "dopoguerra", n: 5, frase: "In questi quadri compaiono volti, animali e segni magici, nascosti tra colori forti e linee nere."},
+      {lez: "dopoguerra", n: 15, frase: "In questi quadri compaiono volti, animali e segni magici, nascosti tra colori forti e linee nere."},
       {lez: "arte-paleocristiana", n: 44, frase: "La sua forma, con la barra di traverso, ricorda anche una croce nascosta."},
       {lez: "postimpressionismo", n: 20, frase: "Le forme geometriche nascoste nel quadro", verifica: "Qui le forme «nascoste» sono messe in evidenza dall’analisi: controllare che si tratti di una scelta dell’artista."}
     ],
@@ -121,9 +121,9 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "cinquecento", n: 224, frase: "Alcuni sono reversibili: girati sottosopra, il cesto di frutta diventa un volto."},
       {lez: "barocco", n: 100, frase: "La luce entra dal foro e proietta l'immagine del paesaggio, capovolta."},
-      {lez: "quattrocento", n: 84, frase: "Nello specchio vediamo la stanza al contrario"},
-      {lez: "gotico", n: 78, frase: "Sembra quasi capovolto: il pieno sopra, il vuoto sotto."},
-      {lez: "quattrocento", n: 26, frase: "Guardando dal buco, in uno specchio, il dipinto coincideva con il Battistero vero.", verifica: "Lo specchio rovescia l’immagine, ma la slide non lo dice: associazione interpretativa."}
+      {lez: "quattrocento", n: 85, frase: "Nello specchio vediamo la stanza al contrario"},
+      {lez: "gotico", n: 79, frase: "Sembra quasi capovolto: il pieno sopra, il vuoto sotto."},
+      {lez: "quattrocento", n: 27, frase: "Guardando dal buco, in uno specchio, il dipinto coincideva con il Battistero vero.", verifica: "Lo specchio rovescia l’immagine, ma la slide non lo dice: associazione interpretativa."}
     ],
     laboratori: [{id: "seconde-notan", verifica: "La consegna dice che il pezzo ritagliato «si ribalta all’esterno, specchiato»."}]
   },
@@ -166,7 +166,7 @@ window.OPERAZIONI = [
       {lez: "novecento", n: 49, j: 1, frase: "il viso è spezzato in tante faccette, come uno specchio rotto"},
       {lez: "novecento", n: 63, frase: "Qui il toro e il cavallo sono scomposti in forme taglienti."},
       {lez: "preistoria", n: 48, frase: "pezzi di parete dipinta sono appesi come sculture", epoca: "novecento", verifica: "È l’allestimento di Lascaux IV (2016) con copie della grotta: chiarire che non è un’operazione degli artisti preistorici."},
-      {lez: "etruschi-e-romani", n: 87, j: 1, frase: "Nel cortile dei Musei Capitolini ci sono pezzi enormi: una testa, una mano con il dito alzato, un piede, un ginocchio.", verifica: "Il colosso è in frammenti perché è andato perduto, non per scelta dell’artista."}
+      {lez: "etruschi-e-romani", n: 88, j: 1, frase: "Nel cortile dei Musei Capitolini ci sono pezzi enormi: una testa, una mano con il dito alzato, un piede, un ginocchio.", verifica: "Il colosso è in frammenti perché è andato perduto, non per scelta dell’artista."}
     ],
     laboratori: [{id: "studio-etruschi-e-romani", verifica: "Nel mosaico si ritagliano tessere: frammentare per poi ricomporre."}]
   },
@@ -177,8 +177,8 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "novecento", n: 85, j: 1, frase: "Il mandolino, lo spartito e la tromba sono scomposti e ricomposti."},
       {lez: "novecento", n: 142, frase: "Gli artisti Dada ritagliano foto, lettere e pezzi di giornale e li incollano insieme."},
-      {lez: "etruschi-e-romani", n: 98, j: 2, frase: "Il mosaico si fa con piccoli pezzi di pietra, vetro o terracotta, le tessere, fissati nella malta."},
-      {lez: "gotico", n: 30, frase: "Le vetrate sono fatte di tanti pezzi di vetro colorato tenuti insieme da strisce di piombo."},
+      {lez: "etruschi-e-romani", n: 99, j: 2, frase: "Il mosaico si fa con piccoli pezzi di pietra, vetro o terracotta, le tessere, fissati nella malta."},
+      {lez: "gotico", n: 31, frase: "Le vetrate sono fatte di tanti pezzi di vetro colorato tenuti insieme da strisce di piombo."},
       {lez: "postimpressionismo", n: 8, frase: "Da lontano i puntini si mescolano nei nostri occhi e diventano erba, cielo, volti."},
       {lez: "preistoria", n: 83, j: 3, frase: "Ricomposti, formano una statuetta alta circa 30 centimetri", verifica: "A ricomporre sono gli studiosi, non l’artista: distinguere in classe."},
       {lez: "sumeri", n: 56, frase: "è stata ricomposta con i frammenti ritrovati negli scavi di Babilonia", verifica: "Ricomposizione moderna, in museo: distinguere in classe."},
@@ -193,10 +193,10 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "arte-greca", n: 95, frase: "Spalle e fianchi si inclinano in direzioni opposte: questo equilibrio incrociato si chiama chiasmo"},
       {lez: "arte-greca", n: 97, frase: "Policleto scrisse un trattato, il Canone, con le regole delle proporzioni perfette"},
-      {lez: "quattrocento", n: 40, frase: "Questa posa naturale si chiama contrapposto e viene dalla scultura greca."},
+      {lez: "quattrocento", n: 41, frase: "Questa posa naturale si chiama contrapposto e viene dalla scultura greca."},
       {lez: "cinquecento", n: 53, frase: "dentro una forma piramidale che dà equilibrio e armonia"},
       {lez: "cinquecento", n: 235, frase: "La Rotonda è perfettamente simmetrica"},
-      {lez: "quattrocento", n: 71, frase: "Piero le dispone per creare simmetrie tra una parete e l’altra."},
+      {lez: "quattrocento", n: 72, frase: "Piero le dispone per creare simmetrie tra una parete e l’altra."},
       {lez: "novecento", n: 132, frase: "Cerca l'equilibrio perfetto."}
     ],
     laboratori: [{id: "seconde-fiori-in-orbita"}, {id: "studio-arte-greca"}]
@@ -219,7 +219,7 @@ window.OPERAZIONI = [
     spiegazione: "Unire parti con un filo, oppure intrecciare e tessere fili per formare una superficie con immagini e motivi.",
     domanda: "Che differenza c’è tra dipingere un’immagine e costruirla con i fili?",
     esempi: [
-      {lez: "quattrocento", n: 108, j: 2, frase: "La dama e l’unicorno, arazzo, fine del Quattrocento.", verifica: "L’arazzo è tessuto, non cucito: «cucire» va inteso in senso largo."},
+      {lez: "quattrocento", n: 109, j: 2, frase: "La dama e l’unicorno, arazzo, fine del Quattrocento.", verifica: "L’arazzo è tessuto, non cucito: «cucire» va inteso in senso largo."},
       {lez: "egitto", n: 134, j: 3, frase: "Tessuto con fiori di loto e geroglifici.", verifica: "La slide parla di moda egizia, non di cucito: associazione da valutare."},
       {lez: "preistoria", n: 76, frase: "sarebbe una delle più antiche prove dell’arte di intrecciare e tessere", verifica: "La slide presenta un’ipotesi («se fosse un berretto»)."}
     ],
@@ -252,12 +252,12 @@ window.OPERAZIONI = [
   },
   {
     id: "sottrarre", verbo: "Sottrarre",
-    immagine: {lez: "dopoguerra", n: 41, j: 0},
+    immagine: {lez: "dopoguerra", n: 52, j: 0},
     spiegazione: "Togliere materia per far apparire una forma: scolpire, scavare, incidere, raschiare. La figura nasce da ciò che viene tolto.",
     domanda: "Si può creare qualcosa togliendo invece di aggiungere?",
     esempi: [
       {lez: "cinquecento", n: 48, frase: "Per lui la scultura si fa «per via di levare», cioè togliendo"},
-      {lez: "dopoguerra", n: 41, frase: "Scava dentro una trave di legno seguendo gli anelli, e ritrova l'albero giovane che c'era dentro."},
+      {lez: "dopoguerra", n: 52, frase: "Scava dentro una trave di legno seguendo gli anelli, e ritrova l'albero giovane che c'era dentro."},
       {lez: "preistoria", n: 59, j: 1, frase: "Gli artisti hanno raschiato la parete per renderla più chiara"},
       {lez: "preistoria", n: 87, frase: "ci sono oltre 140.000 figure incise su più di 2.000 rocce dall’antico popolo dei Camuni"},
       {lez: "sumeri", n: 54, frase: "Il sigillo è una piccola pietra incisa."},

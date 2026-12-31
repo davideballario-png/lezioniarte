@@ -1,4 +1,4 @@
-/* Visore dei modelli 3D costruiti in Blender (Santa Costanza, Galla Placidia, Cappella Palatina, Pantheon, Cheope, Stonehenge, Torre Eiffel), lo stesso di Santa Sofia: esterno, spaccato pieno, interno, pianta.
+/* Visore dei modelli 3D costruiti in Blender (Santa Costanza, Galla Placidia, Cappella Palatina, Pantheon, Cheope, Stonehenge, Torre Eiffel, Cretto, Pompidou, Savoye, Colosseo, cupola di Firenze, cattedrale gotica, Rotonda), lo stesso di Santa Sofia: esterno, spaccato pieno, interno, pianta.
    I solidi e la luce sono calcolati in Blender (modelli/<nome>.bin); ogni pagina descrive il suo edificio in window.EDIFICIO (vedi santa-costanza-3d.js). */
 {
 const E3=window.EDIFICIO,MD=E3.modi||['est','spa','int','pia'],E_={spa:MD.includes('spa')},NOMI={est:'Esterno',spa:'Spaccato',int:'Interno',pia:'Pianta',...E3.nomi},T=THREE,$=i=>document.getElementById(i),{PI,sin,cos,sqrt,min,max,abs,hypot,atan2}=Math,D=PI/180,V3=(x,y,z)=>new T.Vector3(x,y,z);
@@ -23,7 +23,7 @@ sun.position.copy(SUN).multiplyScalar(150);sun.castShadow=true;sun.shadow.mapSiz
 const tr=x=>{try{return parent!==window&&parent.Lingue?parent.Lingue.t(x)||x:x}catch(e){return x}};
 const nodo=(q,t)=>{const e=typeof q=='string'?$(q):q;e.dataset.it=t;e.textContent=tr(t)};
 /* cornice della pagina: titolo, comandi, note */
-nodo('h1t',E3.titolo);$('vers').hidden=!E3.versioni;
+nodo('h1t',E3.titolo);$('vers').hidden=!(E3.versioni?.length>1);
 if(E3.versioni)$('vers').innerHTML=E3.versioni.map((v,i)=>`<button data-v="${i+1}" data-it="${v.n}">${v.n}</button>`).join('');
 $('piani').innerHTML=E3.piani.map(p=>`<button data-p="${p.y}" data-it="${p.n}">${p.n}</button>`).join('');$('piani').hidden=E3.piani.length<2;
 $('note').insertAdjacentHTML('beforeend',`<h2 data-it="Misure e note">Misure e note</h2><dl>${E3.misure.map(([a,b])=>`<dt data-it="${a}">${a}</dt><dd data-it="${b}">${b}</dd>`).join('')}</dl>${E3.note.map(t=>`<p data-it="${t}">${t}</p>`).join('')}<p><a href="img/3d/crediti.txt" target="_blank" rel="noopener" data-it="Fonti">Fonti</a></p>`);
@@ -102,6 +102,13 @@ vec3 alb(int m,vec3 p,vec3 n,out float ro,out float me){ro=.85;me=0.;
  if(m==40){vec3 c=mix(vec3(.50,.23,.13),vec3(.66,.35,.21),f*.6+g*.4);return c;}
  if(m==41){ro=.8;return mix(vec3(.46,.42,.35),vec3(.60,.56,.48),f*.7+g*.3);}
  if(m==44){ro=.62;vec3 c=mix(mix(vec3(.30,.215,.14),vec3(.40,.295,.19),f*.7+g*.3),mix(vec3(.34,.115,.07),vec3(.45,.17,.10),f*.7+g*.3),uK);return c;}
+ if(m>=45&&m<=48){ro=.42;vec3 c=m==45?vec3(.045,.20,.55):m==46?vec3(.05,.38,.17):m==47?vec3(.86,.58,.05):vec3(.66,.06,.045);return c*(.90+.2*f);}
+ if(m==49){ro=.6;return mix(vec3(.80,.80,.78),vec3(.90,.89,.86),f)*(.96+.08*g);}
+ if(m==50){ro=.10;return mix(vec3(.16,.22,.26),vec3(.30,.38,.42),fb(p*vec3(.12,.22,.12)));}
+ if(m==51){ro=.92;vec3 c=mix(vec3(.66,.645,.60),vec3(.84,.825,.78),fb(p*.33)*.7+g*.3);c=mix(c,vec3(.44,.43,.39),smoothstep(.56,.80,fb(vec3(p.x*.9,p.y*.16,p.z*.9)))*(H?.35:.7));return c*(.9+.16*ns(p*4.));}
+ if(m==52){ro=.9;vec3 c=corsi(p.xz,.5,.5,vec3(.36,.35,.33),vec3(.50,.48,.45),vec3(.30,.29,.27),f,g,.03);return c;}
+ if(m==53){ro=.3;vec2 z=q/.42;vec2 i=floor(z),k=fract(z);float d=9.,e=9.,id=0.;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 o=vec2(float(a),float(b));float h=h3(vec3(i+o,2.)),w=h3(vec3(i+o,7.));vec2 v=o+vec2(h,w)*.8+.1-k;float l=dot(v,v);if(l<d){e=d;d=l;id=h3(vec3(i+o,4.));}else e=min(e,l);}
+  vec3 c=id<.36?vec3(.05,.14,.62):id<.64?vec3(.68,.05,.06):id<.78?vec3(.85,.56,.08):id<.9?vec3(.06,.36,.20):vec3(.72,.70,.62);float px=fwidth(z.x)+fwidth(z.y),w=1.-smoothstep(.25,1.4,px);return mix(vec3(.24,.13,.33),c*mix(.12,1.,smoothstep(.02,.10,sqrt(e)-sqrt(d))),w);}
  return vec3(.5);}`;
 function mat(map){const o={side:map?T.DoubleSide:T.FrontSide};if(map)Object.assign(o,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  const m=new T.MeshStandardMaterial(o);if(map)m.defines={...m.defines,DEC:1};
@@ -130,7 +137,7 @@ else reflectedLight.indirectSpecular+=(ev*(.05+.6*fr)+bE*.10*fr)*(1.-RO);
 reflectedLight.indirectSpecular+=bE*.03*tw*tw;
 #endif
 }`)
- .replace('#include <emissivemap_fragment>','\n#ifndef DEC\n{int k=int(vM+.5);if(k==13)totalEmissiveRadiance=vec3(2.6,1.6,.7)*(uG>1.5?.6:1.);if(k==15)totalEmissiveRadiance=diffuseColor.rgb*uCh;if(k==19)totalEmissiveRadiance=vec3(.55,.72,.85)*diffuseColor.rgb*2.*uCh;}\n#endif\n');};
+ .replace('#include <emissivemap_fragment>','\n#ifndef DEC\n{int k=int(vM+.5);if(k==13)totalEmissiveRadiance=vec3(2.6,1.6,.7)*(uG>1.5?.6:1.);if(k==15)totalEmissiveRadiance=diffuseColor.rgb*uCh;if(k==19)totalEmissiveRadiance=vec3(.55,.72,.85)*diffuseColor.rgb*2.*uCh;if(k==53)totalEmissiveRadiance=diffuseColor.rgb*1.5*uCh;}\n#endif\n');};
  m.customProgramCacheKey=()=>map?'d':'m';return m;}
 const M0=mat();
 /* materiale minimo, che rispetta il taglio: serve per la profondità e per il riempimento della sezione */
@@ -271,7 +278,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k=='escape')$('not
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 for(const[i,k]of[['fw','w'],['bw','s'],['lf','arrowleft'],['rt','arrowright']]){const b=$(i);b.onpointerdown=()=>keys.add(k);for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>keys.delete(k));b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail){if(k.length>1)eye.yaw+=k=='arrowright'?.3:-.3;else walk(k=='w'?1:-1,0);dirty=3}}}
 const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){f(b.dataset);apply()}});
-on('modi',d=>mode=d.m);on('vers',d=>{ver=+d.v;scelta();R.shadowMap.needsUpdate=true});$('apri').oninput=e=>{aprT=+e.target.value;dirty=3};if(E3.singoli)on('soli',d=>scegli(+d.s));on('assi',d=>ax=d.a);on('piani',d=>piano=+d.p);$('pos').oninput=e=>{cut[ax]=+e.target.value+.013;apply()};
+on('modi',d=>{mode=d.m;if(mode=='int'&&E3.montato&&E3.pezzi){aprT=VE().apri||0;$('apri').value=aprT}});on('vers',d=>{ver=+d.v;scelta();R.shadowMap.needsUpdate=true});$('apri').oninput=e=>{aprT=+e.target.value;dirty=3};if(E3.singoli)on('soli',d=>scegli(+d.s));on('assi',d=>ax=d.a);on('piani',d=>piano=+d.p);$('pos').oninput=e=>{cut[ax]=+e.target.value+.013;apply()};
 $('punto').onchange=e=>goP(e.target.value);$('et').onclick=()=>{lk[mode]=!lk[mode];apply()};$('inf').onclick=()=>$('note').hidden=!$('note').hidden;if(self==top){$('png').hidden=false;$('png').onclick=()=>{size(1);draw();R.domElement.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=E3.file+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})}}
 $('chi').onclick=()=>$('note').hidden=true;
 /* ---------- lezione: tema, lingua, tasti ---------- */

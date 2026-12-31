@@ -118,3 +118,5 @@ W.tinte = f => {
   const P = v => L.filter(x => v || !["Palestrina"].includes(x[0])).map(([n, x, y, i, a, k]) => ({ n, p: [x, y], i, a, k: k || 'ring', s: 15, b: k ? 1 : 0 }));
   HM.luoghi = { views: [{ label: 'Tutto l’impero', b: [-10, 33, 36, 48], points: P(0) }, { label: 'Italia', b: [6.5, 39.6, 18.7, 46.6], points: P(1).filter(p => p.p[0] > 6 && p.p[0] < 19) }] }; }
 }
+/* modello Blender con il visore comune (colosseo-3d.js) */
+W.colosseo3d = pagina3D('colosseo-3d.html', 'Colosseo · modello 3D');

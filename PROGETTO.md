@@ -80,6 +80,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 | File | Ruolo |
 | --- | --- |
 | `pagina3d.js` | `pagina3D(file, titolo)`: riquadro a tutta finestra con la pagina di un modello 3D; usato da Preistoria, Egitto, Arte greca, Etruschi e Romani |
+| `richiami.js` | Tasto tondo blu che porta alla slide di un’opera citata e torna indietro; elenco in `dati/richiami.js`, controllo `verifiche/richiami.mjs` |
 | `scheda3d.css` + `scheda3d.js` | Tema, caratteri, tasti e frecce di tutte le pagine dei modelli 3D |
 | `lettore.js` | `window.Lettore`: dissolvenza tra le slide, caricamento differito delle immagini, widget, `fitRows`, avvisi. Modelli 3D: smontati 10 s dopo l'uscita dalla slide; se non si caricano (rete, WebGL assente, attesa oltre 20 s) compare una foto con «Riprova»: quella indicata con `poster` nell'elemento del modello, altrimenti la prima della slide, collocata nello spazio `data-cx/cy/rw/rh` (o `gw`, spazio libero vero) che la lezione riserva al modello. Va caricato nel `<head>` (lo controlla `verifiche/lettore.mjs`) |
 | `lim.js` + `lim.css` | Vista LIM con la barra destra in quest'ordine: indietro, avanti, T, domande, tema, schermo intero (+ cubo solo nelle slide 3D, fuori dal calcolo dell'altezza); tasto Home in alto a sinistra; animazione del cambio di vista con T |

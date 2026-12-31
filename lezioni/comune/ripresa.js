@@ -61,6 +61,8 @@
   }
   // Tasto «Prova tu» nelle slide collegate a un laboratorio
   { const s=document.createElement('script');s.src='/lezioni/comune/provatu.js';s.defer=true;document.head.append(s); }
+  // Tasto dei richiami: riporta alla slide di un'opera già vista
+  { const s=document.createElement('script');s.src='/lezioni/comune/richiami.js';s.defer=true;document.head.append(s); }
   document.addEventListener('click',e=>{
     if(e.target.closest?.('#idxb')){
       document.querySelector('.strumenti-arte')?.remove();

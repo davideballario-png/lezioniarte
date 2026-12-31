@@ -2,11 +2,25 @@
 
 ## Ultima pubblicazione confermata
 
-- **30 dicembre 2026**, commit `62eafa4`, deploy Netlify `6b35826f8ef616d197cd52b3`, https://lezioniarte.netlify.app
-- Contenuto: Romanticismo e Realismo nell’ordine del libro (unità 12), con 19 slide nuove, deviazioni e pagine.
-- Controlli online: tredici slide delle due lezioni a 1366 × 768, compresa la Torre Eiffel in 3D, nessun errore né file mancante. Non provati il pannello vero e Chromium 108.
+- **30 dicembre 2026** (23:00 UTC), commit `208f3a2`, deploy Netlify `6b358d002951360dac4cae28`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Avanguardie nell’ordine del libro (unità 14), con 41 slide nuove, deviazioni, pagine e tre animazioni.
+- Controlli online: quindici slide aperte con numeri e pagine giusti; cinque immagini hanno risposto 503.
+- **Attenzione ai consumi:** dopo la pubblicazione il sito ha risposto per un periodo 503 «usage_exceeded» (limite di consumo dell’account Netlify); il 31 dicembre la home risponde di nuovo 200. Evitare prove ripetute sul sito pubblico e ricontrollare le cinque immagini di Avanguardie.
 
 ## Cronologia
+
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Neoclassicismo, Dopoguerra, sette modelli 3D, richiami e revisione
+
+- **Obiettivo:** richieste del docente: Neoclassicismo e Dopoguerra nell’ordine del libro; modelli 3D in Blender dove servono; tasto che riporta all’opera citata; striscia delle lingue più sottile; testi senza sovrapposizioni e impaginazione uniforme.
+- **Neoclassicismo e Romanticismo:** unità 11 (pp. 309-333) aggiunta all’unità 12. 85 slide, 67 sul percorso e 18 in sei deviazioni (numeri mostrati): 33 David: la morte di Socrate; 37 Napoleone imperatore e Ingres; 50 Friedrich: solitudine, rovine e boschi; 51 Constable: la campagna inglese; 53 Turner: tempeste, naufragi e vulcani; 58 Delacroix: Sardanapalo e il Marocco. 31 slide nuove, 38 immagini libere.
+- **Dopoguerra e oggi:** unità 15 (pp. 471-505). 125 slide, 88 sul percorso e 37 in dodici deviazioni: 14 Pollock prima del dripping; 18 Rothko: campi di colore; 29 Warhol: divi, miti e dollari; 33 González-Torres: coppie e ricordi; 38 Penone e l'albero; 48 Sagome nella natura; 51 Altre performance di Abramović; 58 Jean-Michel Basquiat; 61 Kiefer: la memoria e i corvi; 63 Hirst: teschi, mosche e pillole; 66 Murakami: il mondo superpiatto; 67 Cattelan: Him. 53 slide nuove, 34 immagini libere con crediti; attività nuove: mobile, Op Art, dripping, taglio, parola fatta di cose.
+- **Modelli 3D nuovi (Blender, visore comune):** Colosseo (Romani 59), cattedrale gotica (Gotico 9), cupola di Brunelleschi (Quattrocento 25), Rotonda (Cinquecento 237), Villa Savoye (Avanguardie 154), Grande Cretto e Centre Pompidou (Dopoguerra 28 e 118). Le prime cinque sono slide nuove: numeri aggiornati in indice, Atlante, domande, percorsi, laboratori, `RINUMERATE`. Crediti in `img/3d/crediti.txt`.
+- **Richiami:** 109 rimandi in `dati/richiami.js`, tasto blu sotto la barra; il cubo e il tasto giallo non si coprono più.
+- **Impaginazione comune:** striscia blu delle lingue più sottile (area di tocco di almeno 34 px); Jost anche nelle attività, dove prima c’era Helvetica; nomi delle mappe che si spostano per non coprirsi; fili delle linee del tempo di Avanguardie e Dopoguerra che non tagliano più le scritte.
+- **Prove:** tutti i 14 controlli `.mjs` superati; prova LIM col browser sulle 16 lezioni (in quattro parti) con 0 anomalie; tutte le slide riviste con il testo a 1366 × 768; richiami provati andata e ritorno col tocco; modelli 3D aperti senza errori, anche a 390 × 780 e 1920 × 1080. Corretti anche la larghezza delle animazioni accanto alle immagini (`lettore.js`) e il riquadro 3D sul telefono (`pagina3d.js`). Restano scritte fitte su alcune mappe piccole (Romani 38, Etruschi 2, Cinquecento 3, Sumeri 36), che si possono ingrandire. Non provati: pannello reale, Chromium 108
+- **Aperto (docente):** immagini da fornire per 30 segnaposto del Dopoguerra e 18 di Avanguardie (`img/n_L_*.webp`, con la pagina del libro); pagine del libro non fotografate: 476, 482, 484, 486, 488, 496, 498, 500; Spaccapietre: 1943 nel libro, 1945 nella slide; traduzioni non rilette da madrelingua.
+- **Problema aperto:** disco C: del PC quasi pieno (circa 150 MB liberi): va liberato spazio.
+- **Stato:** lavoro completo, salvato in un solo commit su `main`; pubblicazione da confermare su Netlify. Il 31/12/2026 il sito ha risposto per un periodo 503 `usage_exceeded` (limite d’uso Netlify), poi di nuovo 200: controllare i consumi dell’account
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Avanguardie nell’ordine del libro
 
@@ -18,7 +32,7 @@
 - **Rimandi:** RINUMERATE, `VERSIONE_SLIDE` 3, catalogo, domande, operazioni, percorsi, laboratori, indice, ricerca, offline, otto traduzioni, `lim.py` (mappa ora alla 37).
 - **Prove:** 13 verifiche `.mjs`; `lim.py` in quattro parti: 0 anomalie. La prova finale cercava la mappa alla vecchia slide 28: corretta e ripetuta, passa. Slide nuove viste a 1366 × 768 con e senza testo; animazioni toccate; alcune in arabo, in tema scuro e sul telefono; indice. Non provati il pannello vero e Chromium 108.
 - **Aperto (docente):** 18 immagini da fornire; traduzioni non rilette da madrelingua.
-- **Stato:** pronto, in pubblicazione.
+- **Stato:** pubblicato (`208f3a2`), ma il sito è fermo per il limite di consumo Netlify: vedi in alto.
 
 ### 30 dicembre 2026 · Claude Code (Opus 5.6) · Romanticismo e Realismo nell’ordine del libro
 

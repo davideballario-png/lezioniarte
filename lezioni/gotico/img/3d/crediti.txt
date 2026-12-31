@@ -1,0 +1,6 @@
+Crediti dei modelli 3D di Il Gotico.
+
+Cattedrale gotica (cattedrale-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Non ci sono fotografie.
+È una cattedrale ideale: non riproduce una chiesa precisa. Le misure sono simili a quelle delle grandi cattedrali francesi.
+I passaggi numerati spiegano la funzione delle parti e non l'ordine esatto dei cantieri. I disegni delle vetrate sono inventati.

@@ -10,6 +10,7 @@ window.DOMANDE = [
 ["Tutto sesto e sesto acuto", {"it": ["Come riconosci un arco a sesto acuto?"]}],
 ["Perché la punta?", {"it": ["Perché con l'arco acuto si possono aprire finestre più grandi?"]}],
 ["La cattedrale gotica", {"it": ["Quali parti della cattedrale puntano verso il cielo?"]}],
+["Costruisci una cattedrale",{"it":["Quale parte porta il peso delle volte?","Che cosa fanno gli archi rampanti?"]}],
 ["Dentro e fuori", {"it": ["Che cosa c'è all'esterno della navata per reggerla?"]}],
 ["Uno scheletro di pietra", {"it": ["A che cosa servono gli archi rampanti?", "Perché i pinnacoli rendono i contrafforti più stabili?"]}],
 ["Romanico e gotico", {"it": ["Trova tre differenze tra le due chiese."]}],

@@ -4,3 +4,9 @@ Modello nuovo, costruito con Blender per LezioniArte. Marmi, mattoni e bronzo so
 iscrizione.webp: il testo dell’iscrizione sulla facciata, riscritto al computer. Non è una copia delle lettere antiche.
 Le misure principali (diametro, altezza, oculo, colonne, cassettoni) sono quelle comunemente riportate. Nicchie, edicole, marmi e capitelli sono semplificati: il modello non è un rilievo.
 «In origine» è una ricostruzione ipotetica.
+
+Colosseo (colosseo-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Non ci sono fotografie.
+Le misure principali sono quelle comunemente riportate: il modello non è un rilievo.
+«In origine» e «Con il velario» sono ricostruzioni: il modo in cui si montava la tenda non è noto con certezza.
+Le rotture di «Oggi», i sotterranei e i corridoi sono semplificati.

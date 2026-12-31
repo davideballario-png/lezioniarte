@@ -136,9 +136,9 @@ W.simili=(box,m)=>{
   more.onclick=()=>{clearTimeout(t);cells.forEach(c=>c.classList.add("on"));more.style.visibility="hidden"};
   return {enter:()=>{ if(RM.matches) more.onclick(); else t=setTimeout(step,400)}, leave:()=>clearTimeout(t)};
 };
-W.glossario=(box)=>{
+W.glossario=(box,m)=>{
   const g=el("div",{cls:"gl"}); box.append(g);
-  const cards=GLOSS.map(([w,f,d])=>{ const b=el("button",{cls:"flip","aria-label":w},el("div",{cls:"fi"},el("div",{cls:"fa"},el("div",{style:{backgroundImage:`url("${thumb(f)}")`}}),el("span",{},w)),el("div",{cls:"fb"},el("b",{},w),d))); b.onclick=()=>b.classList.toggle("on"); g.append(b); return b; });
+  const cards=(m&&m.set==="neo"?GLOSSNEO:GLOSS).map(([w,f,d])=>{ const b=el("button",{cls:"flip","aria-label":w},el("div",{cls:"fi"},el("div",{cls:"fa"},el("div",{style:{backgroundImage:`url("${thumb(f)}")`}}),el("span",{},w)),el("div",{cls:"fb"},el("b",{},w),d))); b.onclick=()=>b.classList.toggle("on"); g.append(b); return b; });
   return {resize:(Wd,Hd)=>{ const n=cards.length, gap=12; let best=0,bc=2;
     for(let c=2;c<=6;c++){const r=Math.ceil(n/c); const cw=(Wd-gap*(c-1)-8)/c; const ch=Math.min(cw*0.95,(Hd-gap*(r-1)-8)/r); const sc=Math.min(cw,ch*1.25)*ch; if(ch>=110&&sc>best){best=sc;bc=c}}
     if(!best) bc=Wd<500?2:3;
@@ -167,9 +167,22 @@ W.crediti=(box)=>{
     el("button",{cls:"wbtn",onclick:()=>goSlide(0)},"‹ Ricomincia"),
     el("small",{},"Immagini: dalla presentazione dell'insegnante. Le opere sono di pubblico dominio; per le fotografie moderne valgono i diritti dei rispettivi autori. Mappa del mondo: Natural Earth (pubblico dominio). Carattere: Jost (SIL Open Font License).")));
 };
+/* 31/12/2026: linee nascoste nell'opera (Amore e Psiche, Giuramento degli Orazi). Testi in LINEE, data.js */
+{
+const DIS={
+ psiche:{w:1579,h:1600,g:['<path d="M250 105C330 420 520 700 800 960S1330 1230 1530 1335M890 15C850 420 700 650 540 860S260 1230 175 1350"/>','<ellipse cx="495" cy="655" rx="258" ry="196"/>']},
+ orazi:{w:1280,h:986,g:['<path d="M598 400L0 190M598 400L0 740M598 400L200 986M598 400L430 986M598 400L760 986M598 400L1130 986M598 400L1280 740M598 400L1280 190"/><circle cx="598" cy="400" r="20"/>','<path d="M132 720V230A132 132 0 0 1 396 230V720M488 720V230A140 134 0 0 1 768 230V720M862 720V230A133 133 0 0 1 1128 230V720"/>','<path d="M35 310L190 925M335 490L545 468M255 645L455 905M205 650L122 905M745 480L592 392M640 710L560 890M690 740L745 895"/><path class="cu" d="M1105 555C1000 620 900 740 850 880M1145 590C1265 640 1275 770 1190 905M935 575C850 565 800 630 798 695"/>']}};
+W.linee=(f,m)=>{
+  const D=DIS[m.id],T=LINEE[m.id];let c=-1;
+  f.innerHTML=`<style>.liw{height:100%;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}.liw svg{flex:1;min-height:0;width:100%}.liw .li{fill:none;stroke-linecap:round;opacity:0;transition:opacity .5s}.liw .li.on{opacity:1}.liw .li *{vector-effect:non-scaling-stroke;stroke:#ffd84a;stroke-width:4px}.liw .li .cu{stroke:#5fd0e6}.liw .sc{fill:#17120f;opacity:0;transition:opacity .5s}.liw .sc.on{opacity:.38}.liw .k{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.liw .k button{min-height:40px}.liw .tx{text-align:center;font-size:20px;line-height:1.35;min-height:2.7em;max-width:56em}@media (prefers-reduced-motion:reduce){.liw .li,.liw .sc{transition:none}}</style><div class="liw"><svg viewBox="0 0 ${D.w} ${D.h}" role="img" aria-label="${esc(T.t)}"><image href="${IMGS[T.f]}" width="${D.w}" height="${D.h}"/><rect class="sc" width="${D.w}" height="${D.h}"/>${D.g.map(x=>`<g class="li">${x}</g>`).join("")}</svg><div class="k">${T.v.map((x,i)=>`<button class="wbtn" data-i="${i}">${esc(x.n)}</button>`).join("")}</div><div class="tx" aria-live="polite">${esc(T.inizio)}</div></div>`;
+  const b=$$("[data-i]",f),g=$$(".li",f),s=$(".sc",f),tx=$(".tx",f);
+  b.forEach((x,i)=>x.addEventListener("click",()=>{c=c===i?-1:i;g.forEach((y,j)=>y.classList.toggle("on",j===c));b.forEach((y,j)=>y.classList.toggle("on",j===c));s.classList.toggle("on",c>=0);tx.textContent=c<0?T.inizio:T.v[c].d}));
+  return{};
+};
+}
 /* Mappe nello stile della Preistoria */
 {
-const XY={"Parigi": [48.857, 2.352], "Roma": [41.9, 12.49], "Milano": [45.464, 9.19], "Dresda": [51.05, 13.738], "Londra": [51.507, -0.128], "Flatford": [51.959, 1.02], "Marocco": [34.02, -6.84], "Vienna": [48.208, 16.373], "Algeri": [36.754, 3.059], "Tokyo": [35.68, 139.76]};
+const XY={"Parigi": [48.857, 2.352], "Roma": [41.9, 12.49], "Milano": [45.464, 9.19], "Dresda": [51.05, 13.738], "Londra": [51.507, -0.128], "Flatford": [51.959, 1.02], "Marocco": [34.02, -6.84], "Vienna": [48.208, 16.373], "Algeri": [36.754, 3.059], "Tokyo": [35.68, 139.76], "Venezia": [45.44, 12.316], "Caserta": [41.073, 14.327], "Pompei": [40.751, 14.487], "Possagno": [45.854, 11.878], "Madrid": [40.417, -3.704]};
 const V={europa:{id:"europa",label:"Europa",b:[-11,33,30,60]},mondo:{id:"mondo",label:"Mondo",b:[-170,-58,190,80]}};
 const base=W.worldmap;
 W.mappa=(f,m)=>{

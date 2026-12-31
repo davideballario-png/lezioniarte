@@ -1,0 +1,7 @@
+Crediti dei modelli 3D di Il Quattrocento.
+
+Cupola di Brunelleschi (cupola-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Marmo, tegole e mattoni sono superfici disegnate dal programma: non ci sono fotografie.
+Le misure principali sono quelle comunemente riportate: il modello non è un rilievo.
+Le fasi del cantiere (1420, 1425, 1430, 1436) sono un'ipotesi semplificata: servono a capire come crescono i due gusci.
+La scala tra i gusci è semplificata. Affreschi, ballatoio esterno e chiesa non ci sono.

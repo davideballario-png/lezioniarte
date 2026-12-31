@@ -1077,9 +1077,9 @@ const SYM = [["s192_5.webp", "Chi-Rho", "Le lettere greche X e P, iniziali di Ch
 /* ---------- I Romani nell'ordine del libro (Unità 4, pp. 74-95) ----------
    PERCORSO: capitoli e titoli delle slide; { dev, s } è una deviazione, si apre dalla slide che la precede con il tasto giallo.
    Le slide si cercano per titolo tra quelle di S e tra le NUOVE. app.js ricava l'ordine da qui. */
-window.VERSIONE_SLIDE = 3;
+window.VERSIONE_SLIDE = 4;
 /* le stesse in dati/lezioni.js (controlla verifiche/lezioni.mjs) */
-window.DEVIAZIONI = [{"da": 2, "dal": 3, "al": 7, "t": "Enea, i colli, gli dèi e i popoli italici"}, {"da": 9, "dal": 10, "al": 20, "t": "Un impero sul Mediterraneo"}, {"da": 23, "dal": 24, "al": 25, "t": "Vitruvio e il capitello corinzio"}, {"da": 30, "dal": 31, "al": 31, "t": "L’Arco di Tito"}, {"da": 45, "dal": 46, "al": 52, "t": "Augusta Taurinorum"}, {"da": 59, "dal": 60, "al": 62, "t": "Terme e spettacoli"}, {"da": 67, "dal": 68, "al": 69, "t": "La basilica romana"}, {"da": 73, "dal": 74, "al": 74, "t": "Facce da monete"}, {"da": 79, "dal": 80, "al": 82, "t": "La Colonna di Marco Aurelio"}, {"da": 85, "dal": 86, "al": 92, "t": "Costantino"}, {"da": 97, "dal": 98, "al": 99, "t": "Il mosaico"}];
+window.DEVIAZIONI = [{"da": 2, "dal": 3, "al": 7, "t": "Enea, i colli, gli dèi e i popoli italici"}, {"da": 9, "dal": 10, "al": 20, "t": "Un impero sul Mediterraneo"}, {"da": 23, "dal": 24, "al": 25, "t": "Vitruvio e il capitello corinzio"}, {"da": 30, "dal": 31, "al": 31, "t": "L’Arco di Tito"}, {"da": 45, "dal": 46, "al": 52, "t": "Augusta Taurinorum"}, {"da": 60, "dal": 61, "al": 63, "t": "Terme e spettacoli"}, {"da": 68, "dal": 69, "al": 70, "t": "La basilica romana"}, {"da": 74, "dal": 75, "al": 75, "t": "Facce da monete"}, {"da": 80, "dal": 81, "al": 83, "t": "La Colonna di Marco Aurelio"}, {"da": 86, "dal": 87, "al": 93, "t": "Costantino"}, {"da": 98, "dal": 99, "al": 100, "t": "Il mosaico"}];
 const PERCORSO = [
   { t: "La civiltà romana", s: ["Roma: le origini", "Le date di Roma",
     { dev: "Enea, i colli, gli dèi e i popoli italici", s: ["Enea fugge da Troia", "I sette colli", "Gli dèi di Roma", "I popoli dell’Italia antica", "I Taurini"] },
@@ -1095,7 +1095,7 @@ const PERCORSO = [
   { t: "La città", s: ["La città romana", "Come nasce una città romana", "Città a scacchiera",
     { dev: "Augusta Taurinorum", s: ["Augusta Taurinorum", "Il castrum", "Torino vista dall’alto", "La Torino romana", "Le Porte Palatine", "Una porta dentro un palazzo", "Torino nel tempo"] },
     "La domus", "L’insula"] },
-  { t: "Il teatro e l’anfiteatro", s: ["Teatro e anfiteatro", "Il teatro", "L’anfiteatro", "Il Colosseo in tre passi", "Gladiatori",
+  { t: "Il teatro e l’anfiteatro", s: ["Teatro e anfiteatro", "Il teatro", "L’anfiteatro", "Il Colosseo in tre passi", "Entra nel Colosseo", "Gladiatori",
     { dev: "Terme e spettacoli", s: ["Terme e spettacoli", "Corse di carri", "Le terme"] }] },
   { t: "Il Pantheon", s: ["Un tempio rotondo", "Il Pantheon", "La cupola del Pantheon", "Entra nel Pantheon", "Una sfera perfetta",
     { dev: "La basilica romana", s: ["Pantheon e basiliche", "La basilica"] }] },
@@ -1152,6 +1152,7 @@ const NUOVE = [
   { "f": "n_insula.webp", "c": "Un’insula romana.", "i": "Al piano terra le botteghe, sopra gli appartamenti." }] },
 
 { "sec": 1, "h": "Teatro e anfiteatro", "bp": "pp. 84-85", "p": "Due edifici per gli spettacoli, da non confondere. Il teatro è un semicerchio e ospita commedie e tragedie. L’anfiteatro è un’ellisse, con gradinate tutto intorno all’arena.", "m": [{ "f": "n_colosseo.webp", "c": "Colosseo o Anfiteatro Flavio, 70-80 d.C., Roma.", "i": "L’anfiteatro più grande del mondo romano." }] },
+{"h": "Entra nel Colosseo", "bp": "p. 85", "p": "Guarda il Colosseo com’è oggi: una parte dell’anello esterno è crollata. Poi premi «In origine»: tornano le gradinate e l’arena con la sabbia. Con lo spaccato scopri corridoi e sotterranei. Dove ti siederesti?", "th": "img/3d/anteprima-colosseo.webp", "m": [{"w": "colosseo3d", "fill": 1, "th": "n_colosseo.webp"}]},
 { "h": "Il Colosseo in tre passi", "bp": "p. 85", "p": "Per leggere un’opera d’architettura possiamo fare tre passi: che cos’è, com’è fatta, che cosa vuole dire. Prova prima da solo a rispondere alle tre domande, poi tocca i tasti e confronta le tue idee.", "m": [{ "w": "passi3", "fill": 1, "th": "n_colosseo.webp" }] },
 
 { "sec": 1, "h": "Un tempio rotondo", "bp": "p. 86", "p": "Da fuori sembra un tempio greco, con colonne e frontone. Basta varcare la porta per trovarsi in un grande spazio rotondo, coperto da una cupola e illuminato dall’alto.", "m": [{ "f": "s119_1.webp", "c": "Pantheon, 112-124 d.C., Roma.", "i": "La facciata nasconde la grande sala rotonda." }] },

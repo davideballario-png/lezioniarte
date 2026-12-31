@@ -52,3 +52,5 @@ W.timeline=(f)=>{
  return{resize:draw,enter:draw};
 };
 }
+/* modello Blender con il visore comune (cattedrale-3d.js) */
+W.cattedrale3d = pagina3D('cattedrale-3d.html', 'Cattedrale gotica · modello 3D');

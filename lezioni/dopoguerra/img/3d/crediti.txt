@@ -1,0 +1,11 @@
+Crediti dei modelli 3D di Dopoguerra e oggi.
+
+Grande Cretto (cretto-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Le superfici sono disegnate dal programma: non ci sono fotografie.
+La superficie, l'altezza dei blocchi e la larghezza delle fessure sono quelle comunemente riportate: il modello non è un rilievo.
+La forma e il numero dei blocchi, la collina e il paese prima del 1968 sono inventati.
+
+Centre Pompidou (pompidou-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Non ci sono fotografie.
+Lunghezza, altezza, numero dei piani e larghezza delle sale sono quelle comunemente riportate: il modello non è un rilievo.
+I tubi, la struttura e la scala mobile sono semplificati e molto meno numerosi di quelli veri. I colori sono indicativi.

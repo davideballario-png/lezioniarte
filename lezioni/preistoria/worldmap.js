@@ -63,9 +63,27 @@ function WorldMap(host, opt = {}) {
       if (vis) { const d = Math.hypot(o[0], o[1]) || 1, ex = fx - o[0] / d * fs * .55, ey = fy - o[1] / d * fs * .55; ln += `<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}"/>`; }
     });
     lines.innerHTML = ln;
+    nomi(w, h);
     const cl = ov.querySelector('.wm-clu');
     if (cl && ce) { const [x, y] = sc(...ce); cl.style.transform = `translate(${x}px,${y}px)`; cl.classList.toggle('on', !zoomed); }
     host.querySelectorAll('[data-v]').forEach(b => b.closest('.wm-ctl') && b.setAttribute('aria-pressed', b.dataset.v === cur));
+  }
+  /* I nomi non si coprono: quelli senza posizione scelta a mano provano a destra, a sinistra, sopra e sotto il punto.
+     Se non c'è posto il nome sparisce e torna avvicinando la mappa. */
+  function nomi(w) {
+    const st = w <= 600 || innerWidth <= 600, a = st ? 9 : 11, hh = st ? 14 : 17, pr = [], chi = [];
+    pts.forEach((p, i) => {
+      const el = ov.querySelector(`.wm-pt[data-i="${i}"]`); el.classList.remove('dn', 'nl'); if (!el.classList.contains('on')) return;
+      const [x, y] = [(P[i][0] - vb[0]) * w / vb[2], (P[i][1] - vb[1]) * w / vb[2]], sp = el.lastElementChild, k = sp.textContent + st;
+      if (el.lk !== k || !el.lw) { el.lw = sp.offsetWidth; el.lk = k; }
+      const l = el.lw, q = { el, x, y, r: [x + a - 2, y - hh / 2, x + a + l, y + hh / 2], s: [x - a - l, y - hh / 2, x - a + 2, y + hh / 2], u: [x - l / 2, y - 9 - hh, x + l / 2, y - 9], g: [x - l / 2, y + 9, x + l / 2, y + 9 + hh] };
+      if (!p.cls) pr.push([x - 6, y - 6, x + 6, y + 6, el]);
+      if (p.lp || p.lf !== undefined || p.o || p.cls) pr.push(el.classList.contains('up') ? q.u : el.classList.contains('lf') ? q.s : q.r); else chi.push(q);
+    });
+    const libero = (b, el) => b[0] > 0 && b[2] < w && !pr.some(c => c[4] !== el && Math.min(b[2], c[2]) - Math.max(b[0], c[0]) > 1 && Math.min(b[3], c[3]) - Math.max(b[1], c[1]) > 1);
+    chi.forEach(q => { const v = ['r', 's', 'u', 'g'].find(k => libero(q[k], q.el));
+      if (!v) { q.el.classList.add('nl'); return; }
+      pr.push(q[v]); q.el.classList.toggle('lf', v === 's'); q.el.classList.toggle('up', v === 'u'); q.el.classList.toggle('dn', v === 'g'); });
   }
   function goTo(t, dur = 1400) {
     cancelAnimationFrame(anim); const a = vb.slice(), t0 = performance.now();
@@ -134,7 +152,7 @@ const WM_CSS = `
 .wm-pt.on,.wm-fig.on,.wm-clu.on{opacity:1;visibility:inherit}
 .wm-pt i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--och,#b23f1c);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .wm-pt span{position:absolute;left:11px;top:-9px;white-space:nowrap;font:700 13px/1 var(--fut,sans-serif);color:var(--ink,#221a14);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 6px var(--land)}
-.wm-pt.lf span{left:auto;right:11px}.wm-pt.up span{left:0;top:-26px;transform:translateX(-50%)}@media(max-width:600px){.wm-pt span{font-size:10.5px;left:9px;top:-7px}.wm-pt.up span{left:0;top:-21px}.wm-pt.lf span{right:9px}.wm-pt i{width:11px;height:11px;left:-5.5px;top:-5.5px}}
+.wm-pt.lf span{left:auto;right:11px}.wm-pt.up span{left:0;top:-26px;transform:translateX(-50%)}.wm-pt.dn span{left:0;top:12px;transform:translateX(-50%)}.wm-pt.nl:not(.sel) span{visibility:hidden}@media(max-width:600px){.wm-pt span{font-size:10.5px;left:9px;top:-7px}.wm-pt.up span{left:0;top:-21px}.wm-pt.lf span{right:9px}.wm-pt i{width:11px;height:11px;left:-5.5px;top:-5.5px}}
 .wm-pt.sel i{transform:scale(1.35);background:#fff;border-color:var(--och,#b23f1c)}
 .wm-fig{border-radius:10px;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.35);background:#ddd}
 .wm-fig img{width:100%;height:100%;object-fit:cover;display:block}

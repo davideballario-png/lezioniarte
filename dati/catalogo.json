@@ -608,7 +608,7 @@
     "fonte": null,
     "natura": "ricostruzione",
     "lezione": "etruschi-e-romani",
-    "slide": 101,
+    "slide": 102,
     "file": "img/pompei_eruzione.webp",
     "immagine": 0,
     "thumb": "/atlante/miniature/vesuvio.webp"
@@ -631,7 +631,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "etruschi-e-romani",
-    "slide": 64,
+    "slide": 65,
     "file": "img/s120_1.webp",
     "immagine": 1,
     "tecnica": null,
@@ -663,7 +663,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "etruschi-e-romani",
-    "slide": 92,
+    "slide": 93,
     "file": "img/s174_1.webp",
     "immagine": 0,
     "tecnica": null,
@@ -808,7 +808,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "gotico",
-    "slide": 22
+    "slide": 23
   },
   {
     "id": "giotto",
@@ -825,7 +825,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "gotico",
-    "slide": 106
+    "slide": 107
   },
   {
     "id": "cupola",
@@ -1259,7 +1259,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 4
+    "slide": 14
   },
   {
     "id": "tutankhamon",
@@ -1300,7 +1300,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 13
+    "slide": 30
   },
   {
     "id": "guernica",
@@ -1349,7 +1349,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 15,
+    "slide": 35,
     "file": "img/n065_4530c5.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1381,7 +1381,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 58,
+    "slide": 100,
     "file": "img/n128_88c959.webp",
     "immagine": 0,
     "thumb": "/atlante/miniature/murakami.webp"
@@ -1401,7 +1401,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 44,
+    "slide": 49,
     "file": "img/n103_b0739b.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1433,7 +1433,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 30,
+    "slide": 76,
     "file": "img/n082_94d60e.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1465,7 +1465,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 66,
+    "slide": 108,
     "file": "img/n138_845c5e.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1497,7 +1497,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 61,
+    "slide": 103,
     "file": "img/n131_410d76.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1529,7 +1529,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 65,
+    "slide": 107,
     "file": "img/n137_961ddf.webp",
     "immagine": 0,
     "tecnica": null,
@@ -1561,7 +1561,7 @@
     "fonte": null,
     "natura": "ricostruzione",
     "lezione": "etruschi-e-romani",
-    "slide": 89,
+    "slide": 90,
     "file": "img/s169_1.webp",
     "immagine": 2,
     "tecnica": null,
@@ -2015,7 +2015,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 3
+    "slide": 13
   },
   {
     "id": "periodo-pop-art",
@@ -2032,7 +2032,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 12
+    "slide": 29
   },
   {
     "id": "periodo-arte-povera",
@@ -2049,7 +2049,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 44
+    "slide": 49
   },
   {
     "id": "periodo-street-art",
@@ -2066,7 +2066,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "dopoguerra",
-    "slide": 12
+    "slide": 29
   },
   {
     "id": "guerra-1914",
@@ -2508,7 +2508,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 6,
+    "slide": 32,
     "file": "img/r007_1a14af.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2540,7 +2540,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 15,
+    "slide": 24,
     "file": "img/r013_15c78c.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2572,7 +2572,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 24,
+    "slide": 55,
     "file": "img/r024_210156.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2604,7 +2604,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 36,
+    "slide": 67,
     "file": "img/r027_d8ecf3.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2636,7 +2636,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 47,
+    "slide": 78,
     "file": "img/r033_abc404.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2668,7 +2668,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 43,
+    "slide": 74,
     "file": "img/r034_d6b81f.webp",
     "immagine": 0,
     "tecnica": null,
@@ -2700,7 +2700,7 @@
     "fonte": null,
     "natura": "documentazione",
     "lezione": "neoclassicismo",
-    "slide": 39,
+    "slide": 70,
     "file": "img/r040_36ebf5.webp",
     "immagine": 0,
     "tecnica": null,

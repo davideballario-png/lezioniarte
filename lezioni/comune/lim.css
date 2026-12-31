@@ -117,6 +117,17 @@ html.lim{--bg:light-dark(#ebe3d5,#17120f);--paper:light-dark(#f8f3ea,#241d18);
 .lim body #limViews .prova-tu:is(:hover,:active){background-color:#8f3014}
 .lim body #limViews .prova-tu:focus-visible{outline:2px solid var(--blu);outline-offset:1px}
 .lim body #limViews .prova-tu svg{width:16px;height:16px;stroke-width:1.7}
+/* Richiami (richiami.js): cerchio blu sotto la barra. Cubo, deviazione e richiami stanno in colonna, senza coprirsi. */
+.lim body #limViews button.richiamo{
+ position:absolute;top:calc(100% + 8px + var(--sotto,0px));right:0;width:38px;height:38px;min-height:0;margin:0;border-radius:50%;
+ background:#2f6db5;background-clip:padding-box;border:3px solid transparent;color:#fff;opacity:1
+}
+.lim body #limViews button.richiamo:is(:hover,:active){background-color:#24568f}
+.lim body #limViews button.richiamo svg{width:17px;height:17px;stroke-width:1.8}
+.lim body #limViews:has([data-command=model]:not([hidden])) #devia:not([hidden]){top:calc(100% + 44px)}
+.lim body #limViews:has([data-command=model]:not([hidden])),.lim body #limViews:has(#devia:not([hidden])){--sotto:42px}
+.lim body #limViews:has([data-command=model]:not([hidden])):has(#devia:not([hidden])){--sotto:80px}
+.lim body #limViews button.richiamo~button.richiamo{top:calc(100% + 50px + var(--sotto,0px))}
 .lim #limViews button[aria-pressed=true]{color:var(--blu)}
 .lim #limViews :is([data-command=text],[data-command=theme]){margin-top:9px}
 .lim #limViews svg{position:relative;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -510,20 +521,25 @@ html.lim body.lim-titolo #deck .slide.cover{padding:0!important;overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){:is(#idx,#uidx).ind .ind-r.on{animation:none}}
 
+/* Un solo carattere anche nelle attività: dove le lezioni usavano Helvetica ora c’è Jost, come nel resto del sito. */
+.lim body{--hel:var(--fut);--ff-b:var(--fut);--ff-text:var(--fut),"Nirmala UI","Noto Sans Bengali","Microsoft YaHei","PingFang SC","Noto Sans SC"}
+
 /* Lingue: una sola striscia piena, blu, staccata dal testo. Non va mai a capo: se lo spazio non basta scorre di lato col dito
-   (la lingua scelta resta in vista: componiSlide in lim.js). Vale per il pannello T, le domande e i lettori a file unico. */
+   (la lingua scelta resta in vista: componiSlide in lim.js). Vale per il pannello T, le domande e i lettori a file unico.
+   La fascia blu è alta --lh; il tasto da toccare resta di almeno 34px e sporge, invisibile, sopra e sotto. */
 .lim body #tp :is(#tl,.langs),.lim body #qp .ql,.lim body #tp[data-form=side]:not([data-dense]) :is(#tl,.langs){
  display:flex;flex-wrap:nowrap!important;gap:0!important;align-items:stretch;box-sizing:border-box;width:100%;max-width:640px;
- margin:0 0 14px;padding:0;border:0;border-radius:0;background:var(--cobalto,#254e87);color:#fff;
+ --lh:clamp(26px,1.6vw,38px);margin:-4px 0 8px;padding:0;border:0;border-radius:0;color:#fff;
+ background:linear-gradient(var(--cobalto,#254e87),var(--cobalto,#254e87)) center/100% var(--lh) no-repeat;
  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x
 }
 .lim body #tp :is(#tl,.langs)::-webkit-scrollbar,.lim body #qp .ql::-webkit-scrollbar{display:none}
 .lim body #tp :is(#tl,.langs) [data-l],.lim body #tp :is(#tl,.langs) [data-l]:first-child:not(.on,[aria-pressed=true]),.lim body #tp[data-form=side] :is(#tl,.langs) [data-l],.lim body #qp .ql button[data-ql]{
- flex:1 0 auto;min-width:0!important;min-height:36px!important;padding:0 2px!important;border:0;border-radius:0;margin:0;
- background:none;color:#fff;opacity:1;font:500 13px/1 var(--fut);font-size:clamp(12px,.78vw,18px)!important;white-space:nowrap;text-align:center
+ flex:1 0 auto;min-width:0!important;min-height:max(34px,var(--lh))!important;padding:0 2px!important;border:0;border-radius:0;margin:0;
+ background:none;color:#fff;opacity:1;font:500 13px/1 var(--fut);font-size:clamp(12px,.74vw,17px)!important;white-space:nowrap;text-align:center
 }
-.lim body #tp :is(#tl,.langs) [data-l]:hover,.lim body #qp .ql button[data-ql]:hover{background:rgba(255,255,255,.16);color:#fff}
-.lim body #tp :is(#tl,.langs) [data-l]:is(.on,[aria-pressed=true]),.lim body #qp .ql button[data-ql][aria-pressed=true]{background:#fff;color:#1c3d6c}
+.lim body #tp :is(#tl,.langs) [data-l]:hover,.lim body #qp .ql button[data-ql]:hover{background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) center/100% var(--lh) no-repeat;color:#fff}
+.lim body #tp :is(#tl,.langs) [data-l]:is(.on,[aria-pressed=true]),.lim body #qp .ql button[data-ql][aria-pressed=true]{background:linear-gradient(#fff,#fff) center/100% calc(var(--lh) - 4px) no-repeat;color:#1c3d6c}
 .lim body #tp :is(#tl,.langs) [data-l]:focus-visible,.lim body #qp .ql button[data-ql]:focus-visible{outline:2px solid #ffc3a3;outline-offset:-3px}
 @media(max-width:739px){.lim body #tp :is(#tl,.langs) [data-l],.lim body #tp :is(#tl,.langs) [data-l]:first-child:not(.on,[aria-pressed=true]),.lim body #tp[data-form] :is(#tl,.langs) [data-l],.lim body #qp .ql button[data-ql]{padding:0 1px!important;font-size:min(10.6px,2.72vw)!important}}
 

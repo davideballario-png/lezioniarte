@@ -155,6 +155,7 @@ window.DOMANDE = [
 ["Funzionalismo",{"it":["Che cosa vuol dire «la forma nasce dalla funzione»?"]}],
 ["Il Bauhaus: dalla lampada alla scuola",{"it":["Quale oggetto useresti ancora oggi?"]}],
 ["Le Corbusier: i cinque punti",{"it":["Quale dei cinque punti trovi nelle case di oggi?"]}],
+["Entra in Villa Savoye",{"it":["Che cosa regge la casa?","Che cosa vedi dalla terrazza?"]}],
 ["Una casa grande come un quartiere",{"it":["Quali servizi ci sono dentro l'edificio?"]}],
 ["Una chiesa come un guscio",{"it":["Che cosa ti ricorda il tetto?"]}],
 ["Architettura organica",{"it":["Quali materiali usa l'architettura organica?"]}],

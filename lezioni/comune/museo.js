@@ -91,7 +91,7 @@
     let ultima = M.cur(), precedente = null, ritorno = false, salto = false;
     const vai = i => { salto = true; M.go(i); };
     M.indice.addEventListener('click', e => { if (e.target.closest?.('[data-go]')) salto = true; }, true);
-    addEventListener('hashchange', () => { salto = true; });
+    addEventListener('hashchange', () => { salto = !window.RICHIAMO_IN_CORSO; });  // i richiami hanno già il loro tasto per tornare
     function aggiorna() {
       const i = M.cur();
       cap.textContent = M.capitolo(i);

@@ -52,13 +52,16 @@ W.timeline=(f)=>{
     const ax=el("div","tlax");ax.style.top=ay+"px";frag.appendChild(ax);
     const span=v1-v0;const st=[1,2,5,10,20,50].find(s=>Wd/(span/s)>=56)||50;
     for(let y=Math.ceil(v0/st)*st;y<=v1;y+=st){const x=X(y);const t=el("div","tltk");t.style.left=x+"px";t.style.top=(ay-4)+"px";t.style.height="9px";frag.appendChild(t);const l=el("div","tltl",String(y));l.style.left=x+"px";l.style.top=(ay+8)+"px";frag.appendChild(l)}
-    const levels=[];const maxL=Math.max(1,Math.floor((H-ay-34)/30));
-    T.events.map((e,k)=>[e,k]).sort((a,b)=>a[0][0]-b[0][0]).forEach(([e])=>{
+    const maxL=Math.max(1,Math.floor((H-ay-34)/30));
+    /* altezza delle scritte: da destra a sinistra, così il filo di un'opera non taglia mai la scritta di un'altra */
+    const alt=new Map(),fatti=[];T.events.map((e,k)=>[X(e[0]),e[1].length*6.6+40,k]).filter(q=>q[0]>=-10&&q[0]<=Wd+10&&q[0]+q[1]<Wd+40).sort((a,b)=>b[0]-a[0]||b[2]-a[2]).forEach(([x,w,k])=>{
+      const lv=fatti.reduce((t,q)=>q[0]<x+w?Math.max(t,q[1]+1):t,0);if(lv<maxL){alt.set(k,lv);fatti.push([x,lv])}});
+    T.events.map((e,k)=>[e,k]).sort((a,b)=>a[0][0]-b[0][0]).forEach(([e,k])=>{
       const x=X(e[0]);if(x<-10||x>Wd+10)return;
       const d=el("button","tle");d.style.left=x+"px";d.style.top=(ay-7)+"px";d.title=`${e[0]} · ${e[1]}`;
       d.addEventListener("click",ev=>{ev.stopPropagation();showCard({t:`${e[0]} · ${e[1]}`,f:e[3],go:e[2]},x,ay+10)});
-      const lw=e[1].length*6.6+40;let lv=levels.findIndex(r=>r<x-4);if(lv<0&&levels.length<maxL){lv=levels.length;levels.push(-1e9)}
-      if(lv>=0&&x+lw<Wd+40){levels[lv]=x+lw;const l=el("div","tlel",`<b>${e[0]}</b> ${esc(e[1])}`);l.style.left=x+"px";l.style.top=(ay+26)+"px";l.style.paddingTop=(lv*30)+"px";frag.appendChild(l)}
+      const lv=alt.has(k)?alt.get(k):-1;
+      if(lv>=0){const l=el("div","tlel",`<b>${e[0]}</b> ${esc(e[1])}`);l.style.left=x+"px";l.style.top=(ay+26)+"px";l.style.paddingTop=(lv*30)+"px";frag.appendChild(l)}
       frag.appendChild(d);
     });
     view.appendChild(frag);
@@ -222,3 +225,5 @@ W.mappa=(f,m)=>{
 
 Object.keys(W).forEach(k=>{if(_W0.has(k)||k==="mappa")return;const fn=W[k];W[k]=(f,m,s)=>{const a=fn(f,m,s||{})||{};const sz=()=>[f.clientWidth,f.clientHeight];return Object.assign({},a,{resize:()=>a.resize&&a.resize(...sz()),enter:()=>{a.enter&&a.enter(...sz());a.resize&&a.resize(...sz());}});};});
 }
+/* modello Blender con il visore comune (savoye-3d.js) */
+W.savoye3d = pagina3D('savoye-3d.html', 'Villa Savoye · modello 3D');

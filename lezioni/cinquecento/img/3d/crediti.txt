@@ -1,0 +1,6 @@
+Crediti dei modelli 3D di Il Cinquecento.
+
+La Rotonda (rotonda-3d)
+Modello nuovo, costruito con Blender per LezioniArte. Non ci sono fotografie.
+Le misure sono indicative: il modello non è un rilievo.
+Stanze, scale interne, affreschi, stucchi e statue sono semplificati o mancano. I colori sono indicativi.

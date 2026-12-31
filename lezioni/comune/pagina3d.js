@@ -3,18 +3,30 @@
 window.pagina3D = (file, titolo, alto = 120) => f => {
   f.dataset.modello = file.replace('.html', '');
   f.style.cssText += ';background:none;border:0;box-shadow:none';
-  const css = `h1{left:auto!important;right:56px!important;top:${alto}px!important;text-align:right}#vers{right:56px!important;top:64px!important;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 72px)}@media(max-width:600px){#vers button{padding:0 9px}body:has(#vers button:nth-child(3)) h1{top:${alto + 40}px!important}}#load{left:auto!important;right:56px!important;top:${alto + 70}px!important}#note{right:56px!important;top:64px!important}`;
-  let fr = null;
+  const css = `h1{left:auto!important;right:56px!important;top:${alto}px!important;text-align:right}#vers{right:56px!important;top:64px!important;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 72px)}@media(max-width:600px){#vers button{padding:0 9px}body:has(#vers button:nth-child(3)) h1{top:${alto + 40}px!important}}#load{left:auto!important;right:56px!important;top:${alto + 70}px!important}#note{right:56px!important;top:64px!important}.corto h1{display:none!important}`;
+  let fr = null, oss = null;
+  /* telefono con il testo aperto in basso: il modello e i suoi tasti si fermano sopra il testo */
+  const misura = () => {
+    if (!fr) return;
+    const tp = document.getElementById('tp'), b = tp && tp.offsetWidth ? tp.getBoundingClientRect() : null;
+    const h = innerWidth < 740 && b && !document.fullscreenElement && !f.matches('.fs-host,.fs-alternativa') ? b.top - 6 : 0;
+    // il riquadro è fisso a tutta finestra (lim.css): qui si accorcia soltanto
+    if (h > 240) { fr.style.setProperty('height', h + 'px', 'important'); fr.style.setProperty('bottom', 'auto', 'important'); }
+    else { fr.style.height = '100%'; fr.style.removeProperty('bottom'); }
+    try { fr.contentDocument.documentElement.classList.toggle('corto', h > 240); } catch (e) {}
+  };
   return {
     enter() {
       if (fr) return;
       fr = document.createElement('iframe');
       fr.title = titolo; fr.dataset.chiaro = ''; fr.allow = 'fullscreen'; fr.allowFullscreen = true;
       fr.style.cssText = 'display:block;width:100%;height:100%;border:0';
-      fr.onload = () => { try { const d = fr.contentDocument, st = d.createElement('style'); st.textContent = css; d.head.append(st); } catch (e) {} };
-      fr.src = file; f.append(fr);
+      fr.onload = () => { try { const d = fr.contentDocument, st = d.createElement('style'); st.textContent = css; d.head.append(st); } catch (e) {} misura(); };
+      fr.src = file; f.append(fr); misura();
+      const tp = document.getElementById('tp');
+      if (tp && window.ResizeObserver) { oss = new ResizeObserver(() => requestAnimationFrame(misura)); oss.observe(tp); oss.observe(f); }
     },
-    leave() { fr?.remove(); fr = null; document.body.classList.remove('dentro3d', 'fondo3d', 'prato3d'); },
+    leave() { oss?.disconnect(); oss = null; fr?.remove(); fr = null; document.body.classList.remove('dentro3d', 'fondo3d', 'prato3d'); },
     resize() {}
   };
 };
