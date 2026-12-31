@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 11:08 UTC), commit `e1070c3`, deploy Netlify `6b3637342b0cbbe23996cbc2`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Etruschi nell’ordine del libro, con deviazioni, linea del tempo, tumulo in 3D e «Intanto in Cina».
-- Controlli online: home raggiungibile (200); tre file degli Etruschi identici a quelli locali. Slide non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 12:40 UTC), commit `5a03628`, deploy Netlify `6b364cec63040cc9276abdda`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Arte greca nell’ordine del libro, con sedici deviazioni, attività, Tesoro di Atreo e Teatro di Epidauro in 3D.
+- Controlli online: home raggiungibile (200); tre file di Arte greca identici a quelli locali. Slide non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -20,7 +20,7 @@
 - **Prove:** 14 controlli `.mjs` superati; tutte le slide viste a 1366 × 768 con il testo; le nuove anche in tema scuro e arabo e sul telefono (campione); attività e 16 deviazioni provate al tocco. Prova LIM col browser sulle 16 lezioni: 0 anomalie. Non provati: pannello reale, Chromium 108.
 - **Differenze dal libro:** il rettangolo aureo del Partenone è presentato come idea discussa; il canone di Policleto è 1/8 nel libro, 1/7 in una slide precedente; Partenone 447-432 a.C. (statua e tetto 438); i quadri di von Klenze e Werner sono dichiarati dipinti.
 - **Aperto (docente):** scegliere quale misura del canone tenere; traduzioni non rilette da madrelingua; manca ancora la foto di p. 68 per gli Etruschi.
-- **Stato:** pronto in locale, da pubblicare.
+- **Stato:** pubblicato (`5a03628`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Etruschi nell’ordine del libro
 
