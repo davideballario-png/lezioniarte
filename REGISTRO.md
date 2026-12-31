@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 14:09 UTC), commit `63780dc`, deploy Netlify `6b3661e36c9f177343bd16e8`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Quattrocento nell’ordine del libro, con cinque capitoli nuovi e il Tempietto in 3D.
-- Controlli online: `data.js`, `tempietto-3d.js`, `tempietto.bin` e una immagine del Quattrocento identici a quelli locali. Slide non riaperte online col browser, per non consumare.
+- **31 dicembre 2026** (controllato alle 15:07 UTC), commit `d8b56e9`, deploy Netlify `6b366f016b0737b544e53aac`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Cinquecento nell’ordine del libro, con cinque capitoli nuovi, la cupola di San Pietro e il Teatro Olimpico in 3D.
+- Controlli online: pagina del Cinquecento, attività, un modello, una immagine, una lingua e indice identici a quelli locali (sette file). Slide non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -19,7 +19,7 @@
 - **Rimandi:** `VERSIONE_SLIDE` 3, `RINUMERATE`, indice, catalogo, domande, operazioni, percorsi, laboratori, richiami, ricerca, offline, otto lingue.
 - **Prove:** 14 controlli `.mjs` superati; tutte le slide aperte a 1366 × 768 senza e con il testo, le nuove guardate una per una; un campione di 18 in arabo con tema scuro e sul telefono; 26 deviazioni e sei richiami provati, tasti delle attività premuti. Prova LIM sulle 16 lezioni: 0 anomalie. Non provati: pannello reale, Chromium 108.
 - **Aperto (docente):** mancano le foto delle pp. 268-269 del Cinquecento, 220-223 del Quattrocento e 68 degli Etruschi. Traduzioni non rilette da madrelingua. Disco C: quasi pieno.
-- **Stato:** da pubblicare con questo stesso commit.
+- **Stato:** pubblicato (`d8b56e9`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Quattrocento nell’ordine del libro
 
