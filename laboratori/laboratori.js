@@ -570,7 +570,7 @@ window.LABORATORI = [
     titolo: "La stanza in prospettiva",
     classe: "seconda",
     lezione: "quattrocento",
-    slide: 49,
+    slide: 61,
     opera: "Masaccio",
     operazione: "Prospettiva",
     consegna: "Segna orizzonte e punto di fuga. Traccia gli spigoli della stanza. Aggiungi pavimento e finestra controllando le linee.",

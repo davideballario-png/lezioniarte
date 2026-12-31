@@ -64,10 +64,10 @@ window.OPERAZIONI = [
     domanda: "Perché un’immagine minuscola ci obbliga a guardare meglio? Ti è mai capitato di avvicinarti a qualcosa di piccolissimo?",
     esempi: [
       {lez: "preistoria", n: 77, j: 2, frase: "La Venere di Brassempouy, invece, è una minuscola testa d’avorio"},
-      {lez: "quattrocento", n: 86, frase: "I tondi intorno allo specchio sono larghi meno di un centimetro!"},
-      {lez: "quattrocento", n: 96, frase: "Dietro le colonne si vede una città con un fiume, ponti e minuscole persone."},
+      {lez: "quattrocento", n: 102, frase: "I tondi intorno allo specchio sono larghi meno di un centimetro!"},
+      {lez: "quattrocento", n: 113, frase: "Dietro le colonne si vede una città con un fiume, ponti e minuscole persone."},
       {lez: "etruschi-e-romani", n: 100, frase: "È fatto con più di un milione di tessere minuscole."},
-      {lez: "quattrocento", n: 90, frase: "Anche nelle miniature dei libri si trovano interni simili.", verifica: "La miniatura è una pittura di libri: «miniatura» non significa di per sé «piccola». Controllare che l’esempio sia adatto."},
+      {lez: "quattrocento", n: 106, frase: "Anche nelle miniature dei libri si trovano interni simili.", verifica: "La miniatura è una pittura di libri: «miniatura» non significa di per sé «piccola». Controllare che l’esempio sia adatto."},
       {lez: "arte-paleocristiana", n: 134, frase: "Prova anche tu a disegnare l’iniziale del tuo nome come un miniaturista.", verifica: "Stessa ambiguità di «miniatura»: il capolettera è piccolo rispetto al libro? Da valutare."}
     ],
     laboratori: []
@@ -121,9 +121,9 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "cinquecento", n: 224, frase: "Alcuni sono reversibili: girati sottosopra, il cesto di frutta diventa un volto."},
       {lez: "barocco", n: 100, frase: "La luce entra dal foro e proietta l'immagine del paesaggio, capovolta."},
-      {lez: "quattrocento", n: 85, frase: "Nello specchio vediamo la stanza al contrario"},
+      {lez: "quattrocento", n: 101, frase: "Nello specchio vediamo la stanza al contrario"},
       {lez: "gotico", n: 79, frase: "Sembra quasi capovolto: il pieno sopra, il vuoto sotto."},
-      {lez: "quattrocento", n: 27, frase: "Guardando dal buco, in uno specchio, il dipinto coincideva con il Battistero vero.", verifica: "Lo specchio rovescia l’immagine, ma la slide non lo dice: associazione interpretativa."}
+      {lez: "quattrocento", n: 29, frase: "Guardando dal buco, in uno specchio, il dipinto coincideva con il Battistero vero.", verifica: "Lo specchio rovescia l’immagine, ma la slide non lo dice: associazione interpretativa."}
     ],
     laboratori: [{id: "seconde-notan", verifica: "La consegna dice che il pezzo ritagliato «si ribalta all’esterno, specchiato»."}]
   },
@@ -193,10 +193,10 @@ window.OPERAZIONI = [
     esempi: [
       {lez: "arte-greca", n: 112, frase: "Spalle e fianchi si inclinano in direzioni opposte: questo equilibrio incrociato si chiama chiasmo"},
       {lez: "arte-greca", n: 113, frase: "Policleto scrisse un trattato, il Canone, con le regole delle proporzioni perfette"},
-      {lez: "quattrocento", n: 41, frase: "Questa posa naturale si chiama contrapposto e viene dalla scultura greca."},
+      {lez: "quattrocento", n: 53, frase: "Questa posa naturale si chiama contrapposto e viene dalla scultura greca."},
       {lez: "cinquecento", n: 53, frase: "dentro una forma piramidale che dà equilibrio e armonia"},
       {lez: "cinquecento", n: 235, frase: "La Rotonda è perfettamente simmetrica"},
-      {lez: "quattrocento", n: 72, frase: "Piero le dispone per creare simmetrie tra una parete e l’altra."},
+      {lez: "quattrocento", n: 87, frase: "Piero le dispone per creare simmetrie tra una parete e l’altra."},
       {lez: "novecento", n: 132, frase: "Cerca l'equilibrio perfetto."}
     ],
     laboratori: [{id: "seconde-fiori-in-orbita"}, {id: "studio-arte-greca"}]
@@ -219,7 +219,7 @@ window.OPERAZIONI = [
     spiegazione: "Unire parti con un filo, oppure intrecciare e tessere fili per formare una superficie con immagini e motivi.",
     domanda: "Che differenza c’è tra dipingere un’immagine e costruirla con i fili?",
     esempi: [
-      {lez: "quattrocento", n: 109, j: 2, frase: "La dama e l’unicorno, arazzo, fine del Quattrocento.", verifica: "L’arazzo è tessuto, non cucito: «cucire» va inteso in senso largo."},
+      {lez: "quattrocento", n: 146, j: 2, frase: "La dama e l’unicorno, arazzo, fine del Quattrocento.", verifica: "L’arazzo è tessuto, non cucito: «cucire» va inteso in senso largo."},
       {lez: "egitto", n: 134, j: 3, frase: "Tessuto con fiori di loto e geroglifici.", verifica: "La slide parla di moda egizia, non di cucito: associazione da valutare."},
       {lez: "preistoria", n: 76, frase: "sarebbe una delle più antiche prove dell’arte di intrecciare e tessere", verifica: "La slide presenta un’ipotesi («se fosse un berretto»)."}
     ],

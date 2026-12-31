@@ -39,14 +39,14 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi-e-romani", n: 66, frase: "Rimase la più grande del mondo per 1300 anni, finché Brunelleschi non costruì quella del Duomo di Firenze."},
       {lez: "arte-paleocristiana", n: 99, frase: "Otto enormi medaglioni portano i nomi di Allah, del profeta Maometto, dei primi quattro califfi e dei nipoti del profeta."},
       {lez: "gotico", n: 8, frase: "Nel Gotico le chiese diventano altissime: torri, guglie e pinnacoli puntano verso il cielo."},
-      {lez: "quattrocento", n: 24, frase: "È ancora oggi la più grande cupola in muratura del mondo."},
+      {lez: "quattrocento", n: 38, frase: "È ancora oggi la più grande cupola in muratura del mondo."},
       {lez: "barocco", n: 19, frase: "Dopo la conquista cristiana, dentro la moschea fu costruita una cattedrale."},
       {lez: "preistoria", n: 97, frase: "sette torri di massi enormi, impilati uno sull’altro e dipinti con colori fluorescenti", epoca: "novecento"}
     ],
     confronti: [
       {a: {lez: "preistoria", n: 99, j: 2}, b: {lez: "preistoria", n: 97, j: 0}, guida: "Undicimila anni separano queste pietre. Che cosa hanno in comune? Che cosa no?"},
       {a: {lez: "egitto", n: 14, j: 0}, b: {lez: "egitto", n: 154, j: 2}, guida: "Due paesi lungo lo stesso fiume, due modi di costruire piramidi: che cosa cambia?"},
-      {a: {lez: "etruschi-e-romani", n: 66, j: 0}, b: {lez: "quattrocento", n: 24, j: 1}, guida: "Due cupole viste da sotto: dove porta lo sguardo?"}
+      {a: {lez: "etruschi-e-romani", n: 66, j: 0}, b: {lez: "quattrocento", n: 38, j: 1}, guida: "Due cupole viste da sotto: dove porta lo sguardo?"}
     ],
     laboratori: [{id: "studio-etruschi-e-romani", verifica: "È collegato alla slide della cupola del Pantheon, ma lavora sul mosaico, non sul monumento."}],
     spunti: [
@@ -101,7 +101,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi-e-romani", n: 72, frase: "le famiglie nobili facevano fare maschere di cera sul volto dei morti, per conservarne il ricordo"},
       {lez: "etruschi-e-romani", n: 17, frase: "sulle mummie si metteva un ritratto dipinto su una tavoletta di legno: il volto del defunto, che ci guarda con grandi occhi"},
       {lez: "arte-paleocristiana", n: 38, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
-      {lez: "quattrocento", n: 60, j: 2, frase: "Lo scheletro sul sarcofago, particolare."},
+      {lez: "quattrocento", n: 63, j: 2, frase: "Lo scheletro sul sarcofago, particolare."},
       {lez: "ottocento", n: 18, frase: "Courbet dipinge il funerale di una persona del suo paese, Ornans."},
       {lez: "novecento", n: 47, frase: "Picasso ritrae ancora l'amico morto, con colori più freddi."},
       {lez: "dopoguerra", n: 44, frase: "Col tempo uno dei due rimarrà indietro."}
@@ -132,8 +132,8 @@ window.GRANDI_DOMANDE = [
       {lez: "arte-paleocristiana", n: 120, j: 2, frase: "Sul retro l’artista ha raffigurato anche sé stesso, con il suo nome: una cosa rara nel Medioevo."},
       {lez: "gotico", n: 29, frase: "Le loro statue sono sdraiate sopra le tombe."},
       {lez: "gotico", n: 103, frase: "Cimabue pensava di essere il pittore migliore, ma ora tutti parlano di Giotto."},
-      {lez: "quattrocento", n: 84, j: 1, frase: "“Johannes de eyck fuit hic 1434”, cioè “Jan van Eyck è stato qui, 1434”"},
-      {lez: "quattrocento", n: 46, frase: "Era dall’antichità che non si faceva una statua equestre così grande."},
+      {lez: "quattrocento", n: 100, j: 1, frase: "“Johannes de eyck fuit hic 1434”, cioè “Jan van Eyck è stato qui, 1434”"},
+      {lez: "quattrocento", n: 58, frase: "Era dall’antichità che non si faceva una statua equestre così grande."},
       {lez: "cinquecento", n: 58, frase: "È l'unica opera che abbia firmato"},
       {lez: "cinquecento", n: 197, frase: "È sepolto nel Pantheon, l'antico tempio romano con la grande cupola, dove riposano grandi artisti e sovrani."},
       {lez: "dopoguerra", n: 35, frase: "Forse Warhol vuole ricordarci che anche la fama svanisce."},
@@ -141,7 +141,7 @@ window.GRANDI_DOMANDE = [
     ],
     confronti: [
       {a: {lez: "arte-paleocristiana", n: 120, j: 2}, b: {lez: "cinquecento", n: 58, j: 0}, guida: "Due artisti mettono il proprio nome in un’opera religiosa: dove si trova, e quanto si vede?"},
-      {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "quattrocento", n: 46, j: 0}, guida: "Un imperatore e un condottiero: come si racconta la loro storia a chi passa nella piazza?"},
+      {a: {lez: "etruschi-e-romani", n: 77, j: 0}, b: {lez: "quattrocento", n: 58, j: 0}, guida: "Un imperatore e un condottiero: come si racconta la loro storia a chi passa nella piazza?"},
       {a: {lez: "egitto", n: 16, j: 0}, b: {lez: "dopoguerra", n: 88, j: 0}, guida: "Pietra e legno, enorme e fragile: quale materiale sembra adatto a custodire un ricordo?"}
     ],
     laboratori: [
@@ -162,7 +162,7 @@ window.GRANDI_DOMANDE = [
       {lez: "preistoria", n: 71, frase: "Le Veneri sono piccole statuine femminili del Paleolitico.", verifica: "Il nome «Veneri» è moderno: non sappiamo se per chi le fece fossero immagini di bellezza."},
       {lez: "arte-greca", n: 26, frase: "Era un’immagine ideale di giovinezza e di bellezza."},
       {lez: "arte-greca", n: 114, frase: "Per i Greci la bellezza nasceva dall’ordine e dalla misura."},
-      {lez: "quattrocento", n: 104, j: 1, frase: "Non è il ritratto di una persona vera, ma un’idea di bellezza."},
+      {lez: "quattrocento", n: 140, j: 1, frase: "Non è il ritratto di una persona vera, ma un’idea di bellezza."},
       {lez: "cinquecento", n: 9, frase: "Leonardo cerca le proporzioni matematiche che rendono perfetto il corpo umano"},
       {lez: "barocco", n: 66, frase: "Ai preti il quadro non piacque e fu rifiutato."},
       {lez: "barocco", n: 105, frase: "La regina Maria Antonietta lancia la moda."},
@@ -174,7 +174,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 49, frase: "La bellezza antica e gli stracci di oggi stanno insieme."}
     ],
     confronti: [
-      {a: {lez: "quattrocento", n: 104, j: 1}, b: {lez: "novecento", n: 9, j: 1}, guida: "Due volti di donna, due modi di usare il colore: che cosa ha scelto ogni pittore?"},
+      {a: {lez: "quattrocento", n: 140, j: 1}, b: {lez: "novecento", n: 9, j: 1}, guida: "Due volti di donna, due modi di usare il colore: che cosa ha scelto ogni pittore?"},
       {a: {lez: "arte-greca", n: 114, j: 0}, b: {lez: "neoclassicismo", n: 43, j: 0}, guida: "Un corpo misurato e un corpo allungato: che cosa succede quando un artista cambia le proporzioni?"},
       {a: {lez: "ottocento", n: 7, j: 0}, b: {lez: "barocco", n: 66, j: 0}, guida: "Un quadro da Salon e un quadro rifiutato, tutti e due con angeli: che cosa cambia?"}
     ],
@@ -199,7 +199,7 @@ window.GRANDI_DOMANDE = [
       {lez: "etruschi", n: 20, frase: "è un banchetto, una grande festa con cibo, vino e musica"},
       {lez: "arte-greca", n: 74, frase: "Forse rappresenta il passaggio dalla vita alla morte, un salto verso l’ignoto."},
       {lez: "arte-paleocristiana", n: 48, frase: "le anime dei defunti si dissetano all’acqua della vita eterna", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
-      {lez: "quattrocento", n: 77, frase: "Accanto, Maria e San Giovanni piangono."},
+      {lez: "quattrocento", n: 93, frase: "Accanto, Maria e San Giovanni piangono."},
       {lez: "cinquecento", n: 125, frase: "i salvati salgono in cielo, i dannati precipitano", verifica: "Racconto della tradizione cristiana: presentarlo come testimonianza di una cultura."},
       {lez: "neoclassicismo", n: 58, frase: "I romantici amano le rovine gotiche perché parlano del tempo che passa."},
       {lez: "postimpressionismo", n: 64, frase: "Una figura si tiene la testa tra le mani e urla.", verifica: "La slide non dice che l’urlo riguardi la morte: usarlo come immagine della paura in generale."},
@@ -226,7 +226,7 @@ window.GRANDI_DOMANDE = [
     id: "distruggere", domanda: "Perché distruggiamo le immagini?", stato: "completo",
     soglia: "Immagini smontate, coperte, rifiutate, derise, colpite. Dietro ogni gesto c’è un motivo diverso: prova a cercarlo prima di leggere.",
     tappe: [
-      {lez: "quattrocento", n: 5, frase: "Per secoli i monumenti antichi di Roma furono smontati per costruire case e chiese."},
+      {lez: "quattrocento", n: 8, frase: "Per secoli i monumenti antichi di Roma furono smontati per costruire case e chiese."},
       {lez: "cinquecento", n: 132, j: 1, frase: "Dopo il Concilio di Trento molti nudi del Giudizio furono coperti con drappi dipinti, le cosiddette «braghe»."},
       {lez: "barocco", n: 66, frase: "Questo dipinto è andato distrutto nel 1945."},
       {lez: "novecento", n: 17, frase: "Organizzano a Monaco una mostra per prendere in giro l'arte moderna: la chiamano «Arte degenerata»."},
@@ -256,9 +256,9 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "etruschi-e-romani", n: 95, j: 1, frase: "Secondo stile: finte colonne corinzie e finti marmi, I secolo a.C."},
       {lez: "gotico", n: 100, frase: "Era così vera che il maestro provò a scacciarla con la mano.", verifica: "È un aneddoto raccontato da Vasari: presentarlo come leggenda."},
-      {lez: "quattrocento", n: 59, frase: "Sembra di vedere una vera cappella scavata nel muro."},
-      {lez: "quattrocento", n: 62, frase: "Sembra una statua di bronzo, ma è un affresco."},
-      {lez: "quattrocento", n: 85, frase: "Nello specchio vediamo la stanza al contrario"},
+      {lez: "quattrocento", n: 62, frase: "Sembra di vedere una vera cappella scavata nel muro."},
+      {lez: "quattrocento", n: 74, frase: "Sembra una statua di bronzo, ma è un affresco."},
+      {lez: "quattrocento", n: 101, frase: "Nello specchio vediamo la stanza al contrario"},
       {lez: "cinquecento", n: 224, frase: "girati sottosopra, il cesto di frutta diventa un volto"},
       {lez: "barocco", n: 46, frase: "Andrea Pozzo dipinge sulla volta piatta di una chiesa colonne e archi che non esistono."},
       {lez: "neoclassicismo", n: 28, frase: "Il materasso sembra morbido, ma è di marmo."},
@@ -269,8 +269,8 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 108, frase: "Eliasson crea un enorme sole artificiale con luci e nebbia"}
     ],
     confronti: [
-      {a: {lez: "etruschi-e-romani", n: 95, j: 1}, b: {lez: "quattrocento", n: 59, j: 0}, guida: "Due muri che sembrano aprirsi: con quali trucchi?"},
-      {a: {lez: "quattrocento", n: 85, j: 0}, b: {lez: "ottocento", n: 51, j: 0}, guida: "Due specchi dipinti: che cosa mostrano che altrimenti non si vedrebbe?"},
+      {a: {lez: "etruschi-e-romani", n: 95, j: 1}, b: {lez: "quattrocento", n: 62, j: 0}, guida: "Due muri che sembrano aprirsi: con quali trucchi?"},
+      {a: {lez: "quattrocento", n: 101, j: 0}, b: {lez: "ottocento", n: 51, j: 0}, guida: "Due specchi dipinti: che cosa mostrano che altrimenti non si vedrebbe?"},
       {a: {lez: "barocco", n: 46, j: 0}, b: {lez: "dopoguerra", n: 108, j: 0}, guida: "Un cielo dipinto e un sole artificiale: chi entra viene ingannato o partecipa a un gioco?"}
     ],
     laboratori: [{id: "ottocento-puntinismo"}, {id: "studio-quattrocento"}],
@@ -290,7 +290,7 @@ window.GRANDI_DOMANDE = [
       {lez: "egitto", n: 121, frase: "La maschera d’oro di Tutankhamon di lato."},
       {lez: "arte-paleocristiana", n: 117, j: 1, frase: "La copertina del Vangelo di Teodolinda, regina dei Longobardi, è d’oro con pietre e perle."},
       {lez: "gotico", n: 62, frase: "Luigi IX la fa costruire per custodire reliquie molto preziose", verifica: "Le reliquie sono preziose per i cristiani: presentarle come testimonianza di una cultura."},
-      {lez: "quattrocento", n: 33, frase: "Ghiberti lavorò alle due porte per quasi cinquant’anni, aiutato da una grande bottega."},
+      {lez: "quattrocento", n: 25, frase: "Ghiberti lavorò alle due porte per quasi cinquant’anni, aiutato da una grande bottega."},
       {lez: "barocco", n: 10, j: 2, frase: "Una delle stanze più famose è decorata con pannelli neri e oro in stile cinese"},
       {lez: "novecento", n: 141, frase: "Marcel Duchamp prende oggetti già fatti e li mette in un museo"},
       {lez: "dopoguerra", n: 39, frase: "Warhol ci fa pensare al valore delle cose"},
@@ -382,7 +382,7 @@ window.GRANDI_DOMANDE = [
       {lez: "egitto", n: 164, frase: "la trovò completamente vuota: il corredo funerario era stato tutto saccheggiato"},
       {lez: "arte-greca", n: 120, frase: "all’inizio pensò di aver trovato un corpo umano"},
       {lez: "etruschi-e-romani", n: 103, frase: "morirono oltre duemila persone, ma la città si è conservata quasi intatta"},
-      {lez: "quattrocento", n: 8, frase: "Nel 1506 a Roma, in una vigna, viene trovato un gruppo di statue antiche: il Laocoonte."},
+      {lez: "quattrocento", n: 9, frase: "Nel 1506 a Roma, in una vigna, viene trovato un gruppo di statue antiche: il Laocoonte."},
       {lez: "neoclassicismo", n: 58, frase: "Una fila di monaci cammina tra le tombe verso una chiesa in rovina."},
       {lez: "novecento", n: 70, frase: "Le foto delle rovine fanno il giro del mondo."},
       {lez: "dopoguerra", n: 53, frase: "L'albero cresce, ma in quel punto resta segnato."},
@@ -392,7 +392,7 @@ window.GRANDI_DOMANDE = [
     confronti: [
       {a: {lez: "preistoria", n: 62, j: 0}, b: {lez: "dopoguerra", n: 54, j: 0}, guida: "Impronte di mani lontane migliaia di anni: che cosa si capisce di chi le ha lasciate?"},
       {a: {lez: "etruschi-e-romani", n: 103, j: 0}, b: {lez: "novecento", n: 70, j: 0}, guida: "Una città coperta dalla cenere e una distrutta dalle bombe: che cosa è rimasto dell’una e dell’altra?"},
-      {a: {lez: "arte-greca", n: 120, j: 0}, b: {lez: "quattrocento", n: 8, j: 0}, guida: "Statue ritrovate per caso, in mare e in una vigna: che cosa cambia quando tornano alla luce?"}
+      {a: {lez: "arte-greca", n: 120, j: 0}, b: {lez: "quattrocento", n: 9, j: 0}, guida: "Statue ritrovate per caso, in mare e in una vigna: che cosa cambia quando tornano alla luce?"}
     ],
     laboratori: [{id: "studio-preistoria"}, {id: "studio-sumeri"}],
     spunti: [

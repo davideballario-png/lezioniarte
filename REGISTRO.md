@@ -9,6 +9,19 @@
 
 ## Cronologia
 
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Quattrocento nell’ordine del libro
+
+- **Obiettivo:** richiesta del docente: adattare il Quattrocento all’unità 8 «Primo Rinascimento», come le altre lezioni. Segue il Cinquecento.
+- **Risultato:** 152 slide (erano 115), 97 sul percorso e 55 in venti deviazioni (numeri mostrati): 2 Machiavelli e gli antichi; 6 L’antico riscoperto; 17 Le altre porte; 20 Il campanile e la pianta; 21 L’uovo e le cupole famose; 25 Il simbolo di Firenze; 35 Il David di marmo; 37 Il David da vicino; 39 Tre amici, tre arti; 44 Le altre storie della cappella; 45 Giotto e Masaccio; 48 Il soldato a terra; 55 Altre opere di Piero; 60 Prova a guardare così; 62 Dove sono le opere; 65 Dieci piccole storie; 67 Moda, frutta e stanza; 68 Altri pittori fiamminghi; 91 Venere da vicino; 93 La Primavera da vicino. Pagine del libro in alto. Capitoli nuovi: Leon Battista Alberti, Hieronymus Bosch, Antonello da Messina, Intanto in Cina, Donato Bramante.
+- **Attività nuove** (`lezioni/quattrocento/widgets-lezione.js`): linee della prospettiva (16), confronto Gotico-Rinascimento (19), parole (20), modulo del portico (42), quadrati di Santa Maria Novella (46), punti da toccare su San Gerolamo (120), coro finto di San Satiro (129). Ampliati linea del tempo, quiz e riassunto; carte del glossario più grandi.
+- **Modello 3D nuovo (Blender):** Tempietto di San Pietro in Montorio (131), `tempietto-3d.*`, `modelli/tempietto.bin`.
+- **Immagini:** 56 nuove: 51 da Wikimedia Commons, tutte con i crediti in `dati/immagini/quattrocento.json`, e 5 riprese da Gotico ed Egitto (quelle del Gotico erano e restano senza fonte documentata).
+- **Corretto:** il San Sebastiano di Mantegna mostrato è quello del Louvre (circa 1480): la didascalia diceva 1457-1459.
+- **Rimandi:** `VERSIONE_SLIDE` 3, `RINUMERATE`, indice, catalogo, domande, operazioni, percorsi, laboratori, richiami (tre nuovi), ricerca, offline, otto lingue.
+- **Prove:** 14 controlli `.mjs` superati; tutte le slide aperte a 1366 × 768 senza e con il testo, le nuove guardate una per una; un campione di 16 in arabo con tema scuro e sul telefono; 20 deviazioni e attività provate al tocco. Prova LIM sulle 16 lezioni: 0 anomalie. Non provati: pannello reale, Chromium 108.
+- **Aperto (docente):** il PDF è troncato: mancano le pp. 220-223 (fine di Botticelli, Dürer), quindi Dürer non c’è e le slide sulla Primavera non hanno la pagina. Traduzioni non rilette da madrelingua. Manca ancora la foto di p. 68 per gli Etruschi. Disco C: quasi pieno.
+- **Stato:** in pubblicazione.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Canone di Policleto: un ottavo
 
 - **Obiettivo:** scelta del docente: tenere la misura del libro (testa = 1/8 del corpo).

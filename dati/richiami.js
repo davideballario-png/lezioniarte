@@ -10,7 +10,7 @@ window.RICHIAMI = {
     [86, 86, "Gli occhi", "arte-greca", 100, "L’Auriga di Delfi"],
     [126, 126, "Il chiasmo", "arte-greca", 110, "Il Doriforo di Policleto"],
     [117, 117, "Il Diadumeno", "arte-greca", 110, "Il Doriforo di Policleto"],
-    [160, 160, "Il Laocoonte", "quattrocento", 8, "La scoperta del Laocoonte"],
+    [160, 160, "Il Laocoonte", "quattrocento", 9, "La scoperta del Laocoonte"],
     [167, 167, "Dall’arcaico all’ellenistico", "arte-greca", 22, "Il kouros"]
   ],
   "arte-paleocristiana": [
@@ -21,7 +21,7 @@ window.RICHIAMI = {
   ],
   "barocco": [
     [20, 20, "Simili e diversi", "barocco", 12, "San Lorenzo: una chiesa nascosta"],
-    [52, 52, "La cupola", "quattrocento", 25, "La cupola in 3D"],
+    [52, 52, "La cupola", "quattrocento", 39, "La cupola in 3D"],
     [76, 76, "Caravaggio guarda Michelangelo", "cinquecento", 53, "La Pietà vaticana"],
     [82, 82, "Era già successo", "arte-greca", 160, "Il Laocoonte"],
     [83, 83, "Tre David", "cinquecento", 72, "Il David"],
@@ -30,17 +30,17 @@ window.RICHIAMI = {
   ],
   "cinquecento": [
     [9, 10, "Le proporzioni ideali", "arte-greca", 52, "L’Uomo vitruviano"],
-    [36, 37, "Linea o sfumato?", "quattrocento", 104, "Il volto ideale"],
+    [36, 37, "Linea o sfumato?", "quattrocento", 140, "Il volto ideale"],
     [58, 60, "Panneggi e firma", "cinquecento", 13, "L'Annunciazione"],
-    [79, 81, "Quattro David a confronto", "quattrocento", 40, "Il David di bronzo"],
+    [79, 81, "Quattro David a confronto", "quattrocento", 52, "Il David di bronzo"],
     [110, 114, "La Creazione di Adamo", "arte-greca", 160, "Il Laocoonte"],
-    [115, 118, "Eva e il peccato originale", "quattrocento", 94, "Adamo ed Eva"],
+    [115, 118, "Eva e il peccato originale", "quattrocento", 111, "Adamo ed Eva"],
     [124, 131, "Il Giudizio universale", "gotico", 121, "La Cappella degli Scrovegni"],
     [132, 134, "Corpi e censure", "cinquecento", 49, "Battaglia dei centauri"],
-    [135, 139, "La Basilica di San Pietro", "quattrocento", 24, "La cupola più grande"],
+    [135, 139, "La Basilica di San Pietro", "quattrocento", 38, "La cupola più grande"],
     [154, 158, "La Deposizione", "cinquecento", 53, "La Pietà vaticana"],
     [201, 201, "Verso il cielo", "cinquecento", 191, "La Trasfigurazione"],
-    [205, 207, "La Pala Pesaro", "quattrocento", 70, "La Pala di Brera"],
+    [205, 207, "La Pala Pesaro", "quattrocento", 81, "La Pala di Brera"],
     [219, 220, "Due Deposizioni", "cinquecento", 154, "La Deposizione"],
     [235, 236, "La Rotonda di Palladio", "etruschi-e-romani", 65, "Il Pantheon"]
   ],
@@ -80,7 +80,7 @@ window.RICHIAMI = {
   "ottocento": [
     [47, 47, "Le grandi Ninfee", "ottocento", 45, "Le ninfee"],
     [50, 50, "Colazione sull'erba", "cinquecento", 228, "Amor sacro e Amor profano"],
-    [74, 74, "La Porta dell'Inferno", "quattrocento", 34, "La Porta del Paradiso"],
+    [74, 74, "La Porta dell'Inferno", "quattrocento", 26, "La Porta del Paradiso"],
     [76, 76, "Il Pensatore", "ottocento", 74, "La Porta dell'Inferno"]
   ],
   "postimpressionismo": [
@@ -95,18 +95,21 @@ window.RICHIAMI = {
     [85, 85, "Veneri di palloncino", "preistoria", 80, "La Venere di Hohle Fels"]
   ],
   "quattrocento": [
-    [8, 8, "La scoperta del Laocoonte", "arte-greca", 160, "Il Laocoonte"],
-    [12, 12, "Vitruvio e l’architettura antica", "arte-greca", 50, "Vitruvio"],
-    [19, 19, "Un buco nel tetto", "etruschi-e-romani", 66, "La cupola del Pantheon"],
-    [21, 21, "Cupole famose", "etruschi-e-romani", 65, "Il Pantheon"],
-    [35, 35, "Una porta che ispira", "ottocento", 74, "La Porta dell'Inferno"],
-    [41, 41, "Il contrapposto", "arte-greca", 112, "Il chiasmo"],
-    [47, 47, "Il modello antico", "etruschi-e-romani", 86, "Marco Aurelio a cavallo"],
-    [54, 54, "Giotto e Masaccio", "gotico", 121, "La Cappella degli Scrovegni"],
-    [95, 95, "Due Ultime Cene", "cinquecento", 28, "L'Ultima Cena di Leonardo"],
-    [102, 102, "Una posa antica", "quattrocento", 41, "Il contrapposto"],
-    [103, 103, "Eva e Venere", "quattrocento", 56, "La cacciata dal Paradiso"],
-    [106, 106, "Venere oggi", "quattrocento", 99, "La nascita di Venere"]
+    [9, 9, "La scoperta del Laocoonte", "arte-greca", 160, "Il Laocoonte"],
+    [11, 11, "Vitruvio e l’architettura antica", "arte-greca", 50, "Vitruvio"],
+    [33, 33, "Un buco nel tetto", "etruschi-e-romani", 66, "La cupola del Pantheon"],
+    [35, 35, "Cupole famose", "etruschi-e-romani", 65, "Il Pantheon"],
+    [27, 27, "Una porta che ispira", "ottocento", 74, "La Porta dell'Inferno"],
+    [53, 53, "Il contrapposto", "arte-greca", 112, "Il chiasmo"],
+    [59, 59, "Il modello antico", "etruschi-e-romani", 86, "Marco Aurelio a cavallo"],
+    [70, 70, "Giotto e Masaccio", "gotico", 121, "La Cappella degli Scrovegni"],
+    [112, 112, "Due Ultime Cene", "cinquecento", 28, "L'Ultima Cena di Leonardo"],
+    [135, 135, "Una posa antica", "quattrocento", 53, "Il contrapposto"],
+    [139, 139, "Eva e Venere", "quattrocento", 67, "La cacciata dal Paradiso"],
+    [142, 142, "Venere oggi", "quattrocento", 134, "La nascita di Venere"],
+    [83, 83, "Tremila anni di profili", "egitto", 168, "Il viaggio di Nefertari"],
+    [132, 132, "Tre tempietti rotondi", "cinquecento", 146, "Lo Sposalizio della Vergine"],
+    [109, 109, "Specchi che ingannano", "quattrocento", 101, "Lo specchio"]
   ],
   "novecento": [
     [7, 7, "Tanti puntini di colore", "postimpressionismo", 8, "Tanti puntini"],

@@ -5,3 +5,8 @@ Modello nuovo, costruito con Blender per LezioniArte. Marmo, tegole e mattoni so
 Le misure principali sono quelle comunemente riportate: il modello non è un rilievo.
 Le fasi del cantiere (1420, 1425, 1430, 1436) sono un'ipotesi semplificata: servono a capire come crescono i due gusci.
 La scala tra i gusci è semplificata. Affreschi, ballatoio esterno e chiesa non ci sono.
+
+Tempietto di San Pietro in Montorio (tempietto-3d)
+Modello nuovo, costruito con Blender per LezioniArte: nessuna fotografia, tutte le superfici sono disegnate dal programma.
+Le sedici colonne e la pianta rotonda seguono i dati comunemente riportati; le altre misure sono arrotondate: il modello non è un rilievo.
+Fregio, balaustra, porta e interno sono semplificati. Il cortile intorno non c'è.
