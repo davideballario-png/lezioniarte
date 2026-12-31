@@ -82,7 +82,7 @@ window.OPERAZIONI = [
       {lez: "dopoguerra", n: 39, frase: "Duecento banconote da un dollaro, tutte uguali, una accanto all'altra."},
       {lez: "dopoguerra", n: 44, frase: "Félix González-Torres appende due orologi uguali, uno accanto all'altro, sincronizzati."},
       {lez: "ottocento", n: 37, j: 1, frase: "Anche i covoni di grano diventano una serie."},
-      {lez: "etruschi", n: 28, j: 1, frase: "Guarda il pelo della lupa: è fatto di riccioli tutti uguali."},
+      {lez: "etruschi", n: 37, j: 0, frase: "Guarda il pelo della lupa: è fatto di riccioli tutti uguali."},
       {lez: "preistoria", n: 38, j: 1, frase: "Una fila di cavalli, grotta di Lascaux.", verifica: "La slide mostra una fila di cavalli ma non parla di ripetizione voluta: associazione interpretativa."}
     ],
     laboratori: [
@@ -261,7 +261,7 @@ window.OPERAZIONI = [
       {lez: "preistoria", n: 59, j: 1, frase: "Gli artisti hanno raschiato la parete per renderla più chiara"},
       {lez: "preistoria", n: 87, frase: "ci sono oltre 140.000 figure incise su più di 2.000 rocce dall’antico popolo dei Camuni"},
       {lez: "sumeri", n: 54, frase: "Il sigillo è una piccola pietra incisa."},
-      {lez: "etruschi", n: 11, frase: "Dentro, le stanze sono scavate nel tufo, una pietra tenera, e imitano le case dei vivi"}
+      {lez: "etruschi", n: 16, frase: "Dentro, le stanze sono scavate nel tufo, una pietra tenera, e imitano le case dei vivi"}
     ],
     laboratori: [{id: "seconde-notan", verifica: "Nel Notan si ritaglia una forma dal quadrato e la si ribalta: è anche un’operazione di sottrazione."}]
   }

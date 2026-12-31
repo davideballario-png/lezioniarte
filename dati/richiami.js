@@ -45,12 +45,12 @@ window.RICHIAMI = {
     [235, 236, "La Rotonda di Palladio", "etruschi-e-romani", 65, "Il Pantheon"]
   ],
   "etruschi": [
-    [4, 8, "Il tempio etrusco", "arte-greca", 15, "Il Partenone"],
-    [9, 10, "Gli ordini architettonici", "arte-greca", 25, "I tre ordini"],
-    [17, 18, "La Tomba del Tuffatore", "etruschi", 14, "La Tomba dei Leopardi"],
+    [9, 11, "Il tempio etrusco", "arte-greca", 15, "Il Partenone"],
+    [14, 15, "Gli ordini architettonici", "arte-greca", 25, "I tre ordini"],
+    [23, 24, "La Tomba del Tuffatore", "etruschi", 20, "La Tomba dei Leopardi"],
     [26, 26, "Il canopo", "egitto", 105, "La tomba di Tutankhamon"],
-    [30, 34, "L’Apollo di Veio", "arte-greca", 45, "Il sorriso arcaico"],
-    [35, 38, "Dal volto ideale al ritratto romano", "arte-greca", 93, "Il Doriforo di Policleto"]
+    [32, 36, "L’Apollo di Veio", "arte-greca", 45, "Il sorriso arcaico"],
+    [40, 43, "Dal volto ideale al ritratto romano", "arte-greca", 93, "Il Doriforo di Policleto"]
   ],
   "etruschi-e-romani": [
     [18, 18, "Tutankhamon e il Fayum", "egitto", 96, "La Maschera di Tutankhamon"],

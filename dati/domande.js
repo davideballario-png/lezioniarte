@@ -97,7 +97,7 @@ window.GRANDI_DOMANDE = [
       {lez: "egitto", n: 158, j: 1, frase: "La maschera d’oro di Tutankhamon."},
       {lez: "arte-greca", n: 48, frase: "Erano monumenti funebri che ricordavano giovani morti."},
       {lez: "etruschi", n: 26, frase: "Così il vaso diventa un ritratto del morto."},
-      {lez: "etruschi", n: 27, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
+      {lez: "etruschi", n: 29, frase: "Un uomo e una donna sono sdraiati insieme su un letto da banchetto."},
       {lez: "etruschi-e-romani", n: 72, frase: "le famiglie nobili facevano fare maschere di cera sul volto dei morti, per conservarne il ricordo"},
       {lez: "etruschi-e-romani", n: 17, frase: "sulle mummie si metteva un ritratto dipinto su una tavoletta di legno: il volto del defunto, che ci guarda con grandi occhi"},
       {lez: "arte-paleocristiana", n: 38, frase: "rappresenta anche l’anima del defunto", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
@@ -196,7 +196,7 @@ window.GRANDI_DOMANDE = [
       {lez: "sumeri", n: 12, frase: "il suo viaggio per scoprire il segreto della vita eterna"},
       {lez: "egitto", n: 5, frase: "Nel Libro dei morti il dio Anubi pesa il cuore del defunto."},
       {lez: "egitto", n: 168, j: 7, frase: "Nella tomba la partita ha un significato: chi vince supera le prove dell’aldilà."},
-      {lez: "etruschi", n: 14, frase: "è un banchetto, una grande festa con cibo, vino e musica"},
+      {lez: "etruschi", n: 20, frase: "è un banchetto, una grande festa con cibo, vino e musica"},
       {lez: "arte-greca", n: 5, frase: "Forse rappresenta il passaggio dalla vita alla morte, un salto verso l’ignoto."},
       {lez: "arte-paleocristiana", n: 48, frase: "le anime dei defunti si dissetano all’acqua della vita eterna", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i primi cristiani, non come verità."},
       {lez: "quattrocento", n: 77, frase: "Accanto, Maria e San Giovanni piangono."},
@@ -207,7 +207,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 93, frase: "Da secoli i pittori dipingono teschi nelle «vanitas», quadri che ricordano che la vita passa."}
     ],
     confronti: [
-      {a: {lez: "etruschi", n: 14, j: 0}, b: {lez: "arte-greca", n: 5, j: 0}, guida: "Due pitture fatte per una tomba: perché una festa? Perché un tuffo?"},
+      {a: {lez: "etruschi", n: 20, j: 0}, b: {lez: "arte-greca", n: 5, j: 0}, guida: "Due pitture fatte per una tomba: perché una festa? Perché un tuffo?"},
       {a: {lez: "egitto", n: 5, j: 0}, b: {lez: "cinquecento", n: 125, j: 0}, guida: "Due culture immaginano un giudizio dopo la morte: chi giudica, e come si capisce il risultato?"},
       {a: {lez: "dopoguerra", n: 93, j: 1}, b: {lez: "dopoguerra", n: 93, j: 0}, guida: "Due teschi, uno dipinto e uno coperto di diamanti: dicono la stessa cosa?"}
     ],
@@ -317,7 +317,7 @@ window.GRANDI_DOMANDE = [
     tappe: [
       {lez: "preistoria", n: 83, frase: "con il corpo di un uomo e la testa di un leone delle caverne"},
       {lez: "sumeri", n: 33, frase: "Spesso uniscono parti di animali diversi e di esseri umani."},
-      {lez: "etruschi", n: 28, frase: "ha il corpo di leone, una testa di capra sulla schiena e la coda a forma di serpente"},
+      {lez: "etruschi", n: 39, frase: "ha il corpo di leone, una testa di capra sulla schiena e la coda a forma di serpente"},
       {lez: "gotico", n: 42, frase: "Draghi, demoni, animali strani e facce buffe: le cattedrali gotiche sono piene di doccioni."},
       {lez: "quattrocento", n: 1, frase: "Città ideale, pittore dell’Italia centrale, circa 1480-1490."},
       {lez: "cinquecento", n: 224, frase: "Giuseppe Arcimboldo compone ritratti con frutta, verdura, fiori, pesci."},
@@ -330,7 +330,7 @@ window.GRANDI_DOMANDE = [
       {lez: "dopoguerra", n: 107, frase: "Il museo diventa paesaggio."}
     ],
     confronti: [
-      {a: {lez: "preistoria", n: 83, j: 0}, b: {lez: "etruschi", n: 28, j: 0}, guida: "Due creature che non esistono: quali parti vengono da animali veri?"},
+      {a: {lez: "preistoria", n: 83, j: 0}, b: {lez: "etruschi", n: 39, j: 0}, guida: "Due creature che non esistono: quali parti vengono da animali veri?"},
       {a: {lez: "quattrocento", n: 1, j: 0}, b: {lez: "novecento", n: 149, j: 0}, guida: "Una città perfetta e un paesaggio impossibile: in quale dei due c’è una regola?"},
       {a: {lez: "gotico", n: 42, j: 0}, b: {lez: "dopoguerra", n: 102, j: 0}, guida: "Mostri di pietra e personaggi colorati: fanno paura, fanno ridere, o tutte e due le cose?"}
     ],

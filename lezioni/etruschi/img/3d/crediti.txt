@@ -3,3 +3,7 @@ Crediti del modello 3D del tempio etrusco.
 Modello nuovo, costruito con Blender per LezioniArte. Tufo, intonaco, legno e terracotta sono superfici disegnate dal programma: non ci sono fotografie.
 Non riproduce un tempio preciso. Segue lo schema descritto dall’architetto romano Vitruvio: podio, scalinata davanti, portico con due file di quattro colonne, tre celle.
 Misure, colori, statue e decorazioni sono un’ipotesi semplificata. «Oggi» mostra come possono apparire le fondamenta.
+
+Un tumulo di Cerveteri (tumulo-3d).
+Modello nuovo, costruito con Blender per LezioniArte: nessuna fotografia, tutte le superfici sono disegnate dal programma.
+Non riproduce una tomba precisa. La pianta segue lo schema del libro (scala, vestibolo, sala centrale, stanze ai lati e in fondo); letti, troni, scudi e soffitti imitano quelli delle tombe della Banditaccia. Misure, vasi e colori sono indicativi.

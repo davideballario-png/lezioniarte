@@ -9,6 +9,19 @@
 
 ## Cronologia
 
+### 31 dicembre 2026 · Claude Code (Opus 5.6) · Etruschi nell’ordine del libro
+
+- **Obiettivo:** richiesta del docente: adattare gli Etruschi all’unità 4 (pp. 65-73), come le altre lezioni.
+- **Risultato:** 49 slide (erano 39), 34 sul percorso e 15 in sei deviazioni (numeri effettivi delle slide): 6 Trilite e arco; 14 Capitelli di ogni epoca; 20 Banchetti dipinti; 27 Vasi greci; 33 L’Apollo a confronto; 39 Dal volto ideale al ritratto romano. Pagine del libro in alto. Lupa e Chimera ora hanno slide e testi separati. Nuovo capitolo «Intanto in Cina» (45-49).
+- **Attività nuove** (`lezioni/etruschi/widgets-lezione.js`): linea del tempo (3), Sarcofago in tre passi (30), punti da toccare sulla Chimera (39).
+- **Modello 3D nuovo (Blender):** tumulo di Cerveteri (18), `tumulo-3d.*`, `modelli/tumulo.bin`.
+- **Immagini:** 13 nuove da Wikimedia Commons, con crediti. La vecchia foto sfocata del modellino di tempio non si usa più.
+- **Rimandi:** `VERSIONE_SLIDE` 3, `RINUMERATE`, catalogo (la Chimera puntava alla foto della Lupa: corretta), domande, operazioni, percorsi, laboratori, richiami, indice, ricerca, offline, otto lingue (anche i nomi dei capitoli in alto).
+- **Prove:** 14 controlli `.mjs` superati; tutte le slide viste a 1366 × 768 con il testo, le nuove anche senza testo, in tema scuro, in arabo e sul telefono (campione); attività, deviazioni e tasto giallo provati al tocco; modelli 3D aperti senza errori. `lim.py` in quattro parti sulle 16 lezioni: una segnalazione sui Sumeri, non ripetuta in due prove da soli (0 anomalie). Non provati: pannello reale, Chromium 108.
+- **Differenze dal libro:** l’arco è più antico in Mesopotamia; Chimera 400-380 a.C. (libro: 380); Lupa di data discussa; il canopo della foto è simile a quello del libro, non lo stesso; la balestra è una ricostruzione.
+- **Aperto (docente):** manca la foto di p. 68 (la Tomba dei Leopardi indica p. 65, dove il libro la mostra); traduzioni non rilette da madrelingua.
+- **Stato:** pronto in locale, da pubblicare.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Neoclassicismo, Dopoguerra, sette modelli 3D, richiami e revisione
 
 - **Obiettivo:** richieste del docente: Neoclassicismo e Dopoguerra nell’ordine del libro; modelli 3D in Blender dove servono; tasto che riporta all’opera citata; striscia delle lingue più sottile; testi senza sovrapposizioni e impaginazione uniforme.

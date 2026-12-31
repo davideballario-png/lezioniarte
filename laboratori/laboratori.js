@@ -206,7 +206,7 @@ window.LABORATORI = [
     titolo: "Una scena di banchetto",
     classe: "prima",
     lezione: "etruschi",
-    slide: 13,
+    slide: 20,
     opera: "La Tomba dei Leopardi",
     scheda: "leopardi",
     operazione: "Ritmo e composizione",

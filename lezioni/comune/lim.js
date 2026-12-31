@@ -696,7 +696,7 @@ window.stringiFonti = function(section) {
   };
   const full = {
     sumeri:['n01','s095_1','s029_1','s074_1','s105_1','nimrud'],
-    etruschi:['copertina','e15','e29'],
+    etruschi:['copertina','e15','e29','n_esercito'],
     cinquecento:['s001_1']
   };
   window.copertinaLIM = (page,section) => {
