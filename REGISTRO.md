@@ -9,6 +9,14 @@
 
 ## Cronologia
 
+### 1 gennaio 2027 · Claude Code (Opus 5.6) · Tre volti nuovi nella home
+
+- **Obiettivo:** foto date dal docente per tre fasce: Buon Pastore (Arte paleocristiana), David (Tardo Rinascimento), testa grottesca scolpita (Romanico e Gotico).
+- **Fatto:** sostituiti i tre file in `img/home/volti/` (816 × 1200), nuovi punti dell’occhio in `FASCE`, `?v=14` in `sito.js`, `dati/sezioni.js` e `index.html`.
+- **Da confermare:** provenienza e datazione della testa grottesca, non indicate dal docente; fonti delle tre foto.
+- **Prove:** home a fasce chiuse e aperte, pagina della seconda e telefono, senza errori; controlli `.mjs`.
+- **Stato:** solo locale.
+
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · PIN all’ingresso
 
 - **Obiettivo:** richiesta del docente: PIN di sei cifre all’ingresso, soluzione semplice, su tutto il sito.

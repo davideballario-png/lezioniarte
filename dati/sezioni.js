@@ -137,5 +137,5 @@ window.STRUMENTI_HTML = (function (V) {
 })(window.STRUMENTI);
 /* il volto di ogni lezione (img/home/volti/), usato anche fuori dalla home */
 window.VOLTO = function (id) {
-  return "/img/home/volti/" + ({ ottocento: "realismo", postimpressionismo: "ottocento" }[id] || id) + ".webp?v=13";
+  return "/img/home/volti/" + ({ ottocento: "realismo", postimpressionismo: "ottocento" }[id] || id) + ".webp?v=14";
 };

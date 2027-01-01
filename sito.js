@@ -219,10 +219,10 @@ const FASCE = [
   [0,'arte-greca','arte-greca',0,'Greci','',39,28],
   [0,'etruschi','etruschi',0,'Etruschi','',45,35],
   [0,'etruschi-e-romani','etruschi-e-romani',0,'Romani','',48,30],
-  [0,'arte-paleocristiana','arte-paleocristiana',0,'Arte paleocristiana','',47,36],
-  [1,'gotico','gotico',0,'Romanico e Gotico','',31,35],
+  [0,'arte-paleocristiana','arte-paleocristiana',0,'Arte paleocristiana','',44,39],
+  [1,'gotico','gotico',0,'Romanico e Gotico','',38,28],
   [1,'quattrocento','quattrocento',0,'Primo Rinascimento','',32,48],
-  [1,'cinquecento','cinquecento',0,'Tardo Rinascimento','',39,37],
+  [1,'cinquecento','cinquecento',0,'Tardo Rinascimento','',49,28],
   [2,'barocco','barocco',0,'Barocco e Settecento','',41,45],
   [2,'neoclassicismo','neoclassicismo',0,'Neoclassicismo e Romanticismo','',42,48],
   [2,'realismo','ottocento',0,'Realismo e Impressionismo','',53,38],
@@ -242,7 +242,7 @@ if (B.dataset.page === 'home') {
   const lezione = ([t, foto, id, slide, titolo, domanda, x, y]) => {
     const l = LZ.find(k => k.id === id);
     return `<section class="volto${/\S{14}/.test(titolo) ? ' lungo' : ''}" data-id="${id}" data-fascia="${foto}" style="--x:${x}%;--y:${y}%" aria-label="${esc(titolo)}">
-      <span class="vf"><img src="/img/home/volti/${foto}.webp?v=13" alt="" width="816" height="1200" decoding="sync"></span>${tasto(titolo)}
+      <span class="vf"><img src="/img/home/volti/${foto}.webp?v=14" alt="" width="816" height="1200" decoding="sync"></span>${tasto(titolo)}
       <div class="f-testo">${CL.filter(c => inClass(l, c.id) && ruolo(l, c.id)).map(c => `<small data-ruolo="${c.id}" hidden>${ruolo(l, c.id) === 'ripasso' ? 'Ripasso' : 'Approfondimento'} · dalla ${esc(nomeClasse(l.classe))}</small>`).join('')}
         <h2>${esc(titolo)}</h2><p class="f-dom">${esc(domanda || l.domanda)}</p><p class="f-de">${esc(l.testo)}</p>
         <div class="f-az"><a class="f-go f-riprendi" data-riprendi="${id}" hidden></a><a class="f-go" data-lezione="${id}" data-da="${CL[t].id}"${slide ? ` data-slide="${slide}"` : ''} href="${ROOT + esc(l.cartella)}index.html">Apri la lezione</a>
