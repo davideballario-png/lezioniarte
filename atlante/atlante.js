@@ -133,7 +133,7 @@ function altrove(q){
   },()=>{box.hidden=true});
   if(window.Ricerca)return go();
   const l=document.createElement('link');l.rel='stylesheet';l.href='/ricerca.css?v=61734d25';document.head.append(l);
-  const s=document.createElement('script');s.src='/ricerca.js?v=f3659d04';s.onload=go;document.head.append(s);
+  const s=document.createElement('script');s.src='/ricerca.js?v=9efd9fce';s.onload=go;document.head.append(s);
  },200);
 }
 function filter(){

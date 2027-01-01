@@ -659,7 +659,7 @@ function daDomanda(id) {
     location.replace('#modifica/' + n.id);
   });
   if (window.GRANDI_DOMANDE) return crea();
-  const s = document.createElement('script'); s.src = '/dati/domande.js?v=f46a7290'; s.onload = crea; s.onerror = () => location.replace('#'); document.head.append(s);
+  const s = document.createElement('script'); s.src = '/dati/domande.js?v=940cfdc5'; s.onload = crea; s.onerror = () => location.replace('#'); document.head.append(s);
 }
 function mostra() {
   const q = /^#domanda\/([a-z-]+)$/.exec(location.hash);

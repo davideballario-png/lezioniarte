@@ -26,7 +26,7 @@ window.Ricerca = (() => {
     D = {S, A, X, E, G};
     return D;
   }
-  const carica = () => promessa || (promessa = fetch('/dati/ricerca.json?v=901bc4a4').then(r => { if (!r.ok) throw Error('ricerca.json'); return r.json(); }).then(prepara));
+  const carica = () => promessa || (promessa = fetch('/dati/ricerca.json?v=f762d95a').then(r => { if (!r.ok) throw Error('ricerca.json'); return r.json(); }).then(prepara));
 
   /* vocabolario per correggere gli errori di battitura (costruito alla prima correzione) */
   function vocabolario() {

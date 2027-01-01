@@ -2,12 +2,20 @@
 
 ## Ultima pubblicazione confermata
 
-- **1 gennaio 2027** (controllato alle 13:44 UTC), commit `f501fda`, deploy Netlify `6b37ad890f12fbee5a1c37ef`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: tre volti nuovi nella home.
-- Controlli online: `sito.js` e le tre foto uguali a quelli locali. Home non riaperta online col browser.
+- **1 gennaio 2027** (pubblicato alle 20:35 UTC), commit `73255b5`, deploy Netlify `6b380e10dabaa7efe351095e`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: «Crediti e fonti» come archivio di immagini.
+- Controlli online: `fonti/archivio.js`, `fonti/archivio.css` e `dati/archivio.json` uguali a quelli locali; la pagina differisce solo per un indirizzo abbreviato da Netlify. Pagina non riaperta online col browser.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
+
+### 1 gennaio 2027 · Claude Code (Opus 5.6) · Otto nuove grandi domande
+
+- **Obiettivo:** richiesta del docente: aggiungere altri quesiti alle Grandi domande.
+- **Fatto:** otto percorsi completi in `dati/domande.js` (da 16 a 24): animali, lavoro, donne, artista, incontri tra culture, movimento, luce, casa. In tutto 92 tappe, ciascuna con una frase già presente nella slide, 23 confronti e 32 spunti. Indice della ricerca aggiornato.
+- **Da confermare (docente):** cinque collegamenti segnati `verifica`, visibili in «Contenuti da verificare».
+- **Prove:** elenco e percorsi, anche a tutto schermo, a 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844 (due percorsi), senza errori né immagini mancanti; controlli `.mjs` pertinenti. Non provati LIM vera, pannello Promethean e Chromium 108.
+- **Stato:** inviato con il push su `main`; da confermare con Netlify.
 
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Crediti e fonti come archivio di immagini
 
@@ -15,7 +23,7 @@
 - **Fatto:** `/fonti/` si apre su una griglia a righe piene con 3.051 immagini delle 16 lezioni, intere (esclusi i 48 segnaposto `n_L_`). Sotto ognuna nome, autore e licenza. Ricerca, filtro per lezione e per crediti; un tocco apre l’immagine grande con i crediti completi e il collegamento alla slide. Le schede delle opere e le fonti consultate restano nella vista «Opere e fonti». Nuovi `fonti/archivio.js`, `fonti/archivio.css`, `dati/archivio.json` (scritto da `immagini.mjs --aggiorna`).
 - **Prove:** 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844 con tocco, filtri, immagine grande, cambio di misura e collegamenti diretti, senza errori; 18 controlli `.mjs`. Prova LIM non eseguita: nessun file delle presentazioni è cambiato. Non provati pannello Promethean, LIM vera e Chromium 108.
 - **Aperto:** 511 immagini hanno autore o fonte; 2.540 dicono «Fonte da documentare». Le immagini di Kora, Galleria e Viaggi non sono nell’archivio.
-- **Stato:** pronto sul PC; da pubblicare con il push su `main` e da confermare con Netlify.
+- **Stato:** pubblicato con il commit `73255b5`.
 
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Tre volti nuovi nella home
 

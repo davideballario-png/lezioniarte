@@ -523,5 +523,243 @@ window.GRANDI_DOMANDE = [
       "Quando una copia cambia i colori o il materiale, diventa un’altra opera?",
       "Quale delle opere del percorso sarebbe perduta, se nessuno l’avesse copiata?"
     ]
+  },
+  {
+    id: "animali", domanda: "Perché rappresentiamo gli animali?", stato: "completo",
+    soglia: "Bisonti sulla roccia, leoni con la testa umana, un polpo che abbraccia un vaso. Gli animali entrano nelle opere molto prima dei ritratti.",
+    tappe: [
+      {lez: "preistoria", n: 25, frase: "dove c’era una sporgenza, hanno dipinto la pancia o la schiena di un bisonte"},
+      {lez: "egitto", n: 20, j: 1, frase: "un essere mostruoso con la testa umana e il corpo di leone"},
+      {lez: "arte-greca", n: 7, frase: "Su questo vaso un polpo allunga i tentacoli e abbraccia tutta la superficie"},
+      {lez: "sumeri", n: 73, j: 2, frase: "Questi animali fantastici, considerati i guardiani del palazzo, hanno il compito di allontanare gli spiriti maligni."},
+      {lez: "etruschi", n: 39, frase: "ha il corpo di leone, una testa di capra sulla schiena e la coda a forma di serpente"},
+      {lez: "arte-paleocristiana", n: 47, frase: "L’agnello, animale mite usato nei sacrifici, diventa il simbolo di Cristo", verifica: "Simbolo della tradizione cristiana: presentarlo come significato per i cristiani."},
+      {lez: "gotico", n: 42, frase: "Forse dovevano tenere lontano il male; di certo divertivano e spaventavano chi li guardava."},
+      {lez: "quattrocento", n: 116, j: 1, frase: "Intorno ci sono animali veri, come l’elefante e la giraffa, e animali inventati, come l’unicorno."},
+      {lez: "neoclassicismo", n: 77, frase: "Théodore Géricault ama i cavalli: ne studia i muscoli, la forza e l'eleganza."},
+      {lez: "neoclassicismo", n: 48, frase: "Nelle incisioni di Goya gli animali parlano spesso dei difetti degli uomini."},
+      {lez: "novecento", n: 96, frase: "Giacomo Balla dipinge un cagnolino che trotterella accanto alla padrona."},
+      {lez: "novecento", n: 87, j: 1, frase: "L'uccello perde ali e zampe: resta soltanto lo slancio del volo."}
+    ],
+    confronti: [
+      {a: {lez: "sumeri", n: 73, j: 2}, b: {lez: "etruschi", n: 39, j: 0}, guida: "Due animali che non esistono: quali pezzi di animali veri si riconoscono?"},
+      {a: {lez: "preistoria", n: 25, j: 0}, b: {lez: "neoclassicismo", n: 77, j: 0}, guida: "Un bisonte sulla roccia e un cavallo su tela: che cosa hanno osservato i due artisti?"},
+      {a: {lez: "neoclassicismo", n: 77, j: 0}, b: {lez: "novecento", n: 87, j: 1}, guida: "Uno mostra ogni muscolo, l’altro quasi nulla: da che cosa si riconosce l’animale?"}
+    ],
+    laboratori: [{id: "prime-creature"}],
+    spunti: [
+      "In quali opere l’animale è solo un animale e in quali sta al posto di qualcos’altro?",
+      "Perché proprio il leone torna in tanti luoghi e tempi diversi?",
+      "A che cosa serve inventare un animale che non esiste?",
+      "Quanti particolari si possono togliere prima che l’animale sparisca?"
+    ]
+  },
+  {
+    id: "lavoro", domanda: "Come si rappresenta il lavoro?", stato: "completo",
+    soglia: "Chi ara, chi costruisce, chi raccoglie le spighe rimaste a terra. Per molto tempo chi lavorava restava ai margini delle opere; poi è arrivato al centro.",
+    tappe: [
+      {lez: "egitto", n: 3, frase: "In questa pittura Sennedjem lavora nei campi dell’aldilà"},
+      {lez: "etruschi-e-romani", n: 80, j: 2, frase: "I soldati costruiscono, Colonna Traiana"},
+      {lez: "barocco", n: 72, frase: "Qui mostra se stessa al lavoro, come se fosse la Pittura in persona."},
+      {lez: "neoclassicismo", n: 8, frase: "Guarda gli operai che scavano."},
+      {lez: "ottocento", n: 16, frase: "Courbet mostra un lavoro faticoso e povero, senza abbellirlo."},
+      {lez: "ottocento", n: 14, frase: "Dopo il raccolto tre donne cercano le poche spighe rimaste a terra."},
+      {lez: "postimpressionismo", n: 38, frase: "I volti e le mani sono segnati dal lavoro."},
+      {lez: "postimpressionismo", n: 17, frase: "«Quarto Stato» vuol dire la classe dei lavoratori."},
+      {lez: "novecento", n: 92, frase: "È la fatica e l'energia di una città moderna in costruzione."},
+      {lez: "dopoguerra", n: 18, j: 1, frase: "cammina intorno alla tela, si china, lancia il colore"},
+      {lez: "gotico", n: 86, frase: "per spostarle servono molti operai", epoca: "novecento"}
+    ],
+    confronti: [
+      {a: {lez: "egitto", n: 3, j: 0}, b: {lez: "ottocento", n: 14, j: 0}, guida: "Due scene nei campi: dove si vede la fatica e dove no?"},
+      {a: {lez: "ottocento", n: 16, j: 0}, b: {lez: "postimpressionismo", n: 17, j: 0}, guida: "Gli uni hanno il volto nascosto, gli altri vengono verso chi guarda: che cosa cambia?"},
+      {a: {lez: "barocco", n: 72, j: 0}, b: {lez: "dopoguerra", n: 18, j: 1}, guida: "Una pittrice e un pittore al lavoro: come si muovono i loro corpi?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "Da che cosa si capisce che un lavoro è faticoso: dalla schiena, dalle mani, dai colori?",
+      "Chi lavora ha un nome in queste opere, oppure no?",
+      "Dipingere persone povere in un quadro grande era una scelta: che cosa poteva significare per chi lo guardava?",
+      "Quali lavori di oggi sono difficili da rappresentare? Perché?"
+    ]
+  },
+  {
+    id: "donne", domanda: "Chi sono le donne nelle opere?", stato: "completo",
+    soglia: "Regine, spose, dee, lavoratrici, pittrici. A volte hanno un nome, a volte un ruolo, a volte rappresentano un’idea.",
+    tappe: [
+      {lez: "preistoria", n: 77, j: 2, frase: "è una minuscola testa d’avorio: uno dei primi volti umani della storia"},
+      {lez: "egitto", n: 82, frase: "La regina lo abbraccia e fa un passo più piccolo."},
+      {lez: "etruschi", n: 29, frase: "nella società etrusca le donne hanno molta libertà"},
+      {lez: "arte-greca", n: 138, j: 1, frase: "al posto delle colonne ci sono sei ragazze di marmo, le Cariatidi"},
+      {lez: "arte-paleocristiana", n: 86, frase: "L’imperatrice, coperta di gioielli, porta un calice."},
+      {lez: "quattrocento", n: 99, frase: "Qui è ritratto con la moglie nella sua casa."},
+      {lez: "cinquecento", n: 41, frase: "La donna è quasi certamente Lisa Gherardini, moglie del mercante Francesco del Giocondo."},
+      {lez: "barocco", n: 72, frase: "A Firenze è la prima donna accolta nell'Accademia del Disegno."},
+      {lez: "neoclassicismo", n: 74, frase: "Eugène Delacroix dipinge la Libertà come una donna con la bandiera francese."},
+      {lez: "ottocento", n: 54, frase: "è Edma, la sorella della pittrice"},
+      {lez: "novecento", n: 15, frase: "Confrontiamo due donne con il cappello."},
+      {lez: "dopoguerra", n: 30, j: 1, frase: "Warhol prende una sua foto. La ristampa con colori accesi e innaturali."}
+    ],
+    confronti: [
+      {a: {lez: "egitto", n: 82, j: 0}, b: {lez: "etruschi", n: 29, j: 0}, guida: "Due coppie: chi sta davanti, chi abbraccia, chi è più grande?"},
+      {a: {lez: "cinquecento", n: 41, j: 0}, b: {lez: "barocco", n: 72, j: 0}, guida: "Una donna ritratta da un pittore e una pittrice che ritrae se stessa: che cosa fanno le loro mani?"},
+      {a: {lez: "novecento", n: 15, j: 0}, b: {lez: "novecento", n: 15, j: 1}, guida: "Due donne con il cappello: che cosa raccontano i colori?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "Di quali donne conosciamo il nome? Di quali sappiamo solo di chi erano mogli?",
+      "Quali figure sono persone e quali rappresentano un’idea?",
+      "Cambia qualcosa quando a dipingere una donna è un’altra donna?",
+      "Per secoli poche donne hanno potuto studiare arte: quali opere potrebbero mancare nei musei?"
+    ]
+  },
+  {
+    id: "artista", domanda: "Chi è l’artista?", stato: "completo",
+    soglia: "Nessuno conosce il nome di chi ha dipinto le grotte. Poi compaiono una firma, un volto tra gli altri, un autoritratto. E oggi c’è chi sceglie di nascondersi di nuovo.",
+    tappe: [
+      {lez: "preistoria", n: 24, frase: "per dipingerlo, gli artisti lavoravano quasi sdraiati, alla luce delle lampade"},
+      {lez: "arte-paleocristiana", n: 120, j: 2, frase: "Sul retro l’artista ha raffigurato anche sé stesso, con il suo nome: una cosa rara nel Medioevo."},
+      {lez: "quattrocento", n: 100, j: 1, frase: "cioè “Jan van Eyck è stato qui, 1434”"},
+      {lez: "cinquecento", n: 68, frase: "È l'unica opera che abbia firmato"},
+      {lez: "cinquecento", n: 170, frase: "Raffaello si ritrae sul lato destro"},
+      {lez: "barocco", n: 111, frase: "è una delle ritrattiste più richieste d'Europa"},
+      {lez: "ottocento", n: 15, frase: "Voleva dipingere solo quello che si può vedere."},
+      {lez: "postimpressionismo", n: 42, j: 1, frase: "Non poteva pagare i modelli, così dipingeva se stesso guardandosi allo specchio."},
+      {lez: "novecento", n: 138, frase: "una l'avevano fatta tre studenti con il trapano"},
+      {lez: "dopoguerra", n: 18, frase: "Conta il gesto, non solo il risultato."},
+      {lez: "dopoguerra", n: 77, j: 2, frase: "Nessuno sa con certezza chi sia Banksy, inglese di Bristol."}
+    ],
+    confronti: [
+      {a: {lez: "quattrocento", n: 100, j: 1}, b: {lez: "cinquecento", n: 68, j: 0}, guida: "Due firme dentro l’opera: dove sono? Si notano subito?"},
+      {a: {lez: "barocco", n: 111, j: 0}, b: {lez: "ottocento", n: 15, j: 0}, guida: "Due artisti si ritraggono: come hanno scelto di mostrarsi?"},
+      {a: {lez: "preistoria", n: 24, j: 0}, b: {lez: "dopoguerra", n: 77, j: 2}, guida: "Due pitture su parete, due autori senza volto: il motivo è lo stesso?"}
+    ],
+    laboratori: [{id: "prime-nome"}],
+    spunti: [
+      "Un’opera senza firma vale meno di un’opera firmata?",
+      "Perché per molti secoli quasi nessuno ha firmato?",
+      "Se un’opera è fatta da molte persone insieme, chi è l’autore?",
+      "Che cosa serve per essere un artista: la mano, l’idea, qualcuno che guarda?"
+    ]
+  },
+  {
+    id: "incontri", domanda: "Che cosa nasce quando le culture si incontrano?", stato: "completo",
+    soglia: "Una pietra blu che attraversa le montagne, un arco che arriva da lontano, una stampa giapponese a Parigi. Le opere viaggiano, e viaggiando cambiano.",
+    tappe: [
+      {lez: "sumeri", n: 51, frase: "arriva dalle montagne dell’Afghanistan, a più di 2000 chilometri da Ur, lungo le vie del commercio"},
+      {lez: "egitto", n: 153, frase: "Pittura con popoli stranieri che portano doni al faraone."},
+      {lez: "arte-greca", n: 156, frase: "Con Alessandro Magno la cultura greca arriva fino all’India."},
+      {lez: "etruschi-e-romani", n: 15, j: 2, frase: "Nelle sue case e nelle sue tombe si mescolano arte egizia, greca e romana."},
+      {lez: "arte-paleocristiana", n: 100, frase: "arte cristiana e arte islamica convivono", verifica: "I medaglioni sono dell’Ottocento, il mosaico è molto più antico: dirlo alla classe."},
+      {lez: "gotico", n: 90, frase: "Si usava già secoli prima nell'architettura islamica"},
+      {lez: "gotico", n: 79, frase: "In basso il palazzo ha portici e logge con archi acuti, leggeri come un ricamo.", verifica: "L’incontro con l’arte dell’Oriente è spiegato nella slide «Venezia», non in questa."},
+      {lez: "barocco", n: 10, j: 2, frase: "è decorata con pannelli neri e oro in stile cinese, molto di moda nel Settecento"},
+      {lez: "ottocento", n: 41, j: 1, frase: "Dipinge anche sua moglie Camille vestita con un kimono rosso, tra tanti ventagli."},
+      {lez: "postimpressionismo", n: 36, frase: "Gauguin dipinge la Madonna con Gesù come una donna e un bambino di Tahiti."},
+      {lez: "novecento", n: 60, frase: "Guarda quanto si somigliano il volto dipinto e la maschera.", verifica: "La provenienza della maschera è da verificare, come scritto nella didascalia della slide."},
+      {lez: "dopoguerra", n: 100, frase: "mescola l'arte tradizionale giapponese con i manga e gli anime"}
+    ],
+    confronti: [
+      {a: {lez: "gotico", n: 90, j: 0}, b: {lez: "gotico", n: 79, j: 0}, guida: "Una moschea al Cairo e un palazzo a Venezia: dove si trovano gli archi a punta?"},
+      {a: {lez: "ottocento", n: 41, j: 0}, b: {lez: "ottocento", n: 41, j: 1}, guida: "Una stampa giapponese e un quadro francese: che cosa è passato dall’una all’altro?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "Come viaggiavano le idee prima dei telefoni e degli aerei?",
+      "Quando un artista prende una forma da un’altra cultura, che cosa capisce e che cosa rischia di non capire?",
+      "Tutti gli incontri sono alla pari, oppure a volte qualcuno prende e qualcuno perde?",
+      "Esiste un’opera che viene da una sola cultura?"
+    ]
+  },
+  {
+    id: "movimento", domanda: "Come si fa muovere un’immagine ferma?", stato: "completo",
+    soglia: "Una pittura, una statua, un palazzo non si muovono. Eppure c’è chi li ha fatti correre, galoppare, ballare.",
+    tappe: [
+      {lez: "preistoria", n: 60, j: 1, frase: "Alla luce tremolante delle torce, sembra che gli animali si muovano."},
+      {lez: "sumeri", n: 49, frase: "Il movimento è raffigurato come nei fumetti"},
+      {lez: "arte-greca", n: 6, frase: "sono tre momenti diversi oppure uno solo?"},
+      {lez: "arte-greca", n: 77, frase: "un atleta che lancia il disco"},
+      {lez: "arte-greca", n: 99, frase: "un ragazzo su un cavallo lanciato al galoppo, pieno di movimento"},
+      {lez: "quattrocento", n: 88, frase: "Nelle battaglie i cavalli e i soldati sembrano fermi, come in un fotogramma."},
+      {lez: "cinquecento", n: 54, frase: "ci sono già la forza e il movimento che lo renderanno famoso"},
+      {lez: "barocco", n: 59, frase: "il muro va avanti e indietro, come una tenda mossa dal vento"},
+      {lez: "neoclassicismo", n: 64, frase: "Turner dipinge l'aria, l'acqua e la velocità."},
+      {lez: "novecento", n: 96, frase: "come in una foto mossa, vediamo il movimento"},
+      {lez: "novecento", n: 93, frase: "Non è una persona ferma: è il movimento stesso."},
+      {lez: "dopoguerra", n: 17, frase: "Il quadro è la traccia della sua danza."},
+      {lez: "dopoguerra", n: 115, frase: "A Praga due torri sembrano una coppia di ballerini"}
+    ],
+    confronti: [
+      {a: {lez: "arte-greca", n: 99, j: 0}, b: {lez: "novecento", n: 93, j: 0}, guida: "Due bronzi in corsa: in quale si vede il corpo e in quale la velocità?"},
+      {a: {lez: "sumeri", n: 49, j: 0}, b: {lez: "novecento", n: 96, j: 0}, guida: "Carri in fila e zampe ripetute: come si racconta un prima e un dopo?"},
+      {a: {lez: "barocco", n: 59, j: 0}, b: {lez: "dopoguerra", n: 115, j: 0}, guida: "Due edifici che sembrano muoversi: quali linee danno questo effetto?"}
+    ],
+    laboratori: [
+      {id: "studio-arte-greca"},
+      {id: "prime-kb-animazione", verifica: "L’attività trasforma una forma in dieci passi: è vicina all’idea di sequenza, non a un’opera precisa."}
+    ],
+    spunti: [
+      "Quale momento conviene scegliere: l’inizio, il culmine o la fine del gesto?",
+      "Una battaglia in cui tutti sembrano immobili è meno efficace di una scena piena di movimento?",
+      "Quali trucchi tornano in epoche diverse: la ripetizione, la linea obliqua, il contorno sfocato?",
+      "Oggi che esistono i video, a che cosa serve un’immagine ferma?"
+    ]
+  },
+  {
+    id: "luce", domanda: "Che cosa può fare la luce?", stato: "completo",
+    soglia: "Una lampada di pietra in una grotta, un foro in una cupola, un vetro colorato, un tubo al neon. La luce mostra le opere e, a volte, è l’opera.",
+    tappe: [
+      {lez: "preistoria", n: 36, j: 1, frase: "gli artisti usavano lampade di pietra con grasso animale"},
+      {lez: "etruschi-e-romani", n: 66, j: 1, frase: "In cima si apre l’oculo, largo 9 metri, da cui entra un fascio di luce."},
+      {lez: "arte-paleocristiana", n: 58, frase: "Nella penombra i mosaici blu e oro brillano."},
+      {lez: "gotico", n: 30, frase: "la luce colorata si posa sulle statue di marmo bianco e le dipinge"},
+      {lez: "barocco", n: 65, frase: "Un fascio di luce entra con loro e attraversa la stanza buia."},
+      {lez: "neoclassicismo", n: 68, frase: "Le forme quasi spariscono in un vortice di luce, fumo e acqua."},
+      {lez: "ottocento", n: 35, frase: "il sole arancione si riflette sul mare"},
+      {lez: "postimpressionismo", n: 38, frase: "alla luce di una lampada a olio"},
+      {lez: "novecento", n: 97, frase: "la luce elettrica esplode in tanti piccoli triangoli colorati e batte perfino la luna"},
+      {lez: "dopoguerra", n: 59, j: 1, frase: "L'opera è il tubo o la luce che riempie la stanza?"},
+      {lez: "dopoguerra", n: 108, frase: "Eliasson crea un enorme sole artificiale con luci e nebbia"}
+    ],
+    confronti: [
+      {a: {lez: "gotico", n: 30, j: 0}, b: {lez: "dopoguerra", n: 59, j: 1}, guida: "Due chiese colorate dalla luce: da dove arriva il colore?"},
+      {a: {lez: "barocco", n: 65, j: 0}, b: {lez: "postimpressionismo", n: 38, j: 0}, guida: "Due stanze buie: che cosa decide di mostrare la luce?"},
+      {a: {lez: "ottocento", n: 35, j: 0}, b: {lez: "dopoguerra", n: 108, j: 0}, guida: "Un sole dipinto e un sole artificiale: che cosa fa chi guarda?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "In quali opere la luce arriva da fuori e in quali è dipinta?",
+      "Il buio è una mancanza o serve a qualcosa?",
+      "Se si spegne la luce, quali opere restano e quali spariscono?",
+      "In molte culture la luce ha un significato religioso: da quali opere si capisce?"
+    ]
+  },
+  {
+    id: "casa", domanda: "Che cosa racconta una casa?", stato: "completo",
+    soglia: "Una capanna da smontare, una tomba che imita una casa, una reggia piena di specchi, una camera con due sedie. Le stanze parlano di chi le abita.",
+    tappe: [
+      {lez: "preistoria", n: 106, j: 3, frase: "per loro era la casa, leggera da montare e smontare per seguire gli animali"},
+      {lez: "etruschi", n: 17, j: 1, frase: "le stanze sono scavate nel tufo, una pietra tenera, e imitano le case dei vivi"},
+      {lez: "etruschi-e-romani", n: 53, frase: "Verso la strada aveva pochissime finestre: la vita si svolgeva intorno all’atrio e al giardino."},
+      {lez: "etruschi-e-romani", n: 96, j: 1, frase: "una sala senza finestre sembrava un giardino"},
+      {lez: "quattrocento", n: 99, frase: "Ogni oggetto è dipinto con cura, come se fosse vero."},
+      {lez: "barocco", n: 9, j: 2, frase: "Le sale dovevano stupire gli ospiti del re."},
+      {lez: "ottocento", n: 40, frase: "La casa ha le finestre verdi e un grande giardino pieno di fiori."},
+      {lez: "postimpressionismo", n: 39, frase: "Lui voleva comunicare riposo e tranquillità."},
+      {lez: "postimpressionismo", n: 56, frase: "La facciata si muove come le onde del mare."},
+      {lez: "novecento", n: 160, frase: "Dove finisce la roccia e dove comincia la casa?"}
+    ],
+    confronti: [
+      {a: {lez: "barocco", n: 9, j: 2}, b: {lez: "postimpressionismo", n: 39, j: 0}, guida: "La sala di un re e la camera di un pittore: che cosa c’è e che cosa manca?"},
+      {a: {lez: "etruschi-e-romani", n: 96, j: 1}, b: {lez: "novecento", n: 160, j: 0}, guida: "Un giardino dipinto dentro una stanza e una casa dentro un bosco: come entra la natura?"},
+      {a: {lez: "preistoria", n: 106, j: 3}, b: {lez: "postimpressionismo", n: 56, j: 0}, guida: "Una capanna per un gruppo in viaggio e un palazzo di città: quali bisogni sono gli stessi?"}
+    ],
+    laboratori: [],
+    spunti: [
+      "Quali oggetti di queste stanze servono e quali vogliono farsi guardare?",
+      "Da che cosa si capisce se una casa è fatta per chi ci abita o per gli ospiti?",
+      "Perché gli Etruschi hanno costruito tombe che somigliano a case?",
+      "Una casa che si smonta è meno casa di una che resta ferma?"
+    ]
   }
 ];
