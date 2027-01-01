@@ -247,7 +247,7 @@
       },
       "immagini": [
         {"file": "lezioni/sumeri/img/s6096_85006d.webp", "slide": 73, "descrizione": "Lamassu visto di lato", "provenienza": null, "autore": null, "url": null, "licenza": null, "condizioni": null, "verificata": null, "stato": "non-documentata"},
-        {"file": "lezioni/sumeri/glb.js", "slide": 73, "descrizione": "Modello 3D del Lamassu", "provenienza": "Indicata nella lezione", "autore": "Benoît Rogez", "url": null, "licenza": "CC BY-NC 4.0", "condizioni": null, "verificata": null, "stato": "dichiarata", "nota": "Autore e licenza sono scritti nella slide, ma manca il collegamento alla pagina originale del modello."}
+        {"file": "lezioni/sumeri/modelli/lamassu2.glb", "slide": 73, "descrizione": "Modello 3D del Lamassu", "provenienza": "Indicata nella lezione", "autore": "Benoît Rogez", "url": null, "licenza": "CC BY-NC 4.0", "condizioni": null, "verificata": null, "stato": "dichiarata", "nota": "Autore e licenza sono scritti nella slide, ma manca il collegamento alla pagina originale del modello."}
       ],
       "rubrica": {
         "osservare": [

@@ -156,8 +156,8 @@ sky.renderOrder=-1;sc.add(sky);
 const ground=new T.Mesh(new T.PlaneGeometry(500,500).rotateX(-PI/2),new T.ShadowMaterial({opacity:.3}));ground.position.y=E3.suolo??-.3;ground.receiveShadow=true;sc.add(ground);const chunks=[];const shafts=new T.Group,deco=new T.Group,lines=new T.Group;sc.add(shafts,deco,lines);
 
 /* ---------- caricamento ---------- */
-async function load(){$('lb').style.width='35%';const r=await fetch('modelli/'+E3.file+'.bin?v='+E3.v);if(!r.ok)throw Error(r.status);$('lb').style.width='60%';
- return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
+async function load(){const r=await Scheda3D.scarica('modelli/'+E3.file+'.bin?v='+E3.v,q=>{$('lb').style.width=5+q*55+'%'});
+ return new Uint8Array(await new Response(r.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
 let dati=[];
 /* E3.singoli = ['Tutti', a sinistra, al centro, a destra]: ogni pezzo sa a quale gruppo appartiene (c.s); i pezzi larghi del gruppo E3.dividi si tagliano in tre, gli altri (c.s = -1) spariscono quando si guarda un pezzo solo */
 const lato=x=>x<-1.3?1:x>1.3?3:2,mio=c=>!(VE().via&&VE().via.includes(c.i))&&(!solo||!c.s||c.s==solo);let solo=0;
@@ -294,7 +294,7 @@ try{if(parent!==window){new MutationObserver(tema).observe(parent.document.docum
  addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||!(['PageDown','PageUp','t','T'].includes(e.key)||mode!='int'&&['ArrowRight','ArrowLeft'].includes(e.key)))return;e.preventDefault();d.dispatchEvent(new parent.KeyboardEvent('keydown',{key:e.key,bubbles:true}))})}}catch(e){}
 /* ---------- avvio ---------- */
 if(MD.length<2)$('modi').hidden=true;scelta();tema();lingua();goP(Object.keys(PV)[0]);apply();
-(async()=>{let b;try{b=await load();build(b)}catch(e){nodo('lt','Il modello non si è caricato. Ricarica la pagina.');console.error(e);try{parent.postMessage({lezioniArte:'modello-errore'},location.origin)}catch(x){}return}
+(async()=>{let b;try{b=await load();build(b)}catch(e){nodo('lt','Il modello non si è caricato. Controlla la connessione.');const rb=document.createElement('button');rb.type='button';rb.className='b';rb.style.marginTop='12px';nodo(rb,'Riprova');rb.onclick=()=>location.reload();$('load').append(rb);console.error(e);try{parent.postMessage({lezioniArte:'modello-errore'},location.origin)}catch(x){}return}
  mkShafts();$('lb').style.width='75%';if(E3.versioni?.length&&E3.versione)apply();await decor();R.shadowMap.needsUpdate=true;$('lb').style.width='90%';E3.sole3d?.(E3.avviaSole);await prepara();ready=true;apply();draw();$('load').remove();
  window.__go=(m,o={})=>{mode=m;if(o.a)ax=o.a;if(o.p!=null)piano=o.p;if(o.t!=null)cut[ax]=o.t+.013;if(o.v){goP(o.v);$('punto').value=o.v}if(o.solo!=null)scegli(o.solo);if(o.apri!=null)aprT=o.apri;if(o.ver){ver=o.ver;scelta();if(o.apri!=null)aprT=o.apri;R.shadowMap.needsUpdate=true}salto=true;insegui(1);apply();draw()};window.__t=()=>{const G=R.getContext(),p=new Uint8Array(4),f=()=>{draw();G.readPixels(0,0,1,1,G.RGBA,G.UNSIGNED_BYTE,p)};f();const t=performance.now();for(let i=0;i<4;i++)f();const i=R.info.render;return[((performance.now()-t)/4).toFixed(1),'disegni',i.calls,'triangoli',i.triangles,'q',q.toFixed(2)].join(' ')};window.__rdy=1;
  requestAnimationFrame(loop)})();

@@ -4,11 +4,12 @@ h2{font:500 22px var(--fut);margin:26px 0 12px}
 .intro{max-width:62ch;color:var(--mut);margin:0 0 14px}
 .torna{margin:14px 0 0;font:500 16px var(--fut)}
 .torna a,.scheda-lab dd a{color:var(--och)}
-.filtri{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 12px;align-items:end;margin:8px 0 6px}
+.filtri{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px 12px;align-items:end;margin:8px 0 6px}
 .filtri label{display:flex;flex-direction:column;gap:4px;font:500 14px var(--fut);color:var(--mut)}
 .filtri .cerca{grid-column:1/-1}
 .filtri input,.filtri select,.filtri button,.actions a,.actions button{font:500 17px var(--fut);min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);text-decoration:none;max-width:100%}
 .filtri button,.actions button{cursor:pointer}
+.actions a{display:inline-flex;align-items:center}
 .filtri :focus-visible,.actions :focus-visible,.lab:focus-visible{outline:3px solid var(--och);outline-offset:2px}
 .conta{color:var(--mut);font:500 15px var(--fut);margin:8px 0 0}
 .griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}

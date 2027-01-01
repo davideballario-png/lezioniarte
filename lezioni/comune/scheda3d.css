@@ -118,3 +118,5 @@ body>nav:has(#fine){left:18px!important;right:60px!important;bottom:10px!importa
 :root.galleria #app #load{top:46%!important;left:50%!important;transform:translateX(-50%)}
 /* oggetti (galleria/oggetto.html) */
 #ogg,#ogg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#ogg{touch-action:none;cursor:grab}#ogg.torch{background:#0d0a08}.mload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:400 18px var(--fut)}.mload:empty{display:none}
+/* telefono: i comandi vanno a capo invece di restringersi e tagliare le parole */
+@media(max-width:640px){#app>#bar .end{flex-wrap:wrap;max-width:100%}#app>#bar .end>*{flex:none}#app #vers:has(button:nth-child(4)){top:66px!important}}

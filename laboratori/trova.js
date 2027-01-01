@@ -64,7 +64,7 @@ const S = (v, r) => ({v, r});
 
 // Regole: ogni esito dichiara il motivo, mostrato nel risultato.
 const REGOLE = {
-  min: (l, m) => l.tempo ? (l.tempo <= m ? S('si', 'Dura ' + l.tempo + ' minuti') : S('no', 'Dura ' + l.tempo + ' minuti')) : S('?', 'Durata non indicata'),
+  min: (l, m) => l.stimata ? (l.tempo <= m ? S('forse', 'Circa ' + l.tempo + ' minuti: è una stima') : S('no', 'Circa ' + l.tempo + ' minuti (stima)')) : l.tempo ? (l.tempo <= m ? S('si', 'Dura ' + l.tempo + ' minuti') : S('no', 'Dura ' + l.tempo + ' minuti')) : S('?', 'Durata non indicata'),
   senzaMateriali: l => digitale(l) ? S('si', 'Nessun materiale artistico: servono i tablet o la LIM') : mats(l).length ? S('no', 'Servono materiali') : S('?', 'Materiali non indicati'),
   cartaMatita: l => {
     if (!analogica(l)) return S('no', 'Servono tablet o altri strumenti');
@@ -151,7 +151,7 @@ const conta = r => !r.tot ? 'Nessun laboratorio' : [[r.adatti.length, ' adatto',
   .filter(([n]) => n).map(([n, a, b]) => n + (n === 1 ? a : b)).join(', ');
 
 /* ---------- risultati ---------- */
-const MINUTI = l => l.tempo ? l.tempo + ' minuti' : 'Durata non indicata';
+const MINUTI = l => l.stimata ? 'Circa ' + l.tempo + ' minuti (stima)' : l.tempo ? l.tempo + ' minuti' : 'Durata non indicata';
 const MATERIALI = l => (l.materiali || []).length ? l.materiali.join(', ') : digitale(l) ? 'Tablet o LIM' : 'Non indicati';
 function apri(l) {
   if (/^https?:\/\//.test(l.app || '') || /^\/laboratori\//.test(l.app || '')) return {href: '/laboratori/#app/' + l.id, t: 'Apri l’app'};
@@ -207,7 +207,7 @@ function aggiornaFiltri() {
   main.querySelector('[data-classe]').value = F.classe;
 }
 function pagina() {
-  const nd = LAB.filter(l => !l.tempo).length, nl = LAB.filter(l => !l.lavoro).length;
+  const nd = LAB.filter(l => l.stimata || !l.tempo).length, nl = LAB.filter(l => !l.lavoro).length;
   main.innerHTML = `<header class="tr-testa"><h1 class="tr-h1">Trova un laboratorio</h1>
   <p class="tr-intro">Scegli le condizioni reali della classe, anche più di una. <a href="/laboratori/">Tutti i laboratori</a></p></header>
   <div class="tr-filtri">
@@ -217,7 +217,7 @@ function pagina() {
     <button type="button" class="tr-azzera">Azzera</button><span class="tr-conta" aria-live="polite"></span></div>
   </div>
   <div class="tr-ris"></div>
-  <p class="tr-fonte">Nel catalogo ${nd} laboratori su ${LAB.length} non indicano la durata e ${nl} non dicono se si lavora da soli, a coppie o in gruppo: compaiono tra quelli da controllare. Le condizioni si confermano nel file <code>laboratori/laboratori.js</code> (campi <code>tempo</code>, <code>materiali</code>, <code>lavoro</code>, <code>condizioni</code>).</p>`;
+  <p class="tr-fonte">Nel catalogo ${nd} laboratori su ${LAB.length} hanno una durata stimata, da confermare in classe, e ${nl} non dicono se si lavora da soli, a coppie o in gruppo: compaiono tra quelli da controllare. Le condizioni si confermano nel file <code>laboratori/laboratori.js</code> (campi <code>tempo</code>, <code>materiali</code>, <code>lavoro</code>, <code>condizioni</code>).</p>`;
   main.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { F.min = F.min === +b.dataset.min ? 0 : +b.dataset.min; aggiornaFiltri(); disegna(); });
   main.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; F.on.has(k) ? F.on.delete(k) : F.on.add(k); aggiornaFiltri(); disegna(); });
   main.querySelector('[data-classe]').onchange = e => { F.classe = e.target.value; disegna(); };

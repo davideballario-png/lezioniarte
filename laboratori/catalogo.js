@@ -22,6 +22,8 @@ const da = lez(q.get('da')) ? {l: lez(q.get('da')), n: +q.get('slide') || 1} : n
 const slideUrl = (l, n) => window.INDIRIZZO_SLIDE ? window.INDIRIZZO_SLIDE(l, n) : '/' + l.cartella + '#slide-' + n;
 const src = p => !p ? '' : /^(https?:)?\//.test(p) ? p : '/' + p;
 const minuti = t => t ? (t >= 60 && t % 60 === 0 ? (t / 60) + (t === 60 ? ' ora' : ' ore') : t + ' minuti') : '';
+// la durata non ancora provata in classe si dichiara come stima
+const quanto = l => l.stimata ? 'circa ' + minuti(l.tempo) + ' (stima)' : minuti(l.tempo);
 const durata = t => !t ? 'nd' : t <= 30 ? '30' : t <= 60 ? '60' : 'piu';
 const DUR = {'': 'Qualsiasi durata', '30': 'Fino a 30 minuti', '60': 'Fino a 60 minuti', piu: 'Oltre un’ora', nd: 'Durata non indicata'};
 const MOD = {analogica: 'Analogica', digitale: 'Digitale', mista: 'Analogica e digitale'};
@@ -50,7 +52,7 @@ function card(l) {
     <span class="pic">${im ? `<img src="${esc(im)}" alt="" loading="lazy" decoding="async">` : ''}</span>
     <span class="tx"><small>${esc(NOMI[l.classe] || '')}${L ? ' · ' + esc(L.titolo) : ''}${l.slide && L ? ', slide ' + numSlide(l.lezione, l.slide) : ''}</small>
     <b>${esc(l.titolo)}</b>
-    <span class="tags">${[l.operazione, MOD[l.modalita], minuti(l.tempo)].filter(Boolean).map(x => `<i>${esc(x)}</i>`).join('')}</span></span></a>`;
+    <span class="tags">${[l.operazione, MOD[l.modalita], quanto(l)].filter(Boolean).map(x => `<i>${esc(x)}</i>`).join('')}</span></span></a>`;
 }
 function elenco() {
   document.title = 'Laboratori · Lezioni di arte';
@@ -101,7 +103,7 @@ const picUrl = (l, p) => '/lezioni/' + l.lezione + '/' + p;
 function contesto(l) {
   const L = lez(l.lezione), url = appUrl(l);
   const c = {
-    studente: studente(), minuti, materiali,
+    studente: studente(), minuti, quanto, materiali,
     etichetta: x => [NOMI[x.classe] ? 'Classe ' + NOMI[x.classe].toLowerCase() : '', L ? L.titolo : ''].filter(Boolean).join(' · '),
     alternativa: x => {
       if (x.modalita === 'analogica' || !x.lezione) return '';
@@ -155,7 +157,7 @@ function scheda(l) {
   document.title = l.titolo + ' · Laboratori · Lezioni di arte';
   box.hidden = true; main.hidden = false; document.body.classList.remove('proiezione');
   const L = lez(l.lezione), im = src(l.anteprima), c = contesto(l), doc = !studente();
-  const tag = [l.operazione, MOD[l.modalita], minuti(l.tempo), cap(l.lavoro)].filter(Boolean);
+  const tag = [l.operazione, MOD[l.modalita], quanto(l), cap(l.lavoro)].filter(Boolean);
   main.innerHTML = `<p class="torna">${da ? `<a href="${esc(slideUrl(da.l, da.n))}">← Torna a ${esc(da.l.titolo)}, slide ${numSlide(da.l.id, da.n)}</a> · ` : ''}<a href="${esc(location.pathname + location.search)}">Tutti i laboratori</a></p>
     <article class="scheda-lab">
       <figure>${im ? `<img src="${esc(im)}" alt="">` : ''}</figure>

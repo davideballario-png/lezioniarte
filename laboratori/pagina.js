@@ -15,7 +15,7 @@ window.PaginaLab = (() => {
   const SEZIONI = [
     {id:'prima', titolo:'Prima della lezione', docente:true, voci:[
       {k:'obiettivi', t:'Obiettivi'},
-      {k:'tempo', t:'Durata', calcolata:true, v:(l, c) => c.minuti(l.tempo)},
+      {k:'tempo', t:'Durata', calcolata:true, v:(l, c) => c.quanto(l)},
       {k:'materiali', t:'Materiali', calcolata:true, v:(l, c) => c.materiali(l)},
       {k:'preparazione', t:'Preparazione', v:l => l.nota},                    // se manca: indicazione per aprire l'app
       {k:'difficolta', t:'Difficoltà prevedibili'},

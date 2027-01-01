@@ -333,11 +333,11 @@ html #stage .slide .leaf.piena .pic .m img{object-fit:cover!important}
 <link rel="stylesheet" href="/lezioni/comune/mappe.css?v=14b9d74c">
 <script src="/lezioni/comune/comandi.js?v=c6da627d"></script>
 <script src="/dati/sezioni.js?v=f4bca1e4"></script><script defer src="/lezioni/comune/ripresa.js?v=99df244e"></script>
-<script src="/lezioni/comune/lingue.js?v=c0efedd0" data-lingue="en,fr,es,bn,ary,ar,zh,wo"></script>
+<script src="/lezioni/comune/lingue.js?v=45499653" data-lingue="en,fr,es,bn,ary,ar,zh,wo"></script>
 <script src="/lezioni/comune/domande.js?v=e92f8fc5"></script>
 <link rel="stylesheet" href="/editoriale.css?v=aa04e28a">
 <link rel="stylesheet" href="/lezioni/comune/lim.css?v=80d52119">
-<script src="/lezioni/comune/mappe.js?v=20861379"></script>
+<script src="/lezioni/comune/scarica3d.js?v=081fd71b"></script><script src="/lezioni/comune/mappe.js?v=20861379"></script>
 <script src="/lezioni/comune/tempo.js?v=1b4b28f6"></script>
 <script src="/lezioni/comune/lettore.js?v=b33b0b05"></script>
 </head>
@@ -781,37 +781,25 @@ var V3=null;
 function loadV3D(cb){ if(window.V3D) return cb(); if(loadV3D.q) return loadV3D.q.push(cb); loadV3D.q=[cb];
   var sc=document.createElement("script"); sc.src="vendor/viewer3d.js"; sc.onload=function(){ loadV3D.q.forEach(function(f){f()}); }; document.head.appendChild(sc); }
 function webgl(){ try{ var c=document.createElement("canvas"); return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl"))); }catch(e){ return false; } }
-function b64buf(t){ var b=atob(t), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a.buffer; }
-// Il pacchetto dei modelli serve solo nelle slide 3D.
-var modelli;
-function modelSrc(k,cb){
-  if(!modelli) modelli=new Promise(function(ok,fail){
-    var sc=document.createElement('script');
-    sc.src='glb.js'; sc.onload=ok; sc.onerror=fail;
-    document.head.appendChild(sc);
-  });
-  modelli.then(function(){cb(b64buf(window.GLB[k]));}).catch(function(){
-    modelli=null;
-    var el=document.querySelector('.mload');
-    if(el) el.textContent='Modello non disponibile. Riapri la slide per riprovare.';
-  });
-}
+// Ogni modello ha il suo file in modelli/: si scarica solo quello della slide (lezioni/comune/scarica3d.js).
+function modelSrc(k,cb,scritta){ return Scarica3D('modelli/'+k+'.glb',scritta,cb); }
 /* Secondo modello in piccolo tra le foto (foglia "mini"): si gira nel suo riquadro, il tasto lo scambia con quello grande. */
 function mini3D(s){
-  var b=$("#stage .mini"), v=null, fine=false, my=cur; if(!b) return function(){};
-  modelSrc(s.piccolo,function(dati){ if(fine||cur!==my||!b.isConnected) return;
+  var b=$("#stage .mini"), v=null, via=null, fine=false, my=cur; if(!b) return function(){};
+  via=modelSrc(s.piccolo,function(dati){ if(fine||cur!==my||!b.isConnected) return;
     v=V3D.mount($(".mini3",b),dati,{flat:s.flat||0,onProgress:function(){}}); v.start(); });
   $("button",b).onclick=function(){ var k=s.model; s.model=s.piccolo; s.piccolo=k; if(window.__v3dStop) window.__v3dStop(); show(); };
-  return function(){ fine=true; if(v) try{v.dispose()}catch(e){} };
+  return function(){ fine=true; if(via) via(); if(v) try{v.dispose()}catch(e){} };
 }
 WIDGETS.model=function(w,box,s){
   if(!webgl()){ w.innerHTML='<img class="m3f" src="'+src(s.fallback)+'" alt="">'; return; }
   {
-  w.innerHTML='<div class="m3"><div class="mload">Caricamento… 0%</div></div><div class="m3b mc-b">'+(s.models?s.models.map(function(m,i){ return '<button class="mod" data-i="'+i+'" aria-pressed="'+(i===(s.vista||0))+'">'+esc(m.t)+'</button>'; }).join(""):'')+'<button class="fs" aria-label="Modello a schermo intero">⛶</button></div>'+(s.cr||s.models?'<div class="m3c">'+esc(s.cr||"")+'</div>':'');
+  w.innerHTML='<div class="m3"><div class="mload">Caricamento…</div></div><div class="m3b mc-b">'+(s.models?s.models.map(function(m,i){ return '<button class="mod" data-i="'+i+'" aria-pressed="'+(i===(s.vista||0))+'">'+esc(m.t)+'</button>'; }).join(""):'')+'<button class="fs" aria-label="Modello a schermo intero">⛶</button></div>'+(s.cr||s.models?'<div class="m3c">'+esc(s.cr||"")+'</div>':'');
   var box3=$(".m3",w), my=cur, giro=0;
   function monta(m){ var mio=++giro;
   if(window.__v3dStop) window.__v3dStop(); /* un solo modello attivo, anche dopo un ridimensionamento */
-  Lettore.dopo(box3, function(){ loadV3D(function(){ modelSrc(m.k,function(srcm){ if(cur!==my||mio!==giro||!box3.isConnected) return;
+  var via=null; window.__v3dStop=function(){ window.__v3dStop=null; if(via) via(); };
+  Lettore.dopo(box3, function(){ loadV3D(function(){ if(cur!==my||mio!==giro||!box3.isConnected) return; via=modelSrc(m.k,function(srcm){ if(cur!==my||mio!==giro||!box3.isConnected) return;
     var mini=null, v=V3D.mount(box3,srcm,{flat:s.flat||0,onProgress:function(p){ var l=box3.querySelector(".mload"); if(l) l.textContent=p<1?"Caricamento… "+Math.round(p*100)+"%":""; if(p>=1&&s.piccolo&&!mini) mini=mini3D(s); }});
     v.start(); V3=v;
     /* il piano 3D occupa tutta la finestra: il modello si centra però nel suo riquadro, così non copre il testo */
@@ -820,9 +808,9 @@ WIDGETS.model=function(w,box,s){
     centra(); if(window.ResizeObserver){ var ro=new ResizeObserver(centra); ro.observe(w); ro.observe(box3); } setTimeout(centra,600);
     window.__v3dStop=function(){ window.__v3dStop=null; if(mini) mini(); try{v.dispose?v.dispose():v.stop()}catch(e){} V3=null; };
     ComandiModello($(".m3b",w),function(){return V3},box3,$(".m3b .fs",w));
-  }); }); }); }
+  },box3.querySelector(".mload")); }); }); }
   function scegli(i){ var m=s.models[i]; s.vista=i; /* resta scelta anche quando la slide si ridispone */ w.querySelectorAll(".mod").forEach(function(b){ b.setAttribute("aria-pressed",String(+b.dataset.i===i)); });
-    $(".m3c",w).textContent=m.cr||""; if(window.__v3dStop) window.__v3dStop(); box3.innerHTML='<div class="mload">Caricamento… 0%</div>'; monta(m); }
+    $(".m3c",w).textContent=m.cr||""; if(window.__v3dStop) window.__v3dStop(); box3.innerHTML='<div class="mload">Caricamento…</div>'; monta(m); }
   if(s.models){ w.querySelectorAll(".mod").forEach(function(b){ b.onclick=function(){ if(b.getAttribute("aria-pressed")!=="true") scegli(+b.dataset.i); }; }); var m0=s.models[s.vista||0]; $(".m3c",w).textContent=m0.cr||""; monta(m0); }
   else monta({k:s.model});
   }

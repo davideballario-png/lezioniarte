@@ -11,8 +11,7 @@ for (const m of c.MODELLINI) {
   for (const k of ['e', 'a', 't']) if (!F[k][m[k]]) no('filtro sconosciuto ' + k);
   if (!existsSync(`img/galleria/${m.id}.webp`)) no('manca la miniatura');
   if (m.f && !existsSync(`lezioni/${m.lez}/${m.f}`)) no('manca ' + m.f);
-  if (m.g && !m.g.startsWith('sumeri:') && !existsSync(m.g.slice(1))) no('manca ' + m.g);
-  if (m.g && m.g.startsWith('sumeri:') && !readFileSync('lezioni/sumeri/glb.js', 'latin1').includes(`"${m.g.slice(7)}":`)) no('manca nel file glb.js');
+  if (m.g && !existsSync(m.g.slice(1))) no('manca ' + m.g);
   const n = lezioni[m.lez] && parseInt(lezioni[m.lez].info?.[0] ?? lezioni[m.lez].info, 10);
   if (!lezioni[m.lez]) no('lezione sconosciuta'); else if (n && m.slide > n) no(`la slide ${m.slide} non esiste`);
 }

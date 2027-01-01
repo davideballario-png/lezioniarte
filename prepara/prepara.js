@@ -316,7 +316,7 @@ function elenco() {
       const chs = IND && IND[id] ? [...new Set(IND[id].map(x => x.ch))] : [];
       f.querySelector('.pp-capitoli div').innerHTML = chs.length ? chs.map(c => `<label><input type="checkbox" name="ch" value="${esc(c)}" checked> ${esc(c)}</label>`).join('') : '<i>Caricamento…</i>';
       const labs = LAB.filter(l => l.lezione === id);
-      f.lab.innerHTML = '<option value="">Nessuno</option>' + labs.map(l => `<option value="${esc(l.id)}">${esc(l.titolo)} (${l.tempo ? l.tempo : 'circa ' + LAB_MIN} min)</option>`).join('');
+      f.lab.innerHTML = '<option value="">Nessuno</option>' + labs.map(l => `<option value="${esc(l.id)}">${esc(l.titolo)} (${l.stimata ? 'circa ' : ''}${l.tempo || 'circa ' + LAB_MIN} min)</option>`).join('');
     }
     const lab = LAB.find(l => l.id === f.lab.value), labMin = lab ? (lab.tempo || LAB_MIN) : 0;
     const posti = Math.floor((durata - labMin) / ritmo);
@@ -393,12 +393,12 @@ function moduloMinuti() {
     if (nuova) {
       D = domandePer(f.lez.value); const G = [...new Set(D.map(d => d.gruppo))];
       f.dom.innerHTML = '<option value="">Nessuna: domande delle slide</option>' + G.map(g => `<optgroup label="${esc(g)}">${D.map((d, i) => d.gruppo === g ? `<option value="${i}">${esc(d.q)}</option>` : '').join('')}</optgroup>`).join('') + '<option value="mia">La domanda la fa la classe…</option>';
-      f.lab.innerHTML = '<option value="">Breve consegna sul banco</option>' + LAB.filter(l => l.lezione === f.lez.value).map(l => `<option value="${esc(l.id)}">${esc(l.titolo)}${l.tempo ? ' (' + l.tempo + ' min)' : ''}</option>`).join('');
+      f.lab.innerHTML = '<option value="">Breve consegna sul banco</option>' + LAB.filter(l => l.lezione === f.lez.value).map(l => `<option value="${esc(l.id)}">${esc(l.titolo)}${l.tempo ? ' (' + (l.stimata ? 'circa ' : '') + l.tempo + ' min)' : ''}</option>`).join('');
     }
     const F = fasi(min(), !!scelta()), corta = !F[1].m, l = LAB.find(x => x.id === f.lab.value), n = IND ? cercaSlide(f.lez.value, f.arg.value).length : 0;
     f.querySelector('.pp-classe').hidden = f.dom.value !== 'mia'; f.querySelector('.pp-fare').hidden = corta;
     f.querySelector('.pp-fasi').innerHTML = F.filter(x => x.m).map(x => `<span style="flex-grow:${x.m}"><b>${x.m}</b>${x.n}</span>`).join('') +
-      [corta ? 'In così poco tempo manca il laboratorio previsto da Kora.' : l && l.tempo > F[1].m ? 'Il laboratorio scelto dura ' + l.tempo + ' minuti: qui ne ha ' + F[1].m + '.' : '', f.arg.value.trim() && IND ? (n ? n + (n === 1 ? ' slide parla' : ' slide parlano') + ' dell’argomento.' : 'Nessuna slide con questo argomento in questa lezione.') : ''].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+      [corta ? 'In così poco tempo manca il laboratorio previsto da Kora.' : l && l.tempo > F[1].m ? 'Il laboratorio scelto dura ' + (l.stimata ? 'circa ' : '') + l.tempo + ' minuti: qui ne ha ' + F[1].m + '.' : '', f.arg.value.trim() && IND ? (n ? n + (n === 1 ? ' slide parla' : ' slide parlano') + ' dell’argomento.' : 'Nessuna slide con questo argomento in questa lezione.') : ''].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
   }
   f.oninput = () => rivedi(false); f.lez.onchange = () => rivedi(true);
   f.onsubmit = e => {
@@ -525,7 +525,7 @@ function modifica(L) {
       }).join('') : '<p class="pp-vuoto">Nessuna slide trovata.</p>');
     const labs = LAB.filter(l => l.lezione === bib.lez || (q && l.titolo.toLowerCase().includes(q)));
     $('.pp-labs').innerHTML = labs.length ? labs.map(l => `<button type="button" class="pp-lab" data-k="lab:${esc(l.id)}" data-id="${esc(l.id)}" data-t="${esc('laboratorio ' + l.titolo)}">
-      <b>${esc(l.titolo)}</b><small>${esc([l.operazione, l.tempo ? l.tempo + ' min' : ''].filter(Boolean).join(' · '))}</small></button>`).join('') : '<p class="pp-vuoto">Nessun laboratorio collegato a questa lezione.</p>';
+      <b>${esc(l.titolo)}</b><small>${esc([l.operazione, l.tempo ? (l.stimata ? 'circa ' : '') + l.tempo + ' min' : ''].filter(Boolean).join(' · '))}</small></button>`).join('') : '<p class="pp-vuoto">Nessun laboratorio collegato a questa lezione.</p>';
     segnaBib();
   }
   const aggiungi = s => { L.passi.push(s); cambia(true); const ol = $('.pp-passi'); const ult = ol.lastElementChild; if (ult && ult.scrollIntoView) ult.scrollIntoView({block:'nearest'}); };
@@ -545,7 +545,7 @@ function modifica(L) {
     const x = s.t === 'slide' ? slideDi(s) : null, l = s.t === 'lab' ? LAB.find(y => y.id === s.id) : null, ok = valida(s);
     const im = x && x.pics && x.pics[0] ? miniatura(s.lez, x.pics[0][0]) : l && l.anteprima ? '/' + String(l.anteprima).replace(/^\//, '') : '';
     const tit = s.t === 'testo' ? s.titolo || 'Senza titolo' : s.t === 'lab' ? (l ? l.titolo : s.titolo || s.id) : (x ? x.h : s.h || 'Slide ' + numSlide(s.lez, s.n));
-    const sopra = s.t === 'testo' ? 'Cartello' : s.t === 'lab' ? 'Laboratorio' + (l && l.tempo ? ' · ' + l.tempo + ' min' : '') : ((lez(s.lez) || {}).titolo || s.lez) + ' · slide ' + numSlide(s.lez, s.n) + (x ? ' · ' + x.ch : '');
+    const sopra = s.t === 'testo' ? 'Cartello' : s.t === 'lab' ? 'Laboratorio' + (l && l.tempo ? ' · ' + (l.stimata ? 'circa ' : '') + l.tempo + ' min' : '') : ((lez(s.lez) || {}).titolo || s.lez) + ' · slide ' + numSlide(s.lez, s.n) + (x ? ' · ' + x.ch : '');
     const vis = L.passi.filter(y => !y.nascosta && valida(y)), pv = vis.indexOf(s);
     const nota = noteAperte.has(s) || (s.nota && s.nota.trim());
     return `<li class="pp-passo${s.nascosta ? ' nascosta' : ''}${s.t === 'lab' ? ' lab' : ''}${ok ? '' : ' manca'}" data-i="${i}">

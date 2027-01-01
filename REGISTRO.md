@@ -9,6 +9,16 @@
 
 ## Cronologia
 
+### 1 gennaio 2027 · Claude Code (Opus 5.6) · Stendardo di Ur, durate dei laboratori, rifiniture
+
+- **Obiettivo:** due problemi segnalati dal docente (lo Stendardo di Ur 3D resta in caricamento; 61 laboratori su 73 senza durata) e un controllo generale del sito.
+- **Stendardo:** i tre modelli della Mesopotamia stavano in un solo file da 12 MB (`glb.js`), con la scritta ferma a «0%» e nessun avviso se la rete si bloccava. Ora ogni modello ha il suo file in `lezioni/sumeri/modelli/` (lo Stendardo è 2,6 MB) e `lezioni/comune/scarica3d.js` mostra l’avanzamento, riprova da solo e poi offre «Riprova». Stesso controllo per i modelli degli edifici (`scheda3d.js`, `edificio-3d.js`). `glb.js` è tolto dal sito; copia in `.lavoro/vecchi/`.
+- **Durate:** i 61 laboratori hanno ora una durata **stimata** dall’attività richiesta (campo `stima`), mostrata come «circa … minuti (stima)»; vale per filtri, timer e lezioni a tempo. Le 12 durate confermate non cambiano.
+- **Rifiniture:** anteprime dei laboratori senza angoli bianchi, scritta centrata in «Proietta per la classe», «Azzera» sulla riga dei filtri; sul telefono i tasti dei modelli 3D vanno a capo senza tagliare le parole e il titolo della Torre Eiffel non è più coperto; miniatura mancante dell’Ottocento; avvisi tradotti nelle otto lingue.
+- **Prove:** Stendardo e Lamassu in galleria e nella lezione con rete buona, assente e bloccata; 64 pagine a 1366 × 768 e sul telefono (metà nel tema scuro) senza errori; 17 controlli `.mjs`; prova LIM su Mesopotamia e Arte greca, 0 anomalie. Non provati il browser del docente, il pannello Promethean e Chromium 108.
+- **Aperto (docente):** confermare o correggere le durate stimate dopo averle provate in classe.
+- **Stato:** solo locale.
+
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Quindici idee per il sito
 
 - **Obiettivo:** richiesta del docente («Al lavoro!») sul documento con quindici idee. Guida e Galleria c’erano già; delle altre tredici, undici sono fatte, una (doppio schermo) funziona sul computer ma non dal telefono, una (tablet degli alunni) aspetta una decisione.

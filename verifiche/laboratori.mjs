@@ -43,6 +43,7 @@ for (const l of LAB) {
   if (l.modalita && !['analogica', 'digitale', 'mista'].includes(l.modalita)) no(l, 'modalità non valida');
   if (l.lavoro && !['individuale', 'coppia', 'gruppo'].includes(l.lavoro)) no(l, 'lavoro non valido');
   if (l.tempo != null && !(typeof l.tempo === 'number' && l.tempo > 0)) no(l, 'tempo non valido (minuti)');
+  if (!l.tempo) no(l, 'manca la durata: «tempo» se provata in classe, altrimenti «stima»');
   if (l.materiali && !Array.isArray(l.materiali)) no(l, 'materiali: serve un elenco');
   const a = l.app || '';
   if (a === 'lezione') { if (!l.lezione || !l.slide) no(l, 'app nella lezione senza lezione e slide'); }

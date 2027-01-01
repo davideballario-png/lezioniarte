@@ -41,3 +41,16 @@ Scheda3D.comandi = function (posto, api, prima) {
     if (si) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
 };
+/* Scarica il file di un modello: avanza(quota da 0 a 1); se la rete si ferma per 20 secondi riprova una volta, poi dà errore invece di aspettare senza fine. */
+Scheda3D.scarica = async function (url, avanza) {
+  for (var giro = 0; ; giro++) {
+    var c = new AbortController(), t, sveglia = function () { clearTimeout(t); t = setTimeout(function () { c.abort(); }, 20000); };
+    try {
+      sveglia();
+      var r = await fetch(url, {signal: c.signal}); if (!r.ok) throw Error(url + ' ' + r.status);
+      var tot = r.headers.get('content-encoding') ? 0 : +r.headers.get('content-length') || 0, n = 0, pezzi = [], l = r.body.getReader(), p;
+      while (!(p = await l.read()).done) { sveglia(); pezzi.push(p.value); n += p.value.length; avanza(tot ? Math.min(1, n / tot) : n / (n + 2e6)); }
+      return new Blob(pezzi);
+    } catch (e) { if (giro) throw e; } finally { clearTimeout(t); }
+  }
+};

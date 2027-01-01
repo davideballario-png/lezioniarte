@@ -1,7 +1,7 @@
 /* GALLERIA MODELLINI · un cartellino per ogni modello 3D del sito, in ordine di tempo.
    id: nome della miniatura (img/galleria/<id>.webp); n: nome; l: luogo; d: data o autore come nella lezione;
    lez + slide: dove si trova nella lezione (verificato da node verifiche/galleria.mjs);
-   f: pagina del modello nella cartella della lezione, oppure g: file .glb (o chiave di sumeri/glb.js) mostrato da galleria/oggetto.html;
+   f: pagina del modello nella cartella della lezione, oppure g: file .glb mostrato da galleria/oggetto.html;
    e: epoca, a: area geografica, t: tipo di oggetto. Per ogni modello nuovo serve anche la miniatura: immagine trasparente larga circa 480 px. */
 window.MODELLINI_FILTRI = {
   e: ["Preistoria", "Civiltà antiche", "Grecia e Roma", "Medioevo", "Quattrocento e Cinquecento", "Ottocento e Novecento"],
@@ -17,13 +17,13 @@ window.MODELLINI = [
   { id: "stonehenge", n: "Stonehenge", l: "Inghilterra", d: "circa 2500 a.C.", lez: "preistoria", slide: 95, f: "stonehenge-3d.html", e: 0, a: 1, t: 2 },
   { id: "piramidi", n: "Dalla mastaba alla piramide", l: "Egitto", d: "Antico Regno", lez: "egitto", slide: 16, f: "piramidi-3d.html", e: 1, a: 2, t: 3 },
   { id: "cheope", n: "Piramide di Cheope", l: "Giza, Egitto", d: "circa 2585 a.C.", lez: "egitto", slide: 18, f: "cheope-3d.html", e: 1, a: 2, t: 3 },
-  { id: "stendardo", n: "Stendardo di Ur", l: "Mesopotamia", d: "2500 a.C.", lez: "sumeri", slide: 47, g: "sumeri:stendardo", e: 1, a: 3, t: 1 },
+  { id: "stendardo", n: "Stendardo di Ur", l: "Mesopotamia", d: "2500 a.C.", lez: "sumeri", slide: 47, g: "/lezioni/sumeri/modelli/stendardo.glb", e: 1, a: 3, t: 1 },
   { id: "ziqqurat-ur", n: "Ziqqurat di Ur", l: "Mesopotamia", d: "XXII secolo a.C.", lez: "sumeri", slide: 38, f: "app-ziqqurat-ur.html", e: 1, a: 3, t: 2 },
   { id: "atreo", n: "Tesoro di Atreo", l: "Micene, Grecia", d: "1500-1400 a.C.", lez: "arte-greca", slide: 11, f: "atreo-3d.html", e: 2, a: 1, t: 3 },
   { id: "karnak", n: "Tempio di Amon a Karnak", l: "Egitto", d: "Nuovo Regno", lez: "egitto", slide: 33, f: "karnak-3d.html", e: 1, a: 2, t: 2 },
   { id: "tutankhamon", n: "Maschera di Tutankhamon", l: "Egitto", d: "circa 1325 a.C.", lez: "egitto", slide: 98, g: "/lezioni/egitto/models/tutankhamun_gold_mask.glb", e: 1, a: 2, t: 0 },
   { id: "nefertari", n: "Tomba di Nefertari", l: "Valle delle Regine, Egitto", d: "circa 1290 a.C.", lez: "egitto", slide: 166, f: "nefertari-3d.html", e: 1, a: 2, t: 3 },
-  { id: "lamassu", n: "Lamassu", l: "Dur-Sharrukin, Mesopotamia", d: "721-705 a.C.", lez: "sumeri", slide: 73, g: "sumeri:lamassu2", e: 1, a: 3, t: 0, nota: "Modello 3D: Benoit Rogez, CC BY-NC 4.0" },
+  { id: "lamassu", n: "Lamassu", l: "Dur-Sharrukin, Mesopotamia", d: "721-705 a.C.", lez: "sumeri", slide: 73, g: "/lezioni/sumeri/modelli/lamassu2.glb", e: 1, a: 3, t: 0, nota: "Modello 3D: Benoit Rogez, CC BY-NC 4.0" },
   { id: "tumulo", n: "Tumulo di Cerveteri", l: "Etruria, Italia", d: "VII-VI secolo a.C.", lez: "etruschi", slide: 18, f: "tumulo-3d.html", e: 1, a: 0, t: 3 },
   { id: "ziqqurat-babilonia", n: "Ziqqurat di Babilonia", l: "Mesopotamia", d: "VI secolo a.C.", lez: "sumeri", slide: 71, f: "app-ziqqurat-babilonia.html", e: 1, a: 3, t: 2 },
   { id: "vaso-francois", n: "Vaso François", l: "Atene, Grecia", d: "570 a.C. circa", lez: "arte-greca", slide: 68, f: "vaso-francois.html", e: 2, a: 1, t: 1 },
