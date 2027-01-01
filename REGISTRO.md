@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **1 gennaio 2027** (controllato alle 12:34 UTC), commit `6bce637`, deploy Netlify `6b379d2517435a50175dbc69`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: PIN all’ingresso del sito.
-- Controlli online: `ingresso.js` uguale a quello locale e presente in quattro pagine; PIN sbagliato e giusto provati sul Barocco, si arriva alla slide richiesta senza errori.
+- **1 gennaio 2027** (controllato alle 13:44 UTC), commit `f501fda`, deploy Netlify `6b37ad890f12fbee5a1c37ef`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: tre volti nuovi nella home.
+- Controlli online: `sito.js` e le tre foto uguali a quelli locali. Home non riaperta online col browser.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -15,7 +15,7 @@
 - **Fatto:** sostituiti i tre file in `img/home/volti/` (816 × 1200), nuovi punti dell’occhio in `FASCE`, `?v=14` in `sito.js`, `dati/sezioni.js` e `index.html`.
 - **Da confermare:** provenienza e datazione della testa grottesca, non indicate dal docente; fonti delle tre foto.
 - **Prove:** home a fasce chiuse e aperte, pagina della seconda e telefono, senza errori; controlli `.mjs`.
-- **Stato:** solo locale.
+- **Stato:** pubblicato con il commit `f501fda`.
 
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · PIN all’ingresso
 
