@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **31 dicembre 2026** (controllato alle 20:23 UTC), commit `02a9742`, deploy Netlify `6b36b8a688fcf627c5263a2f`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: tre caratteri nuovi in tutto il sito.
-- Controlli online: cinque file confrontati, uguali a quelli locali. Pagine non riaperte online col browser, per non consumare.
+- **1 gennaio 2027** (controllato alle 00:37 UTC), commit `0013bb3`, deploy Netlify `6b36f52c7447e69ee254229f`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: quindici idee per il sito.
+- Controlli online: sette file confrontati, uguali a quelli locali; le dieci pagine nuove o modificate rispondono. Pagine non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -18,7 +18,7 @@
 - **File comuni toccati:** `museo.js`, `percorso.js`, `ripresa.js`, `kora.js`, `guida.js`, `dati/sezioni.js`, `cornice.js`, `editoriale.css`. Nei percorsi personalizzati i tasti restano ora toccabili anche sopra laboratori e cartelli.
 - **Prove:** pagine nuove aperte a 1366 × 768 (chiaro e scuro), i viaggi a 1920 × 1080, tutte le pagine nuove sul telefono, senza errori né scritte fuori schermo; percorso a tempo, regia con la presentazione collegata, museo con cinque lavori di prova, PDF del libro e della verifica generati e guardati; 17 controlli `.mjs` superati; prova LIM sulle 16 lezioni: 0 anomalie. Non provati: LIM vera come secondo schermo, pannello Promethean, Chromium 108, tasti dei percorsi con una classe.
 - **Aperto (docente):** decidere se usare un servizio in rete per telefono e tablet (privacy dei minori, costi); confermare gli accostamenti `prova: 1` in `dati/viaggi.js`; indicare nove fonti mancanti in `dati/sappiamo.js`.
-- **Stato:** solo locale.
+- **Stato:** pubblicato (`0013bb3`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Tre caratteri nuovi in tutto il sito
 
