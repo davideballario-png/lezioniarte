@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **1 gennaio 2027** (controllato alle 00:37 UTC), commit `0013bb3`, deploy Netlify `6b36f52c7447e69ee254229f`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: quindici idee per il sito.
-- Controlli online: sette file confrontati, uguali a quelli locali; le dieci pagine nuove o modificate rispondono. Pagine non riaperte online col browser, per non consumare.
+- **1 gennaio 2027** (controllato alle 10:35 UTC), commit `ee8d59f`, deploy Netlify `6b3781626623ff118db67977`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: Stendardo di Ur che si carica sempre, durate stimate dei laboratori, rifiniture.
+- Controlli online: cinque file confrontati, Stendardo compreso, uguali a quelli locali. Pagine non riaperte online col browser, per non consumare.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -17,7 +17,7 @@
 - **Rifiniture:** anteprime dei laboratori senza angoli bianchi, scritta centrata in «Proietta per la classe», «Azzera» sulla riga dei filtri; sul telefono i tasti dei modelli 3D vanno a capo senza tagliare le parole e il titolo della Torre Eiffel non è più coperto; miniatura mancante dell’Ottocento; avvisi tradotti nelle otto lingue.
 - **Prove:** Stendardo e Lamassu in galleria e nella lezione con rete buona, assente e bloccata; 64 pagine a 1366 × 768 e sul telefono (metà nel tema scuro) senza errori; 17 controlli `.mjs`; prova LIM su Mesopotamia e Arte greca, 0 anomalie. Non provati il browser del docente, il pannello Promethean e Chromium 108.
 - **Aperto (docente):** confermare o correggere le durate stimate dopo averle provate in classe.
-- **Stato:** solo locale.
+- **Stato:** pubblicato (`ee8d59f`), confermato da Netlify.
 
 ### 31 dicembre 2026 · Claude Code (Opus 5.6) · Quindici idee per il sito
 
