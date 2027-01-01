@@ -99,8 +99,8 @@ addEventListener('storage', e => { if (e.key === K && !document.activeElement.ma
 /* ---------- dati delle presentazioni ---------- */
 let IND = null, OPERE = new Set();
 const pronti = Promise.all([
-  fetch('/dati/indice.json?v=1').then(r => r.json()).catch(() => ({})),
-  fetch('/dati/catalogo.json?v=4').then(r => r.json()).catch(() => [])
+  fetch('/dati/indice.json?v=45d086da').then(r => r.json()).catch(() => ({})),
+  fetch('/dati/catalogo.json?v=95f40390').then(r => r.json()).catch(() => [])
 ]).then(([i, c]) => {
   IND = i || {};
   (Array.isArray(c) ? c : []).forEach(o => { if (o && o.lezione && o.slide) OPERE.add(o.lezione + '/' + o.slide); });
@@ -659,7 +659,7 @@ function daDomanda(id) {
     location.replace('#modifica/' + n.id);
   });
   if (window.GRANDI_DOMANDE) return crea();
-  const s = document.createElement('script'); s.src = '/dati/domande.js'; s.onload = crea; s.onerror = () => location.replace('#'); document.head.append(s);
+  const s = document.createElement('script'); s.src = '/dati/domande.js?v=f46a7290'; s.onload = crea; s.onerror = () => location.replace('#'); document.head.append(s);
 }
 function mostra() {
   const q = /^#domanda\/([a-z-]+)$/.exec(location.hash);

@@ -32,7 +32,7 @@ window.Confronto = (() => {
   // Solo le opere del catalogo con «dimensioni» documentate e «scala»: l'immagine verificata che mostra l'opera
   // intera e la porzione verticale della foto occupata dall'opera (alto: [inizio, fine] da 0 a 1).
   function altezze() {
-    if (!catalogo) catalogo = fetch('/dati/catalogo.json?v=4').then(r => r.ok ? r.json() : []).catch(() => []).then(lista => {
+    if (!catalogo) catalogo = fetch('/dati/catalogo.json?v=95f40390').then(r => r.ok ? r.json() : []).catch(() => []).then(lista => {
       const m = new Map();
       for (const c of lista) {
         if (!c.scala || !c.dimensioni) continue;

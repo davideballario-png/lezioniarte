@@ -135,7 +135,7 @@ html.museo-solo #percorsoBar,html.museo-solo #percorsoNote{display:none}
   let LAB = window.LABORATORI;
   function caricaLab(fn) {
     if (LAB) return fn();
-    const s = d.createElement('script'); s.src = '/laboratori/laboratori.js';
+    const s = d.createElement('script'); s.src = '/laboratori/laboratori.js?v=a6029b82';
     s.onload = () => { LAB = window.LABORATORI || []; fn(); }; s.onerror = () => { LAB = []; fn(); };
     d.head.append(s);
   }

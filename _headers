@@ -1,89 +1,603 @@
-# Font e librerie: non cambiano mai
+# MEMORIA DEL BROWSER
+# Le pagine HTML si controllano sempre in rete (regola normale di Netlify): una pubblicazione si vede subito.
+# Tutto il resto si riusa SUBITO dalla memoria e si ricontrolla in sottofondo (stale-while-revalidate).
+# Script e stili hanno ?v= calcolato dal contenuto (verifiche/versioni.mjs): se cambiano cambia l'indirizzo, quindi non restano mai vecchi.
+# Un'immagine sostituita con lo STESSO nome può comparire vecchia alla prima visita: meglio darle un nome nuovo.
+
+# Caratteri e librerie: non cambiano mai
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /lezioni/cinquecento/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /lezioni/quattrocento/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-/lezioni/preistoria/vendor/*
+
+# Librerie delle lezioni
+/lezioni/egitto/vendor/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
 /lezioni/etruschi-e-romani/vendor/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
+/lezioni/preistoria/vendor/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
 
-# Volti della home e delle classi: hanno ?v= nell'indirizzo; in memoria restano pronti per il passaggio tra le pagine
+# Volti della home: hanno ?v= nell'indirizzo
 /img/home/volti/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
 
-# Immagini, modelli 3D e video: il browser controlla sempre se sono cambiati (risposta 304 se uguali)
-/lezioni/preistoria/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/preistoria/models/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/etruschi-e-romani/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/cinquecento/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/quattrocento/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/sumeri/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/egitto/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/arte-paleocristiana/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/arte-greca/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/etruschi/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/barocco/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/gotico/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/ottocento/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/neoclassicismo/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/postimpressionismo/img/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/dopoguerra/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/novecento/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/cinquecento/video/*
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/quattrocento/video/*
-  Cache-Control: public, max-age=0, must-revalidate
-/laboratori/tre-video/*
-  Cache-Control: public, max-age=0, must-revalidate
+# Immagini comuni
+/img/galleria/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/img/kora/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/img/viaggi/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/icone/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/firma.webp
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /laboratori/img/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/laboratori/anteprime/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+
+# Lezioni: immagini, modelli, traduzioni, video
+/lezioni/arte-greca/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/img/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/libro/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/lingue/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/modelli/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/models/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/models/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/models/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/video/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/video/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/video/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/video/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+
+# Lezioni: script e stili
 /lezioni/comune/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/app.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/app.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/app.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/app.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/app.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/atreo-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/cappella-palatina-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/cattedrale-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/cheope-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/colosseo-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/cretto-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/cupola-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/cupola-san-pietro-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/data.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/edificio-3d.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/edificio-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/en.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/epidauro-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/g3d.offline.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/galla-placidia-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/geo-hi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/geo-luoghi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/geo-luoghi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/immagini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/immagini2.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/immagini2.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/mappa-torino.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/mappa.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/mappa.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/ordini-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/pantheon-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/partenone-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/piante.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/pompidou-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/ratios.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/riquadro-modello.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/riquadro-pagina.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/riquadro-video.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/riquadro.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/riquadro.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/rotonda-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/santa-costanza-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/santa-costanza3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/savoye-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/stonehenge-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/stonehenge.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/tdict.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/teatro-olimpico-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/tempietto-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi/tempio-etrusco-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/testi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/three.min.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/torre-eiffel-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/sumeri/tr.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi/tumulo-3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/viewer3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/viewer3d.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/cinquecento/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/dopoguerra/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/gotico/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/neoclassicismo/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/novecento/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/ottocento/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/postimpressionismo/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/quattrocento/widgets-lezione.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/barocco/widgets-scena.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-greca/widgets.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/arte-paleocristiana/widgets.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/egitto/widgets.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/widgets.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/widgets.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/etruschi-e-romani/worldmap.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/lezioni/preistoria/worldmap.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+
+# Resto del sito: script, stili e dati
+/approfondimenti/percorsi.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/approfondimenti/percorsi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/atlante/atlante.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/atlante/atlante.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/atlante/operazioni.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/atlante/operazioni.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/atlante/opere.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/atlante/opere.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/condividi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/cornice.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/aperte.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/catalogo.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/fasce-laboratori.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/kora.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/lezioni.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/modellini.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/operazioni.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/registro.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/richiami.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/sappiamo.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/scala.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/sezioni.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/viaggi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/voci.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/domande/domande.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/domande/domande.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/editoriale.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/fonti/fonti.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/fonti/fonti.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/fonti/pagina.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/fonti/registro.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/galleria/galleria.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/galleria/galleria.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/galleria/insieme.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/galleria/mostra.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/galleria/sappiamo.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/galleria/scala.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/guida/guida.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/guida/guida.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/laboratori/catalogo.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/laboratori/catalogo.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/laboratori/laboratori.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/laboratori/pagina.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/laboratori/trova.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/laboratori/trova.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/libro/libro.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/libro/libro.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/museo-classe/museo-classe.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/museo-classe/museo-classe.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/offline/offline.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/offline/offline.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/prepara/prepara.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/prepara/prepara.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/regia/regia.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/regia/regia.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/registro/registro.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/registro/registro.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ricerca.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ricerca.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/sito.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/sito.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/studio/confronto.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/studio/confronto.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/studio/studio.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/studio/studio.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/tema.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/verifica/verifica.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/verifica/verifica.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/viaggi/viaggi.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/viaggi/viaggi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/catalogo.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/fonti.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/indice.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/percorsi.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/ricerca.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/unita.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/immagini/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+
+# Uso senza connessione: sempre aggiornato
+/sw.js
+  Cache-Control: no-cache
+
+# Elenchi per salvare le lezioni
+/dati/offline/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-
-# Documenti e codice caricati dinamicamente devono poter essere rivalidati.
-/sw.js
-  Cache-Control: no-cache
-/offline/*
-  Cache-Control: public, max-age=0, must-revalidate
-/dati/offline/*
-  Cache-Control: public, max-age=0, must-revalidate
-/
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/:unita/
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/:unita/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/:unita/tr.js
-  Cache-Control: public, max-age=0, must-revalidate
-/lezioni/:unita/viewer3d.js
-  Cache-Control: public, max-age=0, must-revalidate
-/fonti/*
-  Cache-Control: public, max-age=0, must-revalidate
-/dati/immagini/*
-  Cache-Control: public, max-age=0, must-revalidate
-/dati/fonti.json
-  Cache-Control: public, max-age=0, must-revalidate

@@ -148,7 +148,8 @@ W.worldmap = (f, m = {}) => {
   const mk = () => { if (!map) map = WorldMap(host, { points: m.points || MAP.points, views: m.views || MAP.views, start: m.start || 'w', pianta: m.citta && typeof PIANTE === 'object' ? PIANTE[m.citta] : null, onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) goSlide(i); } }); };
   /* da circa 420 px in su i comandi stanno già sulla mappa; più piccola, un tocco la apre grande */
   const piccola = () => m.points && f.classList.toggle('wsm', f.clientWidth < 420 || f.clientHeight < 250);
-  return { enter: () => { piccola(); mk(); clearTimeout(tm); if (m.points) { map.view(m.start || 'e', 0); return; } map.view('w', 0); tm = setTimeout(() => map.view('e', 2600), 1700); }, leave: () => clearTimeout(tm), resize: () => { piccola(); map && map.place(); } };
+  let dentro = false;
+  return { enter: () => { dentro = true; piccola(); conGeo(host, () => { if (!dentro) return; mk(); clearTimeout(tm); if (m.points) { map.view(m.start || 'e', 0); return; } map.view('w', 0); tm = setTimeout(() => map.view('e', 2600), 1700); }); }, leave: () => { dentro = false; clearTimeout(tm); }, resize: () => { piccola(); map && map.place(); } };
 };
 
 
@@ -620,7 +621,7 @@ function openMapZoom(m) {
   }
   const h = MZ.querySelector('.mzh'), host = document.createElement('div'); host.style.cssText = 'position:absolute;inset:0'; h.replaceChildren(host);
   MZ.querySelector('.mzc').textContent = m.c || ''; MZ.hidden = false;
-  requestAnimationFrame(() => { const mp = WorldMap(host, { points: m.points, views: m.views, start: m.start || 'z', pianta: m.citta && typeof PIANTE === 'object' ? PIANTE[m.citta] : null, onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) { closeMapZoom(); goSlide(i); } } }); mp.view(m.start || 'z', 0); });
+  requestAnimationFrame(() => conGeo(host, () => { const mp = WorldMap(host, { points: m.points, views: m.views, start: m.start || 'z', pianta: m.citta && typeof PIANTE === 'object' ? PIANTE[m.citta] : null, onGo: t => { const i = S.findIndex(s => s.h === t); if (i >= 0) { closeMapZoom(); goSlide(i); } } }); mp.view(m.start || 'z', 0); }));
 }
 
 /* ---------- Mappa della Preistoria: una scheda per slide ---------- */

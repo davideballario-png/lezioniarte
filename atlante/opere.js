@@ -1,4 +1,4 @@
-import {carica,periodo} from '/dati/catalogo.js?v=3';
+import {carica,periodo} from '/dati/catalogo.js?v=5662a71e';
 const $=id=>document.getElementById(id);
 const board=$('mappa'), lines=board.querySelector('svg'), dialog=document.querySelector('dialog');
 const groups=[

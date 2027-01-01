@@ -150,7 +150,7 @@
   let ELENCHI = [];
   async function avvia() {
     let ids;
-    try { ids = await (await fetch('/dati/offline/indice.json', {cache: 'no-cache'})).json(); }
+    try { ids = await (await fetch('/dati/offline/indice.json?v=60c6d600', {cache: 'no-cache'})).json(); }
     catch (e) { const r = await caches.match('/dati/offline/indice.json'); ids = r ? await r.json() : []; }
     ELENCHI = (await Promise.all(ids.map(async id => {
       const u = '/dati/offline/' + id + '.json';

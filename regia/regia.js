@@ -55,7 +55,7 @@ main.addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (!s || /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.altKey || e.metaKey) return; const v = ['ArrowRight', 'PageDown'].includes(e.key) ? 'next' : ['ArrowLeft', 'PageUp'].includes(e.key) ? 'prev' : ''; if (v) { e.preventDefault(); manda({t: v}); } else if (e.key === 'Escape') manda({t: 'chiudi'}); });
 if (!canale) { main.innerHTML = '<h1 class="pp-h1">Regia</h1><p class="pp-intro">Questo browser non permette di collegare due finestre. Usa Chrome o Edge aggiornati.</p>'; return; }
-fetch('/dati/indice.json?v=1').then(r => r.json()).then(i => {
+fetch('/dati/indice.json?v=45d086da').then(r => r.json()).then(i => {
   IND = i; vuoto();
   canale.onmessage = e => { const m = e.data || {}; if (m.t !== 'stato' || !lez(m.lez) || !Number.isInteger(m.n)) return; if (!s) t0 = Date.now(); visto = Date.now(); s = m; disegna(); };
   const chiama = () => { manda({t: 'ciao'}); orologio(); if (s && Date.now() - visto > 7000) { s = null; chiave = ''; vuoto(); } };

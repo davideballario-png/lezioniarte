@@ -1,7 +1,7 @@
 /* Ziqqurat in 3D dai modelli Blender: geometria compatta (modelli/<nome>.json e .bin), quattro viste, spaccato.
    Si disegna solo quando qualcosa cambia, per non affaticare il pannello. */
 import * as THREE from 'three';
-import {OrbitControls} from '/lezioni/preistoria/vendor/jsm/controls/OrbitControls.js';
+import {OrbitControls} from '/lezioni/preistoria/vendor/jsm/controls/OrbitControls.js?v=79091732';
 
 const M = window.MODELLO, $ = id => document.getElementById(id), R = window.Riquadro;
 let canvas = $('c');

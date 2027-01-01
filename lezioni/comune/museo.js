@@ -408,10 +408,10 @@
 
     /* ---------- lezione personalizzata (/prepara/): percorso.js solo quando serve ---------- */
     window.Museo.M = M; window.Museo.avviso = avviso;
-    if (percorso) { const s = d.createElement('script'); s.src = '/lezioni/comune/percorso.js'; d.head.append(s); }
-    if (/[?&](?:guida|galleria)=/.test(location.search)) { const s = d.createElement('script'); s.src = '/lezioni/comune/guida.js'; d.head.append(s); }  // guida dal vivo, ritorno alla galleria
+    if (percorso) { const s = d.createElement('script'); s.src = '/lezioni/comune/percorso.js?v=f8896fcd'; d.head.append(s); }
+    if (/[?&](?:guida|galleria)=/.test(location.search)) { const s = d.createElement('script'); s.src = '/lezioni/comune/guida.js?v=cd90ad3d'; d.head.append(s); }  // guida dal vivo, ritorno alla galleria
     /* ---------- doppio schermo: la finestra «Regia» (/regia/) chiama sul canale, solo allora si carica regia.js ---------- */
-    if (window.BroadcastChannel && !(ARTE && ARTE.studente())) { const c = new BroadcastChannel('arte-regia'); c.onmessage = e => { if (e.data?.t !== 'ciao') return; c.close(); const s = d.createElement('script'); s.src = '/lezioni/comune/regia.js'; d.head.append(s); }; }
+    if (window.BroadcastChannel && !(ARTE && ARTE.studente())) { const c = new BroadcastChannel('arte-regia'); c.onmessage = e => { if (e.data?.t !== 'ciao') return; c.close(); const s = d.createElement('script'); s.src = '/lezioni/comune/regia.js?v=454550d7'; d.head.append(s); }; }
     /* ---------- interfaccia delle slide: menu AM / Kora accanto all'indice; kora.js solo con Kora ---------- */
     if (ARTE?.interfaccia && !ARTE.inVisita()) {
       const quale = ARTE.interfaccia(), im = d.createElement('div');
@@ -430,11 +430,11 @@
       };
       addEventListener('pointerdown', e => { if (!voci.hidden && !im.contains(e.target)) apri(false); }, true);
       addEventListener('keydown', e => { if (e.key === 'Escape' && !voci.hidden) { e.stopImmediatePropagation(); apri(false); tasto.focus(); } }, true);
-      if (quale === 'kora') { const s = d.createElement('script'); s.src = '/lezioni/comune/kora.js'; d.head.append(s); }
+      if (quale === 'kora') { const s = d.createElement('script'); s.src = '/lezioni/comune/kora.js?v=a967979f'; d.head.append(s); }
     }
     /* ---------- fonti e crediti (/dati/fonti.json): tasto «Fonti» solo nelle slide di opere documentate ---------- */
-    { const s = d.createElement('script'); s.src = '/lezioni/comune/titoli.js'; d.head.append(s); }  // titoli a due voci
-    const sf = d.createElement('script'); sf.src = '/fonti/fonti.js';
+    { const s = d.createElement('script'); s.src = '/lezioni/comune/titoli.js?v=4eafce82'; d.head.append(s); }  // titoli a due voci
+    const sf = d.createElement('script'); sf.src = '/fonti/fonti.js?v=031f10b1';
     sf.onload = () => window.Fonti?.lezione(M, lezione); d.head.append(sf);
   }
 

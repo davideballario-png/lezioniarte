@@ -187,7 +187,7 @@ function mostra() {
   else griglia();
 }
 main.innerHTML = '<p class="gd-intro">Caricamento…</p>';
-fetch('/dati/indice.json?v=1').then(r => r.json()).then(i => { IND = i || {}; mostra(); })
+fetch('/dati/indice.json?v=45d086da').then(r => r.json()).then(i => { IND = i || {}; mostra(); })
   .catch(() => { main.innerHTML = '<p class="gd-intro">Non è stato possibile caricare le lezioni. Riprova più tardi.</p>'; });
 let ultimo = location.hash;
 addEventListener('hashchange', () => {

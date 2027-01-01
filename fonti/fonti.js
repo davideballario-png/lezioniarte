@@ -26,7 +26,7 @@
   let promessa = null;
 
   function carica() {
-    promessa ||= fetch('/dati/fonti.json', {cache: 'no-cache'})
+    promessa ||= fetch('/dati/fonti.json?v=1ccef6aa', {cache: 'no-cache'})
       .then(r => { if (!r.ok) throw Error('Fonti non disponibili'); return r.json(); })
       .catch(e => { promessa = null; throw e; });
     return promessa;
@@ -157,7 +157,7 @@
       for (const v of Object.entries(reg?.immagini || {})) for (const n of v[1].slide) { if (!perPagina.has(n)) perPagina.set(n, []); perPagina.get(n).push(v); }
       if (!perPagina.size && !db.opere.some(o => o.lezione === id)) return;
       const d = document;
-      if (!d.querySelector('link[href^="/fonti/fonti.css"]')) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = '/fonti/fonti.css'; d.head.append(l); }
+      if (!d.querySelector('link[href^="/fonti/fonti.css"]')) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = '/fonti/fonti.css?v=ff82bb0a'; d.head.append(l); }
       const tasto = d.createElement('button');
       tasto.type = 'button'; tasto.id = 'fontiTasto'; tasto.hidden = true;
       tasto.setAttribute('aria-expanded', 'false'); tasto.setAttribute('aria-controls', 'fontiFoglio');

@@ -171,8 +171,8 @@ function mostra() {
 }
 main.innerHTML = '<p class="op-vuoto">Caricamento…</p>';
 Promise.all([
-  fetch('/dati/indice.json?v=1').then(r => r.json()),
-  fetch('/dati/catalogo.json?v=4').then(r => r.json()).catch(() => [])
+  fetch('/dati/indice.json?v=45d086da').then(r => r.json()),
+  fetch('/dati/catalogo.json?v=95f40390').then(r => r.json()).catch(() => [])
 ]).then(([i, c]) => {
   IND = i || {}; CAT = Array.isArray(c) ? c : [];
   OP.forEach(o => ES.set(o.id, (o.esempi || []).map(e => arricchisci(o, e)).filter(Boolean)));

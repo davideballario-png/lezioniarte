@@ -5,6 +5,18 @@
    views:  [{ id, label, b: [lonMin, latMin, lonMax, latMax] }]
    pianta: { o, k, s: { verde, acqua, v4, v3, v2, v1 } } strade di una città, visibili solo da vicino
    points con min/max: si vedono solo tra quegli ingrandimenti */
+/* I contorni (comune/geo.js, 1,3 MB) si scaricano alla prima mappa, non all'apertura della lezione. Dopo qualche secondo di calma
+   il browser li mette da parte, così la mappa si apre subito. Nella pagina sono <script type="text/plain" data-dopo="geo">. */
+const geoTag = () => document.querySelector('script[data-dopo="geo"]');
+function conGeo(host, fai) {
+  if (conGeo.pronta) return fai();
+  if (!host.firstChild) host.innerHTML = '<div class="wm-attesa" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:500 16px var(--fut)">Carico la mappa…</div>';
+  (conGeo.p ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = geoTag().getAttribute('src'); s.onload = ok; s.onerror = no; document.head.append(s); }))
+    .then(() => { conGeo.pronta = true; if (host.isConnected) { host.querySelector('.wm-attesa')?.remove(); fai(); } },
+      () => { conGeo.p = null; const d = host.querySelector('.wm-attesa'); if (d) d.textContent = 'La mappa non si è caricata. Controlla la connessione.'; });
+}
+addEventListener('load', () => setTimeout(() => { if (conGeo.p || navigator.connection?.saveData || !geoTag()) return;
+  const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = geoTag().getAttribute('src'); document.head.append(l); }, 5000));
 function WorldMap(host, opt = {}) {
   const G = GEO, DEG = Math.PI / 180;
   const raw = (l, p) => { const p2 = p * p, p4 = p2 * p2;

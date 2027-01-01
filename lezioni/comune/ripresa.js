@@ -61,12 +61,12 @@
       {etichetta:'Presentazione dall’inizio', percorso, hash:''},
       {etichetta:'Lettura guidata dalla slide '+mostra, percorso:'/studio/', hash:'#leggi/'+match[1]+'/'+n}]});
     if(window.Condividi)return apri();
-    const s=document.createElement('script');s.src='/condividi.js';s.onload=apri;document.head.append(s);
+    const s=document.createElement('script');s.src='/condividi.js?v=9f36c714';s.onload=apri;document.head.append(s);
   }
   // Tasto «Prova tu» nelle slide collegate a un laboratorio
-  { const s=document.createElement('script');s.src='/lezioni/comune/provatu.js';s.defer=true;document.head.append(s); }
+  { const s=document.createElement('script');s.src='/lezioni/comune/provatu.js?v=50cbe553';s.defer=true;document.head.append(s); }
   // Tasto dei richiami: riporta alla slide di un'opera già vista
-  { const s=document.createElement('script');s.src='/lezioni/comune/richiami.js';s.defer=true;document.head.append(s); }
+  { const s=document.createElement('script');s.src='/lezioni/comune/richiami.js?v=beb07e89';s.defer=true;document.head.append(s); }
   document.addEventListener('click',e=>{
     if(e.target.closest?.('#idxb')){
       document.querySelector('.strumenti-arte')?.remove();

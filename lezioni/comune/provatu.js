@@ -59,7 +59,7 @@
   if (window.LABORATORI) avvia();
   else {
     const s = document.createElement('script');
-    s.src = '/laboratori/laboratori.js';
+    s.src = '/laboratori/laboratori.js?v=a6029b82';
     s.onload = avvia;
     document.head.append(s);
   }

@@ -9,6 +9,17 @@
 
 ## Cronologia
 
+### 1 gennaio 2027 · Claude Code (Opus 5.6) · Sito più rapido
+
+- **Obiettivo:** richiesta del docente: sito il più rapido e responsivo possibile senza rinunciare alla qualità.
+- **Caratteri:** le pagine precaricavano ancora Jost, non più usato; ora precaricano Archivo e Instrument Serif. I titoli saltano molto meno all’apertura (spostamento da 0,42-0,76 a 0,04 nelle lezioni peggiori).
+- **Mappe:** i contorni (`comune/geo.js`, 1,3 MB, 323 KB compressi) si scaricano alla prima mappa e non all’apertura in sette lezioni (`conGeo()` in `preistoria/worldmap.js`).
+- **Memoria del browser** (`_headers`): immagini, script, stili e dati già visti si riusano subito e si ricontrollano in sottofondo; le pagine HTML si controllano sempre. `versioni.mjs` dà ora il `?v=` anche ai file caricati dagli script.
+- **Home:** la pagina della lezione si prepara appena si apre la sua fascia. Viaggi usa miniature (da 3,1 a 1 MB), firma da 57 a 14 KB.
+- **Qualità:** nessuna immagine delle lezioni è stata ricompressa o rimpicciolita.
+- **Prove:** misure prima e dopo con processore rallentato quattro volte; mappe delle sette lezioni; 64 pagine su tablet verticale e telefono orizzontale; tre slide di ogni lezione su quattro misure di schermo; 17 controlli `.mjs`; prova LIM su Preistoria e Ottocento, 0 anomalie. Non provati pannello Promethean, LIM vera e Chromium 108.
+- **Stato:** solo locale.
+
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Stendardo di Ur, durate dei laboratori, rifiniture
 
 - **Obiettivo:** due problemi segnalati dal docente (lo Stendardo di Ur 3D resta in caricamento; 61 laboratori su 73 senza durata) e un controllo generale del sito.

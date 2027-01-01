@@ -25,7 +25,7 @@ document.addEventListener('click',e=>{
  const o=JSON.parse(b.dataset.share);o.gruppo=read('arte-ultima')||'';
  const apri=()=>window.Condividi.apri(o);
  if(window.Condividi)return apri();
- const s=document.createElement('script');s.src='/condividi.js';s.onload=apri;document.head.append(s);
+ const s=document.createElement('script');s.src='/condividi.js?v=9f36c714';s.onload=apri;document.head.append(s);
 });
 const jump=(id,n)=>mode.value==='studente'?'#leggi/'+id+'/'+n:full(id,n);
 const opts = id => lessons.map(l=>`<option value="${l.id}" ${l.id===id?'selected':''}>${title(l.id)}</option>`).join('');
@@ -74,7 +74,7 @@ function lesson(id,n){
   {etichetta:'Presentazione dalla slide '+numSlide(id,n),percorso:'/'+byId[id].cartella,hash:full(id,n).replace(/^[^#]*/,'')}])}</div>`;
  // Risolvi i rimandi allo stesso catalogo anche quando si arriva da Studio.
  const current=$('#slide');
- import('/dati/catalogo.js?v=3').then(m=>catalogPromise??=m.carica()).then(({dati})=>{
+ import('/dati/catalogo.js?v=5662a71e').then(m=>catalogPromise??=m.carica()).then(({dati})=>{
   if(!current.isConnected)return;
   for(const x of dati.filter(x=>x.lezione===id&&x.slide===n)){
    main.querySelector('.actions:last-child').insertAdjacentHTML('beforeend',link('/atlante/#'+x.id,'Atlante · '+esc(x.titolo)));
@@ -115,7 +115,7 @@ function compare(id,n,i){
  const a={k:id,n:n||notes[id]?.steps[0]||1,j:i||0};
  const b=ok(parts[4])?{k:parts[4],n:+parts[5]||1,j:+parts[6]||0}:{k:other,n:id==='arte-greca'?74:notes[other]?.steps[1]||1,j:0};
  window.Confronto.apri({main,db,lessons,jump,a,b,studente:mode.value==='studente',vista:par.get('vista'),sinc:par.get('sinc')==='1',scala:par.get('scala')==='1',
-  condividi:(titolo,scelte)=>{const o={titolo,scelte,gruppo:read('arte-ultima')||''},apri=()=>window.Condividi.apri(o);if(window.Condividi)return apri();const s=document.createElement('script');s.src='/condividi.js';s.onload=apri;document.head.append(s)}});
+  condividi:(titolo,scelte)=>{const o={titolo,scelte,gruppo:read('arte-ultima')||''},apri=()=>window.Condividi.apri(o);if(window.Condividi)return apri();const s=document.createElement('script');s.src='/condividi.js?v=9f36c714';s.onload=apri;document.head.append(s)}});
 }
 function render(){
  const [page,raw,num,idx]=location.hash.slice(1).split('?')[0].split('/');

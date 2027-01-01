@@ -56,7 +56,7 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 let gratD = '';
 for (let lon = -180; lon <= 180; lon += 10) { const [x] = proj(lon, 0); gratD += `M${x.toFixed(2)} 0V1000`; }
 for (let lat = -70; lat <= 80; lat += 10) { const [, y] = proj(0, lat); gratD += `M0 ${y.toFixed(2)}H1000`; }
-const loadGeo = () => { if (loadGeo.on) return; loadGeo.on = 1; const s = document.createElement('script'); s.src = '/lezioni/arte-paleocristiana/geo-luoghi.js'; s.onerror = () => dispatchEvent(new Event('geo-fail')); document.head.append(s); };
+const loadGeo = () => { if (loadGeo.on) return; loadGeo.on = 1; const s = document.createElement('script'); s.src = '/lezioni/arte-paleocristiana/geo-luoghi.js?v=229a3d10'; s.onerror = () => dispatchEvent(new Event('geo-fail')); document.head.append(s); };
 const PLX = (window.PL || []).map(p => { const [x, y] = proj(p.lon, p.lat); return { ...p, x, y }; });
 const byId = id => PLX.find(p => p.id === id);
 

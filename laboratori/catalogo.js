@@ -179,7 +179,7 @@ function scheda(l) {
     const o = {titolo: l.titolo, gruppo: (localStorage.getItem('arte-ultima') || ''), scelte: [{etichetta: 'Laboratorio · ' + l.titolo, percorso: '/laboratori/', hash: '#' + l.id}]};
     const go = () => window.Condividi.apri(o);
     if (window.Condividi) return go();
-    const s = document.createElement('script'); s.src = '/condividi.js'; s.onload = go; document.head.append(s);
+    const s = document.createElement('script'); s.src = '/condividi.js?v=9f36c714'; s.onload = go; document.head.append(s);
   };
   const st = main.querySelector('.stampa');
   if (st) st.onclick = () => { main.querySelectorAll('details.docente').forEach(d => { d.open = true; }); window.print(); };

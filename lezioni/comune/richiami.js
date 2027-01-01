@@ -44,5 +44,5 @@
     aggiorna(); addEventListener('hashchange', aggiorna); addEventListener('pageshow', aggiorna);
     if (window.navigation) window.navigation.addEventListener('currententrychange', aggiorna); else setInterval(aggiorna, 1000);
   };
-  const s = document.createElement('script'); s.src = '/dati/richiami.js'; s.onload = avvia; document.head.append(s);
+  const s = document.createElement('script'); s.src = '/dati/richiami.js?v=4a1d63df'; s.onload = avvia; document.head.append(s);
 })();

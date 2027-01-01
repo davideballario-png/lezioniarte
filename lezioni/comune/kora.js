@@ -116,7 +116,7 @@ body.lim-titolo.lim-titolo.lim-titolo #limViews button:is(html.kora-su *){color:
   dispatchEvent(new Event('resize'));  // lim.js ricalcola lo spazio del testo sopra la striscia dei tempi
 
   /* ---------- 1. il percorso della tappa ---------- */
-  const sc = d.createElement('script'); sc.src = '/dati/kora.js'; sc.onload = percorso; d.head.append(sc);
+  const sc = d.createElement('script'); sc.src = '/dati/kora.js?v=ae1b4366'; sc.onload = percorso; d.head.append(sc);
   function percorso() {
     const K = window.KORA, mie = K.tappe.filter(t => t.lez.includes(lezione));
     if (!mie.length) return;  // Etruschi e Postimpressionismo non hanno una tappa nella catena

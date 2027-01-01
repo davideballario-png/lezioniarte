@@ -1,4 +1,4 @@
-import {carica,periodo} from '/dati/catalogo.js?v=3';
+import {carica,periodo} from '/dati/catalogo.js?v=5662a71e';
 const main=document.querySelector('main'), dialog=document.querySelector('dialog');
 const e=v=>String(v??'').replace(/[<>"&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;','&':'&amp;'}[c]));
 const button=(id,label,style='')=>`<button data-go="${id}" class="${style}">${label}</button>`;
@@ -28,7 +28,7 @@ const visual=()=>u.apertura?local(u.apertura):[work.link.foto,u.alt];
 function entry(){
  return `<div class="intro">${heading('Classe prima · Percorsi guidati','Approfondimenti')}
  <p>Da dove vuoi cominciare? Scegli una lezione, poi parti da un’immagine o da una consegna.</p>
- <div class="elenco">${Object.entries(units).map(([id,x])=>`<a class="fotonome" href="#${id}"><img src="${window.VOLTO(id)}" alt=""><span><b>${e(labels[id])}</b><small>${duration(x)} minuti · 6 rubriche</small></span></a>`).join('')}</div></div>`;
+ <div class="elenco">${Object.entries(units).map(([id,x])=>`<a class="fotonome" href="#${id}"><img loading="lazy" src="${window.VOLTO(id)}" alt=""><span><b>${e(labels[id])}</b><small>${duration(x)} minuti · 6 rubriche</small></span></a>`).join('')}</div></div>`;
 }
 function intro(){
  return `<div class="intro">${heading('Classe prima · '+duration(u)+' minuti',labels[key])}

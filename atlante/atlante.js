@@ -1,4 +1,4 @@
-import {asse,storico,data,periodo,aree,tipi,normalizza,carica} from '/dati/catalogo.js?v=3';
+import {asse,storico,data,periodo,aree,tipi,normalizza,carica} from '/dati/catalogo.js?v=5662a71e';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
@@ -132,8 +132,8 @@ function altrove(q){
    if(tot){box.append(window.Ricerca.html(r,{compatto:true}));const a=document.createElement('p');a.innerHTML=`<a href="/studio/#cerca/?q=${encodeURIComponent(q)}">Tutti i risultati della ricerca →</a>`;box.append(a)}
   },()=>{box.hidden=true});
   if(window.Ricerca)return go();
-  const l=document.createElement('link');l.rel='stylesheet';l.href='/ricerca.css';document.head.append(l);
-  const s=document.createElement('script');s.src='/ricerca.js';s.onload=go;document.head.append(s);
+  const l=document.createElement('link');l.rel='stylesheet';l.href='/ricerca.css?v=61734d25';document.head.append(l);
+  const s=document.createElement('script');s.src='/ricerca.js?v=f3659d04';s.onload=go;document.head.append(s);
  },200);
 }
 function filter(){
@@ -201,7 +201,7 @@ function map(){
   if(loading)return;
   loading=true;
   const script=document.createElement('script');
-  script.src='/lezioni/comune/geo.js';
+  script.src='/lezioni/comune/geo.js?v=8887b359';
   script.onload=()=>{
    land=new Path2D(GEO.land);
    $('geo').innerHTML='<canvas width="2000" height="1040" aria-label="Mappa dei luoghi indicativi"></canvas><svg viewBox="0 0 2000 1040" aria-hidden="true"></svg>';

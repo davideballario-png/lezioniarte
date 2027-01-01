@@ -224,7 +224,7 @@ function pagina() {
   main.querySelector('.tr-azzera').onclick = () => { F.min = 0; F.on.clear(); F.classe = ''; aggiornaFiltri(); disegna(); };
   aggiornaFiltri(); disegna();
 }
-fetch('/dati/percorsi.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(p => {
+fetch('/dati/percorsi.json?v=3f529a26').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(p => {
   for (const k in p || {}) if (p[k] && (p[k].terms || []).length) RIPASSO[k] = true;
   pagina();
 });

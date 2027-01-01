@@ -175,7 +175,7 @@ document.addEventListener('click', e => {
   }
   const apri = () => window.Condividi.apri(o);
   if (window.Condividi) return apri();
-  const s = document.createElement('script'); s.src = '/condividi.js'; s.onload = apri; document.head.append(s);
+  const s = document.createElement('script'); s.src = '/condividi.js?v=9f36c714'; s.onload = apri; document.head.append(s);
 });
 addEventListener('storage', aggiorna);
 
@@ -283,7 +283,13 @@ if (B.dataset.page === 'home') {
     }
   }
   const corrente = () => fasce.find(f => dentro(f) && f.classList.contains('aperta'));
+  /* la pagina della lezione aperta si scarica in anticipo: «Apri la lezione» risponde subito */
+  const pronte = new Set();
+  let attesa = 0;
+  const prepara = f => { clearTimeout(attesa); const a = f?.querySelector('a[data-lezione]'); if (!a || navigator.connection?.saveData) return;
+    attesa = setTimeout(() => { const u = a.href.split('#')[0]; if (pronte.has(u)) return; pronte.add(u); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.append(l); }, 700); };
   const apri = f => {
+    prepara(f);
     fasce.forEach(x => { if (dentro(x)) { x.classList.toggle('aperta', x === f); x.querySelector('.f-tasto').setAttribute('aria-expanded', String(x === f)); } });
     disponi();
   };

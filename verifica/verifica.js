@@ -115,6 +115,6 @@ async function stampa(sez, V, corr) {
 }
 function mostra() { const [s, id] = decodeURIComponent(location.hash.slice(1)).split('/'); main.onclick = main.oninput = main.onchange = null; if (A.sezioni.includes(s)) pagina(s, id); else inizio(); }
 main.innerHTML = '<p class="pp-intro">Caricamento…</p>';
-fetch('/dati/indice.json?v=1').then(r => r.json()).then(i => { IND = i; R.riallinea(IND); mostra(); addEventListener('hashchange', () => { mostra(); scrollTo(0, 0); }); })
+fetch('/dati/indice.json?v=45d086da').then(r => r.json()).then(i => { IND = i; R.riallinea(IND); mostra(); addEventListener('hashchange', () => { mostra(); scrollTo(0, 0); }); })
   .catch(() => { main.innerHTML = '<p class="pp-intro">Non è stato possibile caricare le lezioni. Riprova più tardi.</p>'; });
 })();

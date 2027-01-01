@@ -134,6 +134,6 @@ function modifica(b) {
 }
 function mostra() { main.onclick = main.oninput = main.onchange = null; const b = DB.find(x => x.id === location.hash.slice(1)); if (b) modifica(b); else elenco(); }
 main.innerHTML = '<p class="pp-intro">Caricamento…</p>';
-fetch('/dati/indice.json?v=1').then(r => r.json()).then(i => { IND = i; mostra(); addEventListener('hashchange', () => { mostra(); scrollTo(0, 0); }); })
+fetch('/dati/indice.json?v=45d086da').then(r => r.json()).then(i => { IND = i; mostra(); addEventListener('hashchange', () => { mostra(); scrollTo(0, 0); }); })
   .catch(() => { main.innerHTML = '<p class="pp-intro">Non è stato possibile caricare le lezioni. Riprova più tardi.</p>'; });
 })();

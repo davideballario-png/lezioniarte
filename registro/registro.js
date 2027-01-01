@@ -46,7 +46,7 @@ function elenco() {
 function classe(sez) {
   document.title = sez + ' · Registro · Lezioni di arte';
   main.innerHTML = `<p class="pp-torna"><a href="#">← Tutte le sezioni</a></p>${sezioni(sez)}<h1 class="pp-h1">${sez}</h1>
-  <ul class="rg-lez">${lezioniDi(sez).map(l => { const c = conta(sez, l.id), v = R.voce(sez, l.id), n = punto(sez, l.id); return `<li><a class="rg-foto" href="#${sez}/${l.id}"><img src="${window.VOLTO(l.id)}" alt=""></a><div><a class="rg-tit" href="#${sez}/${l.id}">${esc(l.titolo)}</a><small>${c.f ? c.f + ' fatte' + (c.s ? ', ' + c.s + ' saltate' : '') + ' su ' + c.t : c.t + ' slide'}</small>${barra(sez, l.id)}${v && v.nota ? `<p>${esc(v.nota)}</p>` : ''}</div>${n ? `<a class="rg-via" href="${esc(apri(sez, l.id, n))}">Riparti dalla ${num(l.id, n)}</a>` : `<a class="rg-via" href="${esc(apri(sez, l.id, 1))}">Comincia</a>`}</li>`; }).join('')}</ul>
+  <ul class="rg-lez">${lezioniDi(sez).map(l => { const c = conta(sez, l.id), v = R.voce(sez, l.id), n = punto(sez, l.id); return `<li><a class="rg-foto" href="#${sez}/${l.id}"><img loading="lazy" src="${window.VOLTO(l.id)}" alt=""></a><div><a class="rg-tit" href="#${sez}/${l.id}">${esc(l.titolo)}</a><small>${c.f ? c.f + ' fatte' + (c.s ? ', ' + c.s + ' saltate' : '') + ' su ' + c.t : c.t + ' slide'}</small>${barra(sez, l.id)}${v && v.nota ? `<p>${esc(v.nota)}</p>` : ''}</div>${n ? `<a class="rg-via" href="${esc(apri(sez, l.id, n))}">Riparti dalla ${num(l.id, n)}</a>` : `<a class="rg-via" href="${esc(apri(sez, l.id, 1))}">Comincia</a>`}</li>`; }).join('')}</ul>
   <div class="pp-barra"><a href="/verifica/#${sez}">Prepara una verifica sulle slide fatte</a></div>`;
 }
 function lezione(sez, id) {
@@ -110,6 +110,6 @@ function mostra() {
   if (A.sezioni.includes(sez)) { if (id && lez(id)) lezione(sez, id); else { classe(sez); comuni(); } } else { elenco(); comuni(); }
 }
 main.innerHTML = '<p class="pp-intro">Caricamento…</p>';
-fetch('/dati/indice.json?v=1').then(r => r.json()).then(i => { IND = i; R.riallinea(IND); mostra(); addEventListener('hashchange', () => { mostra(); scrollTo(0, 0); }); })
+fetch('/dati/indice.json?v=45d086da').then(r => r.json()).then(i => { IND = i; R.riallinea(IND); mostra(); addEventListener('hashchange', () => { mostra(); scrollTo(0, 0); }); })
   .catch(() => { main.innerHTML = '<p class="pp-intro">Non è stato possibile caricare le lezioni. Riprova più tardi.</p>'; });
 })();

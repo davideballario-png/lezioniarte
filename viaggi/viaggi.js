@@ -6,7 +6,7 @@
 'use strict';
 const main = document.querySelector('main'), P = window.VIAGGI_PASSATO, S = window.VIAGGI_STESSO, root = document.documentElement;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const mini = f => f.replace(/^(\/lezioni\/[^/]+\/img\/)(?!th\/)/, '$1th/');
+const mini = f => f.replace(/^(\/(?:lezioni\/[^/]+\/img|img\/kora|img\/viaggi)\/)(?!th\/)/, '$1th/');
 // alcune immagini non hanno la miniatura: si usa quella intera
 addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && /\/img\/th\//.test(i.src)) i.src = i.src.replace('/th/', '/'); }, true);
 const LEZ = window.LEZIONI || [], slide = s => s ? window.INDIRIZZO_SLIDE(LEZ.find(l => l.id === s[0]), s[1]) : '';
