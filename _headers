@@ -489,7 +489,11 @@
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /editoriale.css
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/fonti/archivio.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /fonti/fonti.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/fonti/archivio.js
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /fonti/fonti.js
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
@@ -576,6 +580,8 @@
 /viaggi/viaggi.js
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /dati/catalogo.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/archivio.json
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /dati/fonti.json
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000

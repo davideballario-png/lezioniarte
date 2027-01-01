@@ -2,6 +2,7 @@
 // node verifiche/immagini.mjs             controlla che ogni immagine di ogni slide sia nel registro
 // node verifiche/immagini.mjs --aggiorna  aggiunge le immagini nuove, toglie quelle non più usate, conserva le fonti già scritte
 // node verifiche/immagini.mjs --importa file.json   unisce { "lezione/file": {stato, titolo, url, autore, licenza, …} } senza toccare le voci scritte a mano
+// --aggiorna scrive anche dati/archivio.json, l'elenco unico (proporzioni, slide, crediti) della griglia di /fonti/; il controllo dice se è vecchio.
 // Stati: «documentata» (scritta a mano, con fonte letta), «commons» (immagine uguale trovata su Wikimedia Commons con un
 // confronto automatico: non prova da dove venga il file della lezione), «dichiarata» (autore indicato nella didascalia), «non-documentata».
 import {readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync} from 'node:fs';
@@ -44,6 +45,37 @@ if (modo === '--aggiorna' || modo === '--importa') {
   }
 }
 
+// Archivio delle immagini (/fonti/): per lezione, una riga per immagine con i campi di CAMPI_AR. I segnaposto n_L_ non entrano.
+const misure = p => {
+  const b = readFileSync(p);
+  if (b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  const t = b.toString('latin1', 12, 16);
+  if (t === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  if (t === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, (n >>> 14 & 0x3fff) + 1]; }
+  if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  throw Error(p + ': formato non riconosciuto');
+};
+const CAMPI_AR = ['file', 'miniatura', 'proporzione', 'slide', 'nome', 'stato', 'autore', 'licenza', 'url', 'licenzaUrl', 'titolo', 'nota', 'verificata'];
+function archivio() {
+  const opere = read('dati/fonti.json').opere.flatMap(o => o.immagini || []), righe = [];
+  for (const l in indice) {
+    const im = read(percorso(l)).immagini, base = `lezioni/${l}/`;
+    righe.push(JSON.stringify(l) + ': [\n' + Object.entries(im).filter(([f]) => !/\/n_L_/.test(f)).map(([f, v]) => {
+      const scritta = v.stato === 'non-documentata' && opere.find(i => i.file === base + f && i.stato !== 'non-documentata'); // crediti già letti in fonti.json
+      const c = scritta ? {stato: scritta.stato, autore: scritta.autore, licenza: scritta.licenza, url: scritta.url, titolo: scritta.provenienza, nota: scritta.nota, verificata: scritta.verificata} : v;
+      const mini = f.replace('img/', 'img/th/').replace(/\.\w+$/, '.webp'), [w, h] = misure(base + f);
+      // la miniatura vale solo se mostra l'immagine intera
+      let th = 0; if (existsSync(base + mini)) { const [a, b] = misure(base + mini); if (Math.abs(a / b / (w / h) - 1) < .03) th = 1; }
+      const r = [f, th, +(w / h).toFixed(3), v.slide, v.didascalia || indice[l][v.slide[0] - 1].h.replace(/<[^>]+>/g, ''), c.stato, ...CAMPI_AR.slice(6).map(k => c[k] || 0)];
+      while (r[r.length - 1] === 0) r.pop();
+      return JSON.stringify(r);
+    }).join(',\n') + '\n]');
+  }
+  return `{"campi": ${JSON.stringify(CAMPI_AR)}, "lezioni": {\n${righe.join(',\n')}\n}}\n`;
+}
+const AR = 'dati/archivio.json';
+if (modo === '--aggiorna' || modo === '--importa') { const t = archivio(); if (!existsSync(AR) || readFileSync(AR, 'utf8') !== t) writeFileSync(AR, t); }
+
 const errori = [], conta = {}; let tot = 0;
 for (const l in indice) {
   if (!existsSync(percorso(l))) { errori.push(`${l}: manca il registro (--aggiorna)`); continue; }
@@ -61,5 +93,6 @@ for (const l in indice) {
   }
 }
 for (const f of existsSync(DIR) ? readdirSync(DIR) : []) if (!indice[f.replace('.json', '')]) errori.push(`${DIR}${f}: lezione inesistente`);
+if (!errori.length && (!existsSync(AR) || readFileSync(AR, 'utf8') !== archivio())) errori.push(AR + ' è da rifare (--aggiorna)');
 if (errori.length) { console.error(errori.slice(0, 30).join('\n') + (errori.length > 30 ? `\n… altri ${errori.length - 30}` : '')); process.exit(1); }
 console.log(`${tot} immagini nel registro: ${STATI.map(s => (conta[s] || 0) + ' ' + s).join(', ')}. Registro delle immagini verificato.`);

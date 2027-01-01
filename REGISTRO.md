@@ -9,6 +9,14 @@
 
 ## Cronologia
 
+### 1 gennaio 2027 · Claude Code (Opus 5.6) · Crediti e fonti come archivio di immagini
+
+- **Obiettivo:** richiesta del docente: trasformare la sezione crediti in un archivio di immagini a griglia, come Google Immagini, con i crediti sotto ciascuna e pochi spazi bianchi.
+- **Fatto:** `/fonti/` si apre su una griglia a righe piene con 3.051 immagini delle 16 lezioni, intere (esclusi i 48 segnaposto `n_L_`). Sotto ognuna nome, autore e licenza. Ricerca, filtro per lezione e per crediti; un tocco apre l’immagine grande con i crediti completi e il collegamento alla slide. Le schede delle opere e le fonti consultate restano nella vista «Opere e fonti». Nuovi `fonti/archivio.js`, `fonti/archivio.css`, `dati/archivio.json` (scritto da `immagini.mjs --aggiorna`).
+- **Prove:** 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844 con tocco, filtri, immagine grande, cambio di misura e collegamenti diretti, senza errori; 18 controlli `.mjs`. Prova LIM non eseguita: nessun file delle presentazioni è cambiato. Non provati pannello Promethean, LIM vera e Chromium 108.
+- **Aperto:** 511 immagini hanno autore o fonte; 2.540 dicono «Fonte da documentare». Le immagini di Kora, Galleria e Viaggi non sono nell’archivio.
+- **Stato:** pronto sul PC; da pubblicare con il push su `main` e da confermare con Netlify.
+
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Tre volti nuovi nella home
 
 - **Obiettivo:** foto date dal docente per tre fasce: Buon Pastore (Arte paleocristiana), David (Tardo Rinascimento), testa grottesca scolpita (Romanico e Gotico).

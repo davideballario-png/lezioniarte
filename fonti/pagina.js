@@ -1,4 +1,4 @@
-/* Pagina «Crediti e fonti»: elenco delle opere documentate in /dati/fonti.json con il componente /fonti/fonti.js. */
+/* Pagina «Crediti e fonti», vista «Opere e fonti» (le immagini sono in archivio.js): elenco delle opere documentate in /dati/fonti.json con il componente /fonti/fonti.js. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -36,16 +36,5 @@
       a.querySelector('details').open = true; requestAnimationFrame(() => a.scrollIntoView({block: 'start'}));
     };
     addEventListener('hashchange', vai); vai();
-    // registro delle immagini: una riga per lezione, l'elenco si scarica solo quando si apre
-    $('registroImg').innerHTML = (window.LEZIONI || []).map(l => `<details class="fn-lez" data-lezione="${esc(l.id)}"><summary>${esc(l.titolo)}</summary><div class="fn-corpo"><p class="fn-vuoto">Caricamento…</p></div></details>`).join('');
-    document.querySelectorAll('#registroImg details').forEach(d => d.addEventListener('toggle', () => {
-      const corpo = d.querySelector('.fn-corpo'), id = d.dataset.lezione; if (!d.open || corpo.dataset.fatto) return;
-      F.immagini(id).then(r => {
-        corpo.dataset.fatto = '1';
-        const voci = Object.entries(r.immagini), note = voci.filter(v => v[1].stato !== 'non-documentata');
-        const link = n => n.map(k => { const u = slideUrl(id, k); return u ? `<a href="${esc(u)}">slide ${numSlide(id, k)}</a>` : 'slide ' + numSlide(id, k); }).join(', ');
-        corpo.innerHTML = `<p>${voci.length} immagini: ${note.length ? note.length + ' con autore o fonte indicati, ' : ''}${voci.length - note.length} con provenienza non documentata.</p>` + (note.length ? F.crediti(note, {slide: link, note: false}) : '');
-      }).catch(() => { corpo.innerHTML = '<p class="fn-vuoto">Il registro non è disponibile in questo momento.</p>'; });
-    }));
   }).catch(() => { $('riepilogo').textContent = 'Le fonti non sono disponibili in questo momento.'; });
 })();

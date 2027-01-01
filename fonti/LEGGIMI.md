@@ -11,7 +11,7 @@ Sistema centrale per documentare da dove vengono le informazioni e le immagini d
 
 - **Presentazioni:** `museo.js` carica `fonti.js`. Nelle slide comprese nell'intervallo `slide` di un'opera compare il tasto «Fonti» in basso a sinistra. Il tasto si ritira con gli altri comandi, si nasconde in Solo opera, con lo zoom e con l'indice. Apre un foglio laterale. Nelle lezioni senza opere documentate non compare nulla.
 - **Atlante:** la scheda di un'opera mostra il pannello «Fonti e crediti». Se l'opera manca in `fonti.json`, il pannello mostra i campi già presenti nel catalogo, con lo stato «Dal catalogo, non ancora verificato».
-- **Crediti e fonti:** tutte le opere documentate, le fonti consultate e i crediti di caratteri e programmi. È collegata dalla barra degli strumenti e dal piè di pagina.
+- **Crediti e fonti:** si apre sull’archivio delle immagini; il tasto «Opere e fonti» mostra tutte le opere documentate, le fonti consultate e i crediti di caratteri e programmi. È collegata dalla barra degli strumenti e dal piè di pagina.
 
 ## Struttura di `dati/fonti.json`
 
@@ -57,7 +57,7 @@ Sistema centrale per documentare da dove vengono le informazioni e le immagini d
 
 ## Registro delle immagini
 
-`dati/immagini/<lezione>.json` elenca tutte le immagini di tutte le slide, una riga per immagine: `slide`, `didascalia`, `stato` e, quando ci sono, `titolo`, `url`, `autore`, `licenza`, `licenzaUrl`, `nota` e `verificata`. Il tasto «Fonti» le mostra slide per slide; la pagina «Crediti e fonti» le raccoglie per lezione.
+`dati/immagini/<lezione>.json` elenca tutte le immagini di tutte le slide, una riga per immagine: `slide`, `didascalia`, `stato` e, quando ci sono, `titolo`, `url`, `autore`, `licenza`, `licenzaUrl`, `nota` e `verificata`. Il tasto «Fonti» le mostra slide per slide; la pagina «Crediti e fonti» le mostra tutte nell’archivio, una griglia con i crediti sotto ogni immagine (`archivio.js`, `archivio.css`). La griglia legge `dati/archivio.json`, scritto da `immagini.mjs --aggiorna`: non si modifica a mano. I segnaposto `n_L_` non vi entrano.
 
 - `commons`: un confronto automatico ha trovato la stessa immagine su Wikimedia Commons. Autore e licenza sono quelli scritti in quella pagina. Non prova che la foto della lezione venga da lì.
 - `documentata`: scritta a mano, dopo aver letto la fonte. L'aggiornamento automatico non la modifica.
