@@ -9,6 +9,14 @@
 
 ## Cronologia
 
+### 1 gennaio 2027 · Claude Code (Opus 5.6) · PIN all’ingresso
+
+- **Obiettivo:** richiesta del docente: PIN di sei cifre all’ingresso, soluzione semplice, su tutto il sito.
+- **Fatto:** `lezioni/comune/ingresso.js`, primo script delle 94 pagine: tastiera a schermo e tastiera fisica, tema chiaro e scuro, una volta per dispositivo; poi si torna alla pagina e alla slide richieste. Nei file c’è solo l’impronta del PIN. Nuovo `verifiche/ingresso.mjs` (controllo, `--aggiorna`, `--pin`).
+- **Limite, detto al docente:** ferma i curiosi, non gli esperti; il repository resta pubblico e immagini e file si aprono se si conosce l’indirizzo.
+- **Prove:** PIN sbagliato e giusto su 1366 × 768, 1920 × 1080, 390 × 844 e 844 × 390; controlli `.mjs`; prova LIM su tre lezioni (il test parte con il PIN già inserito). Non provati LIM vera e pannello Promethean.
+- **Stato:** solo locale.
+
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Sito più rapido
 
 - **Obiettivo:** richiesta del docente: sito il più rapido e responsivo possibile senza rinunciare alla qualità.

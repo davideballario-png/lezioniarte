@@ -51,6 +51,7 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 | `fonti/` + `dati/fonti.json` | «Crediti e fonti»: fonti consultate, provenienza e licenza delle immagini, data di verifica, rubrica «Le cose stanno proprio così?», registro interno dei contenuti da verificare (`registro.html`). Pannello nell'Atlante e tasto «Fonti» nelle presentazioni (via `museo.js`). Regole in `fonti/LEGGIMI.md`; caso pilota la Mesopotamia |
 | `laboratori/` | `laboratori.js` (elenco) e due attività locali: `kiki-bouba`, `tre-video` (28 MB di video) |
 | `img/home`, `icone`, `fonts`, `favicon.ico`, `firma.webp` (originale `firma.png`), `404.html` | Risorse del sito |
+| `lezioni/comune/ingresso.js` | PIN di sei cifre all’ingresso, una volta per dispositivo; nel sito c’è solo l’impronta. Controllo e cambio: `verifiche/ingresso.mjs` |
 | `verifiche/` | Controlli automatici (§ 9) |
 
 ## 4. Le lezioni: tre famiglie di motore

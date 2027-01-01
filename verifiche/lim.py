@@ -14,6 +14,9 @@ os.chdir(Path(__file__).resolve().parents[1])
 with sync_playwright() as pw:
  browser=pw.chromium.launch()
  t=browser.new_page(viewport=dict(width=1366,height=700),has_touch=True)
+ import re as _re
+ _pin=_re.search(r"IMPRONTA = '(\w{16})",Path('lezioni/comune/ingresso.js' if Path('lezioni/comune/ingresso.js').is_file() else root/'lezioni/comune/ingresso.js').read_text(encoding='utf-8')).group(1)
+ t.add_init_script("try{localStorage.setItem('arte-ingresso','"+_pin+"')}catch(e){}")
  errors=[]
  t.on('pageerror',lambda e: errors.append(str(e)[:120]))
  t.set_default_timeout(5000)
