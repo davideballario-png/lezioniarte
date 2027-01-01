@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **1 gennaio 2027** (controllato alle 12:16 UTC), commit `e42d5f9`, deploy Netlify `6b3798c53f39c720bda113d3`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: sito più rapido (caratteri, mappe solo quando servono, memoria del browser, miniature).
-- Controlli online: dieci file uguali a quelli locali; regole di `_headers` attive su immagini, stili, script, caratteri e pagine; Barocco aperto due volte col browser, senza errori: prima visita 868 KB e 5,8 s, seconda 1 KB e 0,2 s (una sola misura, dal PC del docente).
+- **1 gennaio 2027** (controllato alle 12:34 UTC), commit `6bce637`, deploy Netlify `6b379d2517435a50175dbc69`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: PIN all’ingresso del sito.
+- Controlli online: `ingresso.js` uguale a quello locale e presente in quattro pagine; PIN sbagliato e giusto provati sul Barocco, si arriva alla slide richiesta senza errori.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -15,7 +15,7 @@
 - **Fatto:** `lezioni/comune/ingresso.js`, primo script delle 94 pagine: tastiera a schermo e tastiera fisica, tema chiaro e scuro, una volta per dispositivo; poi si torna alla pagina e alla slide richieste. Nei file c’è solo l’impronta del PIN. Nuovo `verifiche/ingresso.mjs` (controllo, `--aggiorna`, `--pin`).
 - **Limite, detto al docente:** ferma i curiosi, non gli esperti; il repository resta pubblico e immagini e file si aprono se si conosce l’indirizzo.
 - **Prove:** PIN sbagliato e giusto su 1366 × 768, 1920 × 1080, 390 × 844 e 844 × 390; controlli `.mjs`; prova LIM su tre lezioni (il test parte con il PIN già inserito). Non provati LIM vera e pannello Promethean.
-- **Stato:** solo locale.
+- **Stato:** pubblicato con il commit `6bce637`.
 
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Sito più rapido
 
