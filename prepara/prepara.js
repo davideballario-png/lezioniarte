@@ -7,6 +7,9 @@
      e una lezione salvata si adatta a una durata nascondendo slide, senza toglierle.
    - Salvataggio in localStorage «arte-mie-lezioni» (con copia della versione precedente
      in «arte-mie-lezioni-prec»), esportazione e importazione in un file .json.
+   - «Quanti minuti ho?»: durata libera + argomento → fasi con i minuti (domanda, bozzetto o laboratorio, confronto, ritorno),
+     anche a partire da una domanda aperta (dati/aperte.js, metodo Kora). Le slide con facolt sono approfondimenti da aprire solo se serve.
+   - Passo {t:'testo', titolo, testo}: cartello a tutto schermo. min: minuti del passo; fase: nome della fase.
    Formato: {v:1, lezioni:[{id, nome, durata, ritmo, creata, modificata, passi:[
      {t:'slide', lez, n, h, u, nascosta?, nota?} | {t:'lab', id, titolo, nascosta?, nota?} ]}], esportato, modificato} */
 (() => {
@@ -24,8 +27,8 @@ const oggi = () => new Date().toISOString();
 const data = t => { try { return new Date(t).toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'}); } catch (e) { return ''; } };
 const ora = t => { try { return new Date(t).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'}); } catch (e) { return ''; } };
 const nuovoId = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const RITMI = [1, 1.5, 2, 3], DURATE = [10, 30, 50], LAB_MIN = 15;
-const minLab = s => { const l = LAB.find(x => x.id === s.id); return l && l.tempo ? l.tempo : LAB_MIN; };
+const RITMI = [1, 1.5, 2, 3], DURATE = [10, 25, 30, 50], LAB_MIN = 15;
+const minLab = s => { if (s.t === 'testo') return 3; const l = LAB.find(x => x.id === s.id); return l && l.tempo ? l.tempo : LAB_MIN; };
 
 if (A && A.studente()) {
   main.innerHTML = '<h1 class="pp-h1">Prepara lezione</h1><p class="pp-intro">È uno strumento del docente. Si usa in modalità Docente, da scegliere nella pagina iniziale.</p>';
@@ -41,13 +44,17 @@ function pulisci(o) {
     if (s.t === 'lab' && typeof s.id === 'string' && s.id.length < 200) { b.t = 'lab'; b.id = s.id; b.titolo = String(s.titolo || '').slice(0, 200); }
     else if ((s.t === 'slide' || !s.t) && /^[a-z-]{2,40}$/.test(s.lez || '') && Number.isInteger(+s.n) && +s.n > 0) {
       b.t = 'slide'; b.lez = s.lez; b.n = +s.n; b.h = String(s.h || '').slice(0, 300); b.u = urlSlide(s.lez, +s.n);
-    } else return null;
+    } else if (s.t === 'testo' && (s.titolo || s.testo)) { b.t = 'testo'; b.titolo = String(s.titolo || '').slice(0, 300); b.testo = String(s.testo || '').slice(0, 1200); }
+    else return null;
+    if (+s.min > 0) b.min = Math.min(180, Math.round(+s.min * 2) / 2);
+    if (s.fase) b.fase = String(s.fase).slice(0, 40);
+    if (s.facolt) b.facolt = true;
     if (s.nascosta) b.nascosta = true;
     if (s.nota) b.nota = String(s.nota).slice(0, 4000);
     return b;
   }).filter(Boolean);
   return {id: typeof o.id === 'string' && /^[\w-]{1,60}$/.test(o.id) ? o.id : nuovoId(), nome: String(o.nome || 'Lezione senza nome').slice(0, 120),
-    durata: DURATE.includes(+o.durata) ? +o.durata : 0, ritmo: RITMI.includes(+o.ritmo) ? +o.ritmo : 1.5,
+    durata: +o.durata >= 1 && +o.durata <= 300 ? Math.round(+o.durata) : 0, ritmo: RITMI.includes(+o.ritmo) ? +o.ritmo : 1.5,
     creata: o.creata || oggi(), modificata: o.modificata || oggi(), passi};
 }
 function leggiDa(k) { try { const t = JSON.parse(localStorage.getItem(k)); if (t && Array.isArray(t.lezioni)) return t; } catch (e) {} return null; }
@@ -113,12 +120,12 @@ const pronti = Promise.all([
   if (cambiate) salva();
 });
 const slideDi = s => IND && IND[s.lez] ? IND[s.lez][s.n - 1] || null : null;
-const valida = s => s.t === 'lab' ? !!LAB.find(x => x.id === s.id) : !IND || !!slideDi(s);
+const valida = s => s.t === 'testo' ? true : s.t === 'lab' ? !!LAB.find(x => x.id === s.id) : !IND || !!slideDi(s);
 
 /* ---------- durata e percorsi brevi ---------- */
 function stima(L) {
   let m = 0;
-  L.passi.forEach(s => { if (!s.nascosta) m += s.t === 'lab' ? minLab(s) : L.ritmo; });
+  L.passi.forEach(s => { if (!s.nascosta && !s.facolt) m += s.min || (s.t === 'slide' ? L.ritmo : minLab(s)); });
   return Math.round(m);
 }
 // Struttura sensata: la prima slide apre, ogni capitolo è introdotto dalla sua prima slide,
@@ -168,7 +175,11 @@ function scegli(voci, posti) {
   return tieni;
 }
 function adatta(L) {
-  const labMin = L.passi.reduce((a, s) => a + (s.t === 'lab' && !s.nascosta ? minLab(s) : 0), 0);
+  if (L.passi.some(s => s.fase)) {   // lezione a fasi: si scalano i minuti, le slide restano
+    const k = L.durata / Math.max(1, stima(L)); L.passi.forEach(s => { if (s.min && !s.facolt) s.min = Math.max(.5, Math.round(s.min * k * 2) / 2); });
+    return {fasi: true};
+  }
+  const labMin = L.passi.reduce((a, s) => a + (s.t !== 'slide' && !s.nascosta ? s.min || minLab(s) : 0), 0);
   const posti = Math.max(1, Math.floor((L.durata - labMin) / L.ritmo));
   const voci = L.passi.map((s, k) => ({k, s})).filter(o => o.s.t === 'slide').map(o => ({k:o.k, id:o.s.lez, x:slideDi(o.s)}));
   const tieni = scegli(voci, posti);
@@ -235,11 +246,11 @@ function presenta(L, da) {
   if (!vis.length) return '';
   const j = Math.max(0, da || 0), s = vis[j];
   let u = s.u;
-  if (s.t === 'lab') {   // un laboratorio si mostra dentro la presentazione più vicina del percorso
+  if (s.t !== 'slide') {   // un laboratorio o un cartello si mostra dentro la presentazione più vicina del percorso
     const vicina = vis.slice(j).concat(vis.slice(0, j).reverse()).find(x => x.t === 'slide');
-    const l = LAB.find(x => x.id === s.id);
+    const l = s.t === 'lab' && LAB.find(x => x.id === s.id);
     u = vicina ? vicina.u : l && l.lezione ? urlSlide(l.lezione, l.slide || 1) : '';
-    if (!u) return '/laboratori/#proietta/' + encodeURIComponent(s.id);
+    if (!u) return s.t === 'lab' ? '/laboratori/#proietta/' + encodeURIComponent(s.id) : '';
   }
   const h = u.indexOf('#');
   return u.slice(0, h < 0 ? u.length : h) + '?percorso=' + encodeURIComponent(L.id) + '&passo=' + j + (h < 0 ? '' : u.slice(h));
@@ -250,8 +261,8 @@ function opzioniLezioni(sel) {
   return LEZ.map(l => `<option value="${esc(l.id)}"${l.id === sel ? ' selected' : ''}>${esc(l.titolo)}</option>`).join('');
 }
 function riassunto(L) {
-  const vis = L.passi.filter(s => !s.nascosta), sl = vis.filter(s => s.t === 'slide').length, lb = vis.length - sl, nasc = L.passi.length - vis.length;
-  return [sl + (sl === 1 ? ' slide' : ' slide'), lb ? lb + (lb === 1 ? ' laboratorio' : ' laboratori') : '', nasc ? nasc + (nasc === 1 ? ' nascosta' : ' nascoste') : '',
+  const vis = L.passi.filter(s => !s.nascosta), sl = vis.filter(s => s.t === 'slide').length, lb = vis.filter(s => s.t === 'lab').length, fa = vis.filter(s => s.facolt).length, nasc = L.passi.length - vis.length;
+  return [sl + (sl === 1 ? ' slide' : ' slide'), lb ? lb + (lb === 1 ? ' laboratorio' : ' laboratori') : '', nasc ? nasc + (nasc === 1 ? ' nascosta' : ' nascoste') : '', fa ? fa + (fa === 1 ? ' facoltativa' : ' facoltative') : '',
     'circa ' + stima(L) + ' min' + (L.durata ? ' (obiettivo ' + L.durata + ')' : '')].filter(Boolean).join(' · ');
 }
 function elenco() {
@@ -274,6 +285,18 @@ function elenco() {
       <button type="button" data-a="elimina" data-id="${esc(L.id)}">Elimina</button></div></li>`;
     }).join('') + '</ul>' : '<p class="pp-vuoto">Nessuna lezione ancora. Creane una nuova o parti da un percorso breve.</p>'}
   </section>
+  <section class="pp-blocco pp-minuti"><h2>Quanti minuti ho?</h2>
+    <form class="pp-form pp-ora">
+      <label>Minuti <input name="minuti" type="number" min="5" max="180" value="25" inputmode="numeric"></label>
+      <label>Lezione <select name="lez">${opzioniLezioni(lp)}</select></label>
+      <label>Argomento <input name="arg" type="search" placeholder="scultura, sigilli, Policleto" autocomplete="off"></label>
+      <label>Domanda di partenza <select name="dom"></select></label>
+      <label class="pp-classe" hidden>La domanda della classe <input name="mia" maxlength="160" autocomplete="off"></label>
+      <label class="pp-fare">Laboratorio <select name="lab"></select></label>
+      <div class="pp-fasi" aria-live="polite"></div>
+      <button type="submit" class="primo">Crea la lezione</button>
+    </form>
+  </section>
   <section class="pp-blocco pp-breve"><h2>Percorso breve da una lezione</h2>
     <p class="pp-nota">Apre con la prima slide, introduce ogni capitolo scelto con la sua prima slide e privilegia le opere dell’Atlante e le slide con la spiegazione. Il risultato si può modificare.</p>
     <form class="pp-form">
@@ -286,7 +309,7 @@ function elenco() {
       <button type="submit" class="primo">Crea il percorso</button>
     </form>
   </section>`;
-  const f = main.querySelector('.pp-form');
+  const f = main.querySelector('.pp-breve .pp-form');
   const aggiornaForm = (nuovaLezione) => {
     const id = f.lez.value, durata = +f.durata.value, ritmo = +f.ritmo.value;
     if (nuovaLezione) {
@@ -315,7 +338,78 @@ function elenco() {
     DB.lezioni.push(L); salva();
     location.hash = 'modifica/' + L.id;
   };
+  moduloMinuti();
   azioniComuni();
+}
+/* ---------- «Quanti minuti ho?» ---------- */
+// Proporzioni dal progetto del docente: 10 = 2+5+3, 25 = 3+10+7+5, 50 = 5+20+15+10.
+function fasi(m, kora) {
+  const corta = m <= 15, P = corta ? [2, 0, 5, 3] : m < 40 ? [3, 10, 7, 5] : [5, 20, 15, 10], tot = P.reduce((a, b) => a + b, 0);
+  const N = kora ? ['Osservare', 'Fare', 'Confrontare', 'Ritornare'] : ['Domanda', m < 40 ? 'Bozzetto' : 'Laboratorio', 'Confronto', corta ? 'Discussione' : 'Ritorno'];
+  const M = P.map(p => p && Math.max(1, Math.round(p * m / tot))); M[2] = Math.max(1, M[2] + m - M.reduce((a, b) => a + b, 0));
+  return N.map((n, i) => ({n, m: M[i]}));
+}
+let archivio = null;
+const conArchivio = fn => { if (archivio) return archivio.then(fn); archivio = Promise.all(['/dati/aperte.js', '/dati/kora.js', '/dati/domande.js'].map(u => new Promise(ok => { const s = document.createElement('script'); s.src = u; s.onload = s.onerror = ok; document.head.append(s); }))); archivio.then(fn); };
+function domandePer(id) {
+  const v = (window.DOMANDE_APERTE || []).filter(d => d.lez === id).map(d => ({...d, gruppo: 'Con le quattro consegne'}));
+  ((window.KORA || {}).tappe || []).filter(t => t.lez.includes(id)).forEach(t => v.push({q: t.q, fai: t.lab ? t.lab.c + (t.lab.s ? ' ' + t.lab.s : '') : '', gruppo: 'Tappe Kora', slide: [t.o, t.a].map(o => o && /^([a-z-]+)\/#(?:slide-)?(\d+)$/.exec(o.slide || '')).filter(Boolean).map(m => [+m[2], '', m[1]])}));
+  (window.GRANDI_DOMANDE || []).filter(d => d.stato === 'completo' && d.tappe.some(t => t.lez === id)).forEach(d => v.push({q: d.domanda, gruppo: 'Grandi domande', slide: d.tappe.filter(t => t.lez === id).map(t => [t.n, '', id]), altre: d.tappe.filter(t => t.lez !== id).map(t => [t.n, '', t.lez])}));
+  return v.filter((d, i) => v.findIndex(e => e.q === d.q) === i);   // la stessa domanda può stare in due elenchi
+}
+function cercaSlide(id, arg) {
+  const S = IND[id] || [], par = arg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 2).map(w => w.length > 5 ? w.slice(0, -1) : w);
+  const pul = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return S.map(x => ({x, s: par.reduce((a, w) => a + (pul(x.h).includes(w) ? 3 : 0) + (pul(x.ch).includes(w) ? 2 : 0) + (pul(x.p + (x.pics || []).map(p => p[1])).includes(w) ? 1 : 0), 0)})).filter(o => (o.x.pics || []).length && (!par.length || o.s > 0));
+}
+function lezioneATempo({id, minuti, arg, dom, lab}) {
+  const F = fasi(minuti, !!dom), C = window.APERTE_COMUNI || {}, passi = [];
+  const conDomanda = (dom && dom.slide || []).map(([n, h, l]) => { const E = IND[l || id] || [], j = E[n - 1] && (!h || E[n - 1].h === h) ? n - 1 : E.findIndex(y => y.h === h); return j >= 0 ? {l: l || id, x: E[j]} : null; }).filter(Boolean);
+  const facolt = (dom && dom.altre || []).map(([n, h, l]) => { const E = IND[l || id] || [], j = E[n - 1] && (!h || E[n - 1].h === h) ? n - 1 : E.findIndex(y => y.h === h); return j >= 0 ? {l: l || id, x: E[j]} : null; }).filter(Boolean);
+  const trovate = cercaSlide(id, arg), posti = Math.max(2, Math.round(F[2].m / 2.5));
+  // con un argomento contano prima i titoli, poi l'ordine della lezione
+  const forti = arg ? trovate.slice().sort((a, b) => b.s - a.s || a.x.n - b.x.n).slice(0, Math.max(posti * 3, 8)).sort((a, b) => a.x.n - b.x.n) : trovate.filter(o => o.x.n > 1);
+  const voci = forti.map((o, i) => ({k: i, id, x: o.x})), tieni = scegli(voci, posti), libere = voci.filter(v => tieni.has(v.k)).map(v => ({l: id, x: v.x}));
+  const viste = new Set(), unica = v => v.filter(o => { const k = o.l + o.x.n; if (viste.has(k)) return false; viste.add(k); return true; });
+  const scelte = unica(arg ? [...libere, ...conDomanda] : [...conDomanda, ...libere]).slice(0, posti);
+  viste.clear(); unica(scelte); const extra = unica([...conDomanda, ...facolt, ...(arg || !dom ? voci.map(v => ({l: id, x: v.x})) : [])]).slice(0, 4);
+  const q = dom ? dom.q : (scelte[0] && (scelte[0].x.q || [])[0]) || 'Che cosa vedi che ti fa dire questo?';
+  passi.push({t: 'testo', titolo: q, testo: dom ? dom.osserva || C.osserva : 'Guarda in silenzio, poi rispondi indicando un dettaglio.', fase: F[0].n, min: F[0].m});
+  if (F[1].m) {
+    const l = lab && LAB.find(x => x.id === lab);
+    passi.push(l ? {t: 'lab', id: l.id, titolo: l.titolo, fase: F[1].n, min: F[1].m} : {t: 'testo', titolo: (dom && dom.fai) || C.fai, testo: '', fase: F[1].n, min: F[1].m});
+  }
+  scelte.forEach((o, i) => { const m = F[2].m / scelte.length; passi.push({t: 'slide', lez: o.l, n: o.x.n, h: o.x.h, fase: F[2].n, min: i ? Math.max(.5, Math.floor(m * 2) / 2) : 0, nota: i ? '' : (dom && dom.confronta) || C.confronta}); });
+  if (scelte.length) { const k = passi.length - scelte.length; passi[k].min = F[2].m - passi.slice(k + 1).reduce((a, s) => a + s.min, 0); }
+  extra.forEach(o => passi.push({t: 'slide', lez: o.l, n: o.x.n, h: o.x.h, facolt: true}));
+  passi.push({t: 'testo', titolo: dom ? dom.torna || C.torna : 'Che cosa avete notato che all’inizio non avevate visto?', testo: q, fase: F[3].n, min: F[3].m});
+  return {trovate: scelte.length, corta: !F[1].m, L: pulisci({nome: (arg ? arg.charAt(0).toUpperCase() + arg.slice(1) : (lez(id) || {}).titolo) + ' · ' + minuti + ' minuti', durata: minuti, ritmo: 2, passi})};
+}
+function moduloMinuti() {
+  const f = main.querySelector('.pp-ora'); let D = [];
+  const min = () => Math.min(180, Math.max(5, Math.round(+f.minuti.value) || 25));
+  const scelta = () => f.dom.value === 'mia' ? {q: f.mia.value.trim() || 'La domanda della classe'} : f.dom.value === '' ? null : D[+f.dom.value];
+  function rivedi(nuova) {
+    if (nuova) {
+      D = domandePer(f.lez.value); const G = [...new Set(D.map(d => d.gruppo))];
+      f.dom.innerHTML = '<option value="">Nessuna: domande delle slide</option>' + G.map(g => `<optgroup label="${esc(g)}">${D.map((d, i) => d.gruppo === g ? `<option value="${i}">${esc(d.q)}</option>` : '').join('')}</optgroup>`).join('') + '<option value="mia">La domanda la fa la classe…</option>';
+      f.lab.innerHTML = '<option value="">Breve consegna sul banco</option>' + LAB.filter(l => l.lezione === f.lez.value).map(l => `<option value="${esc(l.id)}">${esc(l.titolo)}${l.tempo ? ' (' + l.tempo + ' min)' : ''}</option>`).join('');
+    }
+    const F = fasi(min(), !!scelta()), corta = !F[1].m, l = LAB.find(x => x.id === f.lab.value), n = IND ? cercaSlide(f.lez.value, f.arg.value).length : 0;
+    f.querySelector('.pp-classe').hidden = f.dom.value !== 'mia'; f.querySelector('.pp-fare').hidden = corta;
+    f.querySelector('.pp-fasi').innerHTML = F.filter(x => x.m).map(x => `<span style="flex-grow:${x.m}"><b>${x.m}</b>${x.n}</span>`).join('') +
+      [corta ? 'In così poco tempo manca il laboratorio previsto da Kora.' : l && l.tempo > F[1].m ? 'Il laboratorio scelto dura ' + l.tempo + ' minuti: qui ne ha ' + F[1].m + '.' : '', f.arg.value.trim() && IND ? (n ? n + (n === 1 ? ' slide parla' : ' slide parlano') + ' dell’argomento.' : 'Nessuna slide con questo argomento in questa lezione.') : ''].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+  }
+  f.oninput = () => rivedi(false); f.lez.onchange = () => rivedi(true);
+  f.onsubmit = e => {
+    e.preventDefault(); if (!IND) return;
+    const r = lezioneATempo({id: f.lez.value, minuti: min(), arg: f.arg.value.trim(), dom: scelta(), lab: f.lab.value});
+    if (!r.trovate) return avviso('Nessuna slide con questo argomento: prova un’altra parola.');
+    DB.lezioni.push(r.L); salva(); location.hash = 'modifica/' + r.L.id;
+    if (r.corta) avviso('Versione breve: manca il laboratorio previsto da Kora.');
+  };
+  rivedi(true); conArchivio(() => pronti.then(() => { if (main.contains(f)) rivedi(true); }));
+  const m = /^#minuti\/([a-z-]+)$/.exec(location.hash); if (m && lez(m[1])) { f.lez.value = m[1]; pronti.then(() => { rivedi(true); f.scrollIntoView({block: 'center'}); }); }
 }
 function azioniComuni() {
   const file = main.querySelector('input[type=file]');
@@ -352,14 +446,14 @@ function modifica(L) {
   <div class="pp-testa">
     <label class="pp-nome">Nome della lezione <input name="nome" value="${esc(L.nome)}" maxlength="120" autocomplete="off"></label>
     <div class="pp-tempo">
-      <label>Durata <select name="durata"><option value="0">Libera</option>${DURATE.map(m => `<option value="${m}"${L.durata === m ? ' selected' : ''}>${m} minuti</option>`).join('')}</select></label>
+      <label>Durata <select name="durata"><option value="0">Libera</option>${[...new Set([...DURATE, L.durata])].filter(Boolean).sort((a, b) => a - b).map(m => `<option value="${m}"${L.durata === m ? ' selected' : ''}>${m} minuti</option>`).join('')}</select></label>
       <label>Ritmo <select name="ritmo">${RITMI.map(r => `<option value="${r}"${L.ritmo === r ? ' selected' : ''}>${String(r).replace('.', ',')} min per slide</option>`).join('')}</select></label>
       <button type="button" data-b="adatta"${L.durata ? '' : ' disabled'} title="Nasconde le slide meno necessarie, senza toglierle">Adatta alla durata</button>
       <span class="pp-stima"></span>
     </div>
     <div class="pp-barra"><a class="primo pp-presenta" href="#">Presenta</a>
       <button type="button" data-a="duplica" data-id="${esc(L.id)}">Duplica</button><button type="button" data-a="esporta1" data-id="${esc(L.id)}">Esporta</button>
-      <button type="button" data-b="mostraTutte">Mostra tutte</button>
+      <button type="button" data-b="mostraTutte">Mostra tutte</button><button type="button" data-b="cartello">Aggiungi una domanda o una consegna</button>
       <span class="pp-stato" role="status"></span></div>
     <p class="pp-sicurezza" hidden><span></span> <button type="button" data-a="esporta">Esporta una copia di sicurezza</button></p>
   </div>
@@ -397,13 +491,14 @@ function modifica(L) {
     if (!IND) return;
     const r = adatta(L);
     cambia(true);
-    avviso(r.labMin >= L.durata ? 'I laboratori occupano già tutta la durata.' : 'Slide nascoste: ' + r.nasc + '. Nessuna è stata tolta: «Mostra» le rimette.');
+    avviso(r.fasi ? 'I minuti delle fasi sono stati adattati alla durata.' : r.labMin >= L.durata ? 'I laboratori occupano già tutta la durata.' : 'Slide nascoste: ' + r.nasc + '. Nessuna è stata tolta: «Mostra» le rimette.');
   };
   $('[data-b=mostraTutte]').onclick = () => { L.passi.forEach(s => { delete s.nascosta; }); cambia(true); };
+  $('[data-b=cartello]').onclick = () => { L.passi.push({t: 'testo', titolo: 'Che cosa vedi che ti fa dire questo?', testo: ''}); cambia(true); const u = $('.pp-passi').lastElementChild; if (u) { u.scrollIntoView({block: 'center'}); u.querySelector('textarea').focus(); } };
   $('.pp-presenta').onclick = e => { if ($('.pp-presenta').classList.contains('spento')) { e.preventDefault(); avviso('Aggiungi almeno una slide visibile.'); } };
 
   /* libreria: slide e laboratori delle presentazioni */
-  const presenti = () => new Set(L.passi.map(s => s.t === 'lab' ? 'lab:' + s.id : s.lez + '/' + s.n));
+  const presenti = () => new Set(L.passi.map(s => s.t !== 'slide' ? 'lab:' + s.id : s.lez + '/' + s.n));
   function segnaBib() {
     const p = presenti();
     main.querySelectorAll('.pp-griglia [data-k], .pp-labs [data-k]').forEach(b => {
@@ -449,19 +544,21 @@ function modifica(L) {
   function riga(s, i) {
     const x = s.t === 'slide' ? slideDi(s) : null, l = s.t === 'lab' ? LAB.find(y => y.id === s.id) : null, ok = valida(s);
     const im = x && x.pics && x.pics[0] ? miniatura(s.lez, x.pics[0][0]) : l && l.anteprima ? '/' + String(l.anteprima).replace(/^\//, '') : '';
-    const tit = s.t === 'lab' ? (l ? l.titolo : s.titolo || s.id) : (x ? x.h : s.h || 'Slide ' + numSlide(s.lez, s.n));
-    const sopra = s.t === 'lab' ? 'Laboratorio' + (l && l.tempo ? ' · ' + l.tempo + ' min' : '') : ((lez(s.lez) || {}).titolo || s.lez) + ' · slide ' + numSlide(s.lez, s.n) + (x ? ' · ' + x.ch : '');
+    const tit = s.t === 'testo' ? s.titolo || 'Senza titolo' : s.t === 'lab' ? (l ? l.titolo : s.titolo || s.id) : (x ? x.h : s.h || 'Slide ' + numSlide(s.lez, s.n));
+    const sopra = s.t === 'testo' ? 'Cartello' : s.t === 'lab' ? 'Laboratorio' + (l && l.tempo ? ' · ' + l.tempo + ' min' : '') : ((lez(s.lez) || {}).titolo || s.lez) + ' · slide ' + numSlide(s.lez, s.n) + (x ? ' · ' + x.ch : '');
     const vis = L.passi.filter(y => !y.nascosta && valida(y)), pv = vis.indexOf(s);
     const nota = noteAperte.has(s) || (s.nota && s.nota.trim());
     return `<li class="pp-passo${s.nascosta ? ' nascosta' : ''}${s.t === 'lab' ? ' lab' : ''}${ok ? '' : ' manca'}" data-i="${i}">
       <button type="button" class="maniglia" aria-label="Sposta il passo ${i + 1}: trascina, oppure frecce su e giù" title="Trascina per spostare">⠿</button>
       <span class="num">${i + 1}</span>
       ${im ? `<img src="${esc(im)}" alt="" loading="lazy" decoding="async">` : '<span class="pp-noimg"></span>'}
-      <div class="tx"><small>${esc(sopra)}${s.nascosta ? ' · nascosta' : ''}</small><b>${esc(tit)}</b>${ok ? '' : '<em>Non più presente nel sito</em>'}</div>
+      <div class="tx"><small>${s.fase ? '<em class="fase">' + esc(s.fase) + '</em> ' : ''}${esc(sopra)}${s.nascosta ? ' · nascosta' : ''}</small>${s.t === 'testo' ? `<textarea rows="2" maxlength="300" data-t="titolo" aria-label="Testo del cartello">${esc(s.titolo)}</textarea><textarea rows="1" maxlength="1200" data-t="testo" aria-label="Seconda riga del cartello" placeholder="Seconda riga, più piccola">${esc(s.testo)}</textarea>` : `<b>${esc(tit)}</b>`}${ok ? '' : '<em>Non più presente nel sito</em>'}</div>
       <div class="cmd">
         <button type="button" data-c="su" aria-label="Sposta su"${i ? '' : ' disabled'}>↑</button>
         <button type="button" data-c="giu" aria-label="Sposta giù"${i < L.passi.length - 1 ? '' : ' disabled'}>↓</button>
         <button type="button" data-c="vedi" aria-pressed="${!!s.nascosta}">${s.nascosta ? 'Mostra' : 'Nascondi'}</button>
+        <label class="min"><input type="number" min="0" max="180" step="0.5" value="${s.facolt ? '' : s.min || ''}" placeholder="${s.facolt ? '–' : s.t === 'slide' ? L.ritmo : minLab(s)}"${s.facolt ? ' disabled' : ''} aria-label="Minuti"> min</label>
+        ${s.t === 'slide' ? `<button type="button" data-c="facolt" aria-pressed="${!!s.facolt}" title="Resta da parte: si apre con «Approfondisci»">Facoltativa</button>` : ''}
         <button type="button" data-c="nota" aria-expanded="${!!nota}"${s.nota && s.nota.trim() ? ' class="ha-nota"' : ''}>Appunti</button>
         ${pv >= 0 ? `<a href="${esc(presenta(L, pv))}" title="Presenta da questo passo" aria-label="Presenta da questo passo">▶</a>` : ''}
         <button type="button" data-c="togli" aria-label="Togli dalla lezione">✕</button>
@@ -482,16 +579,19 @@ function modifica(L) {
     if (c === 'su' && i > 0) { L.passi.splice(i - 1, 0, L.passi.splice(i, 1)[0]); cambia(true); fuoco(i - 1, 'su'); }
     else if (c === 'giu' && i < L.passi.length - 1) { L.passi.splice(i + 1, 0, L.passi.splice(i, 1)[0]); cambia(true); fuoco(i + 1, 'giu'); }
     else if (c === 'vedi') { s.nascosta = !s.nascosta || undefined; if (!s.nascosta) delete s.nascosta; cambia(true); fuoco(i, 'vedi'); }
+    else if (c === 'facolt') { if (s.facolt) delete s.facolt; else s.facolt = true; cambia(true); fuoco(i, 'facolt'); }
     else if (c === 'nota') {
       if (!(s.nota && s.nota.trim()) && noteAperte.has(s)) noteAperte.delete(s); else noteAperte.add(s);
       disegnaSeq();
-      const t = ol.children[i] && ol.children[i].querySelector('textarea'); if (t) t.focus();
+      const t = ol.children[i] && ol.children[i].querySelector('.pp-nota-in textarea'); if (t) t.focus();
     }
     else if (c === 'togli') { const via = L.passi.splice(i, 1)[0]; cambia(true); avviso('Tolto dalla lezione: «' + ((slideDi(via) || {}).h || via.titolo || via.h || '') + '». La slide originale resta nella presentazione.'); }
   });
   ol.addEventListener('input', e => {
-    if (!e.target.matches('textarea')) return;
     const s = L.passi[+e.target.closest('.pp-passo').dataset.i];
+    if (e.target.type === 'number') { const m = +e.target.value; if (m > 0) s.min = Math.min(180, m); else delete s.min; cambia(); return; }
+    if (e.target.dataset.t) { s[e.target.dataset.t] = e.target.value; cambia(); return; }
+    if (!e.target.matches('textarea')) return;
     s.nota = e.target.value; if (!s.nota.trim()) delete s.nota;
     noteAperte.add(s);
     e.target.closest('.pp-passo').querySelector('[data-c=nota]').classList.toggle('ha-nota', !!s.nota);

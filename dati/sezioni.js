@@ -105,7 +105,8 @@ window.SEZIONI = ["1A", "1B", "1C", "1G", "2A", "2B", "3A", "3B", "3D"];
   else ritorno();
 })();
 
-/* Strumenti: elenco unico della tendina a destra (sito.js nella home, cornice.js nelle pagine interne): [indirizzo, nome, solo docente] */
+/* Strumenti: elenco unico della tendina a destra (sito.js nella home, cornice.js nelle pagine interne): [indirizzo, nome, solo docente].
+   Gli strumenti del docente stanno insieme sotto «Per il docente», che si apre toccandolo e resta aperto nella pagina di uno di loro. */
 window.STRUMENTI = [
   ["/guida/", "Come funziona il sito"],
   ["/studio/#cerca", "Cerca"],
@@ -114,17 +115,26 @@ window.STRUMENTI = [
   ["/atlante/operazioni.html", "Operazioni"],
   ["/galleria/", "Galleria modellini"],
   ["/domande/", "Grandi domande"],
+  ["/viaggi/", "Viaggi nel tempo"],
   ["/studio/#confronto", "Confronta opere"],
   ["/studio/#percorsi", "Ripassi"],
   ["/approfondimenti/", "Approfondimenti"],
   ["/laboratori/", "Laboratori"],
   ["/prepara/", "Prepara lezione", 1],
+  ["/regia/", "Regia, doppio schermo", 1],
+  ["/registro/", "Registro delle lezioni", 1],
+  ["/verifica/", "Verifiche", 1],
+  ["/libro/", "Costruisci il tuo libro", 1],
+  ["/museo-classe/", "Museo della classe", 1],
   ["/offline/", "Senza connessione"],
   ["/fonti/", "Crediti e fonti"]
 ];
-window.STRUMENTI_HTML = window.STRUMENTI.map(function (s) {
-  return '<a href="' + s[0] + '"' + (s[2] ? ' class="solo-docente"' : "") + ">" + s[1] + "</a>";
-}).join("");
+window.STRUMENTI_HTML = (function (V) {
+  function voce(s) { return '<a href="' + s[0] + '"' + (s[2] ? ' class="solo-docente"' : "") + ">" + s[1] + "</a>"; }
+  var doc = V.filter(function (s) { return s[2]; }), altri = V.filter(function (s) { return !s[2]; });
+  var qui = doc.some(function (s) { return String(location.pathname || "").indexOf(s[0]) === 0; });
+  return voce(altri[0]) + '<details class="solo-docente"' + (qui ? " open" : "") + "><summary>Per il docente</summary>" + doc.map(voce).join("") + "</details>" + altri.slice(1).map(voce).join("");
+})(window.STRUMENTI);
 /* il volto di ogni lezione (img/home/volti/), usato anche fuori dalla home */
 window.VOLTO = function (id) {
   return "/img/home/volti/" + ({ ottocento: "realismo", postimpressionismo: "ottocento" }[id] || id) + ".webp";

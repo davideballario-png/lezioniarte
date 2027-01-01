@@ -169,7 +169,7 @@ body.lim-titolo.lim-titolo.lim-titolo #limViews button:is(html.kora-su *){color:
       T = null; k = -1; schermi = [];
       box.innerHTML = `<div class="sc"><div class="tappe">${mie.map(t => {
         const l = lab(t);
-        return `<div><b>${esc(t.nome)}</b><span class="fila">${!t.lab && docente ? `<button type="button" data-scrivi="${t.id}">${l ? 'Cambia la consegna' : 'Scrivi la consegna'}</button>` : ''}<button type="button" class="si" data-tappa="${t.id}">${l ? 'Comincia dal laboratorio' : 'Comincia dall’opera'}</button></span>` +
+        return `<div><b>${esc(t.nome)}</b><span class="fila">${!t.lab && docente ? `<button type="button" data-scrivi="${t.id}">${l ? 'Cambia la consegna' : 'Scrivi la consegna'}</button>` : ''}<button type="button" class="si" data-tappa="${t.id}">${l ? 'Comincia dal laboratorio' : 'Comincia dall’opera'}</button>${docente ? `<a class="bt" href="/prepara/#minuti/${lezione}">Un’altra domanda</a>` : ''}</span>` +
           (scrivi === t.id ? `<form data-id="${t.id}"><textarea maxlength="220" aria-label="Consegna per ${esc(t.nome)}" placeholder="Una frase, un vincolo">${esc(consegne[t.id] || '')}</textarea><span class="fila" style="justify-content:start"><button class="si">Salva su questo dispositivo</button></span></form>` : '') + '</div>';
       }).join('')}</div></div><nav id="koraFilo" aria-label="Passaggi"><button type="button" class="esci" data-slide>Vai alle slide</button></nav>`;
       mostra(true); box.querySelector('textarea')?.focus();

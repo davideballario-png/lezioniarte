@@ -1,0 +1,16 @@
+/* Regia del docente (oltre a prepara/prepara.css). Si usa sullo schermo del computer: tutto in una finestra, senza la barra delle classi quando una lezione è aperta. */
+.rr-passi{font:400 19px/1.5 var(--fut);padding-left:1.3em;max-width:70ch}
+.rr-lez{display:flex;flex-wrap:wrap;gap:2px 24px}.rr-lez a{color:var(--och);font:500 18px var(--fut);min-height:44px;display:flex;align-items:center}
+.rr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:32px;height:calc(100vh - 176px);min-height:420px}
+.rr>section{min-height:0;display:flex;flex-direction:column}.rr-poi{overflow:auto;gap:18px;padding-right:6px}
+.rr small{font:400 14px/1.4 var(--fut);color:var(--mut)}.pp .rr h1{margin:2px 0 10px;font:400 26px/1.08 var(--arc);text-transform:uppercase}
+.rr-im{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}.rr-im span{position:relative;display:block;line-height:0}.rr-im img{display:block;max-width:100cqw;max-height:100cqh;width:auto;height:auto;cursor:crosshair}
+.rr-im i{position:absolute;width:34px;height:34px;margin:-17px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 3px var(--och);pointer-events:none}
+.rr-mini{display:flex;gap:8px;overflow-x:auto;padding-top:10px;flex:none}.pp .rr-mini button{padding:0;border:3px solid transparent;background:none;flex:none}.pp .rr-mini [aria-pressed=true]{border-color:var(--och)}.rr-mini img{height:58px;width:auto;display:block}
+.rr-aiuto{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font:400 16px var(--fut)}.pp .rr-aiuto [aria-pressed=true],.pp .rr-testo[aria-pressed=true]{background:#254e87;border-color:#254e87;color:#fff}
+.rr-dopo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:14px}.rr-dopo small{grid-column:1/-1}.rr-dopo img{max-width:150px;height:104px;object-fit:contain;grid-row:2/4;object-position:0 0}.rr-dopo b{font:500 20px/1.2 var(--fut)}.rr-dopo b:first-of-type:nth-child(2),.rr-dopo b:nth-child(2)+span{grid-column:1/-1}.rr-dopo span{font:400 15px var(--fut);color:var(--mut)}
+.pp .rr-poi h2{font-size:15px;margin:0 0 6px}.rr-poi p{margin:0;white-space:pre-line;font:400 18px/1.45 var(--fut)}.rr-poi ul{margin:0;padding-left:1.1em;font:400 18px/1.4 var(--fut)}
+.rr-poi textarea{width:100%;box-sizing:border-box;font:400 18px/1.4 var(--fut);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:0;padding:8px 10px;resize:vertical}
+.rr-barra{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 0 0}.rr-ore{margin-right:auto;font:500 18px var(--fut)}.pp .rr-barra [data-v]{min-width:110px;min-height:56px;font-size:26px}
+.pp [hidden]{display:none!important}
+@media(max-width:800px){.rr{grid-template-columns:1fr;height:auto}.rr-im{height:42vh;flex:none}}

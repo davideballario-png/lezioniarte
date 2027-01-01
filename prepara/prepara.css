@@ -98,3 +98,15 @@
  .pp-passo>img,.pp-passo>.pp-noimg{width:64px}
  .pp-griglia{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 }
+/* «Quanti minuti ho?»: una striscia divisa in proporzione ai minuti di ogni fase */
+.pp-minuti [name=minuti]{font:400 34px/1 var(--arc)!important;width:150px;padding:4px 12px!important}
+.pp-fasi{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 2px}
+.pp-fasi span{flex:1 1 0;min-width:84px;border-top:6px solid var(--och);padding:8px 0 4px;font:500 16px var(--fut)}
+.pp-fasi b{display:block;font:400 28px/1 var(--arc)}
+.pp-fasi p{flex:1 0 100%;margin:8px 0 0;font:500 16px var(--fut);color:var(--mut)}
+.pp-form [hidden]{display:none}
+.pp-passo .tx .fase{color:var(--och)!important;font:inherit!important}
+.pp-passo .tx textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:6px 8px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:400 21px/1.25 var(--serif);resize:vertical}
+.pp-passo .tx textarea+textarea{font:400 15px/1.35 var(--fut)}
+.pp-passo .min{display:inline-flex;align-items:center;gap:4px;font-size:14px}.pp-passo .min input{width:66px;min-height:38px!important;padding:2px 6px!important;font-size:15px!important}
+.pp-passo .cmd [aria-pressed=true]{border-color:var(--och);color:var(--och)}

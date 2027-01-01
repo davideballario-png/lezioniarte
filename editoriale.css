@@ -76,7 +76,15 @@ html:is(.home,.interna){--pan:clamp(236px,20vw,400px);--pp:clamp(16px,1.5vw,30px
 .pt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .pannello .strumenti{flex:1 0 auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;margin:0;padding:0;border:0}
 .pannello .strumenti a{flex:1 0 38px;max-height:62px;display:flex;align-items:center;padding:0;color:var(--ink);text-decoration:none;font-size:clamp(17px,1.3vw,26px);border-bottom:1px solid var(--line)}
-.pannello .strumenti a[hidden]{display:none}
+.pannello .strumenti [hidden]{display:none}
+.pannello .strumenti details{flex:none;border-bottom:1px solid var(--line)}
+.pannello .strumenti summary{min-height:38px;display:flex;align-items:center;justify-content:space-between;font-size:clamp(17px,1.3vw,26px);cursor:pointer;list-style:none;touch-action:manipulation}
+.pannello .strumenti summary::-webkit-details-marker{display:none}
+.pannello .strumenti summary:after{content:"";width:9px;height:9px;margin:-4px 6px 0 0;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.pannello .strumenti details[open] summary:after{transform:rotate(225deg);margin-top:4px}
+.pannello .strumenti summary:hover,.pannello .strumenti details[open] summary{color:var(--och)}
+.pannello .strumenti summary:focus-visible{outline:2px solid var(--och);outline-offset:-2px}
+.pannello .strumenti details a{min-height:38px;padding-left:16px;border-top:1px solid var(--line);border-bottom:0}
 .pannello .strumenti a:hover{color:var(--och)}
 .pannello .strumenti a:focus-visible{outline-offset:-2px}
 .pannello .strumenti label{flex:none;margin:clamp(8px,1.4vh,18px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(16px,1.15vw,22px)}

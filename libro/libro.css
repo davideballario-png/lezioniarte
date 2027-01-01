@@ -1,0 +1,33 @@
+/* Costruisci il tuo libro (oltre a prepara/prepara.css). Le pagine (.pg) sono in millimetri: --k le adatta al formato. */
+.li-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px;margin-top:20px;align-items:start}
+.li-col>section:first-child{position:sticky;top:70px;max-height:calc(100vh - 150px);overflow:auto;padding-right:6px}
+.li-pagine{list-style:none;margin:0;padding:0}
+.li-pagine li:not(.pp-vuoto){display:grid;grid-template-columns:clamp(120px,13vw,210px) minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.li-mini{position:relative;width:100%;aspect-ratio:22/30;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.li-mini>div{transform-origin:0 0;position:absolute;left:0;top:0;color:#111}
+.li-campi{display:grid;gap:8px;align-content:start}.li-campi small{font:500 14px/1.4 var(--fut);color:var(--mut)}.li-campi em{display:block;font-style:normal}.li-campi em.no,.li-campi em.riserva{color:var(--och)}
+.li-campi b{font:500 18px/1.3 var(--fut)}.pp .li-campi input{font:400 24px/1.2 var(--serif);width:100%}
+.li-campi textarea{font:400 16px/1.4 var(--fut);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:0;padding:8px 10px;resize:vertical;width:100%;box-sizing:border-box}
+.li-controllo{border-block:1px solid var(--och);margin:18px 0;padding:18px 0;scroll-margin-top:70px}.li-controllo[hidden]{display:none}.li-controllo p{max-width:70ch;font:400 18px/1.45 var(--fut)}
+.li-dubbie{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px;max-height:300px;overflow:auto}.li-dubbie li{display:flex;gap:12px;align-items:center;font:400 15px/1.3 var(--fut)}.li-dubbie img{width:64px;height:48px;object-fit:cover}
+.li-foglio{display:none}
+@media(max-width:900px){.li-col{grid-template-columns:1fr}.li-col>section:first-child{position:static;max-height:none}}
+/* le pagine */
+.pg{position:relative;box-sizing:border-box;overflow:hidden;background:#fff;color:#111;padding:calc(20mm*var(--k)) calc(18mm*var(--k)) calc(22mm*var(--k));display:flex;flex-direction:column;gap:calc(7mm*var(--k));font:400 calc(5mm*var(--k))/1.45 var(--fut)}
+.pp .pg :is(h1,h2,h3){margin:0;color:#111;font-family:var(--arc);font-weight:400;letter-spacing:0;text-transform:uppercase;text-wrap:balance}
+.pp .pg h3{font-size:calc(9mm*var(--k));line-height:1.08}.pp .pg h2{font-size:calc(17mm*var(--k));line-height:1}.pp .pg h1{font-size:calc(18mm*var(--k));line-height:1}
+.pg h3 em,.pg h2 em,.pg h1 em{font-family:var(--serif);text-transform:none}
+.pg p{margin:0;white-space:pre-line}.pg small{font:500 calc(4mm*var(--k)) var(--fut);color:#b23f1c}
+.pg footer{position:absolute;right:calc(18mm*var(--k));bottom:calc(9mm*var(--k));font:400 calc(4mm*var(--k)) var(--arc)}
+.pg figure,.pg .im{margin:0;flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:calc(2.5mm*var(--k))}.pg figure img,.pg .im img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:0 50%}
+.pg figcaption{font:400 calc(4.8mm*var(--k))/1.25 var(--serif)}
+.pg .riq{flex:1 1 0;min-height:0;border:.35mm solid #999}
+.pg.lungo p{font-size:calc(4.2mm*var(--k))}.pg.cap{justify-content:center}.pg.cap p{font:400 calc(8mm*var(--k))/1.25 var(--serif)}.pg.not p{font:400 calc(6mm*var(--k))/1.4 var(--fut)}
+.pg.cop{justify-content:flex-end;gap:calc(6mm*var(--k))}.pg.cop img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:0 0}.pg.cop p{font:400 calc(9mm*var(--k))/1.2 var(--serif)}
+.pg.cre ol{margin:0;padding-left:1.4em;font-size:calc(3.4mm*var(--k));line-height:1.35}.pg.cre span{color:#555}.pg.cre p{font-size:calc(3.8mm*var(--k))}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ body>:not(main),.li-lavoro{display:none!important}
+ main.pp{padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+ .li-foglio{display:block}.li-foglio .pg{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}.li-foglio .pg:last-child{break-after:auto}
+}

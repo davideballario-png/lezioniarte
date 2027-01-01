@@ -1,0 +1,26 @@
+/* Museo della classe (oltre a prepara/prepara.css) */
+.mc-mostra{margin-top:26px}
+.mc-mostra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 28px}
+.mc-mostra a{color:var(--ink);text-decoration:none;display:block}
+.mc-muro{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;aspect-ratio:4/3}.mc-muro img{width:100%;height:100%;object-fit:cover;min-height:0;min-width:0}.mc-muro img:only-child{grid-area:1/1/3/3;object-fit:contain}.mc-muro i{grid-area:1/1/3/3;border:1px solid var(--line)}
+.mc-muro{grid-template-rows:repeat(2,minmax(0,1fr))}.mc-muro img:nth-child(1):nth-last-child(2),.mc-muro img:nth-child(2):last-child{grid-row:1/3}.mc-muro img:nth-child(3):last-child{grid-column:1/3}
+.mc-mostra b{display:block;margin-top:10px;font:400 clamp(24px,1.9vw,34px)/1.1 var(--serif)}.mc-mostra small{display:block;margin-top:3px;font:400 16px/1.35 var(--fut);color:var(--mut)}
+.mc-mostra .mc-cura{display:inline-flex;align-items:center;min-height:40px;font:500 15px var(--fut);color:var(--och)}
+.mc-dati{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;max-width:1100px}.mc-dati label{display:grid;gap:4px}.mc-dati .largo{grid-column:1/-1}
+.pp .mc-dati .largo input{font:400 28px/1.2 var(--serif)}
+.mc-carica{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:20px 0;padding:14px 0;border-block:1px solid var(--line)}.mc-carica label{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:17px}
+.mc-lavori{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:26px}
+.mc-lavori li{display:grid;gap:10px;grid-template-rows:auto auto auto;align-content:start}.mc-lavori img{width:100%;aspect-ratio:4/3;object-fit:contain;background:light-dark(#e9e1d4,#191512)}
+.mc-lavori label{display:grid;gap:4px}.mc-lavori textarea{font:400 21px/1.25 var(--serif);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:0;padding:8px 10px;resize:vertical}
+.pp [hidden]{display:none!important}
+html.mc-aperta{overflow:hidden}
+.mc-vis{position:fixed;inset:0;z-index:1000;background:var(--bg,var(--paper));color:var(--ink);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.mc-vis nav{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:6px 20px 12px;font:500 clamp(15px,1.2vw,22px) var(--fut)}.mc-vis nav a{margin-right:auto;color:var(--ink);text-decoration:none;min-height:48px;display:flex;align-items:center;padding:0 8px}
+.mc-vis nav span{min-width:8em;text-align:center}.mc-vis nav button{font:400 28px/1 var(--fut);width:56px;height:52px;border:0;background:none;color:var(--ink);cursor:pointer}.mc-vis nav button:disabled{opacity:.25}
+.mc-vis :is(a,button):focus-visible{outline:3px solid var(--och);outline-offset:-3px}
+.mc-q{display:grid;align-content:center;justify-items:start;gap:3vh;padding:0 8vw}.mc-q small{font:400 clamp(16px,1.5vw,28px) var(--arc);text-transform:uppercase;color:var(--och)}.mc-q h2{margin:0;font:400 clamp(40px,min(7vw,13vh),140px)/1.04 var(--serif);max-width:18ch;text-wrap:balance}
+.mc-parete{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(10px,1.6vw,30px);padding:3vh 4vw 0;min-height:0}.mc-parete a{min-height:0;min-width:0;display:block}.mc-parete img{width:100%;height:100%;object-fit:contain}
+.mc-vis figure{margin:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:3vh 5vw 0}.mc-vis figure img{width:100%;height:100%;min-height:0;object-fit:contain}
+.mc-vis figcaption{justify-self:center;text-align:center;padding-top:2vh;max-width:40ch;font:400 clamp(26px,min(3.2vw,6vh),64px)/1.12 var(--serif);animation:mc-su .4s both}@keyframes mc-su{from{opacity:0}}
+@media(max-width:700px){.mc-dati{grid-template-columns:1fr}.mc-parete{grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;grid-auto-rows:40vw}}
+@media(prefers-reduced-motion:reduce){.mc-vis figcaption{animation:none}}

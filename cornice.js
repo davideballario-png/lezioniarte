@@ -15,7 +15,7 @@
   function aggiorna() {
     modo.value = studente() ? 'studente' : 'docente';
     if (A) p.querySelector('#interfaccia').value = A.interfaccia();
-    voci.forEach(function (a) { if (a.classList.contains('solo-docente')) a.hidden = studente(); });
+    [].forEach.call(p.querySelectorAll('.solo-docente'), function (a) { a.hidden = studente(); });
   }
   modo.addEventListener('change', function () { if (A) A.impostaModo(modo.value); aggiorna(); });
   var faccia = p.querySelector('#interfaccia');

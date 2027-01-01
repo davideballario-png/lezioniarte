@@ -410,6 +410,8 @@
     window.Museo.M = M; window.Museo.avviso = avviso;
     if (percorso) { const s = d.createElement('script'); s.src = '/lezioni/comune/percorso.js'; d.head.append(s); }
     if (/[?&](?:guida|galleria)=/.test(location.search)) { const s = d.createElement('script'); s.src = '/lezioni/comune/guida.js'; d.head.append(s); }  // guida dal vivo, ritorno alla galleria
+    /* ---------- doppio schermo: la finestra «Regia» (/regia/) chiama sul canale, solo allora si carica regia.js ---------- */
+    if (window.BroadcastChannel && !(ARTE && ARTE.studente())) { const c = new BroadcastChannel('arte-regia'); c.onmessage = e => { if (e.data?.t !== 'ciao') return; c.close(); const s = d.createElement('script'); s.src = '/lezioni/comune/regia.js'; d.head.append(s); }; }
     /* ---------- interfaccia delle slide: menu AM / Kora accanto all'indice; kora.js solo con Kora ---------- */
     if (ARTE?.interfaccia && !ARTE.inVisita()) {
       const quale = ARTE.interfaccia(), im = d.createElement('div');

@@ -8,6 +8,7 @@
   let scelte = {}; try { scelte = JSON.parse(SS('arte-galleria') || '{}') || {}; } catch (e) {}
   const passa = (m, senza) => ['e', 'a', 't'].every(k => k === senza || scelte[k] == null || m[k] === scelte[k]);
   casa.innerHTML = `<div class="gm-testa"><h1>Galleria modellini</h1><p id="quanti" aria-live="polite"></p></div>
+    <nav class="gm-attivita" aria-label="Attività con i modelli"><a href="/galleria/scala.html">Quanto è grande davvero?</a><a href="/galleria/sappiamo.html">Che cosa sappiamo davvero?</a><a href="/galleria/mostra.html">La tua mostra in tre oggetti</a></nav>
     <div class="gm-filtri" role="group" aria-label="Filtri">${Object.keys(NOMI).map(k => `<div role="group" aria-label="${NOMI[k]}"><b>${NOMI[k]}</b><button type="button" data-k="${k}" data-v="">Tutto</button>${F[k].map((n, i) => `<button type="button" data-k="${k}" data-v="${i}">${n}</button>`).join('')}</div>`).join('')}</div>
     <ul class="gm-scaffale">${M.map(m => `<li id="ri-${m.id}"><button type="button" data-id="${m.id}"><span class="im"><img src="/img/galleria/${m.id}.webp" alt="" loading="lazy" decoding="async"></span><span class="gm-cart">${m.n}<small>${m.l}<br>${m.d}</small></span></button></li>`).join('')}</ul>
     <p class="gm-vuoto" hidden>Nessun modello con questi filtri. Tocca «Tutto» in una riga.</p>`;
@@ -40,7 +41,7 @@
     const era = aperto; aperto = m || null; radice.classList.toggle('gm-aperta', !!m); vista.hidden = !m; document.querySelector('header.top').inert = !!m; casa.inert = !!m;
     if (!m) { vista.textContent = ''; document.title = 'Galleria modellini · Lezioni di arte'; const id = era ? era.id : h.replace(/^ripiano-/, ''); if (id) ritrova(id); return; }
     vista.setAttribute('aria-label', m.n + ', modello 3D'); document.title = m.n + ' · Galleria modellini';
-    vista.innerHTML = `<iframe title="${m.n}, modello 3D" allow="fullscreen" src="${MODELLINO.pagina(m)}"></iframe><div class="gm-barra"><button type="button" class="via">← Galleria</button><a class="vai" href="${MODELLINO.slide(m)}">Vai alla lezione →</a></div><p class="gm-aiuto">Trascina per ruotare, usa due dita o la rotella per avvicinarti.<br>Tastiera: frecce, + e −, 0 per tornare alla vista iniziale.</p>`;
+    vista.innerHTML = `<iframe title="${m.n}, modello 3D" allow="fullscreen" src="${MODELLINO.pagina(m)}"></iframe><div class="gm-barra"><button type="button" class="via">← Galleria</button><span>${(window.SCALA || []).some(s => s.id === m.id) ? `<a href="/galleria/scala.html#${m.id}">Quanto è grande?</a>` : ''}${(window.SAPPIAMO || []).some(s => s.id === m.id) ? `<a href="/galleria/sappiamo.html#${m.id}">Che cosa sappiamo?</a>` : ''}</span><a class="vai" href="${MODELLINO.slide(m)}">Vai alla lezione →</a></div><p class="gm-aiuto">Trascina per ruotare, usa due dita o la rotella per avvicinarti.<br>Tastiera: frecce, + e −, 0 per tornare alla vista iniziale.</p>`;
     const fr = vista.querySelector('iframe'); vista.querySelector('.via').onclick = chiudi;
     vista.querySelector('.vai').onclick = () => { history.replaceState(null, '', '#ripiano-' + m.id); };
     fr.onload = () => { try { fr.contentWindow.focus(); fr.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); }); } catch (x) {} };

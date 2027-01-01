@@ -36,6 +36,10 @@
       b.type='button';b.textContent='Condividi con la classe';b.style.cssText=stile;
       b.onclick=()=>condividi(n);
       nav.append(b);
+      const r=document.createElement('button');
+      r.type='button';r.textContent='Regia';r.title='Note, domande e slide seguente in un’altra finestra';r.style.cssText=stile;
+      r.onclick=()=>window.open('/regia/','arte-regia','popup,width=1200,height=800');
+      nav.append(r);
     }
     // Laboratori collegati alla lezione (catalogo /laboratori/laboratori.js, tramite provatu.js)
     const P=window.ProvaTu, labs=P?P.labs():[];
@@ -73,6 +77,17 @@
   // Segnalibri: quelli del docente (arte-pos-2B) non si toccano mai da un collegamento per gli studenti,
   // che salva il proprio punto a parte, sezione per sezione (arte-studente-2B).
   const chiave = studente ? 'arte-studente-' + gruppo : 'arte-pos-' + gruppo;
+  // Slide viste davvero (almeno quattro secondi): il registro delle lezioni le propone, il docente conferma.
+  let vista = 0;
+  function guardata(hash) {
+    clearTimeout(vista);
+    if (studente || gruppo.length !== 2) return;
+    vista = setTimeout(() => {
+      const n = +hash.replace(/^#(?:slide-)?/, ''), k = 'arte-viste-' + gruppo;
+      if (location.hash !== hash || document.hidden || !n) return;
+      try { const v = JSON.parse(localStorage.getItem(k)) || {}, l = v[match[1]] = v[match[1]] || []; if (!l.includes(n)) { l.push(n); localStorage.setItem(k, JSON.stringify(v)); } } catch {}
+    }, 4000);
+  }
   let ultimo = '';
   function registra() {
     // Le tre presentazioni storiche usano #12, le altre #slide-12.
@@ -81,7 +96,7 @@
     try {
       localStorage.setItem(chiave, JSON.stringify({id: match[1], hash, r: window.VERSIONE_SLIDE || 1}));
       if (!studente) localStorage.setItem('arte-ultima', gruppo);
-      ultimo = hash;
+      ultimo = hash; guardata(hash);
     } catch {}
   }
   registra();

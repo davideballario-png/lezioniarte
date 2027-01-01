@@ -52,10 +52,10 @@
       {p: 'Sei tornato. Tocca «Riprendi» in alto: riparti da dove eri rimasto.', qui: '#museoAvviso .museo-azione', slide: 1}
     ],
     preparo: [
-      {p: 'Scegli la lezione da cui partire.', qui: '.pp-form [name=lez]', cambia: true, salta: 'Va bene questa'},
-      {p: 'Imposta la durata: 10, 30 o 50 minuti.', qui: '.pp-form .pp-durate', cambia: true, salta: 'Va bene questa'},
-      {p: 'Togli i capitoli che non ti servono. Sotto vedi quante slide ci stanno.', qui: '.pp-form .pp-capitoli', cambia: true, salta: 'Li tengo tutti'},
-      {p: 'Crea il percorso. Si salva su questo dispositivo e si può cambiare o eliminare.', qui: '.pp-form [type=submit]'},
+      {p: 'Scegli la lezione da cui partire.', qui: '.pp-breve [name=lez]', cambia: true, salta: 'Va bene questa'},
+      {p: 'Imposta la durata: 10, 25, 30 o 50 minuti.', qui: '.pp-breve .pp-durate', cambia: true, salta: 'Va bene questa'},
+      {p: 'Togli i capitoli che non ti servono. Sotto vedi quante slide ci stanno.', qui: '.pp-breve .pp-capitoli', cambia: true, salta: 'Li tengo tutti'},
+      {p: 'Crea il percorso. Si salva su questo dispositivo e si può cambiare o eliminare.', qui: '.pp-breve [type=submit]'},
       {p: 'Ecco la sequenza: sposta, nascondi o aggiungi le slide. Con «Presenta» la lezione comincia.', qui: '.pp-presenta', salta: 'Ho capito'}
     ]
   };

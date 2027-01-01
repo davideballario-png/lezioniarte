@@ -45,6 +45,9 @@ Si pubblica su Netlify (progetto `lezioniarte`) dalla radice del repository, sen
 | `studio/` | Ricerca nelle slide, lettura, ripassi e stampa (legge `indice.json` e `percorsi.json`) |
 | `approfondimenti/` | Percorsi tematici sul catalogo |
 | `lezioni/comune/kora.js` + `dati/kora.js` + `img/kora/` | Interfaccia **Kora** delle slide (metodo del docente), alternativa ad **AM** (il sito di sempre): percorso della tappa in quattro passaggi e slide in tre tempi. Menu in `museo.js`, scelta in `dati/sezioni.js` (`arte-interfaccia`). Controllo: `verifiche/kora.mjs`. |
+| `registro/`, `verifica/`, `libro/`, `museo-classe/`, `regia/` | Strumenti del docente: registro per classe, verifiche, libro in PDF, museo della classe, doppio schermo. Dati solo nel browser |
+| `viaggi/` + `dati/viaggi.js` + `img/viaggi/` | «Viaggi nel tempo»: dal presente al passato, nello stesso tempo |
+| `galleria/scala`, `sappiamo`, `mostra` | Attività coi modellini: in scala, resti e ricostruzioni, mostra in tre oggetti |
 | `fonti/` + `dati/fonti.json` | «Crediti e fonti»: fonti consultate, provenienza e licenza delle immagini, data di verifica, rubrica «Le cose stanno proprio così?», registro interno dei contenuti da verificare (`registro.html`). Pannello nell'Atlante e tasto «Fonti» nelle presentazioni (via `museo.js`). Regole in `fonti/LEGGIMI.md`; caso pilota la Mesopotamia |
 | `laboratori/` | `laboratori.js` (elenco) e due attività locali: `kiki-bouba`, `tre-video` (28 MB di video) |
 | `img/home`, `icone`, `fonts`, `favicon.ico`, `firma.png`, `404.html` | Risorse del sito |
