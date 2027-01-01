@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **1 gennaio 2027** (controllato alle 10:35 UTC), commit `ee8d59f`, deploy Netlify `6b3781626623ff118db67977`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: Stendardo di Ur che si carica sempre, durate stimate dei laboratori, rifiniture.
-- Controlli online: cinque file confrontati, Stendardo compreso, uguali a quelli locali. Pagine non riaperte online col browser, per non consumare.
+- **1 gennaio 2027** (controllato alle 12:16 UTC), commit `e42d5f9`, deploy Netlify `6b3798c53f39c720bda113d3`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: sito più rapido (caratteri, mappe solo quando servono, memoria del browser, miniature).
+- Controlli online: dieci file uguali a quelli locali; regole di `_headers` attive su immagini, stili, script, caratteri e pagine; Barocco aperto due volte col browser, senza errori: prima visita 868 KB e 5,8 s, seconda 1 KB e 0,2 s (una sola misura, dal PC del docente).
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -18,7 +18,7 @@
 - **Home:** la pagina della lezione si prepara appena si apre la sua fascia. Viaggi usa miniature (da 3,1 a 1 MB), firma da 57 a 14 KB.
 - **Qualità:** nessuna immagine delle lezioni è stata ricompressa o rimpicciolita.
 - **Prove:** misure prima e dopo con processore rallentato quattro volte; mappe delle sette lezioni; 64 pagine su tablet verticale e telefono orizzontale; tre slide di ogni lezione su quattro misure di schermo; 17 controlli `.mjs`; prova LIM su Preistoria e Ottocento, 0 anomalie. Non provati pannello Promethean, LIM vera e Chromium 108.
-- **Stato:** solo locale.
+- **Stato:** pubblicato con il commit `e42d5f9`.
 
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Stendardo di Ur, durate dei laboratori, rifiniture
 
