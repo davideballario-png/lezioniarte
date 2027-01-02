@@ -575,6 +575,10 @@
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /verifica/verifica.js
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/come-noi/come-noi.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/come-noi/come-noi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /viaggi/viaggi.css
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /viaggi/viaggi.js

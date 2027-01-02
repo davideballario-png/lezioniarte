@@ -116,6 +116,7 @@ window.STRUMENTI = [
   ["/galleria/", "Galleria modellini"],
   ["/domande/", "Grandi domande"],
   ["/viaggi/", "Viaggi nel tempo"],
+  ["/come-noi/", "Erano come noi"],
   ["/studio/#confronto", "Confronta opere"],
   ["/studio/#percorsi", "Ripassi"],
   ["/approfondimenti/", "Approfondimenti"],

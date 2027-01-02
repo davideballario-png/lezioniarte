@@ -9,6 +9,14 @@
 
 ## Cronologia
 
+### 2 gennaio 2027 · Claude (Opus 5.6) · Nuova sezione «Erano come noi»
+
+- **Obiettivo:** richiesta del docente: portare nel sito, in una sezione apposita, il suo testo sullo Stendardo di Ur «Chi ha il diritto di occupare più spazio?».
+- **Fatto:** `come-noi/` con elenco delle unità, unità sullo Stendardo (sei parti, testo del docente) e consegna da proiettare «La fotografia impossibile», che non mostra né nomina l’opera e fa comparire la domanda conclusiva con «Lavoro finito». Le note «Per il docente» si vedono solo in modalità Docente. Voce in Strumenti (`dati/sezioni.js`). Le slide dei Sumeri non cambiano.
+- **Da decidere (docente):** l’unità dice che non sappiamo a che cosa servisse lo Stendardo (così anche il British Museum); il testo della lezione lo dà per certo «per le processioni».
+- **Prove:** 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844, senza errori né immagini mancanti; controlli `.mjs`. Non provati LIM vera, pannello Promethean e Chromium 108. Le pagine nuove sono solo in italiano.
+- **Stato:** sul ramo `erano-come-noi`, non pubblicato; aspetta l’approvazione del docente.
+
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Otto nuove grandi domande
 
 - **Obiettivo:** richiesta del docente: aggiungere altri quesiti alle Grandi domande.
