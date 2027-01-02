@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **2 gennaio 2027** (pubblicato alle 07:34 UTC), commit `87f1d6c`, deploy Netlify `6b38a866e718aaab5518fd69`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: rubrica «Persone come noi» in Grandi domande, dodici articoli.
-- Controlli online: un articolo risponde con il titolo giusto e `/come-noi/` porta a `/domande/#come-noi`; contenuto non riesaminato online perché chiede il PIN.
+- **2 gennaio 2027**, commit `27d88ad`, deploy Netlify `6b38a9d5fa6ba2817674fc2a`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: «Grandi domande» diventa «Persone come noi», 24 percorsi e 12 articoli insieme.
+- Controlli online: `/domande/` risponde con il nuovo titolo; contenuto non riesaminato online perché chiede il PIN.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -14,7 +14,7 @@
 - **Obiettivo:** precisazione del docente: la sezione intera cambia nome e tutte le domande stanno insieme.
 - **Fatto:** nuovo nome in pagina, Strumenti, ricerca, Prepara e guida; una sola griglia con 24 percorsi e 12 articoli. Indirizzi invariati (`/domande/`, `/come-noi/…`). Corrette le fonti di Masaccio e una frase su Caravaggio, attribuita ad «alcuni studiosi» senza riscontro.
 - **Prove:** griglia, un articolo, un percorso e la visione a 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844; controlli `.mjs`.
-- **Stato:** inviato con il push su `main` su richiesta del docente; da confermare con Netlify.
+- **Stato:** pubblicato con il commit `27d88ad`, confermato da Netlify.
 
 ### 2 gennaio 2027 · Claude (Opus 5.6) · Undici articoli nuovi in «Erano come noi»
 
