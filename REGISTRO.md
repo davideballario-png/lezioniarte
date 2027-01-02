@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **1 gennaio 2027** (pubblicato alle 20:35 UTC), commit `73255b5`, deploy Netlify `6b380e10dabaa7efe351095e`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: «Crediti e fonti» come archivio di immagini.
-- Controlli online: `fonti/archivio.js`, `fonti/archivio.css` e `dati/archivio.json` uguali a quelli locali; la pagina differisce solo per un indirizzo abbreviato da Netlify. Pagina non riaperta online col browser.
+- **2 gennaio 2027** (pubblicato alle 07:14 UTC), commit `44658c3`, deploy Netlify `6b38a3cc5f58a6c4a77b4e1f`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: nuova sezione «Erano come noi» (`/come-noi/`).
+- Controlli online: la pagina risponde con il titolo giusto; contenuto non riesaminato online perché chiede il PIN.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -15,7 +15,7 @@
 - **Fatto:** `come-noi/` con elenco delle unità, unità sullo Stendardo (sei parti, testo del docente) e consegna da proiettare «La fotografia impossibile», che non mostra né nomina l’opera e fa comparire la domanda conclusiva con «Lavoro finito». Le note «Per il docente» si vedono solo in modalità Docente. Voce in Strumenti (`dati/sezioni.js`). Le slide dei Sumeri non cambiano.
 - **Da decidere (docente):** l’unità dice che non sappiamo a che cosa servisse lo Stendardo (così anche il British Museum); il testo della lezione lo dà per certo «per le processioni».
 - **Prove:** 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844, senza errori né immagini mancanti; controlli `.mjs`. Non provati LIM vera, pannello Promethean e Chromium 108. Le pagine nuove sono solo in italiano.
-- **Stato:** approvato dal docente e inviato con il push su `main`; da confermare con Netlify.
+- **Stato:** pubblicato con il commit `44658c3`, confermato da Netlify.
 
 ### 1 gennaio 2027 · Claude Code (Opus 5.6) · Otto nuove grandi domande
 
