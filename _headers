@@ -479,6 +479,8 @@
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /dati/sezioni.js
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/dati/come-noi.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /dati/viaggi.js
   Cache-Control: public, max-age=600, stale-while-revalidate=2592000
 /dati/voci.js

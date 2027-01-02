@@ -16,7 +16,8 @@
 - **Da confermare (docente):** testi, consegne e durate (stimate) mai provati in classe.
 - **Da correggere:** nella slide 60 dei Romani (34 a schermo) l’incisione descritta come «Uno spettacolo nell’arena» mostra un teatro. Non usata negli articoli.
 - **Prove:** 25 pagine a 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844, senza errori né immagini mancanti; 19 slide collegate aperte e confrontate; controlli `.mjs`. Non provati LIM vera, pannello Promethean e Chromium 108. Solo in italiano.
-- **Stato:** sul ramo `come-noi-undici`, non pubblicato; aspetta l’approvazione del docente.
+- **Spostata e rinominata:** su richiesta del docente la sezione è ora la rubrica «Persone come noi» dentro Grandi domande (`/domande/#come-noi`); tolta la voce da Strumenti, `/come-noi/` rimanda lì.
+- **Stato:** approvato dal docente e inviato con il push su `main`; da confermare con Netlify.
 
 ### 2 gennaio 2027 · Claude (Opus 5.6) · Nuova sezione «Erano come noi»
 

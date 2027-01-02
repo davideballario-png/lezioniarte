@@ -1,4 +1,4 @@
-/* Erano come noi: note del docente solo in modalità Docente; domanda conclusiva del laboratorio. */
+/* Persone come noi: note del docente solo in modalità Docente; domanda conclusiva del laboratorio. */
 (function () {
   function modo() {
     var s = !!(window.ARTE && window.ARTE.studente());

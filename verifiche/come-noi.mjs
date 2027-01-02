@@ -1,4 +1,4 @@
-// «Erano come noi»: le pagine di come-noi/ si scrivono da dati/come-noi.json.
+// «Persone come noi», rubrica delle Grandi domande: le pagine di come-noi/ e l’elenco dati/come-noi.js si scrivono da dati/come-noi.json.
 // node verifiche/come-noi.mjs              controlla dati, immagini, slide e pagine
 // node verifiche/come-noi.mjs --aggiorna   riscrive le pagine; poi node verifiche/versioni.mjs --aggiorna
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
@@ -41,7 +41,8 @@ function parte(p, k) {
 function pagina(u, k) {
   const L = u.lab, lab = `/come-noi/${L.id}.html`, prima = unita[k - 1], dopo = unita[k + 1];
   const lez = [...new Set(u.parti.flatMap(p => p.img.map(i => i.lez)))].map(id => lezione(id).titolo).join(', ');
-  return `<header class="cn-testa"><small>${u.epoca} · ${u.opera}</small><h1>${u.domanda}</h1>
+  return `<nav class="cn-su"><a href="/domande/#come-noi">← Persone come noi</a></nav>
+<header class="cn-testa"><small>${u.epoca} · ${u.opera}</small><h1>${u.domanda}</h1>
 <p class="cn-cmd solo-docente"><a href="${lab}">Parti dal laboratorio, senza mostrare l’opera</a></p></header>
 ${u.parti.map(parte).join('\n')}
 ${sezione(5, rubriche[4], `<p>${u.rimane}</p>`, ' cn-grande')}
@@ -52,12 +53,10 @@ ${sezione(6, 'Laboratorio Kora: ' + L.titolo[0].toLowerCase() + L.titolo.slice(1
 const consegna = u => `<div class="cn-lab"><div id="cnConsegna"><h1>${u.lab.titolo}</h1>${testo(u.lab.consegna)}
 <button type="button" class="primo" id="cnFine">Lavoro finito</button></div>
 <div id="cnDomanda" tabindex="-1" hidden><p class="fine">${u.lab.fine}</p><p class="cn-cmd"><a class="primo" href="/come-noi/${u.id}.html">Ora guarda l’opera</a></p></div></div>`;
-const elenco = () => `<h1>Erano come noi</h1>
-<p class="pp-intro">Dalle opere del passato, i problemi umani che incontriamo ogni giorno.</p>
-<ul class="cn-griglia">${unita.map(u => { const g = immagine(u.copertina); return g ? `<li><a href="/come-noi/${u.id}.html"><img src="${g.src}" width="${g.m[0]}" height="${g.m[1]}" loading="lazy" alt="${attr(u.copertina.alt)}"><small>${u.opera}</small><b>${u.domanda}</b></a></li>` : ''; }).join('')}</ul>`;
+const elenco = () => '/* Scritto da verifiche/come-noi.mjs: non modificare a mano. Elenco per /domande/#come-noi. */\nwindow.COME_NOI = ' + JSON.stringify(unita.map(u => { const g = immagine(u.copertina); return {id: u.id, domanda: u.domanda, opera: u.opera, img: g ? g.src : ''}; }), null, 1) + ';\n';
 
-/* ogni pagina tiene la cornice di come-noi/index.html e cambia titolo e contenuto */
-const base = readFileSync('come-noi/index.html', 'utf8');
+/* ogni pagina tiene la cornice della prima e cambia titolo e contenuto */
+const base = readFileSync(`come-noi/${unita[0].id}.html`, 'utf8');
 function salva(nome, titolo, corpo) {
   const f = `come-noi/${nome}.html`;
   const s = base.replace(/<title>.*?<\/title>/, () => `<title>${titolo} · Lezioni di arte</title>`).replace(/<main[\s\S]*?<\/main>/, () => `<main class="wrap pp" tabindex="-1">\n${corpo}\n</main>`);
@@ -66,7 +65,9 @@ function salva(nome, titolo, corpo) {
 }
 const nomi = new Set();
 for (const u of unita) for (const n of [u.id, u.lab.id]) { if (nomi.has(n)) errori.push(`${n}: nome ripetuto`); nomi.add(n); }
-salva('index', 'Erano come noi', elenco());
+const js = elenco(), JS = 'dati/come-noi.js';
+if (scrivi) writeFileSync(JS, js);
+else if (!existsSync(JS) || readFileSync(JS, 'utf8') !== js) errori.push(`${JS}: non corrisponde ai dati, esegui --aggiorna`);
 unita.forEach((u, k) => { salva(u.id, u.domanda, pagina(u, k)); salva(u.lab.id, u.lab.titolo, consegna(u)); });
 if (errori.length) { console.error(errori.join('\n')); process.exit(1); }
-console.log(`Erano come noi: ${unita.length} articoli e ${unita.length} laboratori${scrivi ? ' scritti' : ' a posto'}.`);
+console.log(`Persone come noi: ${unita.length} articoli e ${unita.length} laboratori${scrivi ? ' scritti' : ' a posto'}.`);

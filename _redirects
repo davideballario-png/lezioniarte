@@ -3,3 +3,4 @@
 /lab/seconde/*  https://seconde2.netlify.app/:splat    200
 /preistoria    /lezioni/preistoria/         301
 /preistoria/*  /lezioni/preistoria/:splat  301
+/come-noi/    /domande/#come-noi         301
