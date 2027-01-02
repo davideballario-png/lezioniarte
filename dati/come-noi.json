@@ -1,0 +1,1199 @@
+{
+ "rubriche": [
+  "Erano come noi",
+  "Il dettaglio che cambia tutto",
+  "Ci hanno insegnato che…",
+  "La storia dello sguardo",
+  "La domanda che rimane"
+ ],
+ "unita": [
+  {
+   "id": "ciottolo-di-makapansgat",
+   "epoca": "Preistoria",
+   "opera": "Il ciottolo di Makapansgat",
+   "domanda": "Che cosa vale la pena portare con sé?",
+   "copertina": {
+    "lez": "preistoria",
+    "n": 72,
+    "src": "img/p/mk_sasso.webp",
+    "alt": "Un sasso rossastro con due cavità che sembrano occhi e un segno che sembra una bocca",
+    "cap": "Il ciottolo di Makapansgat, circa 3 milioni di anni fa"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "preistoria",
+       "n": 72,
+       "src": "img/p/mk_sasso.webp",
+       "alt": "Un sasso rossastro con due cavità che sembrano occhi e un segno che sembra una bocca",
+       "cap": "Il ciottolo di Makapansgat, circa 3 milioni di anni fa"
+      }
+     ],
+     "testo": [
+      "Guarda in fondo a uno zaino, in una tasca, in un cassetto.",
+      "Prima o poi salta fuori qualcosa che non serve a niente. Una conchiglia, un bullone, un sasso raccolto chissà dove. Nessuno saprebbe spiegare perché sia ancora lì. Eppure nessuno lo butta.",
+      "Questo sasso sta nel palmo di una mano. È stato trovato in una grotta del Sudafrica, tra le ossa di australopitechi vissuti circa tre milioni di anni fa.",
+      "Non è un’arma e non è un attrezzo.",
+      "*Allora che cosa ci faceva lì?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "preistoria",
+       "n": 72,
+       "src": "img/p/mk_valle.webp",
+       "alt": "Una valle verde tra le colline",
+       "cap": "La valle di Makapansgat, Sudafrica"
+      }
+     ],
+     "testo": [
+      "Guarda il colore del sasso: è rossastro.",
+      "In quella grotta, pietre così non ce ne sono. Le più vicine si trovano a chilometri di distanza.",
+      "L’ipotesi degli studiosi è che qualcuno lo abbia visto, si sia chinato, lo abbia raccolto e se lo sia portato dietro.",
+      "Ora osserva di nuovo la pietra. Due cavità, una fessura più in basso.",
+      "*Quanto tempo hai impiegato a vederci una faccia?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Ci hanno insegnato che l’arte comincia quando qualcuno fabbrica qualcosa: una statuetta, un dipinto, un’incisione.",
+      "Questo volto non lo ha scolpito nessuno. Lo hanno fatto l’acqua, gli urti, il tempo.",
+      "Il gesto umano, se c’è stato, è un altro. Accorgersi. Scegliere quella pietra e lasciare tutte le altre.",
+      "Non possiamo esserne certi: nessuno sa che cosa vedesse un australopiteco guardando quel sasso.",
+      "*E se la prima opera fosse stata uno sguardo?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Quando qualcuno parte, dalle cose che porta con sé proviamo a capire chi è.",
+      "Quelle utili dicono poco: una coperta serve a tutti. Quelle inutili dicono molto di più, perché le ha scelte una persona sola, per un motivo suo.",
+      "Di chi ha raccolto questo sasso non conosciamo il nome, la voce, l’aspetto preciso. Conosciamo una cosa che forse gli è piaciuta.",
+      "È pochissimo. Ma di quasi tutti quelli che vivevano intorno a lui non sappiamo nemmeno questo."
+     ]
+    }
+   ],
+   "rimane": "Se fra tre milioni di anni restasse un solo oggetto della tua classe, vorresti che fosse il più utile o il più amato?",
+   "lab": {
+    "id": "una-cosa-inutile",
+    "titolo": "Una cosa inutile",
+    "consegna": [
+     "Trova, tra casa e scuola, un oggetto che non serve a niente. Deve stare nel palmo di una mano.",
+     "Portalo con te per un giorno intero, senza modificarlo.",
+     "*Poi costruiscigli un posto."
+    ],
+    "fine": "Quando ha smesso di essere una cosa qualunque?",
+    "materiali": "oggetti raccolti dagli alunni, cartoncino, carta, colla.",
+    "tempo": "un giorno per la raccolta e circa 60 minuti in classe (stima)",
+    "note": [
+     "Chiedere oggetti senza valore, puliti e non taglienti.",
+     "Non chiedere perché proprio quello: chi vuole lo racconta.",
+     "Non parlare di volti o di somiglianze prima della fine.",
+     "Mostrare il ciottolo soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": [
+    [
+     "Phys.org, Manuports in the context of archaeology",
+     "https://phys.org/news/2024-03-manuports-context-archaeology.html"
+    ],
+    [
+     "Wikipedia, Makapansgat pebble",
+     "https://en.wikipedia.org/wiki/Makapansgat_pebble"
+    ]
+   ]
+  },
+  {
+   "id": "stendardo-di-ur",
+   "epoca": "Mesopotamia",
+   "opera": "Lo Stendardo di Ur",
+   "domanda": "Chi ha il diritto di occupare più spazio?",
+   "copertina": {
+    "lez": "sumeri",
+    "n": 48,
+    "src": "img/s6049_5e89b8.webp",
+    "alt": "Il lato della pace: in alto il re e la corte a banchetto, sotto animali e portatori",
+    "cap": "Stendardo di Ur, il lato della pace"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "sumeri",
+       "n": 46,
+       "src": "img/s6048_a9d341.webp",
+       "alt": "Lo Stendardo di Ur nella vetrina del museo",
+       "cap": "Stendardo di Ur, 2500 a.C., Londra, British Museum"
+      }
+     ],
+     "testo": [
+      "Immagina che, fra 4.500 anni, della nostra civiltà rimanga soltanto una fotografia scattata durante una cena di matrimonio.",
+      "Qualcuno potrebbe ricostruire il nostro modo di vestire, riconoscere alcuni strumenti musicali, capire che cosa mangiavamo. Ma saprebbe distinguere gli invitati dai camerieri? Capirebbe chi ha pagato la festa? Saprebbe riconoscere le persone che si volevano bene?",
+      "Quando osserviamo lo Stendardo di Ur ci troviamo in una situazione simile.",
+      "Abbiamo davanti una delle immagini più straordinarie della civiltà sumera. Eppure ignoriamo persino a che cosa servisse l’oggetto che la conserva."
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "sumeri",
+       "n": 48,
+       "src": "img/s6049_5e89b8.webp",
+       "alt": "Il lato della pace: in alto il re e la corte a banchetto, sotto animali e portatori",
+       "cap": "Stendardo di Ur, il lato della pace"
+      }
+     ],
+     "testo": [
+      "Guarda l’uomo seduto in alto, sulla sinistra. Ora osserva la sua testa.",
+      "È così grande che sembra non esserci abbastanza spazio per contenerla.",
+      "Confrontalo con le persone che camminano nella fascia inferiore, piegate sotto il peso dei carichi.",
+      "*Possibile che il sovrano fosse davvero così alto?",
+      "Nell’arte mesopotamica le dimensioni di una figura potevano indicare la sua importanza sociale. Gli storici dell’arte chiamano questo procedimento <strong>proporzione gerarchica</strong>.",
+      "Prova a immaginare una fotografia della tua classe costruita secondo lo stesso principio.",
+      "*Quanto sarebbe grande l’insegnante? Quanto sarebbe grande il preside? E tu?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "sumeri",
+       "n": 49,
+       "src": "img/s6050_57419a.webp",
+       "alt": "Il lato della guerra: carri, soldati e prigionieri davanti al re",
+       "cap": "Il lato della guerra"
+      },
+      {
+       "lez": "sumeri",
+       "n": 47,
+       "src": "img/s6049_5e89b8.webp",
+       "alt": "Il lato della pace",
+       "cap": "Il lato della pace"
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato a chiamare queste due immagini il lato della guerra e il lato della pace.",
+      "Ma osserviamole meglio.",
+      "Da una parte ci sono soldati, carri e prigionieri. Dall’altra uomini seduti che bevono, musicisti, persone che conducono animali e trasportano merci.",
+      "Chi ha preparato quel banchetto? Da dove vengono gli animali? Chi ha raccolto le ricchezze che permettono al sovrano di festeggiare?",
+      "È possibile che le due immagini raccontino due momenti della stessa vicenda, una vittoria militare e la celebrazione che la segue.",
+      "Se fosse così, quella che chiamiamo pace potrebbe essere la pace dei vincitori.",
+      "*E quella degli sconfitti, dove sarebbe?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "sumeri",
+       "n": 49,
+       "src": "img/s6050_57419a.webp",
+       "alt": "Il lato della guerra",
+       "cap": "Stendardo di Ur, il lato della guerra"
+      }
+     ],
+     "testo": [
+      "C’è una domanda che dovremmo imparare a fare davanti a ogni immagine.",
+      "*Chi ha deciso che cosa dovevamo vedere?",
+      "Nello Stendardo di Ur possiamo riconoscere il sovrano, i suoi soldati, i suoi nemici. Possiamo ammirare la forza del suo esercito e la ricchezza della sua corte.",
+      "Non sappiamo che cosa pensassero i prigionieri.",
+      "Non conosciamo il nome di chi ha tagliato le minuscole tessere di conchiglia. Non sappiamo quanto tempo abbia trascorso curvo sul proprio lavoro.",
+      "Di alcune persone la storia conserva persino il volto. Di altre conserva soltanto ciò che hanno fatto con le mani."
+     ]
+    }
+   ],
+   "rimane": "Se potessi raccontare la tua classe attraverso una sola immagine, come faresti a impedire che qualcuno diventasse invisibile?",
+   "lab": {
+    "id": "fotografia-impossibile",
+    "titolo": "La fotografia impossibile",
+    "consegna": [
+     "Rappresenta la tua classe senza disegnare nessuna persona. Utilizza soltanto tanti rettangoli quanti sono i suoi componenti.",
+     "Puoi modificarne le dimensioni, la posizione, la distanza e l’orientamento.",
+     "*Decidi tu che cosa raccontare."
+    ],
+    "fine": "Che cosa hai deciso che significasse essere grandi?",
+    "materiali": "cartoncino nero, rettangoli bianchi oppure tablet.",
+    "tempo": "30 minuti",
+    "note": [
+     "Non anticipare il significato delle dimensioni.",
+     "Non suggerire di rappresentare la popolarità o il potere.",
+     "Non richiedere l’identificazione dei compagni.",
+     "Mostrare lo Stendardo soltanto dopo il lavoro, nella versione laboratoriale dell’unità."
+    ]
+   },
+   "fonti": [
+    [
+     "British Museum, scheda dell’opera",
+     "https://www.britishmuseum.org/collection/object/W_1928-1010-3"
+    ],
+    [
+     "Smarthistory, Standard of Ur",
+     "https://smarthistory.org/?p=5762"
+    ]
+   ]
+  },
+  {
+   "id": "maschera-di-tutankhamon",
+   "epoca": "Egitto",
+   "opera": "La maschera di Tutankhamon",
+   "domanda": "Quanto ti somiglia la tua immagine migliore?",
+   "copertina": {
+    "lez": "egitto",
+    "n": 1,
+    "src": "img/s001_1.webp",
+    "alt": "Il volto d’oro di Tutankhamon visto da vicino",
+    "cap": "Maschera funeraria di Tutankhamon, particolare, 1323 a.C. circa"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "egitto",
+       "n": 1,
+       "src": "img/s001_1.webp",
+       "alt": "Il volto d’oro di Tutankhamon visto da vicino",
+       "cap": "Maschera funeraria di Tutankhamon, particolare, 1323 a.C. circa"
+      }
+     ],
+     "testo": [
+      "Prima di mandare una foto ne scattiamo dieci. Scegliamo la luce, l’angolo, il lato che ci piace di più. Poi cancelliamo le altre nove.",
+      "Chi riceve quella foto vede una persona che esiste. Ma vede anche una scelta.",
+      "Tutankhamon diventò faraone da bambino e morì a diciotto anni. Sul volto della sua mummia fu posata questa maschera d’oro.",
+      "È diventata una delle facce più conosciute del mondo.",
+      "*Siamo sicuri che fosse la sua?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Cerca una ruga, una cicatrice, un’asimmetria. Cerca un segno che appartenga soltanto a lui.",
+      "La pelle è d’oro. Lo sguardo è calmo. Non c’è niente che faccia pensare alla stanchezza, alla paura o a un ragazzo di diciotto anni.",
+      "Gli storici dell’arte parlano di <strong>volto idealizzato</strong>: mostra come un faraone doveva apparire, simile a un dio, per sempre giovane.",
+      "*Dove è finito il ragazzo?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "etruschi-e-romani",
+       "n": 19,
+       "src": "img/tut_maschera.webp",
+       "alt": "La maschera d’oro di Tutankhamon",
+       "cap": "Maschera di Tutankhamon, 1323 a.C. circa"
+      },
+      {
+       "lez": "etruschi-e-romani",
+       "n": 19,
+       "src": "img/fayum_uomo2.webp",
+       "alt": "Ritratto dipinto di un giovane uomo con barba e capelli ricci",
+       "cap": "Ritratto del Fayum, I-III secolo d.C."
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato che un ritratto serve a ricordare come era fatta una persona.",
+      "Metti la maschera accanto a quest’altro volto. Anche questo viene dall’Egitto, anche questo accompagnava una mummia. È stato dipinto più di mille anni dopo, in epoca romana.",
+      "Ha la barba, i capelli ricci, gli occhi grandi. Sembra che stia per dire qualcosa.",
+      "Di lui non sappiamo il nome. Di Tutankhamon sappiamo moltissimo, tranne forse la faccia.",
+      "*Quale dei due ti sembra di conoscere meglio?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Un’immagine perfetta protegge. Nasconde quello che non vogliamo far vedere.",
+      "Ma tiene lontani. Davanti alla maschera d’oro ci viene da ammirare. Davanti al giovane del Fayum ci viene da chiedere: chi eri?",
+      "La maschera non era fatta per noi. Fu chiusa dentro una serie di sarcofagi, in una tomba sigillata, e per più di tremila anni nessuno la guardò.",
+      "Oggi la vedono milioni di persone. Di quel ragazzo conoscono soprattutto l’oro."
+     ]
+    }
+   ],
+   "rimane": "Se qualcuno potesse conservare una sola immagine di te, sceglieresti quella più bella o quella più vera?",
+   "lab": {
+    "id": "due-facce",
+    "titolo": "Due facce dello stesso oggetto",
+    "consegna": [
+     "Scegli un oggetto consumato dall’uso. Disegnalo due volte, alla stessa grandezza.",
+     "Nel primo disegno deve sembrare perfetto. Nel secondo devono vedersi tutti i segni che ha.",
+     "*Poi decidi quale dei due mettere davanti."
+    ],
+    "fine": "Quale dei due disegni racconta una storia?",
+    "materiali": "un oggetto usato a testa (astuccio, scarpa, tazza), due fogli uguali, matite.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Lavorare su oggetti, mai sul volto degli alunni.",
+     "Non parlare di foto profilo o di filtri prima della fine.",
+     "Non dire quale disegno è migliore.",
+     "Mostrare la maschera soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": []
+  },
+  {
+   "id": "doriforo",
+   "epoca": "Grecia",
+   "opera": "Il Doriforo di Policleto",
+   "domanda": "Chi decide come deve essere un corpo?",
+   "copertina": {
+    "lez": "arte-greca",
+    "n": 114,
+    "src": "img/s281_1.webp",
+    "alt": "Tre immagini del Doriforo con linee che ne misurano le proporzioni",
+    "cap": "Le proporzioni del Doriforo"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "arte-greca",
+       "n": 115,
+       "src": "img/s277_1.webp",
+       "alt": "Il Doriforo in una sala di museo, con il peso su una gamba sola",
+       "cap": "Il Doriforo di Policleto nel museo"
+      }
+     ],
+     "testo": [
+      "Entra in un negozio di vestiti e guarda i manichini.",
+      "Hanno tutti le stesse spalle, la stessa vita, la stessa altezza. Nessuno ha mai votato per scegliere quelle misure. Eppure, quando una maglia ci sta male, pensiamo di essere noi quelli sbagliati.",
+      "Verso il 450 a.C. lo scultore Policleto realizzò in bronzo un giovane con una lancia. Lo chiamiamo Doriforo, cioè portatore di lancia.",
+      "Non voleva soltanto fare una bella statua.",
+      "*Voleva dimostrare una regola."
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "arte-greca",
+       "n": 114,
+       "src": "img/s281_1.webp",
+       "alt": "Tre immagini del Doriforo con linee che ne misurano le proporzioni",
+       "cap": "Le proporzioni del Doriforo"
+      }
+     ],
+     "testo": [
+      "Conta quante volte la testa sta nell’altezza del corpo.",
+      "Circa otto. Non è un caso: ogni parte è misurata in rapporto alle altre.",
+      "Policleto scrisse queste proporzioni in un trattato, il <strong>Canone</strong>. La parola vuol dire regola, misura.",
+      "Il Doriforo era la regola diventata corpo.",
+      "*Di chi era quel corpo? Di qualcuno, o di nessuno?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Ci hanno insegnato che i Greci scoprirono la bellezza perfetta.",
+      "Il verbo è importante. Si scopre qualcosa che esisteva già. Una regola, invece, qualcuno la scrive.",
+      "Policleto scelse un uomo, giovane, atletico, in salute. Gli anziani, i bambini, le donne, chi aveva un corpo diverso non servivano a costruire quella misura.",
+      "Quella scelta ha avuto una fortuna enorme. Per secoli gli artisti hanno guardato a statue come questa per imparare come si disegna una persona.",
+      "*Che cosa succede quando un esempio diventa un obbligo?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "C’è un fatto curioso. Il bronzo di Policleto è perduto. Anche il suo trattato è perduto.",
+      "Quello che vediamo è una copia romana in marmo. Conosciamo la misura perfetta attraverso la copia di un originale che non c’è più.",
+      "Intorno al Doriforo, intanto, sono sempre vissute persone vere. Più basse, più larghe, più magre, più vecchie.",
+      "Nessuna corrispondeva alla regola. Nemmeno allora."
+     ]
+    }
+   ],
+   "rimane": "Se dovessi scolpire una statua che faccia sentire a posto chiunque la guardi, da quali misure partiresti?",
+   "lab": {
+    "id": "la-regola",
+    "titolo": "La regola",
+    "consegna": [
+     "Inventa una regola per costruire un animale che non esiste. La regola deve contenere almeno un numero.",
+     "Passala a un compagno e ricevi la sua.",
+     "*Disegna un animale che la rispetta e uno che la infrange."
+    ],
+    "fine": "Quale dei due ti è sembrato sbagliato? Chi lo aveva deciso?",
+    "materiali": "strisce di carta per le regole, due fogli a testa, matite, righello.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Non misurare e non confrontare mai il corpo degli alunni.",
+     "Non usare la parola «perfetto» prima della fine.",
+     "Se qualcuno commenta il corpo di un compagno, riportare il discorso sulla regola.",
+     "Mostrare il Doriforo soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": []
+  },
+  {
+   "id": "sarcofago-degli-sposi",
+   "epoca": "Etruschi",
+   "opera": "Il Sarcofago degli Sposi",
+   "domanda": "Che cosa vuol dire stare alla pari?",
+   "copertina": {
+    "lez": "etruschi",
+    "n": 29,
+    "src": "img/e037_a7e5fe.webp",
+    "alt": "Un uomo e una donna di terracotta sdraiati insieme su un letto",
+    "cap": "Sarcofago degli Sposi, 520 a.C. circa, Roma, Museo di Villa Giulia"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "etruschi",
+       "n": 29,
+       "src": "img/e037_a7e5fe.webp",
+       "alt": "Un uomo e una donna di terracotta sdraiati insieme su un letto",
+       "cap": "Sarcofago degli Sposi, 520 a.C. circa, Roma, Museo di Villa Giulia"
+      }
+     ],
+     "testo": [
+      "In una fotografia di gruppo c’è quasi sempre qualcuno al centro e qualcuno tagliato dal bordo. C’è chi sta davanti e chi si vede appena, dietro una spalla.",
+      "Spesso nessuno lo ha deciso. Ma chi guarda la foto capisce subito chi conta di più.",
+      "Queste due persone sono insieme da più di duemilacinquecento anni, sdraiate sullo stesso letto, come a una festa.",
+      "Prova a dire chi dei due comanda.",
+      "*Non è facile, vero?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Guarda le teste: sono quasi alla stessa altezza. Guarda i sorrisi: sono uguali.",
+      "Ora segui le mani. Si muovono nell’aria, vicine. Forse tenevano una coppa, forse un vasetto di profumo. Gli oggetti sono scomparsi e sono rimasti i gesti.",
+      "Lui le circonda le spalle. Lei non si tira indietro e non si fa più piccola.",
+      "*Che cosa si stanno dicendo?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "etruschi",
+       "n": 20,
+       "src": "img/e016_10c462.webp",
+       "alt": "Pittura di un banchetto con uomini e donne sdraiati, sotto due leopardi",
+       "cap": "Tomba dei Leopardi, Tarquinia, 480-470 a.C."
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato a parlare del mondo antico come se fosse uno solo.",
+      "Invece bastava attraversare il mare. In Grecia, ai banchetti, le mogli di solito non partecipavano. Tra gli Etruschi uomini e donne mangiavano sdraiati insieme, come si vede anche nella Tomba dei Leopardi.",
+      "Uno scrittore greco, Teopompo, ne fu scandalizzato. Raccontò che le donne etrusche bevevano molto e sedevano accanto a chi volevano.",
+      "Molto di ciò che si è ripetuto sugli Etruschi viene da persone che non li capivano.",
+      "*Ti è mai capitato di sentire descrivere qualcuno da chi non lo conosce?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Attenzione a non trasformare questa coppia in una favola.",
+      "Un sarcofago così era per una famiglia ricca. Di come vivessero le altre donne etrusche, quelle che lavoravano nei campi o nelle case degli altri, sappiamo molto meno.",
+      "E anche la parità può essere un’immagine scelta con cura: così due persone, o la loro famiglia, vollero essere ricordate.",
+      "Ma hanno scelto questa. Potevano mettere uno davanti e l’altro dietro. Li hanno messi vicini."
+     ]
+    }
+   ],
+   "rimane": "Da che cosa si capisce, guardando due persone, che nessuna delle due comanda?",
+   "lab": {
+    "id": "due-forme",
+    "titolo": "Due forme, un foglio",
+    "consegna": [
+     "Ritaglia due forme diverse per grandezza, colore e contorno.",
+     "Mettile sullo stesso foglio in modo che nessuna delle due comandi. Non puoi renderle uguali.",
+     "*Spostale finché sei sicuro. Solo allora incollale."
+    ],
+    "fine": "Che cosa hai dovuto cambiare perché fossero alla pari?",
+    "materiali": "carta colorata, forbici, colla, un foglio a testa.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Non parlare di maschi e femmine o di coppie prima della fine.",
+     "Far provare almeno tre posizioni prima di incollare.",
+     "Non indicare una soluzione giusta: la simmetria è una delle tante.",
+     "Mostrare il Sarcofago soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": [
+    [
+     "Smarthistory, Sarcophagus of the Spouses",
+     "https://smarthistory.org/?p=1163"
+    ],
+    [
+     "World History Encyclopedia, Etruscan Banquets",
+     "https://www.worldhistory.org/article/1024/etruscan-banquets/"
+    ]
+   ]
+  },
+  {
+   "id": "colosseo",
+   "epoca": "Roma",
+   "opera": "I giochi del Colosseo",
+   "domanda": "Perché guardiamo chi si fa male?",
+   "copertina": {
+    "lez": "etruschi-e-romani",
+    "n": 60,
+    "src": "img/s115_1.webp",
+    "alt": "Un gladiatore in piedi sopra un avversario a terra; il pubblico tende il pollice verso il basso",
+    "cap": "Jean-Léon Gérôme, Pollice verso, 1872, Phoenix Art Museum"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "etruschi-e-romani",
+       "n": 60,
+       "src": "img/s116_1.webp",
+       "alt": "Il Colosseo pieno d’acqua e di navi, con le gradinate affollate",
+       "cap": "Una battaglia navale nel Colosseo, ricostruzione"
+      }
+     ],
+     "testo": [
+      "Qualcuno cade in corridoio. Nel giro di pochi secondi si forma un cerchio.",
+      "C’è chi aiuta, chi ride, chi resta a guardare senza sapere bene perché. Oggi c’è anche chi tira fuori il telefono.",
+      "Il Colosseo è quel cerchio, costruito in pietra, per decine di migliaia di persone.",
+      "Fu inaugurato con cento giorni di spettacoli: lotte tra gladiatori, combattimenti con animali feroci.",
+      "*Chi andava a vederli era più crudele di noi?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "etruschi-e-romani",
+       "n": 60,
+       "src": "img/s115_1.webp",
+       "alt": "Un gladiatore in piedi sopra un avversario a terra; il pubblico tende il pollice verso il basso",
+       "cap": "Jean-Léon Gérôme, Pollice verso, 1872, Phoenix Art Museum"
+      }
+     ],
+     "testo": [
+      "Quando guardi questo quadro, l’occhio va subito al gladiatore in piedi e all’uomo a terra.",
+      "Adesso sposta lo sguardo in alto, sulle gradinate.",
+      "Le mani tese, i corpi sporti in avanti. Nessuno di loro tiene un’arma. Nessuno di loro sta combattendo.",
+      "*Nessuno di loro sta facendo niente?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Ci hanno insegnato che il pubblico decideva la morte di un gladiatore con il pollice verso il basso.",
+      "Ma questo quadro è del 1872: è stato dipinto quasi milleottocento anni dopo l’inaugurazione del Colosseo. Le fonti antiche parlano di un pollice girato, senza spiegare con chiarezza in quale direzione.",
+      "Un’immagine molto forte, ripetuta dal cinema, è diventata un ricordo che tutti credono di avere.",
+      "*Quante cose sappiamo soltanto perché le abbiamo viste rappresentate?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Al Colosseo ci si sedeva secondo la propria importanza. I senatori erano vicini all’arena. Le donne e i più poveri stavano in cima.",
+      "Da lassù i combattenti erano figure piccole. Non si vedevano bene le facce.",
+      "Forse la distanza aiutava. È più facile guardare qualcuno che soffre quando non riusciamo a vedergli gli occhi.",
+      "Di alcuni gladiatori conosciamo il nome, scritto sulle loro tombe. Del pubblico non conosciamo quasi nessuno. Era una folla, e in una folla ognuno può pensare: io stavo solo guardando."
+     ]
+    }
+   ],
+   "rimane": "Chi guarda e non fa niente, che parte ha in quello che succede?",
+   "lab": {
+    "id": "il-pubblico",
+    "titolo": "Il pubblico",
+    "consegna": [
+     "Disegna una folla che guarda qualcosa. Quello che sta guardando non si deve vedere.",
+     "Ogni persona deve reagire in modo diverso.",
+     "*Lascia un posto vuoto."
+    ],
+    "fine": "Chi dovrebbe sedersi nel posto vuoto?",
+    "materiali": "un foglio lungo ogni quattro alunni, matite, pennarelli neri.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Non dire che cosa sta guardando la folla, nemmeno se lo chiedono.",
+     "Non collegare il lavoro a episodi accaduti nella classe.",
+     "Se emerge una situazione reale, parlarne in privato.",
+     "Mostrare il Colosseo soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": [
+    [
+     "Archaeology Magazine, The Roman Arena",
+     "https://archaeology.org/issues/online/features/the-roman-arena/"
+    ],
+    [
+     "B. McManus, The Colosseum",
+     "https://vroma.org/vromans/bmcmanus/arena.html"
+    ]
+   ]
+  },
+  {
+   "id": "ancora-e-pesci",
+   "epoca": "Arte paleocristiana",
+   "opera": "L’àncora e i pesci",
+   "domanda": "A chi parla un segno che non tutti capiscono?",
+   "copertina": {
+    "lez": "arte-paleocristiana",
+    "n": 45,
+    "src": "img/s196_1.webp",
+    "alt": "Lastra di marmo con un’àncora incisa tra due pesci",
+    "cap": "Lastra con àncora e pesci"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "arte-paleocristiana",
+       "n": 45,
+       "src": "img/s196_1.webp",
+       "alt": "Lastra di marmo con un’àncora incisa tra due pesci",
+       "cap": "Lastra con àncora e pesci"
+      }
+     ],
+     "testo": [
+      "Due amici si scambiano una parola e scoppiano a ridere. Tu l’hai sentita benissimo, ma non hai capito perché facesse ridere.",
+      "Quella parola ha fatto due cose insieme. Ha avvicinato loro e ha lasciato fuori te.",
+      "Su questa lastra di marmo qualcuno ha inciso un’àncora e due pesci.",
+      "Un passante poteva pensare a un pescatore, a un porto, a un viaggio per mare.",
+      "*Altri, davanti allo stesso disegno, leggevano una frase intera."
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "In greco pesce si dice <em>ichthýs</em>. I primi cristiani usarono le lettere di questa parola come iniziali: Gesù Cristo, Figlio di Dio, Salvatore.",
+      "L’àncora tiene ferma la nave nella tempesta. Per loro voleva dire speranza.",
+      "Ora guarda la lastra un’altra volta. I segni sono gli stessi di prima.",
+      "*Che cosa è cambiato: la pietra o tu?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "arte-paleocristiana",
+       "n": 33,
+       "src": "img/s186_1.webp",
+       "alt": "Una piccola stanza sotterranea con le pareti dipinte",
+       "cap": "Una stanza dipinta nelle catacombe"
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato a immaginare i cristiani nascosti nelle catacombe, al buio, a disegnare messaggi segreti.",
+      "Le catacombe erano cimiteri. Ci si andava a seppellire e a ricordare i morti.",
+      "Le persecuzioni ci furono davvero, e più volte. Prima del 313 un’immagine con due significati poteva essere prudente. Ma forse questi segni servivano anche a una cosa più semplice: dire, accanto al nome di una persona cara, a quale comunità apparteneva.",
+      "*Un segno nascosto serve a proteggersi o a riconoscersi?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Quando un gruppo diventa forte, i suoi segni cambiano posto. Dopo il 313 i cristiani poterono pregare liberamente e le loro immagini passarono dalle pareti sotterranee ai mosaici d’oro delle grandi chiese.",
+      "Succede a molti segni. Nascono piccoli, tra poche persone. Poi qualcuno li mette su un muro, su una bandiera, su una maglietta.",
+      "Chi li vede da fuori può incuriosirsi, sentirsi escluso, avere paura, oppure chiedere che cosa significano.",
+      "Chiedere è il modo più rapido per entrare."
+     ]
+    }
+   ],
+   "rimane": "Si può avere un segno che unisce un gruppo senza lasciare fuori nessuno?",
+   "lab": {
+    "id": "un-segno-doppio",
+    "titolo": "Un segno doppio",
+    "consegna": [
+     "In gruppi di tre, scegliete un oggetto comune. Dategli un secondo significato che conoscete soltanto voi.",
+     "Disegnatelo con il minor numero possibile di linee ed esponetelo senza spiegazioni.",
+     "*Gli altri scrivono che cosa vedono."
+    ],
+    "fine": "Come si è sentito chi non capiva? E chi sapeva?",
+    "materiali": "fogli, pennarello nero, foglietti per le risposte.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "I significati non devono riguardare compagni o insegnanti: controllarli prima dell’esposizione.",
+     "Formare i gruppi a caso.",
+     "Non parlare di religione prima della fine.",
+     "Presentare poi i simboli cristiani come testimonianza storica, accanto a quelli di altre culture presenti in classe, se gli alunni lo desiderano."
+    ]
+   },
+   "fonti": []
+  },
+  {
+   "id": "cacciata-di-masaccio",
+   "epoca": "Primo Rinascimento",
+   "opera": "La Cacciata di Masaccio",
+   "domanda": "Che faccia ha la vergogna?",
+   "copertina": {
+    "lez": "quattrocento",
+    "n": 68,
+    "src": "img/i177.webp",
+    "alt": "Adamo si copre il volto con le mani, Eva ha la bocca aperta in un grido",
+    "cap": "Masaccio, Cacciata dal Paradiso, particolare, 1425 circa"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "quattrocento",
+       "n": 68,
+       "src": "img/i177.webp",
+       "alt": "Adamo si copre il volto con le mani, Eva ha la bocca aperta in un grido",
+       "cap": "Masaccio, Cacciata dal Paradiso, particolare, 1425 circa"
+      }
+     ],
+     "testo": [
+      "Hai appena detto una cosa sbagliata davanti a tutti. Senti il calore salire dal collo alle guance.",
+      "Le mani si muovono da sole. Vanno agli occhi.",
+      "È strano, a pensarci. Coprirsi gli occhi non ci rende invisibili: gli altri continuano a vederci. Siamo noi che smettiamo di vedere loro.",
+      "Nel 1425 circa Masaccio, che aveva poco più di vent’anni, dipinse questo gesto su un muro di Firenze.",
+      "*Non lo aveva inventato lui. Lo aveva riconosciuto."
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Sono Adamo ed Eva, cacciati dal Paradiso. Hanno fatto la stessa cosa e vengono puniti insieme. Ma guardali uno alla volta.",
+      "Lui si copre il viso e lascia scoperto tutto il resto. Lei copre il corpo e lascia scoperto il viso. Ha la bocca aperta e gli occhi quasi chiusi.",
+      "Lui si chiude. Lei grida.",
+      "Stanno camminando vicini e nessuno dei due guarda l’altro.",
+      "*Quale dei due ti sembra più solo?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "quattrocento",
+       "n": 67,
+       "src": "img/i031.webp",
+       "alt": "A sinistra Adamo ed Eva cacciati, a destra Adamo ed Eva tranquilli sotto l’albero",
+       "cap": "A sinistra Masaccio, a destra Masolino. Firenze, Cappella Brancacci"
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato che in un dipinto antico bisogna riconoscere la storia: chi sono i personaggi, che cosa è successo prima, che cosa succede dopo.",
+      "Accanto, nella stessa cappella, un altro pittore, Masolino, ha dipinto gli stessi due personaggi prima della cacciata. Sono eleganti, calmi, composti. La storia è chiarissima.",
+      "Davanti a Masaccio, invece, si può non sapere niente della Bibbia e capire lo stesso.",
+      "*Che cosa stiamo riconoscendo, allora?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Nel Seicento qualcuno si sentì in imbarazzo davanti a quei corpi nudi e fece dipingere delle foglie per coprirli. Sono state tolte con il restauro degli anni Ottanta del Novecento.",
+      "È una storia nella storia. Adamo ed Eva si vergognano nel dipinto. Secoli dopo, qualcuno si vergogna per loro.",
+      "Chi aggiunse le foglie guardava il corpo. Masaccio aveva guardato il dolore.",
+      "Davanti a una persona che si vergogna possiamo fare anche noi una di queste due cose."
+     ]
+    }
+   ],
+   "rimane": "Quando qualcuno si copre la faccia, che cosa vorrebbe che facessimo?",
+   "lab": {
+    "id": "senza-faccia",
+    "titolo": "Senza faccia",
+    "consegna": [
+     "Costruisci con la carta una figura che non vuole essere vista.",
+     "Puoi piegare, strappare, accartocciare. Non puoi disegnare il volto e non puoi scrivere.",
+     "*Poi decidi dove metterla."
+    ],
+    "fine": "Da che cosa si capisce che cosa prova?",
+    "materiali": "carta da pacchi o da giornale, nastro di carta.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Non chiedere a nessuno di raccontare un proprio momento di vergogna.",
+     "Non pronunciare la parola «vergogna» prima della fine: lasciare che la trovino loro.",
+     "Lasciare liberi di esporre la figura o di tenerla.",
+     "Mostrare Masaccio soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": [
+    [
+     "Smarthistory, Masaccio, Expulsion of Adam and Eve",
+     "https://smarthistory.org/?p=4195"
+    ],
+    [
+     "Musei Civici Fiorentini, Cappella Brancacci (PDF)",
+     "https://cultura.comune.firenze.it/system/files/2022-01/CB_Depliant_ita-LR.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "gioconda",
+   "epoca": "Tardo Rinascimento",
+   "opera": "La Gioconda",
+   "domanda": "Guardiamo quello che ci piace o quello che guardano tutti?",
+   "copertina": {
+    "lez": "cinquecento",
+    "n": 45,
+    "src": "img/n_folla.webp",
+    "alt": "Una folla con i telefoni alzati davanti alla Gioconda",
+    "cap": "La folla davanti alla Gioconda, Parigi, Louvre"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "cinquecento",
+       "n": 45,
+       "src": "img/n_folla.webp",
+       "alt": "Una folla con i telefoni alzati davanti alla Gioconda",
+       "cap": "La folla davanti alla Gioconda, Parigi, Louvre"
+      }
+     ],
+     "testo": [
+      "In strada tre persone sono ferme con il naso in su. Ne arriva una quarta, si ferma, guarda in alto anche lei.",
+      "Dopo un minuto sono in dieci. Nessuno sa che cosa ci sia da vedere.",
+      "Al Louvre, a Parigi, succede ogni giorno. Davanti alla Gioconda c’è sempre la folla.",
+      "Osserva questa fotografia. Cerca il quadro, poi conta i telefoni.",
+      "*Quante persone la stanno guardando con gli occhi?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "cinquecento",
+       "n": 45,
+       "src": "img/n_furto.webp",
+       "alt": "Una parete del museo con uno spazio vuoto tra due quadri",
+       "cap": "Il posto vuoto della Gioconda, Louvre, 1911"
+      }
+     ],
+     "testo": [
+      "Questa parete è del 1911. La Gioconda è appena stata rubata da un operaio italiano, Vincenzo Peruggia.",
+      "Guarda bene che cosa resta: un rettangolo di muro e qualche gancio.",
+      "Quando il museo riaprì, migliaia di persone fecero la fila per vedere quel vuoto.",
+      "Alcune, probabilmente, non si erano mai fermate davanti al quadro quando c’era.",
+      "*Che cosa erano andate a guardare?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "cinquecento",
+       "n": 255,
+       "src": "img/s045_1.webp",
+       "alt": "Un grande banchetto con decine di persone tra colonne e terrazze",
+       "cap": "Paolo Veronese, Le Nozze di Cana, Parigi, Louvre"
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato che la Gioconda è famosa perché è un capolavoro.",
+      "È un capolavoro. Ma nello stesso museo ce ne sono molti altri, e quasi nessuno li fotografa.",
+      "Proprio di fronte alla Gioconda c’è il quadro più grande del Louvre: le Nozze di Cana di Veronese. Un banchetto con più di cento personaggi. Per vederlo basta girarsi.",
+      "Dopo il furto, i giornali di tutto il mondo stamparono il volto della donna scomparsa. Da allora è ancora più famosa.",
+      "*Quanto della sua fama sta nel quadro e quanto sta intorno al quadro?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Una cosa che molti guardano attira altri sguardi. Più sguardi la rendono più importante. E perché è importante, la guardano ancora di più.",
+      "Funziona così per un dipinto, una canzone, un video, a volte per una persona.",
+      "Il contrario succede in silenzio. Quello che nessuno guarda continua a non essere guardato, e dopo un po’ sembra normale.",
+      "Leonardo tenne questo ritratto con sé fino alla morte. Per molti anni lo guardò quasi soltanto lui."
+     ]
+    }
+   ],
+   "rimane": "Che cosa c’è, intorno a te, che meriterebbe uno sguardo e non lo riceve mai?",
+   "lab": {
+    "id": "guarda-li",
+    "titolo": "Guarda lì",
+    "consegna": [
+     "Scegli nella scuola un punto che nessuno guarda mai. Una crepa, un angolo, una maniglia.",
+     "Fai in modo che tutti si fermino a guardarlo. Non puoi modificarlo e non puoi scrivere niente.",
+     "*Hai a disposizione soltanto quello che metti intorno."
+    ],
+    "fine": "Era importante anche prima?",
+    "materiali": "carta, nastro di carta, cartoncino, corda.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Concordare prima gli spazi da usare e le vie da lasciare libere.",
+     "Solo luoghi e oggetti: nessuna persona può essere il punto da guardare.",
+     "Osservare in silenzio chi si ferma, senza fotografare gli altri alunni.",
+     "Mostrare la folla del Louvre soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": [
+    [
+     "Smithsonian Magazine, The Theft That Made the Mona Lisa a Masterpiece",
+     "https://www.smithsonianmag.com/history/the-theft-that-made-the-mona-lisa-a-masterpiece-16406234/"
+    ]
+   ]
+  },
+  {
+   "id": "san-matteo-di-caravaggio",
+   "epoca": "Barocco",
+   "opera": "I due San Matteo di Caravaggio",
+   "domanda": "Che cosa fai quando ti dicono di rifarlo?",
+   "copertina": {
+    "lez": "barocco",
+    "n": 67,
+    "src": "img/b096_980532.webp",
+    "alt": "San Matteo con un mantello rosso si volta verso l’angelo in volo",
+    "cap": "Seconda versione, Roma, San Luigi dei Francesi"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "barocco",
+       "n": 66,
+       "src": "img/b095_ee29f8.webp",
+       "alt": "San Matteo scalzo, seduto con le gambe accavallate; l’angelo gli guida la mano",
+       "cap": "Caravaggio, San Matteo e l’angelo, prima versione, distrutta nel 1945"
+      }
+     ],
+     "testo": [
+      "Hai consegnato un lavoro. Ci avevi messo del tempo e ti piaceva.",
+      "Te lo restituiscono: «Non va bene. Rifallo».",
+      "Per un attimo non senti nemmeno il motivo. Ti sembra che abbiano detto che non vai bene tu.",
+      "Secondo il racconto più noto, capitò anche a Caravaggio. Questo San Matteo, pensato per l’altare di una chiesa di Roma, fu rifiutato.",
+      "*Che cosa aveva di sbagliato?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Guarda i piedi.",
+      "Sono nudi, sporchi, in primo piano. La gamba è accavallata, il libro pesa sulle ginocchia.",
+      "Guarda la mano che scrive. L’angelo la tiene e la guida, come si fa con un bambino che impara le lettere.",
+      "Caravaggio aveva immaginato un uomo che fa fatica. Un contadino, con davanti un compito troppo grande per lui.",
+      "*A chi può dare fastidio un santo che non sa scrivere?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "barocco",
+       "n": 66,
+       "src": "img/b095_ee29f8.webp",
+       "alt": "San Matteo scalzo, seduto con le gambe accavallate; l’angelo gli guida la mano",
+       "cap": "Caravaggio, San Matteo e l’angelo, prima versione, distrutta nel 1945"
+      },
+      {
+       "lez": "barocco",
+       "n": 67,
+       "src": "img/b096_980532.webp",
+       "alt": "San Matteo con un mantello rosso si volta verso l’angelo in volo",
+       "cap": "Seconda versione, Roma, San Luigi dei Francesi"
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato a raccontarla così: un genio, dei preti che non capiscono, un capolavoro respinto.",
+      "Ma guarda la seconda versione, quella che si trova ancora oggi nella chiesa. Matteo ha l’aureola e un mantello rosso. L’angelo resta in aria e conta gli argomenti sulle dita.",
+      "È più ordinata. Eppure lo sgabello è in bilico sul bordo, come se stesse per cadere verso di noi. Caravaggio ha obbedito, ma non del tutto.",
+      "Alcuni studiosi, poi, pensano che il primo quadro non sia mai stato destinato a quell’altare. Anche le storie più belle vanno controllate.",
+      "*Rifare vuol dire sempre peggiorare?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Il quadro rifiutato non fu buttato. Lo prese un collezionista, il marchese Vincenzo Giustiniani. Dove alcuni avevano visto un errore, lui vide un’opera da tenere.",
+      "Finì a Berlino e andò distrutto nel 1945. Lo conosciamo soltanto attraverso vecchie fotografie in bianco e nero.",
+      "Quello corretto è ancora al suo posto. Quello scartato non c’è più, e continuiamo a parlarne.",
+      "Un rifiuto dice qualcosa del lavoro. Dice qualcosa anche di chi lo guarda."
+     ]
+    }
+   ],
+   "rimane": "Come si fa a capire quando una correzione migliora un lavoro e quando gli toglie qualcosa?",
+   "lab": {
+    "id": "la-scarpa",
+    "titolo": "La scarpa",
+    "consegna": [
+     "Disegna una scarpa usata, così com’è.",
+     "Poi disegnala di nuovo, come la vorrebbe un negozio per metterla in vetrina.",
+     "*Nel secondo disegno nascondi una cosa del primo a cui non vuoi rinunciare."
+    ],
+    "fine": "Che cosa è sparito? Che cosa hai salvato?",
+    "materiali": "scarpe vecchie portate dal docente, due fogli a testa, matite.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Usare scarpe portate dal docente: quelle degli alunni potrebbero metterli a disagio.",
+     "Consegnare la seconda richiesta soltanto quando il primo disegno è finito.",
+     "Non dare voti al primo o al secondo disegno.",
+     "Mostrare Caravaggio soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": [
+    [
+     "Finestre sull’Arte, Il perduto San Matteo del Caravaggio",
+     "https://www.finestresullarte.info/opere-e-artisti/caravaggio-san-matteo-non-fu-dipinto-per-cappella-contarelli"
+    ],
+    [
+     "Centro Culturale di Milano, testo sui Giustiniani (PDF)",
+     "https://www.centroculturaledimilano.it/wp-content/uploads/2013/06/010227BonaCastellottiTesto.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "assenzio-di-degas",
+   "epoca": "Realismo e Impressionismo",
+   "opera": "L’assenzio di Degas",
+   "domanda": "Si può essere soli accanto a qualcuno?",
+   "copertina": {
+    "lez": "ottocento",
+    "n": 67,
+    "src": "img/o165_f8499e.webp",
+    "alt": "Una donna e un uomo seduti vicini in un caffè, con lo sguardo nel vuoto",
+    "cap": "Edgar Degas, L’assenzio, 1875-1876, Parigi, Musée d’Orsay"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "ottocento",
+       "n": 67,
+       "src": "img/o165_f8499e.webp",
+       "alt": "Una donna e un uomo seduti vicini in un caffè, con lo sguardo nel vuoto",
+       "cap": "Edgar Degas, L’assenzio, 1875-1876, Parigi, Musée d’Orsay"
+      }
+     ],
+     "testo": [
+      "Quattro persone allo stesso tavolo, quattro telefoni accesi. Nessuno ha litigato. Nessuno parla.",
+      "Da fuori sembra un gruppo. Da dentro, chissà.",
+      "Nel 1876 i telefoni non c’erano. C’erano i caffè di Parigi, pieni di luce, di specchi e di gente.",
+      "In uno di questi Degas ha messo una donna e un uomo sulla stessa panca, quasi spalla contro spalla.",
+      "*Quanto sono lontani?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Segui i loro sguardi. Quello di lei cade davanti a sé e non arriva da nessuna parte. Quello di lui esce dal quadro.",
+      "Ora guarda i tavolini in primo piano. Sono vuoti, tagliati di traverso, e occupano quasi metà della tela.",
+      "Degas poteva metterci davanti a loro, vicini, a portata di voce. Ci ha fatti sedere a un altro tavolo.",
+      "*Siamo nello stesso caffè e non facciamo niente nemmeno noi."
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Ci hanno insegnato che gli impressionisti dipingevano la vita com’era, come una fotografia scattata al volo.",
+      "Questa scena, invece, è stata costruita. La donna è un’attrice, Ellen Andrée. L’uomo è un pittore amico di Degas, Marcellin Desboutin. Erano in posa.",
+      "Il quadro era così convincente che molti li credettero davvero due alcolizzati. Degas dovette spiegare in pubblico che non lo erano.",
+      "*Quante volte decidiamo chi è una persona da una sola immagine?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "Il quadro prende il nome dal bicchiere verdastro davanti a lei. L’assenzio era una bevanda alcolica molto forte, che faceva male alla salute.",
+      "Per molto tempo chi guardava si è fermato lì: al bicchiere, al vizio, al giudizio.",
+      "Se togli il bicchiere restano due persone stanche, una accanto all’altra.",
+      "Giudicare qualcuno è un modo di guardarlo. È anche un modo di smettere in fretta."
+     ]
+    }
+   ],
+   "rimane": "Che cosa basterebbe, in questa scena, perché i due non fossero più soli?",
+   "lab": {
+    "id": "due-sedie",
+    "titolo": "Due sedie",
+    "consegna": [
+     "In gruppi di tre, prendete due sedie vuote. Nessuno ci si può sedere.",
+     "Disponetele in modo che sembrino vicine ma sole. Fotografatele.",
+     "*Poi spostatene una sola, il meno possibile, finché non sembrano insieme. Fotografatele di nuovo."
+    ],
+    "fine": "Di quanto l’avete spostata?",
+    "materiali": "due sedie per gruppo, un tablet, spazio libero.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Nelle fotografie non devono comparire persone.",
+     "Non parlare di solitudine prima della fine.",
+     "Non chiedere chi si sente solo. Se qualcuno lo dice, ascoltarlo in privato.",
+     "Mostrare Degas soltanto dopo il lavoro."
+    ]
+   },
+   "fonti": [
+    [
+     "Google Arts & Culture, Musée d’Orsay, In a Café",
+     "https://artsandculture.google.com/asset/in-a-caf%C3%A9/GQH1c-43xR3JtA?hl=it"
+    ],
+    [
+     "The Met, scheda dell’opera",
+     "https://www.metmuseum.org/art/collection/search/845054?pkgids=883"
+    ]
+   ]
+  },
+  {
+   "id": "arte-degenerata",
+   "epoca": "Avanguardie",
+   "opera": "La mostra «Arte degenerata»",
+   "domanda": "Che cosa succede quando tutti ridono?",
+   "copertina": {
+    "lez": "novecento",
+    "n": 17,
+    "src": "img/n152_f01eca.webp",
+    "alt": "Una lunga fila di persone sotto la scritta «Entartete Kunst»",
+    "cap": "La fila per la mostra «Arte degenerata», 1937 circa"
+   },
+   "parti": [
+    {
+     "img": [
+      {
+       "lez": "novecento",
+       "n": 17,
+       "src": "img/n152_f01eca.webp",
+       "alt": "Una lunga fila di persone sotto la scritta «Entartete Kunst»",
+       "cap": "La fila per la mostra «Arte degenerata», 1937 circa"
+      }
+     ],
+     "testo": [
+      "Qualcuno mostra un disegno alla classe e uno ride. Poi ride un altro. Dopo un po’ ridono tutti, anche chi il disegno non lo ha visto.",
+      "A quel punto chi lo ha fatto non ha più modo di spiegare niente.",
+      "Nel 1937, a Monaco, il governo nazista organizzò una mostra con questo scopo. Tolse migliaia di opere moderne dai musei, ne scelse alcune e le espose per farle deridere.",
+      "La chiamò «Arte degenerata». Poi la mandò in giro per altre città.",
+      "*Guarda quanta gente è in fila."
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "In un museo, di solito, i quadri sono dritti, ben illuminati, con un cartellino che aiuta a capire.",
+      "Qui le opere erano appese storte, ammassate, con scritte offensive sui muri.",
+      "I quadri erano gli stessi di prima. Qualcuno aveva cambiato tutto quello che stava intorno.",
+      "*Quanto conta ciò che leggiamo prima di guardare?"
+     ]
+    },
+    {
+     "img": [
+      {
+       "lez": "novecento",
+       "n": 25,
+       "src": "img/n080_dc15d9.webp",
+       "alt": "Cinque donne vestite di scuro, allungate e spigolose, su un fondo verde acido",
+       "cap": "Ernst Ludwig Kirchner, Cinque donne per la strada, 1913, Colonia, Museum Ludwig"
+      }
+     ],
+     "testo": [
+      "Ci hanno insegnato che i gusti sono gusti, e che ognuno può trovare brutto quello che vuole.",
+      "È vero. Davanti a questo dipinto di Kirchner puoi dire «non mi piace» e hai tutto il diritto di farlo.",
+      "Ma i nazisti dicevano un’altra cosa. Dicevano che chi dipingeva così era malato, pericoloso, da eliminare. Dai musei furono tolte più di seicento opere del solo Kirchner. Molti artisti persero il lavoro, alcuni scapparono all’estero.",
+      "*Dove finisce un’opinione e dove comincia una violenza?"
+     ]
+    },
+    {
+     "img": [],
+     "testo": [
+      "A Monaco la mostra fu vista da più di due milioni di persone. Poco lontano, nello stesso periodo, era aperta quella dell’arte approvata dal regime: attirò molti meno visitatori.",
+      "Perché andarono? Alcuni per ridere. Altri per curiosità. Altri, forse, per vedere quelle opere un’ultima volta.",
+      "Dalla fotografia non si capisce. Una fila di persone che ridono e una fila di persone in lutto, viste da lontano, si assomigliano.",
+      "Oggi molti di quegli artisti sono nei musei più importanti del mondo. Le scritte sui muri le ricordiamo come una vergogna."
+     ]
+    }
+   ],
+   "rimane": "Quando tutti ridono di qualcosa, che cosa può fare uno solo?",
+   "lab": {
+    "id": "due-cartellini",
+    "titolo": "Due cartellini",
+    "consegna": [
+     "Ogni gruppo riceve la stessa immagine: una macchia di colore.",
+     "Scrivete due cartellini. Il primo deve farla sembrare ridicola. Il secondo deve far venire voglia di guardarla a lungo.",
+     "*Esponete l’immagine due volte, con un cartellino per volta."
+    ],
+    "fine": "Che cosa è cambiato nella macchia?",
+    "materiali": "una macchia stampata uguale per tutti, cartoncini, penne.",
+    "tempo": "circa 60 minuti (stima)",
+    "note": [
+     "Usare una macchia anonima preparata dal docente, mai il lavoro di un alunno.",
+     "I cartellini parlano dell’immagine, non di chi l’ha fatta.",
+     "Non nominare il nazismo prima della fine.",
+     "Presentare la mostra del 1937 soltanto dopo il lavoro, spiegando il contesto storico."
+    ]
+   },
+   "fonti": [
+    [
+     "United States Holocaust Memorial Museum, «Degenerate» Art",
+     "https://encyclopedia.ushmm.org/content/en/article/degenerate-art-1"
+    ],
+    [
+     "MoMA, Degenerate Art",
+     "https://www.moma.org/slideshows/221/2878"
+    ]
+   ]
+  }
+ ]
+}

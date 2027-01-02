@@ -9,6 +9,15 @@
 
 ## Cronologia
 
+### 2 gennaio 2027 · Claude (Opus 5.6) · Undici articoli nuovi in «Erano come noi»
+
+- **Obiettivo:** richiesta del docente: altri undici articoli come quello sullo Stendardo di Ur.
+- **Fatto:** ciottolo di Makapansgat, maschera di Tutankhamon, Doriforo, Sarcofago degli Sposi, Colosseo, àncora e pesci, Cacciata di Masaccio, Gioconda, San Matteo di Caravaggio, L’assenzio, «Arte degenerata». Ognuno ha sei parti, una consegna da proiettare e le note del docente. I testi stanno in `dati/come-noi.json`; `verifiche/come-noi.mjs --aggiorna` scrive le pagine. Il testo dello Stendardo non cambia; l’elenco è una griglia.
+- **Da confermare (docente):** testi, consegne e durate (stimate) mai provati in classe.
+- **Da correggere:** nella slide 60 dei Romani (34 a schermo) l’incisione descritta come «Uno spettacolo nell’arena» mostra un teatro. Non usata negli articoli.
+- **Prove:** 25 pagine a 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844, senza errori né immagini mancanti; 19 slide collegate aperte e confrontate; controlli `.mjs`. Non provati LIM vera, pannello Promethean e Chromium 108. Solo in italiano.
+- **Stato:** sul ramo `come-noi-undici`, non pubblicato; aspetta l’approvazione del docente.
+
 ### 2 gennaio 2027 · Claude (Opus 5.6) · Nuova sezione «Erano come noi»
 
 - **Obiettivo:** richiesta del docente: portare nel sito, in una sezione apposita, il suo testo sullo Stendardo di Ur «Chi ha il diritto di occupare più spazio?».
