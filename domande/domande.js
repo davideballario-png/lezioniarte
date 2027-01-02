@@ -1,4 +1,4 @@
-/* Le grandi domande: griglia delle domande, percorso visivo (#<id>), visione a tutto schermo (#<id>/<tappa>)
+/* Persone come noi (già «Le grandi domande»): griglia delle domande, percorso visivo (#<id>), visione a tutto schermo (#<id>/<tappa>)
    ed elenco dei contenuti da verificare (#da-verificare, solo docente). Dati: dati/domande.js.
    Le immagini vengono prima: il testo è breve, piccolo e, nella visione, compare solo a richiesta (tasto T). */
 (() => {
@@ -38,21 +38,23 @@ const didascalia = r => { const s = slide(r), p = foto(r); return (p && p[1]) ||
 
 /* ---------- griglia ---------- */
 function griglia() {
-  document.title = 'Le grandi domande · Lezioni di arte';
+  document.title = 'Persone come noi · Lezioni di arte';
   const pronte = GD.filter(d => d.stato === 'completo'), poi = GD.filter(d => d.stato !== 'completo');
-  main.innerHTML = `<header class="gd-testa"><h1>Le grandi domande</h1>
-    <p>Domande che attraversano epoche e culture. Nessuna ha una sola risposta: si guardano le opere, si confrontano, si discute.${CN.length ? ' <a href="#come-noi">Persone come noi</a>' : ''}</p></header>
-    <ul class="gd-griglia">${pronte.map(d => {
+  /* percorsi e articoli stanno insieme nella stessa griglia: un articolo ogni due percorsi */
+  const percorsi = pronte.map(d => {
       const t = d.tappe.filter(foto), cop = t[0];
       return `<li class="gd-pronta"><a class="fotonome" href="#${esc(d.id)}">
         <span class="gd-mosaico">${t.slice(0, 4).map(x => `<img src="${esc(mini(x.lez, foto(x)[0]))}" alt="" loading="lazy" decoding="async">`).join('')}</span>
         <span><b>${esc(d.domanda)}</b><small>${d.tappe.length} immagini · ${new Set(d.tappe.map(epocaDi)).size} epoche</small></span></a></li>`;
-    }).join('')}</ul>
-    ${CN.length ? `<section id="come-noi" class="gd-noi"><h2>Persone come noi</h2>
-    <p>Dalle opere del passato, i problemi umani che incontriamo ogni giorno.</p>
-    <ul class="gd-griglia">${CN.map(u => `<li class="gd-pronta"><a class="fotonome" href="/come-noi/${esc(u.id)}.html">
+    });
+  const articoli = CN.map(u => `<li class="gd-pronta"><a class="fotonome" href="/come-noi/${esc(u.id)}.html">
         <span class="gd-mosaico una"><img src="${esc(u.img)}" alt="" loading="lazy" decoding="async"></span>
-        <span><b>${esc(u.domanda)}</b><small>${esc(u.opera)}</small></span></a></li>`).join('')}</ul></section>` : ''}
+        <span><b>${esc(u.domanda)}</b><small>${esc(u.opera)}</small></span></a></li>`);
+  const tutte = [];
+  while (percorsi.length || articoli.length) tutte.push(...articoli.splice(0, 1), ...percorsi.splice(0, 2));
+  main.innerHTML = `<header class="gd-testa"><h1>Persone come noi</h1>
+    <p>Domande che attraversano epoche e culture. Nessuna ha una sola risposta: si guardano le opere, si confrontano, si discute.</p></header>
+    <ul class="gd-griglia">${tutte.join('')}</ul>
     ${poi.length ? `<h2 class="gd-sotto">In preparazione</h2>
     <ul class="gd-attese">${poi.map(d => `<li>${esc(d.domanda)}</li>`).join('')}</ul>` : ''}
     <p class="gd-piede">Le opere vengono da culture e religioni diverse: si osservano come testimonianze del loro tempo.${studente() ? '' : ' · <a href="#da-verificare">Contenuti da verificare</a> (per il docente)'}</p>`;
@@ -60,7 +62,7 @@ function griglia() {
 
 /* ---------- percorso ---------- */
 function percorso(d) {
-  document.title = d.domanda + ' · Le grandi domande · Lezioni di arte';
+  document.title = d.domanda + ' · Persone come noi · Lezioni di arte';
   const doc = !studente();
   if (d.stato !== 'completo') {
     main.innerHTML = `<nav class="gd-briciole"><a href="#">← Tutte le domande</a></nav><h1 class="gd-h1">${esc(d.domanda)}</h1>
@@ -166,7 +168,7 @@ addEventListener('pointerup', e => {
 
 /* ---------- da verificare (solo docente) ---------- */
 function daVerificare() {
-  document.title = 'Da verificare · Le grandi domande · Lezioni di arte';
+  document.title = 'Da verificare · Persone come noi · Lezioni di arte';
   const voci = GD.flatMap(d => [...d.tappe.filter(t => t.verifica).map(t => `<li><b>${esc(d.domanda)}</b> · <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${numSlide(t.lez, t.n)}</a>: ${esc(t.verifica)}</li>`),
     ...(d.laboratori || []).filter(r => r.verifica).map(r => `<li><b>${esc(d.domanda)}</b> · laboratorio <a href="/laboratori/#${esc(r.id)}">${esc((LAB.find(l => l.id === r.id) || {}).titolo || r.id)}</a>: ${esc(r.verifica)}</li>`)]);
   const sito = GD.flatMap(d => d.tappe.filter(t => /da verificare/i.test(didascalia(t))).map(t => `<li><b>${esc(d.domanda)}</b> · <a href="${esc(urlSlide(t.lez, t.n))}">${esc(titoloLez(t.lez))}, slide ${numSlide(t.lez, t.n)}</a>: ${esc(didascalia(t))}</li>`));
@@ -190,7 +192,7 @@ function mostra() {
   main.dataset.d = d ? d.id : '';
   if (h === 'da-verificare' && !studente()) daVerificare();
   else if (d) percorso(d);
-  else { griglia(); if (h === 'come-noi') { const r = document.getElementById('come-noi'); if (r) r.scrollIntoView(); } }
+  else griglia();
 }
 main.innerHTML = '<p class="gd-intro">Caricamento…</p>';
 fetch('/dati/indice.json?v=45d086da').then(r => r.json()).then(i => { IND = i || {}; mostra(); })
@@ -200,6 +202,6 @@ addEventListener('hashchange', () => {
   const dentro = /\/\d+$/.test(location.hash) && /\/\d+$/.test(ultimo);
   ultimo = location.hash;
   mostra();
-  if (!vis && !dentro && location.hash !== '#come-noi') scrollTo(0, 0);
+  if (!vis && !dentro) scrollTo(0, 0);
 });
 })();

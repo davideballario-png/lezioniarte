@@ -1,4 +1,4 @@
-// «Persone come noi», rubrica delle Grandi domande: le pagine di come-noi/ e l’elenco dati/come-noi.js si scrivono da dati/come-noi.json.
+// «Persone come noi» (domande/): le pagine di come-noi/ e l’elenco dati/come-noi.js si scrivono da dati/come-noi.json.
 // node verifiche/come-noi.mjs              controlla dati, immagini, slide e pagine
 // node verifiche/come-noi.mjs --aggiorna   riscrive le pagine; poi node verifiche/versioni.mjs --aggiorna
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
@@ -41,7 +41,7 @@ function parte(p, k) {
 function pagina(u, k) {
   const L = u.lab, lab = `/come-noi/${L.id}.html`, prima = unita[k - 1], dopo = unita[k + 1];
   const lez = [...new Set(u.parti.flatMap(p => p.img.map(i => i.lez)))].map(id => lezione(id).titolo).join(', ');
-  return `<nav class="cn-su"><a href="/domande/#come-noi">← Persone come noi</a></nav>
+  return `<nav class="cn-su"><a href="/domande/">← Persone come noi</a></nav>
 <header class="cn-testa"><small>${u.epoca} · ${u.opera}</small><h1>${u.domanda}</h1>
 <p class="cn-cmd solo-docente"><a href="${lab}">Parti dal laboratorio, senza mostrare l’opera</a></p></header>
 ${u.parti.map(parte).join('\n')}
@@ -53,7 +53,7 @@ ${sezione(6, 'Laboratorio Kora: ' + L.titolo[0].toLowerCase() + L.titolo.slice(1
 const consegna = u => `<div class="cn-lab"><div id="cnConsegna"><h1>${u.lab.titolo}</h1>${testo(u.lab.consegna)}
 <button type="button" class="primo" id="cnFine">Lavoro finito</button></div>
 <div id="cnDomanda" tabindex="-1" hidden><p class="fine">${u.lab.fine}</p><p class="cn-cmd"><a class="primo" href="/come-noi/${u.id}.html">Ora guarda l’opera</a></p></div></div>`;
-const elenco = () => '/* Scritto da verifiche/come-noi.mjs: non modificare a mano. Elenco per /domande/#come-noi. */\nwindow.COME_NOI = ' + JSON.stringify(unita.map(u => { const g = immagine(u.copertina); return {id: u.id, domanda: u.domanda, opera: u.opera, img: g ? g.src : ''}; }), null, 1) + ';\n';
+const elenco = () => '/* Scritto da verifiche/come-noi.mjs: non modificare a mano. Elenco per /domande/. */\nwindow.COME_NOI = ' + JSON.stringify(unita.map(u => { const g = immagine(u.copertina); return {id: u.id, domanda: u.domanda, opera: u.opera, img: g ? g.src : ''}; }), null, 1) + ';\n';
 
 /* ogni pagina tiene la cornice della prima e cambia titolo e contenuto */
 const base = readFileSync(`come-noi/${unita[0].id}.html`, 'utf8');

@@ -1,4 +1,4 @@
-/* Scritto da verifiche/come-noi.mjs: non modificare a mano. Elenco per /domande/#come-noi. */
+/* Scritto da verifiche/come-noi.mjs: non modificare a mano. Elenco per /domande/. */
 window.COME_NOI = [
  {
   "id": "ciottolo-di-makapansgat",

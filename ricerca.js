@@ -165,7 +165,7 @@ window.Ricerca = (() => {
     <b>${esc(s.h || s.ch)}</b><span class="ric-txt">${evidenzia(s.t || '', parole)}</span></span></a>`;
   const rigaAtl = a => `<a class="ric-item" href="/atlante/#${esc(a.id)}">${img(a.im)}<span><small>Atlante · ${esc(a.tipo)}${a.luogo ? ' · ' + esc(a.luogo) : ''}</small><b>${esc(a.titolo)}</b>${a.autore ? `<span class="ric-txt">${esc(a.autore)}</span>` : ''}</span></a>`;
   const rigaLab = x => `<a class="ric-item" href="/laboratori/#${esc(x.id)}">${img(x.im ? '/' + x.im : '')}<span><small>Laboratorio · ${esc(x.classe)}${x.lezione ? ' · ' + esc(lezTitolo(x.lezione)) : ''}</small><b>${esc(x.titolo)}</b>${x.op ? `<span class="ric-txt">${esc(x.op)}</span>` : ''}</span></a>`;
-  const rigaDom = g => `<a class="ric-item" href="/domande/#${esc(g.id)}">${img(g.im ? '/' + g.im : '')}<span><small>Le grandi domande · ${g.tappe} opere</small><b>${esc(g.titolo)}</b></span></a>`;
+  const rigaDom = g => `<a class="ric-item" href="/domande/#${esc(g.id)}">${img(g.im ? '/' + g.im : '')}<span><small>Persone come noi · ${g.tappe} opere</small><b>${esc(g.titolo)}</b></span></a>`;
   function blocco(id, titolo, items, riga, quanti = 6) {
     if (!items.length) return '';
     const primi = items.slice(0, quanti).map(riga).join(''), resto = items.slice(quanti);
@@ -180,7 +180,7 @@ window.Ricerca = (() => {
     for (const [t, titolo] of TIPI) metti(t, titolo, r.voci.filter(e => e.t === t), e => voce(e, o), o.compatto ? 2 : 4);
     metti('operazioni', 'Operazioni artistiche', r.operazioni, x => `<a class="ric-item ric-op" href="/laboratori/?operazione=${encodeURIComponent(x.nome)}"><span><small>Operazione artistica</small><b>${esc(x.nome)}</b><span class="ric-txt">${x.n === 1 ? '1 laboratorio' : x.n + ' laboratori'}</span></span></a>`);
     metti('laboratori', 'Laboratori', r.laboratori, rigaLab, o.compatto ? 3 : 6);
-    metti('domande', 'Le grandi domande', r.domande, rigaDom, o.compatto ? 3 : 6);
+    metti('domande', 'Persone come noi', r.domande, rigaDom, o.compatto ? 3 : 6);
     metti('atlante', 'Schede dell’Atlante', r.atlante, rigaAtl, o.compatto ? 3 : 6);
     metti('dedicate', 'Slide dedicate', r.dedicate, s => rigaSlide(s, o, r.parole), o.compatto ? 4 : 8);
     metti('citazioni', 'Citato nelle slide', r.citazioni, s => rigaSlide(s, o, r.parole), o.compatto ? 3 : 8);

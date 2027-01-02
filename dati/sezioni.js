@@ -114,7 +114,7 @@ window.STRUMENTI = [
   ["/atlante/opere.html", "Mappa delle opere"],
   ["/atlante/operazioni.html", "Operazioni"],
   ["/galleria/", "Galleria modellini"],
-  ["/domande/", "Grandi domande"],
+  ["/domande/", "Persone come noi"],
   ["/viaggi/", "Viaggi nel tempo"],
   ["/studio/#confronto", "Confronta opere"],
   ["/studio/#percorsi", "Ripassi"],

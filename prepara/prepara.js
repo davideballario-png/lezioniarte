@@ -354,7 +354,7 @@ const conArchivio = fn => { if (archivio) return archivio.then(fn); archivio = P
 function domandePer(id) {
   const v = (window.DOMANDE_APERTE || []).filter(d => d.lez === id).map(d => ({...d, gruppo: 'Con le quattro consegne'}));
   ((window.KORA || {}).tappe || []).filter(t => t.lez.includes(id)).forEach(t => v.push({q: t.q, fai: t.lab ? t.lab.c + (t.lab.s ? ' ' + t.lab.s : '') : '', gruppo: 'Tappe Kora', slide: [t.o, t.a].map(o => o && /^([a-z-]+)\/#(?:slide-)?(\d+)$/.exec(o.slide || '')).filter(Boolean).map(m => [+m[2], '', m[1]])}));
-  (window.GRANDI_DOMANDE || []).filter(d => d.stato === 'completo' && d.tappe.some(t => t.lez === id)).forEach(d => v.push({q: d.domanda, gruppo: 'Grandi domande', slide: d.tappe.filter(t => t.lez === id).map(t => [t.n, '', id]), altre: d.tappe.filter(t => t.lez !== id).map(t => [t.n, '', t.lez])}));
+  (window.GRANDI_DOMANDE || []).filter(d => d.stato === 'completo' && d.tappe.some(t => t.lez === id)).forEach(d => v.push({q: d.domanda, gruppo: 'Persone come noi', slide: d.tappe.filter(t => t.lez === id).map(t => [t.n, '', id]), altre: d.tappe.filter(t => t.lez !== id).map(t => [t.n, '', t.lez])}));
   return v.filter((d, i) => v.findIndex(e => e.q === d.q) === i);   // la stessa domanda può stare in due elenchi
 }
 function cercaSlide(id, arg) {
@@ -646,7 +646,7 @@ function modifica(L) {
 }
 
 /* ---------- indirizzo: elenco oppure #modifica/<id> ---------- */
-// Da «Le grandi domande»: #domanda/<id> crea una lezione con le opere del percorso, poi apre la modifica.
+// Da «Persone come noi» (domande/): #domanda/<id> crea una lezione con le opere del percorso, poi apre la modifica.
 function daDomanda(id) {
   const crea = () => pronti.then(() => {
     const d = (window.GRANDI_DOMANDE || []).find(x => x.id === id);
@@ -659,7 +659,7 @@ function daDomanda(id) {
     location.replace('#modifica/' + n.id);
   });
   if (window.GRANDI_DOMANDE) return crea();
-  const s = document.createElement('script'); s.src = '/dati/domande.js?v=940cfdc5'; s.onload = crea; s.onerror = () => location.replace('#'); document.head.append(s);
+  const s = document.createElement('script'); s.src = '/dati/domande.js?v=878edaaf'; s.onload = crea; s.onerror = () => location.replace('#'); document.head.append(s);
 }
 function mostra() {
   const q = /^#domanda\/([a-z-]+)$/.exec(location.hash);

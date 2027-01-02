@@ -1,4 +1,4 @@
-/* Le grandi domande (/domande/): attraversare epoche e culture partendo da interrogativi umani.
+/* Persone come noi, già «Le grandi domande» (/domande/): attraversare epoche e culture partendo da interrogativi umani.
    Riusa solo opere e slide già nel sito. Le immagini vengono prima delle spiegazioni.
 
    Regole per chi scrive un percorso:

@@ -9,6 +9,13 @@
 
 ## Cronologia
 
+### 2 gennaio 2027 · Claude (Opus 5.6) · «Grandi domande» diventa «Persone come noi»
+
+- **Obiettivo:** precisazione del docente: la sezione intera cambia nome e tutte le domande stanno insieme.
+- **Fatto:** nuovo nome in pagina, Strumenti, ricerca, Prepara e guida; una sola griglia con 24 percorsi e 12 articoli. Indirizzi invariati (`/domande/`, `/come-noi/…`). Corrette le fonti di Masaccio e una frase su Caravaggio, attribuita ad «alcuni studiosi» senza riscontro.
+- **Prove:** griglia, un articolo, un percorso e la visione a 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844; controlli `.mjs`.
+- **Stato:** inviato con il push su `main` su richiesta del docente; da confermare con Netlify.
+
 ### 2 gennaio 2027 · Claude (Opus 5.6) · Undici articoli nuovi in «Erano come noi»
 
 - **Obiettivo:** richiesta del docente: altri undici articoli come quello sullo Stendardo di Ur.

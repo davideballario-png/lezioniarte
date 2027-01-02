@@ -1,4 +1,4 @@
-/* Persone come noi, rubrica delle Grandi domande: le opere antiche e i problemi umani di ogni giorno (oltre a prepara/prepara.css) */
+/* Articoli di «Persone come noi» (domande/): le opere antiche e i problemi umani di ogni giorno (oltre a prepara/prepara.css) */
 .cn-testa small{display:block;font:400 clamp(15px,1.1vw,22px) var(--arc);text-transform:uppercase;color:var(--mut);margin-bottom:.5em}
 .cn-testa{max-width:1500px;margin:1vh auto 5vh}
 .interna main .cn-testa h1{font:italic 400 clamp(36px,5vw,96px)/1.02 var(--serif);text-transform:none;margin:0;max-width:16em}

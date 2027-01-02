@@ -1,4 +1,4 @@
-/* Le grandi domande: percorsi visivi, le immagini prima delle parole. Stesso stile dell'Atlante delle operazioni. */
+/* Persone come noi (già «Le grandi domande»): percorsi visivi, le immagini prima delle parole. Stesso stile dell'Atlante delle operazioni. */
 .gd{padding-bottom:60px}
 .gd h1,.gd-h1{font:400 clamp(36.48px,3.65vw,54.72px)/1.05 var(--serif);margin:12px 0 6px}
 .gd h2{font:400 clamp(17.76px,1.78vw,22.2px)/1.1 var(--arc);margin:0 0 12px;text-transform:uppercase}
@@ -18,11 +18,7 @@
 .gd-attese{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .gd-attese li{display:flex;align-items:center;min-height:56px;box-sizing:border-box;padding:6px 12px;border:1.5px dashed var(--line);border-radius:0;font:400 19.38px/1.2 var(--serif);color:var(--mut)}
 @media (min-width:1100px){.gd-griglia{grid-template-columns:repeat(4,minmax(0,1fr))}.gd-attese{grid-template-columns:repeat(5,minmax(0,1fr))}}
-/* rubrica «Persone come noi» */
-.gd .gd-noi{margin-top:44px;scroll-margin-top:80px}
-.interna main .gd-noi h2{font-size:clamp(30px,2.9vw,58px);line-height:1.05;margin:0 0 .25em}
-.gd-noi p{font-size:18px;line-height:1.45;margin:0 0 14px}
-.gd-noi .gd-pronta a{height:clamp(170px,26vh,360px)}
+/* articoli: una sola immagine */
 .gd-mosaico.una{grid-template-columns:1fr}.gd-mosaico.una img{object-position:50% 25%}
 /* percorso */
 .gd-briciole{margin:14px 0 4px;font:500 16px var(--fut)}

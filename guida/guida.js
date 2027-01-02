@@ -24,7 +24,7 @@ const STRADE = {
       <li><b>Imposta il tempo.</b> Dieci, trenta o cinquanta minuti: il sito calcola quante slide ci stanno e lascia posto al laboratorio.</li>
       <li><b>Ritocca la sequenza.</b> Sposta, nascondi o aggiungi slide anche da altre lezioni. Per ogni slide puoi scrivere un appunto.</li>
       <li><b>Presenta.</b> La lezione si apre alla LIM con le tue slide. Le presentazioni originali non cambiano.</li></ol>
-      <p class="gu-nota">Le tue lezioni restano su questo dispositivo: con «Esporta» le porti su un altro computer. Puoi partire anche da una delle <a href="/domande/">Grandi domande</a>.</p>`},
+      <p class="gu-nota">Le tue lezioni restano su questo dispositivo: con «Esporta» le porti su un altro computer. Puoi partire anche da una delle domande di <a href="/domande/">Persone come noi</a>.</p>`},
   classe: {t: 'Insegno in classe', s: 'I comandi della LIM', img: 'arte-greca', prova: '/lezioni/arte-greca/?guida=classe#slide-1',
     corpo: `<div class="gu-due"><div><h3>La barra a destra, dall’alto</h3><ul class="gu-cmd">${COMANDI.map(riga).join('')}</ul></div>
       <div><h3>I tasti tondi, solo quando servono</h3><ul class="gu-cmd tondi">${TONDI.map(riga).join('')}</ul>
