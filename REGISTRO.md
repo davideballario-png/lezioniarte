@@ -2,9 +2,9 @@
 
 ## Ultima pubblicazione confermata
 
-- **2 gennaio 2027** (pubblicato alle 07:14 UTC), commit `44658c3`, deploy Netlify `6b38a3cc5f58a6c4a77b4e1f`, stato `ready`, https://lezioniarte.netlify.app
-- Contenuto: nuova sezione «Erano come noi» (`/come-noi/`).
-- Controlli online: la pagina risponde con il titolo giusto; contenuto non riesaminato online perché chiede il PIN.
+- **2 gennaio 2027** (pubblicato alle 07:34 UTC), commit `87f1d6c`, deploy Netlify `6b38a866e718aaab5518fd69`, stato `ready`, https://lezioniarte.netlify.app
+- Contenuto: rubrica «Persone come noi» in Grandi domande, dodici articoli.
+- Controlli online: un articolo risponde con il titolo giusto e `/come-noi/` porta a `/domande/#come-noi`; contenuto non riesaminato online perché chiede il PIN.
 - **Attenzione ai consumi:** dopo la pubblicazione del 30 dicembre il sito ha risposto per un periodo 503 «usage_exceeded» (limite dell’account Netlify). Evitare prove ripetute sul sito pubblico. Da ricontrollare cinque immagini di Avanguardie che avevano risposto 503.
 
 ## Cronologia
@@ -17,7 +17,7 @@
 - **Da correggere:** nella slide 60 dei Romani (34 a schermo) l’incisione descritta come «Uno spettacolo nell’arena» mostra un teatro. Non usata negli articoli.
 - **Prove:** 25 pagine a 1366 × 768, 1920 × 1080 (tema scuro) e 390 × 844, senza errori né immagini mancanti; 19 slide collegate aperte e confrontate; controlli `.mjs`. Non provati LIM vera, pannello Promethean e Chromium 108. Solo in italiano.
 - **Spostata e rinominata:** su richiesta del docente la sezione è ora la rubrica «Persone come noi» dentro Grandi domande (`/domande/#come-noi`); tolta la voce da Strumenti, `/come-noi/` rimanda lì.
-- **Stato:** approvato dal docente e inviato con il push su `main`; da confermare con Netlify.
+- **Stato:** pubblicato con il commit `87f1d6c`, confermato da Netlify.
 
 ### 2 gennaio 2027 · Claude (Opus 5.6) · Nuova sezione «Erano come noi»
 
